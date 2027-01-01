@@ -1,0 +1,11 @@
+run,case,first_ms,last_ms,elapsed_ms,chunks,before,after,completed,proc_us,idle_before_s,prompt,output
+run01,copy,22602,24710,24969,8,1657,2497,840,1354353,10.93,Return only this exact code: MAG-EA83C4,MAG-EA83C4
+run01,add,972,972,1311,2,2497,2749,252,531155,4.65,What is 17 plus 25? Reply with just the number.,42
+run01,count,962,5766,6117,17,2749,4261,1512,2192634,4.89,"Count from 1 to 25 inclusive, separated by commas. Give only the list.","1, 2, 3, ..., 24, 25."
+run01,copy2,977,2990,3347,9,4261,5101,840,1314477,4.67,Return only this exact code: MAG-872E66,MAG-872E66
+run02,repeat1,1822,1822,2063,2,5101,5353,252,516498,9.99,What is 17 plus 25? Reply with just the number.,42
+run02,repeat2,822,822,1090,2,5353,5605,252,527504,2.22,What is 17 plus 25? Reply with just the number.,42
+run02,repeat3,754,754,989,2,5605,5857,252,511571,2.21,What is 17 plus 25? Reply with just the number.,42
+run02,sentence,760,6002,6376,22,5857,7789,1932,2747156,2.2,Write one English sentence of about 24 words about the moon reflected in a quiet lake at night.,"The moon's reflection shimmering on the tranquil lake, casting a soft glow over its peaceful surface at night."
+run02,copy3,767,3104,3352,11,7789,8797,1008,1520806,2.24,Repeat only this exact string: SKY-184E4222,SKY-184E4222
+run02,newmath,745,745,1008,2,8797,9049,252,533845,2.2,What is 29 plus 34? Answer with the number alone.,63

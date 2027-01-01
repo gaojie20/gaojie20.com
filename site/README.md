@@ -40,3 +40,5 @@ HW-05 M02 在 hw05-m02 和 hw05-m02-en 展示 MAGNE.AI MAG1 的 Qwen2.5-1.5B-Ins
 HW-05 M02-B 在 hw05-m02b 和 hw05-m02b-en 对比三组 CPU 调度和三档 Vulkan 卸载。src/SplitInference.astro 从 hw05-m02b.csv 读取 36 次实测。to17_ns 是同一请求的中途读数。decode_ns 包括 switch_ns。hw05-m02b-npu.csv 是单算子实验，index 0 为预热。运行 `py -3.11 verify_m02b.py` 复核双语图表、逐次记录、下载、搜索和窄屏布局。
 
 HW-05 NPU 续篇位于 hw05-npu-freq 和 hw05-npu-freq-en。NpuFrequency.astro 读取 hw05-npu-freq-states.csv 生成六档图表。构建后运行 `py -3.11 verify_npu_freq.py`，可离线核对四份 CSV 及两种语言的网页。每轮以 rows、run 联合标识。采样的 elapsed_ms 相对于本轮首条读数，源时间分辨率为 10 ms。window_ms 为本轮六档驻留增量之和。force_npu_freq_raw 只读采集，1,024 行组按 kHz 解读。工作点来自内核，通用时钟树读数保留在 clk_hz。两者的差异尚未解决。
+
+HW-05 M02-C 在 hw05-m02c 和 hw05-m02c-en 展示原厂 A16W8 的十次请求。EdgeGeneration.astro 读取两份 CSV。first_ms 为客户端首次文字回调，completed 是请求前后驱动完成增量。采样的 elapsed_s 以本轮首次采样为零点，completed、kicks 和 proc_us 也从首个读数起算。

@@ -1,0 +1,54 @@
+---
+import {Content as Chinese} from './stories/hw05-m02c.md';
+import {Content as English} from './stories/hw05-m02c-en.md';
+import PlatformNav from './PlatformNav.astro';
+import {readFileSync} from 'node:fs';
+const {en,url,t,slug}=Astro.props;
+const file='./assets/files/hw05-m02c';
+const csv=(name)=>readFileSync('public/'+file.slice(2)+name+'.csv','utf8').trim().split(/\r?\n/).slice(1).map(row=>row.split(','));
+const samples=csv('-trace').map(([s,k])=>[+s,+k]);
+const rows=csv('').map(r=>[+r[2],+r[8]]);
+if(samples.length!==449||rows.length!==10||rows.reduce((s,r)=>s+r[1],0)!==7392)throw Error('M02-C data mismatch');
+const x=(s)=>30+(s-samples[0][0])*6.4,y=(k)=>145-(k)*.032;
+const left=x(23.03),right=x(27.55);
+const labels=['MAG-EA83C4','17 + 25','1 … 25','MAG-872E66','17 + 25 · A','17 + 25 · B','17 + 25 · C',t('月夜湖景','Moonlit lake'),'SKY-184E4222','29 + 34'];
+---
+<div class="wrap">
+ <PlatformNav {en} {url} {slug}/>
+ <div class="npuNote edgeC">
+  <article>
+   <div class="eyebrow"><i class="stripe"></i> HW-05 <span></span> M02-C · 2027-01-02</div>
+   {en?<English/>:<Chinese/>}
+   <div class="studyLinks"><a href={url('hw05-npu-ops')}>← {t('三个算子','Three operators')}</a><a href={'https://github.com/gaojie20/gaojie20.com/blob/main/site/src/stories/'+slug+(en?'-en':'')+'.md'}>GitHub ↗</a></div>
+  </article>
+  <aside>
+   <h2>{t('第二轮 · NPU 累计增量','Session 2 · NPU jobs')}</h2>
+   <svg viewBox="0 0 330 173" role="img" aria-label={t('第二轮 44 秒共增加 3948，橙色为长句回调内的采样区间','3,948 jobs in 44 seconds. Orange marks the interior of the streaming interval.')}>
+    <rect x={left} y="14" width={right-left} height="131" fill="var(--orange)" opacity=".22"/>
+    {[0,2000,4000].map(k=><g><path d={'M30 '+y(k)+' H317'} stroke="var(--line)"/><text x="25" y={y(k)+3} text-anchor="end">{k===0?0:k/1000+'k'}</text></g>)}
+    {[0,10,20,30,40].map(i=><text x={x(samples[0][0]+i)} y="162" text-anchor="middle">{i}s</text>)}
+    <polyline points={samples.map(([s,k])=>x(s)+','+y(k)).join(' ')} fill="none" stroke="currentColor" stroke-width="2.4"/>
+   </svg>
+   <div class="bandC">{t('橙色区间','Orange interval')} · 4.52 s &nbsp; +1,465</div>
+   <label for="edgecase">{t('逐次查看','Inspect request')}</label>
+   <select id="edgecase">{rows.map(([ms,k],i)=><option data-ms={ms} data-k={k} selected={i===7}>{i+1} · {labels[i]}</option>)}</select>
+   <div class="readC"><span>{t('首次文字','First text')}<b id="msC">760 ms</b></span><span>{t('完成增量','Jobs')}<b id="jobC">1,932</b></span></div>
+   <div class="csvC"><a download href={file+'.csv'}>{t('请求','Requests')} ↓ CSV</a><a download href={file+'-trace.csv'}>{t('采样','Trace')} ↓ CSV</a></div>
+  </aside>
+ </div>
+</div>
+<script is:inline>
+document.getElementById('edgecase').addEventListener('change',function(){
+ const {ms,k}=this.selectedOptions[0].dataset;
+ document.getElementById('msC').textContent=Number(ms).toLocaleString('en-US')+' ms';
+ document.getElementById('jobC').textContent=Number(k).toLocaleString('en-US');
+});
+</script>
+<style is:inline>
+.edgeC aside{top:90px}.edgeC aside svg{width:100%;display:block;margin:10px 0 2px}.edgeC svg text{font:11px var(--mono);fill:var(--gray)}
+.edgeC .bandC{font-size:14px;color:var(--red);padding:0 0 16px;border-bottom:1px solid var(--line)}
+.edgeC label{padding-top:14px;color:var(--gray)}.edgeC select{width:100%;padding:7px 5px;margin:5px 0 12px;background:var(--paper);color:var(--ink);border:1px solid var(--line);font:500 16px var(--mono)}
+.edgeC .readC,.edgeC .csvC{display:flex;justify-content:space-between;font-size:14px;color:var(--gray);gap:8px;flex-wrap:wrap}
+.edgeC .readC b{display:block;font:600 19px var(--mono);color:var(--ink);padding-top:4px}.edgeC .csvC{color:var(--red);margin-top:18px}
+.edgeC tbody tr:last-child{color:inherit}
+</style>

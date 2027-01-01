@@ -34,3 +34,5 @@
  .platformChoice+.phoneTopics>div{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;gap:10px 5px}
  .platformChoice+.phoneTopics a{justify-self:start}
 }
+
+@media(max-width:640px){.platformChoice+.phoneTopics>div{display:grid;grid-template-columns:auto auto auto;width:100%;justify-content:space-between;gap:10px 4px}.platformChoice+.phoneTopics a{justify-self:start;font-size:clamp(11px,3.1vw,14px)}}

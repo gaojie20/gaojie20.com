@@ -68,3 +68,5 @@ M01 在同一台 MAGNE.AI MAG1 上轮换七组绑核方案。四颗大核加上�
 下载完整 [site/dist](site/dist/) 目录后，可离线打开中文 `index.html` 或英文 `en.html`。访问外部文章原文需要联网。
 
 [HW-05 · MAG1 的三个 NPU 算子名](site/src/stories/hw05-npu-ops.md) · [English](site/src/stories/hw05-npu-ops-en.md) · [网页](https://gaojie20.com/hw05-npu-ops) · [三项核对数据](site/public/assets/files/hw05-npu-ops.csv)
+
+HW-05 M02-C · [MAG1 内置 Qwen 与 AX3596](https://gaojie20.com/hw05-m02c) · [English](https://gaojie20.com/hw05-m02c-en) · [逐请求 CSV](site/public/assets/files/hw05-m02c.csv) · [第二轮采样](site/public/assets/files/hw05-m02c-trace.csv)
