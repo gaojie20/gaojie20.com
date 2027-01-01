@@ -1,0 +1,37 @@
+{
+  "review-35": {
+    "date": "2027-01-02 01:03",
+    "en": [
+      "Does reduced first-response delay imply shorter total elapsed time?",
+      "In 52 paired short questions, first-response latency was compared between Auto routing and fixed threshold of 128 tokens. Total elapsed time included connection setup, warm-up, scanning, and appending the original text.",
+      "Auto showed faster first response in 50 out of 52 pairs. Across all pairs, Auto had a mean first-response delay 0.561 seconds shorter than fixed threshold. However, total elapsed time was longer by 0.153 seconds for Auto. Partial validation only. Each strategy ran once. Cache state and startup order were not isolated, so causality cannot be established.",
+      "Offline verification of timing metrics is recommended. If retested, startup order should be reversed and initial cache state controlled.",
+      "Faster first response does not imply shorter total time."
+    ],
+    "key": "review-35",
+    "methodRefs": [
+      "paired"
+    ],
+    "phase": "2A-2",
+    "resultRefs": [
+      "direct",
+      "paired"
+    ],
+    "stage": 30,
+    "state": "PARTIAL",
+    "status": [
+      "部分通过",
+      "Partial"
+    ],
+    "topic": "ds",
+    "version": "1d10b4b6dc397786eebf",
+    "writer": "Qwen3-4B-Instruct-2507",
+    "zh": [
+      "首段延迟缩短是否导致整轮用时减少？",
+      "在52道相同短题配对中，对比自动选路（Auto）与固定阈值128 token策略。逐题比较首段等待时间，整轮耗时包含建链、预热、扫描和原文追加。",
+      "Auto 在 50 道题的首段等待更短。全部配对题中，Auto 平均比固定阈值组少等 0.561 秒。但整轮用时方向相反，Auto 比固定阈值组多用 0.153 秒。仅部分复核通过。每种策略仅一次有效进程，缓存状态和启动顺序未隔离，无法排除其他因素干扰。",
+      "建议先离线复核两种计时口径，若复测则对调启动顺序并控制缓存初态。",
+      "首段响应更快并不意味着整轮耗时更短。"
+    ]
+  }
+}

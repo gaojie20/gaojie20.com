@@ -4,9 +4,16 @@ import {studies,source,control} from './studies.mjs';
 import {agenda} from './agenda.mjs';
 import I from './Icon.astro';
 import Brief from './Brief.astro';
+import hwProgress from './hw03-progress.json';
 const {en,url,slug,art}=Astro.props;
 const t=(a,b)=>en?b:a,q=slug==='qwen',stack=source(en,url),plan=agenda(q,en);
 const series=studies.filter(s=>s.topic===(q?'q':'ds')).reverse();
+const reviewed=Object.values(hwProgress).filter(r=>r.state).sort((a,b)=>a.date.localeCompare(b.date));
+const status=num=>{
+ const row=reviewed.filter(r=>r.stage===num).at(-1);
+ return hwProgress['plan-'+num]?.closed?t('工单已关闭','Task closed'):row?.status[en?1:0];
+};
+const newest=series[0];
 const measures=q?[
  ['160.82','tok/s',t('DFlash2 · 单路','DFlash2 · one stream'),'q4'],
  ['306.62','tok/s',t('MTP 3 · 四路合计','MTP 3 · four streams'),'q4'],
@@ -22,7 +29,7 @@ const software=q?['qwen','llama','vllm','unlock']:['ds','weight','maya','code'];
 const names={ds:'DeepSeek',weight:'AtomicChat · GGUF',maya:'MayaEngine 1.2.48',code:t('选路实现 · 580ba5b','Routing · 580ba5b'),qwen:'Qwen',llama:'llama.cpp',vllm:'vLLM',unlock:'nv-uefi-unlocker'};
 ---
 <div class="wrap project">
-<PlatformNav {en} {url} slug={slug}/>
+<PlatformNav {en} {url} slug={slug} through={newest.date.slice(0,10)}/>
 <section class="hero">
 <div class="lead">
  <div class="eyebrow"><i class="stripe"></i> HW-03 <span></span> {q?t('对照研究','COMPARATIVE STUDY'):t('当前研究 · 阶段 2A-2','ACTIVE STUDY · PHASE 2A-2')}</div>
@@ -35,7 +42,7 @@ const names={ds:'DeepSeek',weight:'AtomicChat · GGUF',maya:'MayaEngine 1.2.48',
 </section>
 <div class="rule"></div>
 <div class="metrics">{measures.map(([v,unit,label,id],i)=><a href={!q&&i%2?'#plan':url('study-'+id)}><strong>{v}<small>{unit}</small></strong><span>{label}</span></a>)}</div>
-<div class="finding"><b>{t('阶段结论','Finding')}</b><p>{q?t('单路写作以 DFlash2 吞吐最高，四路以 MTP 3 合计吞吐最高。并发上限不同，暂不据此更换 Qwen3.8 日常服务。','DFlash2 led single-stream writing. MTP 3 led aggregate four-stream throughput. Concurrency limits differed, so Qwen3.8 remains in service.'):t("五组共同完成的 45 题中，自动组首段最快。96 组遇到错答后停止。52 道配对题中，自动选路比固定 128 快了 50 题，平均首段少等 0.561 秒。计入建链、预热和原文追加后，两组全程只差 0.15 秒。继续使用自动选路。","Auto led across 45 shared prompts. The 96-token policy stopped on a wrong answer. Auto beat a fixed cutoff of 128 on 50 of 52 prompts. The mean wait fell by 0.561 s. With setup, warm-up and append included, elapsed times differed by just 0.15 s. Auto remains in use.")}</p><a class="jump" href={url(series[0].id)}>{t('最新报告','Latest report')} <I name="arrow"/></a></div>
+<div class="finding"><b>{t('阶段结论','Finding')}</b><p>{newest.review?newest.review[en?'en':'zh'][4]:(q?t('单路写作以 DFlash2 吞吐最高，四路以 MTP 3 合计吞吐最高。并发上限不同，暂不据此更换 Qwen3.8 日常服务。','DFlash2 led single-stream writing. MTP 3 led aggregate four-stream throughput. Concurrency limits differed, so Qwen3.8 remains in service.'):t("五组共同完成的 45 题中，自动组首段最快。96 组遇到错答后停止。52 道配对题中，自动选路比固定 128 快了 50 题，平均首段少等 0.561 秒。计入建链、预热和原文追加后，两组全程只差 0.15 秒。继续使用自动选路。","Auto led across 45 shared prompts. The 96-token policy stopped on a wrong answer. Auto beat a fixed cutoff of 128 on 50 of 52 prompts. The mean wait fell by 0.561 s. With setup, warm-up and append included, elapsed times differed by just 0.15 s. Auto remains in use."))}</p><a class="jump" href={url(newest.id)}>{t('最新报告','Latest report')} <I name="arrow"/></a></div>
 <section id="plan" class="chapter">
 <div class="sectionhead"><h2><i>01</i>{t('研究设计与计划','Study design')}</h2><a class="jump" href={control+'issues/15'} target="_blank" rel="noopener">{t('总计划 #15 · 需权限','Plan #15 · restricted')} <I name="diag" size={16}/></a></div>
 <div class="protocol">
@@ -46,7 +53,7 @@ const names={ds:'DeepSeek',weight:'AtomicChat · GGUF',maya:'MayaEngine 1.2.48',
 {!q&&<p class="limitation">{t('效能目标为持续解码 35 tok/s、全流程有效输出 15–20 tok/s。连续负载基线按 38,038 个输出 token 除以 3,615.19 秒计算，包含等待与请求间隔。短答通过不代表真实任务通过。','Targets are 35 tok/s sustained decoding and 15–20 tok/s end to end. The baseline divides 38,038 output tokens by 3,615.19 seconds including waits and gaps. Short-answer checks do not establish real-task accuracy.')}</p>}
 <div class="software">{software.map(key=><a href={stack[key][2]} target="_blank" rel="noopener">{names[key]} ↗</a>)}</div>
 <div class="agenda">{plan.map(([p,stage,label,method,num],i)=><div class:list={['milestone',{priority:i===1&&!q}]} hidden={i>3}>
-<b>{p} / {stage}</b><h3>{label}</h3><p>{method}</p><span>{q?(i===3?t('暂缓','Deferred'):t('已记录','Recorded')):i===0?t('部分通过','Partial'):i===1?t('待复核','In review'):p==='P3'?t('暂缓','Deferred'):t('待开展','Planned')}{num&&<a href={control+'issues/'+num} target="_blank" rel="noopener"> #{num}</a>}</span>
+<b>{hwProgress['plan-'+num]?.priority??p} / {stage}</b><h3>{label}</h3><p>{method}</p><span>{status(num)??(q?(i===3?t('暂缓','Deferred'):t('已记录','Recorded')):i===0?t('部分通过','Partial'):i===1?t('待复核','In review'):p==='P3'?t('暂缓','Deferred'):t('待开展','Planned'))}{num&&<a href={control+'issues/'+num} target="_blank" rel="noopener"> #{num}</a>}</span>
 </div>)}</div>
 {!q&&<button class="showPlan" aria-expanded="false" data-more={t('展开全部 12 项计划','Show all 12 steps')} data-less={t('收起后续计划','Collapse plan')}>{t('展开全部 12 项计划','Show all 12 steps')} ＋</button>}
 <p class="limitation">{t('排期按实验依赖确定。后续实机测试须先完成互联风险与恢复条件复核。工单链接需要仓库访问权限。','Scheduling depends on prior results and review of interconnect risk and service recovery. Issue links require repository access.')}</p>

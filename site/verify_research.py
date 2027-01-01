@@ -13,7 +13,7 @@ with sync_playwright() as pw:
    p.set_viewport_size({'width':width,'height':920})
    p.goto(base+slug+'.html')
    p.evaluate("document.fonts.ready")
-   assert p.locator('.study').count()==n
+   assert p.locator('.study:not([id^=study-review-])').count()==n
    assert p.locator('.milestone:visible').count()==4
    assert p.locator('footer a.mail').get_attribute('href')=='mailto:gaojie20@gmail.com'
    p.locator('.lead .line').click()
@@ -29,13 +29,15 @@ with sync_playwright() as pw:
    assert p.locator('.study').first.get_attribute('id')==('study-build' if n==10 else 'study-q35')
    p.click('#reverse')
    if n==10:
-    chart=p.locator('.study[open] .directChart')
+    p.locator('#study-direct').evaluate('el=>el.open=true')
+    chart=p.locator('#study-direct .directChart')
     assert chart.locator('.directRow').count()==5
     for option in ['p95_s','round1_s','round2_s','short_s','crossover_s','long_s','append_first_s','setup_s','all_requests_s','mean_s','common45_s']:
      chart.locator('select').select_option(option)
      values=list(map(float,chart.locator('.directRow:visible strong').all_inner_texts()))
      assert len(values)==(5 if option in ('common45_s','round1_s','setup_s') else 4)
      assert values==sorted(values) and min(values)>0
+    p.locator('.study').evaluate_all("els=>els.forEach(el=>el.open=el.id==='study-direct')")
    p.locator('.study[open] sup a').first.click()
    assert p.locator('.reference li:target').count()==1
    p.locator('.study[open] .briefEnd a').first.click()
