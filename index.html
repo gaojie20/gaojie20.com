@@ -408,58 +408,317 @@ body:has(.mast) .top .back{font-weight:600}
 <h1>4<i>×</i> RTX 2080 Ti<span>DeepSeek 读同样的 642 个 token，<br><mark>怎么就差了 11 秒？</mark></span></h1>
 <p>同一份材料，末尾加同一句话，第一对实测一次等了 4.26 秒，一次等了 15.36 秒。把 Maya 的 Flow 和小窗口换个顺序再跑一遍，看看时间花在了哪儿。</p>
 <div class="actions"><a href="/hw03-flow/" class="primary">看选路对照 <span>↗</span></a><a class="txtlink" href="/hw03-unlock/">Qwen 开核 52 轮 ↗</a><a class="txtlink" href="#note-002">DeepSeek 长稳 ↓</a><a class="txtlink" href="/hw03/">HW-03 装机图文 ↗</a></div></div>
-<figure class="art">
-<svg role="img" aria-label="HW-03 四张水冷显卡的分层结构示意图" viewBox="0 0 570 430" xmlns="http://www.w3.org/2000/svg">
+<figure class="art"><svg role="img" aria-labelledby="rt-title rt-info" viewBox="0 0 910 628" xmlns="http://www.w3.org/2000/svg">
+<title id="rt-title">HW-03 · 四张涡轮版 RTX 2080 Ti</title>
+<desc id="rt-info">依据 HW-03 装机实拍绘制。四张双槽涡轮显卡竖立并排，靠输出挡板一端，两块 2WAY 2SLOT NVLink 桥各连接一对相邻显卡。</desc>
+<defs><filter id="rt-shadow" x="-15%" y="-35%" width="130%" height="170%"><feGaussianBlur stdDeviation="11"/></filter>
+<linearGradient id="rt-alu" x2=".71" y2=".87">
+<stop offset="0%" stop-color="#777e79"/>
+<stop offset="7%" stop-color="#cdd0c9"/>
+<stop offset="19%" stop-color="#f0f0de"/>
+<stop offset="38%" stop-color="#aaa89e"/>
+<stop offset="59%" stop-color="#e0ddd1"/>
+<stop offset="72%" stop-color="#a6a498"/>
+<stop offset="92%" stop-color="#87877f"/>
+<stop offset="100%" stop-color="#dadacf"/>
+</linearGradient>
+<linearGradient id="rt-shell" x2=".9" y2=".41">
+<stop offset="0%" stop-color="#5c6365"/>
+<stop offset="4%" stop-color="#303439"/>
+<stop offset="43%" stop-color="#262a2c"/>
+<stop offset="72%" stop-color="#181b1c"/>
+<stop offset="96%" stop-color="#151819"/>
+<stop offset="100%" stop-color="#3b3f3f"/>
+</linearGradient>
+<linearGradient id="rt-upper" x2=".8" y2=".45">
+<stop offset="0%" stop-color="#212427"/>
+<stop offset="21%" stop-color="#484e52"/>
+<stop offset="49%" stop-color="#303436"/>
+<stop offset="77%" stop-color="#393d40"/>
+<stop offset="100%" stop-color="#242729"/>
+</linearGradient>
+<linearGradient id="rt-gloss" x2=".18" y2="1">
+<stop offset="0%" stop-color="#101315"/>
+<stop offset="32%" stop-color="#34383a"/>
+<stop offset="33%" stop-color="#303335"/>
+<stop offset="50%" stop-color="#23262a"/>
+<stop offset="50.5%" stop-color="#16191b"/>
+<stop offset="72%" stop-color="#101112"/>
+<stop offset="73%" stop-color="#282b2c"/>
+<stop offset="100%" stop-color="#515654"/>
+</linearGradient>
+<linearGradient id="rt-hub" x2=".8" y2=".5">
+<stop offset="0%" stop-color="#0b0d10"/>
+<stop offset="26%" stop-color="#32373b"/>
+<stop offset="47%" stop-color="#404549"/>
+<stop offset="62%" stop-color="#282d31"/>
+<stop offset="74%" stop-color="#303436"/>
+<stop offset="100%" stop-color="#101314"/>
+</linearGradient>
+<linearGradient id="rt-rim" x2=".65" y2=".7">
+<stop offset="0%" stop-color="#111314"/>
+<stop offset="36%" stop-color="#8c9394"/>
+<stop offset="58%" stop-color="#25292c"/>
+<stop offset="85%" stop-color="#060708"/>
+<stop offset="100%" stop-color="#666e70"/>
+</linearGradient>
+<linearGradient id="rt-steel" x2="1" y2="0">
+<stop offset="0%" stop-color="#6b6e6e"/>
+<stop offset="12%" stop-color="#c8ccca"/>
+<stop offset="37%" stop-color="#fffde9"/>
+<stop offset="57%" stop-color="#92968d"/>
+<stop offset="90%" stop-color="#adaf9f"/>
+<stop offset="100%" stop-color="#e3e0d0"/>
+</linearGradient>
+<linearGradient id="rt-lip" x2=".45" y2=".7">
+<stop offset="0%" stop-color="#94978d"/>
+<stop offset="32%" stop-color="#ced1c6"/>
+<stop offset="70%" stop-color="#8f928d"/>
+<stop offset="98%" stop-color="#88887f"/>
+<stop offset="100%" stop-color="#e2e5dc"/>
+</linearGradient>
+<radialGradient id="rt-heat"><stop stop-color="#101112"/><stop offset=".8" stop-color="#080a0a"/><stop offset=".98" stop-color="#18191a"/><stop offset="1" stop-color="#555957"/></radialGradient>
+<pattern id="rt-mesh" width="11" height="13" patternUnits="userSpaceOnUse"><path d="M1 1H10L5.5 6ZM1 12H10L5.5 7ZM0 2L4.5 6.5L0 11ZM11 2L6.5 6.5L11 11Z" stroke="#d0d2c9" stroke-width=".48" fill="#1d201f"/></pattern>
+<pattern id="rt-dots" width="8" height="12" patternUnits="userSpaceOnUse"><g fill="#171a19" stroke="#d3d5cb" stroke-width=".6"><circle r="2.9" cx="3" cy="3"/><circle r="2.9" cx="7" cy="9"/><circle r="2.9" cx="-1" cy="9"/></g></pattern>
+<pattern id="rt-braid" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0H8V8H0" fill="#212323"/><path d="M0 0H4V4H8V8H4V4H0Z" fill="#646869"/></pattern>
+<pattern id="rt-lines" width="2.5" height="10" patternUnits="userSpaceOnUse"><path stroke="#7f8686" opacity=".48" d="M0 0V10"/></pattern>
+<g id="rt-screw"><circle fill="#555958" r="4.1" stroke="#aaa" stroke-width=".5"/><circle fill="#111515" r="3"/><path d="M-1.9 0H1.9M0 -1.9V1.9" stroke="#7b8384" stroke-width="1.1" transform="rotate(32)"/></g>
+<g id="rt-dp"><path d="M0 0H15V34L10 39H0Z" fill="url(#rt-steel)" stroke="#656963" stroke-width="1.5"/><path d="M2 2H13V33L9 37H2Z" fill="#101215"/><path d="M6 5V33" stroke="#969e94" stroke-width="2"/><path d="M8 6V33" stroke="#b39964" stroke-width="1.6" stroke-dasharray="1.1 1"/></g>
+<g id="rt-sockets"><path d="M0 0H40V22H0Z" fill="#090a0b" stroke="#7e8180" stroke-width="1.5"/><path d="M13 -2H27V1H13Z" fill="#b0b3b1"/>
+<path transform="translate(2.0 2.0)" fill="#050607" stroke="#555a5e" stroke-width="1.2" d="M0 2L2 0H6L8 2V8H0Z"/>
+<path transform="translate(11.6 2.0)" fill="#050607" stroke="#555a5e" stroke-width="1.2" d="M0 2L2 0H6L8 2V8H0Z"/>
+<path transform="translate(21.2 2.0)" fill="#050607" stroke="#555a5e" stroke-width="1.2" d="M0 2L2 0H6L8 2V8H0Z"/>
+<path transform="translate(30.799999999999997 2.0)" fill="#050607" stroke="#555a5e" stroke-width="1.2" d="M0 2L2 0H6L8 2V8H0Z"/>
+<path transform="translate(2.0 11.7)" fill="#050607" stroke="#555a5e" stroke-width="1.2" d="M0 2L2 0H6L8 2V8H0Z"/>
+<path transform="translate(11.6 11.7)" fill="#050607" stroke="#555a5e" stroke-width="1.2" d="M0 2L2 0H6L8 2V8H0Z"/>
+<path transform="translate(21.2 11.7)" fill="#050607" stroke="#555a5e" stroke-width="1.2" d="M0 2L2 0H6L8 2V8H0Z"/>
+<path transform="translate(30.799999999999997 11.7)" fill="#050607" stroke="#555a5e" stroke-width="1.2" d="M0 2L2 0H6L8 2V8H0Z"/>
+</g><g id="rt-grille"><rect width="67" height="237" x="0" y="2" rx="2" fill="url(#rt-alu)" stroke="#4b5050" stroke-width="1.5"/>
+<path d="M0 2H65V6H0Z" fill="#e5e5d9"/><path d="M65 1V235" fill="none" stroke="#7f7e73" stroke-width="2"/>
+<path d="M2 239H27L24 257H6ZM42 239H61L59 252H44Z" fill="url(#rt-steel)" stroke="#81847f" stroke-width="1"/>
+<path d="M2 2L-15 -8H13L18 -4H36L31 -8H48L65 2Z" fill="url(#rt-alu)" stroke="#858679"/>
+<path d="M-6 -4H3M40 -4H47" stroke="#4c4f4c" stroke-width="3"/>
+<path d="M2 12V230" stroke="#f8f6e8" stroke-width="1.5"/></g>
+<g id="rt-ports">
+<path d="M8 15H20V125H8Z" fill="#676762"/>
+<rect x="10" y="18" width="7" height="102" fill="#111315" rx="3"/>
+<path d="M12 21V117" stroke="#898f87" stroke-width="2"/>
+<use href="#rt-dp" x="6" y="25" />
+<use href="#rt-dp" x="6" y="74" />
+<use href="#rt-dp" x="6" y="123" />
+<path d="M5 178L9 173H17L21 178V205L17 210H9L5 205Z" fill="#141616" stroke="#e1e2d9" stroke-width="1.5"/><path d="M12 178V205" stroke="#c1b38b" stroke-width="2"/>
+<rect x="44" y="182" width="12" height="28" rx="6" fill="#101417" stroke="#d6d6cc" stroke-width="1.5"/><path d="M50 188V204" stroke="#7e8282" stroke-width="2"/>
+<use href="#rt-screw" x="10" y="11" />
+<use href="#rt-screw" x="58" y="12" />
+<use href="#rt-screw" x="10" y="219" />
+<use href="#rt-screw" x="58" y="220" />
+</g>
+<g id="rt-rail">
+<path d="M-2 5H540V74H0Z" fill="#0c0e0f" stroke="#161819" stroke-width="1.5"/>
+<path d="M7 6H526V13H7Z" fill="#838786"/><path d="M6 9H530V15H6Z" fill="#254a36"/>
+<rect x="14" y="16" width="512" height="3" fill="#17191a"/>
+<path d="M8 20H532L538 24V62L529 67H5Z" fill="url(#rt-upper)" stroke="#101315" stroke-width="1.7"/>
+<path d="M12 21H442M10 64H523" stroke="#747a7e" stroke-width="1.4"/>
+<path d="M25 25H192L197 30H430M23 56H173L179 60H401" fill="none" stroke="#565b5c"/>
+<path d="M12 58H280V67H12Z" fill="url(#rt-braid)"/>
+<path d="M449 32H534V57H449Z" fill="#0a0c0e"/>
+<text x="236" y="51" font-family="Arial,sans-serif" font-size="24" font-weight="900" letter-spacing="1" fill="#ebeeeb">GEFORCE RTX</text>
+<use href="#rt-sockets" x="449" y="33" />
+<use href="#rt-sockets" x="492" y="33" />
+<use href="#rt-screw" x="17" y="34" />
+<use href="#rt-screw" x="208" y="41" />
+<use href="#rt-screw" x="426" y="41" />
+</g><g id="rt-blade"><path d="M47 0Q69 -2 76 -13L77 -10Q70 1 47 3" fill="url(#rt-hub)" stroke="#747979" stroke-width=".45"/></g><g id="rt-fan">
+<circle r="94" fill="url(#rt-rim)"/><circle r="91" fill="#0a0b0c"/><circle r="85" fill="url(#rt-heat)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(0.00)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(6.55)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(13.09)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(19.64)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(26.18)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(32.73)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(39.27)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(45.82)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(52.36)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(58.91)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(65.45)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(72.00)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(78.55)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(85.09)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(91.64)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(98.18)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(104.73)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(111.27)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(117.82)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(124.36)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(130.91)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(137.45)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(144.00)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(150.55)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(157.09)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(163.64)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(170.18)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(176.73)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(183.27)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(189.82)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(196.36)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(202.91)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(209.45)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(216.00)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(222.55)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(229.09)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(235.64)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(242.18)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(248.73)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(255.27)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(261.82)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(268.36)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(274.91)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(281.45)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(288.00)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(294.55)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(301.09)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(307.64)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(314.18)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(320.73)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(327.27)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(333.82)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(340.36)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(346.91)"/>
+<use href="#rt-blade" x="0" y="0" transform="rotate(353.45)"/>
+<circle r="50" fill="#090b0c" stroke="#484f50" stroke-width="2"/><circle r="46.5" fill="url(#rt-hub)" stroke="#16191c" stroke-width="1.4"/>
+<circle r="42" fill="url(#rt-lines)" transform="rotate(30)" opacity=".5"/><circle r="44" stroke="#595e5e" stroke-width=".85" fill="none"/>
+<path d="M-77 -39A86 86 0 0 1 65 -57" fill="none" stroke="#ADB2B2" opacity=".68" stroke-width="1.8"/></g>
+</defs>
+<g font-family="Consolas,monospace" font-size="21" font-weight="700" fill="#252829">
+<path d="M30 40H56M43 27V53M855 40H881M868 27V53M30 580H56M43 567V593M855 580H881M868 567V593" stroke="#9c9e99" stroke-width="1.25"/>
+<path d="M67 417L575 293L876 409L354 568Z" filter="url(#rt-shadow)" opacity=".32" fill="#575b58"/>
+<path d="M71 412L561 292L861 405L353 555Z" opacity=".08" fill="#717877"/>
+<path d="M72 411L577 285L851 396L354 546Z" fill="#303434" filter="url(#rt-shadow)" opacity=".34"/>
+<g transform="translate(64 149)">
+<path d="M0 0L500 -122L572 -90V158L72 280L1 247Z" fill="#141719" stroke="#111314" stroke-width="2"/>
+<use href="#rt-rail" x="0" y="0" transform="matrix(.924 -.225 .973 .432 0 0)"/>
+<g transform="matrix(1.055 .469 0 1 0 0)">
+<use href="#rt-grille" x="0" y="0" />
+<path d="M24 12H52V18H62V174H41V215H52V232H16V218H4V213H24Z" fill="url(#rt-dots)"/>
+<use href="#rt-ports" x="0" y="0" />
+</g></g>
+<g transform="translate(136 181)">
+<path d="M0 0L500 -122L572 -90V158L72 280L1 247Z" fill="#141719" stroke="#111314" stroke-width="2"/>
+<use href="#rt-rail" x="0" y="0" transform="matrix(.924 -.225 .973 .432 0 0)"/>
+<g transform="matrix(1.055 .469 0 1 0 0)">
+<use href="#rt-grille" x="0" y="0" />
+<path d="M24 12H52V18H62V174H41V215H52V232H16V218H4V213H24Z" fill="url(#rt-mesh)"/>
+<use href="#rt-ports" x="0" y="0" />
+</g></g>
+<g transform="translate(208 213)">
+<path d="M0 0L500 -122L572 -90V158L72 280L1 247Z" fill="#141719" stroke="#111314" stroke-width="2"/>
+<use href="#rt-rail" x="0" y="0" transform="matrix(.924 -.225 .973 .432 0 0)"/>
+<g transform="matrix(1.055 .469 0 1 0 0)">
+<use href="#rt-grille" x="0" y="0" />
+<path d="M24 12H52V18H62V174H41V215H52V232H16V218H4V213H24Z" fill="url(#rt-mesh)"/>
+<use href="#rt-ports" x="0" y="0" />
+</g></g>
+<g transform="translate(280 245)">
+<path d="M0 0L500 -122L572 -90V158L72 280L1 247Z" fill="#141719" stroke="#111314" stroke-width="2"/>
+<use href="#rt-rail" x="0" y="0" transform="matrix(.924 -.225 .973 .432 0 0)"/>
+<g transform="matrix(1.055 .469 0 1 0 0)">
+<use href="#rt-grille" x="0" y="0" />
+<path d="M24 12H52V18H62V174H41V215H52V232H16V218H4V213H24Z" fill="url(#rt-mesh)"/>
+<use href="#rt-ports" x="0" y="0" />
+</g></g>
+<g transform="matrix(.924 -.225 0 1 352 277)">
+<path d="M0 0H527L540 13V228L523 246H4L0 241Z" fill="url(#rt-shell)" stroke="#0a0c0d" stroke-width="3" stroke-linejoin="round"/>
+<path d="M2 3H524L531 9H4Z" fill="#52575a"/>
+<path d="M3 7H215L123 90L4 62Z" fill="#282c2f"/>
+<path d="M4 8H95L115 29H74Z" fill="#484c4d"/>
+<path d="M8 9L134 49L72 28Z" fill="#6a6e6e"/>
+<path d="M0 66L111 93L184 219L154 239H4Z" fill="#16191b" opacity=".7"/>
+<path d="M14 218L152 222L109 235H18Z" fill="#070809"/>
+<path d="M146 74L262 6H324L353 42L345 166L293 211H166Z" fill="url(#rt-gloss)" stroke="#0a0b0e" stroke-width="4"/>
+<path d="M151 76L264 11L312 11L335 37L163 116Z" fill="#c8cacc" opacity=".055"/>
+<path d="M147 75L265 7H326M169 210H289L336 175" stroke="#72777a" fill="none" stroke-width="1.8"/>
+<path d="M302 6L387 61L365 84L323 33L258 4Z" fill="#151819" stroke="#0e0f10"/>
+<path d="M256 4L338 42L330 44Z" fill="#717676"/>
+<path d="M185 246L358 171L395 214L469 190L540 136V225L518 245Z" fill="#121517"/>
+<path d="M141 239L339 164L349 168L213 234Z" fill="#494e50"/>
+<path d="M125 241L343 165L210 205Z" fill="#7c8282"/>
+<path d="M163 243L345 170" stroke="#84898a" stroke-width="1.6"/>
+<path d="M467 177L536 119V143L487 194L398 236Z" fill="#45494c"/>
+<path d="M539 23L502 88L474 93L525 16Z" fill="#111315"/>
+<path d="M532 29L504 82L499 82Z" fill="#6a6d6e"/>
+<path d="M342 219L372 205L385 218L358 226L353 221Z" fill="#010203"/>
+<path d="M2 240H523L540 225" fill="none" stroke="#474d50" stroke-width="2"/>
+<path d="M0 0V240" stroke="#999d9b" stroke-width="3"/>
+<use href="#rt-fan" x="417" y="124"/>
+</g>
 <defs>
-<linearGradient id="steel" x2=".8" y2="1"><stop stop-color="#ebeeeb"/><stop offset=".35" stop-color="#abb1b1"/><stop offset=".72" stop-color="#eff1ee"/><stop offset="1" stop-color="#899190"/></linearGradient>
-<linearGradient id="rail"><stop stop-color="#263033"/><stop offset=".7" stop-color="#13191c"/><stop offset="1" stop-color="#424b4b"/></linearGradient>
-<linearGradient id="slope"><stop stop-color="#f3f3ec"/><stop offset="1" stop-color="#a0a8a8"/></linearGradient>
-<pattern id="ribs" width="4" height="6" patternUnits="userSpaceOnUse"><rect width="4" height="6" fill="#596364"/><path d="M1 0V6" stroke="#141b1c" stroke-width="2"/><path d="M3 0V6" stroke="#adb3b1" stroke-width=".8"/></pattern>
-<pattern id="pins" width="3.6" height="10" patternUnits="userSpaceOnUse"><rect width="3.6" height="10" fill="#623010"/><rect width="2.7" height="10" fill="#ffb760"/></pattern>
-<pattern id="vent" width="9" height="7" patternUnits="userSpaceOnUse"><path d="M2 1H6L8 4 6 6H2L0 4Z" fill="#20292c" stroke="#919b98" stroke-width=".55"/></pattern>
-<pattern id="vram" width="20" height="23" patternUnits="userSpaceOnUse"><rect x="1" y="2" width="17" height="19" fill="#192123" stroke="#939c99" stroke-width="1"/><path d="M6 10h6m-6 3h4" stroke="#787f80"/></pattern>
-<g id="sc"><circle r="4" stroke="#273031" fill="#a1abaa"/><path d="M-2 0H2M0 -2V2" stroke="#1a2022" stroke-width="1.2"/></g>
-<g id="unit" stroke="#1c2426" stroke-width="1.3" stroke-linejoin="round">
-<g transform="matrix(1 -.36 .81 .5 42 146)">
-<path d="M0 0H360L369 9V131L360 140H0Z" fill="#1e292c" transform="translate(-20 24)"/>
-<path d="M0 0H360L369 9V131L360 140H0Z" fill="url(#steel)"/>
-<path d="M19 5H357L363 11V129L357 135H19Z" fill="#222a2c"/>
-<path fill="url(#ribs)" d="M29 12H84V128H29zM276 12H354V128H276z"/>
-<path fill="url(#vram)" d="M91 11H268V129H91Z"/>
-<path d="M46 24H108L140 45H221L260 24H334V114H260L222 94H139L107 114H46Z" stroke="#a6afae" stroke-width="4" fill="#687476"/>
-<path d="M47 39H102L144 61H218L265 39H332M47 99H102L144 77H218L265 99H332" fill="none" stroke="#1c2527" stroke-width="11"/>
-<path d="M47 39H102L144 61H218L265 39H332M47 99H102L144 77H218L265 99H332" fill="none" stroke="#fb5a24" stroke-width="5"/>
-<path d="M50 54H96L115 68 96 83H50ZM320 54H273L250 68 273 83H320Z" fill="url(#slope)"/>
-<rect x="143" y="29" width="80" height="80" rx="6" fill="url(#steel)"/><rect x="151" y="37" width="64" height="64" rx="2" fill="#2c393b"/><rect x="158" y="44" width="50" height="50" fill="url(#ribs)" stroke="#ff7747" stroke-width="3"/>
-<path d="M15 3H357L366 12V127L357 136H15Z" fill="#e6ffff" opacity=".13" stroke="white" stroke-width="3"/>
-<path d="M92 4 39 136H66L119 4M242 4 189 136H201L254 4M273 4 220 136H225L278 4" fill="white" opacity=".15" stroke="none"/>
-<path d="M44 140v10h20v-10m6 0v10h150v-10" fill="url(#pins)"/>
-<use href="#sc" x="23" y="10"/><use href="#sc" x="23" y="129"/><use href="#sc" x="358" y="13"/><use href="#sc" x="358" y="127"/><use href="#sc" x="106" y="20"/><use href="#sc" x="106" y="119"/><use href="#sc" x="259" y="20"/><use href="#sc" x="259" y="119"/>
-<path d="M0 -9H12V146H0Z" fill="url(#steel)"/>
+<linearGradient id="rt-pcb" x2=".35" y2="1">
+<stop stop-color="#343e46"/><stop offset=".28" stop-color="#191f25"/><stop offset=".7" stop-color="#252a30"/><stop offset="1" stop-color="#10151b"/></linearGradient>
+<linearGradient id="rt-socket" x2=".92" y2=".15">
+<stop stop-color="#08090b"/><stop offset=".3" stop-color="#32353b"/><stop offset=".55" stop-color="#141619"/><stop offset=".86" stop-color="#1e2328"/><stop offset="1" stop-color="#090b0b"/></linearGradient>
+<pattern id="rt-barcode" width="16" height="10" patternUnits="userSpaceOnUse"><path d="M0 0V10M2 0V10M4 0V10M5 0V10M8 0V10M12 0V10M14 0V10" stroke="#22282c" stroke-width="1.15"/></pattern>
+<path id="rt-outline" d="M4 0H136Q140 0 140 4V35Q140 39 136 39H82Q73 39 73 48V64Q73 73 82 73H136Q140 73 140 77V108Q140 112 136 112H4Q0 112 0 108V4Q0 0 4 0Z"/>
+<g id="rt-bore">
+<circle r="10" fill="none" stroke="#9aa7b3" stroke-width=".9"/><circle r="6.3" fill="#06080a" stroke="#ae855b" stroke-width="2.5"/>
+<circle r="7.3" fill="none" stroke="#ece1bf" stroke-dasharray=".7 1.8" stroke-width="2"/>
+<path d="M-5 2Q0 8 5 2" stroke="#565854" stroke-width="1.3" fill="none"/></g>
+<g id="rt-bridge">
+<use href="#rt-outline" transform="translate(2 17) matrix(.924 -.225 .973 .432 77.517 126.026)" fill="#010203" opacity=".56"/>
+<g transform="translate(0.0000 0.0000) translate(77.517 126.026)">
+<path d="M15 4L31 11V25L15 18Z" fill="#33383a" stroke="#08090a"/>
+<path d="M31 11L151 -18V-4L31 25Z" fill="url(#rt-socket)" stroke="#060708"/>
+<path d="M32 24L149 -4M15 18L31 25M18 8V16" stroke="#686a68" stroke-width=".9"/>
+<path d="M35 12V23M38 11V22M140 -14V-3M144 -15V-4" stroke="#07090b" stroke-width="2"/></g>
+<g transform="translate(72.0020 31.9680) translate(77.517 126.026)">
+<path d="M15 4L31 11V25L15 18Z" fill="#33383a" stroke="#08090a"/>
+<path d="M31 11L151 -18V-4L31 25Z" fill="url(#rt-socket)" stroke="#060708"/>
+<path d="M32 24L149 -4M15 18L31 25M18 8V16" stroke="#686a68" stroke-width=".9"/>
+<path d="M35 12V23M38 11V22M140 -14V-3M144 -15V-4" stroke="#07090b" stroke-width="2"/></g>
+<use href="#rt-outline" transform="translate(0 4) matrix(.924 -.225 .973 .432 77.517 126.026)" fill="#07090b" stroke="#10151a" stroke-width=".48"/>
+<use href="#rt-outline" transform="translate(0 3) matrix(.924 -.225 .973 .432 77.517 126.026)" fill="#5e625e" stroke="#10151a" stroke-width=".48"/>
+<use href="#rt-outline" transform="translate(0 2) matrix(.924 -.225 .973 .432 77.517 126.026)" fill="#232b2e" stroke="#10151a" stroke-width=".48"/>
+<use href="#rt-outline" transform="translate(0 1) matrix(.924 -.225 .973 .432 77.517 126.026)" fill="#444f50" stroke="#10151a" stroke-width=".48"/>
+<g transform="matrix(.924 -.225 .973 .432 77.517 126.026)">
+<use href="#rt-outline" fill="url(#rt-pcb)" stroke="#909d9e" stroke-width="1.4"/>
+<path d="M138 39H82Q73 39 73 48V64Q73 73 82 73H138" fill="none" stroke="#c1c6c7" stroke-width="1.55"/>
+<g fill="none" stroke="#c6d0d8" stroke-width="1">
+<path d="M4 42H18V108H4ZM18 72H70M19 85H135V109H19ZM135 85V75M72 18H133V35H72Z"/>
+<path d="M32 20H45V36H32ZM48 24H54V38H48ZM17 12H49M42 12V17M11 13H14V17H11ZM53 10H59V14H53Z"/>
+<path d="M54 56H67L61 67Z" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="64" cy="40" r="6"/><path d="M60 40H68M64 36V44M34 40H39V46H34Z"/>
 </g>
-<g transform="matrix(.81 .5 0 1 42 146)">
-<path d="M-8 -2H146V30H138V34H-8Z" fill="url(#steel)"/><path d="M-8 -2H146V1H-8Z" fill="#fff"/>
-<path d="M-2 4H137V13H-2Z" fill="url(#vent)" stroke-width=".8"/>
-<path d="M4 18H26V25H4ZM34 18H56V25H34ZM64 18H86V25H64ZM94 18H116V25H94Z" fill="#202a2b"/><path d="M7 21H23M37 21H53M67 21H83M97 21H113" stroke="#a5aba4"/>
-</g>
-<g transform="matrix(1 -.36 0 1 155.4 216)">
-<path d="M7 0H360L369 -1V24L360 28H7Z" fill="url(#rail)"/>
-<path d="M11 3H355M11 24H356" stroke="#89908c" stroke-width=".9"/>
-<path d="M18 7H137V19H18Z" fill="url(#ribs)" stroke-width=".5"/>
-<path d="M144 8H183V18H144Z" fill="#ff5f22"/>
-<text x="198" y="17.2" fill="#ecede6" font-size="11" font-family="Arial,sans-serif" font-weight="bold" letter-spacing="1" stroke="none">RTX 2080 Ti</text>
-<path d="M295 6H343V21H295Z" fill="url(#vent)" stroke="#596566"/>
-<use href="#sc" x="356" y="13"/>
-</g>
-</g></defs>
-<g fill="none" stroke="#949d98" stroke-dasharray="3 4"><path d="M42 108V362M402 4V234M155 193V420M524 62V325"/></g>
-<path d="M36 342 401 210 540 275 164 417Z" fill="#364344" opacity=".09"/>
-<use href="#unit" y="155"/><use href="#unit" y="105"/><use href="#unit" y="55"/><use href="#unit" y="5"/>
-<g fill="#2a3132" font-family="monospace" font-size="12" font-weight="bold" letter-spacing="1">
-<path d="M70 62H175L225 112M380 360H461L486 309" stroke="#f45013" stroke-width="1.4" fill="none"/><circle cx="225" cy="112" r="4" fill="#fc551e"/><circle cx="486" cy="309" r="4" fill="#fc551e"/>
-<text x="69" y="52">HW–03</text><text x="380" y="381">4 × 22 GB</text></g>
-<path stroke="#8d9390" d="M13 26H27M20 19V33M530 26H544M537 19V33M13 403H27M20 396V410M530 403H544M537 396V410"/>
-</svg></figure>
+<path d="M34 22.0h9 M49 25h4" stroke="#818e98" stroke-width="1.35"/>
+<path d="M34 24.3h9 M49 27h4" stroke="#818e98" stroke-width="1.35"/>
+<path d="M34 26.6h9 M49 29h4" stroke="#818e98" stroke-width="1.35"/>
+<path d="M34 28.9h9 M49 31h4" stroke="#818e98" stroke-width="1.35"/>
+<path d="M34 31.2h9 M49 33h4" stroke="#818e98" stroke-width="1.35"/>
+<path d="M34 33.5h9 M49 35h4" stroke="#818e98" stroke-width="1.35"/>
+<circle cx="7" cy="7" r="1.8" fill="#adb7ba" stroke="#555d63"/>
+<circle cx="8" cy="32" r="1.8" fill="#adb7ba" stroke="#555d63"/>
+<circle cx="51" cy="18" r="1.8" fill="#adb7ba" stroke="#555d63"/>
+<circle cx="132" cy="7" r="1.8" fill="#adb7ba" stroke="#555d63"/>
+<circle cx="133" cy="100" r="1.8" fill="#adb7ba" stroke="#555d63"/>
+<circle cx="132" cy="81" r="1.8" fill="#adb7ba" stroke="#555d63"/>
+<circle cx="14" cy="19" r="1.8" fill="#adb7ba" stroke="#555d63"/>
+<circle cx="59" cy="49" r="1.8" fill="#adb7ba" stroke="#555d63"/>
+<use href="#rt-bore" x="22" y="30"/><use href="#rt-bore" x="119" y="81"/>
+<g fill="#c5cfd9" font-family="Arial,sans-serif" font-size="5" font-weight="600">
+<text x="79" y="13" letter-spacing="1">2SLOT</text><text x="78" y="29" font-size="8">NVLINK</text>
+<text transform="translate(9 47) rotate(90)" letter-spacing=".4">CAN ICES-3(B)</text></g>
+<rect x="20" y="53" width="16" height="16" fill="#bfcbd4"/>
+<path d="M23 55V67M26 56V59M26 61V66M29 57V64M32 55V59M32 61V67" stroke="#262e36" stroke-width="2"/>
+<rect x="18" y="84" width="107" height="27" rx="1" fill="#dce4e8" stroke="#acb8bb" stroke-width=".6"/>
+<text x="71.5" y="92" fill="#202b32" font-size="5.5" font-family="Arial,sans-serif" text-anchor="middle" font-weight="700">2WAY 2SLOT 16X NVLINK BRIDGE</text>
+<rect x="26" y="95" width="91" height="9" fill="url(#rt-barcode)"/>
+<path d="M54 107H89" stroke="#5c6568" stroke-width="2" stroke-dasharray="1 1"/>
+</g></g></defs>
+<g id="rt-two-bridges"><use href="#rt-bridge"/><use href="#rt-bridge" x="144" y="64"/></g>
+<path d="M62 75H109L149 115M596 549H773L818 446V388" stroke="#ff5215" stroke-width="2" fill="none"/>
+<circle cx="149" cy="115" r="4.5" fill="#ff5215"/>
+<circle cx="818" cy="388" r="5" fill="#ff5215"/>
+<text x="62" y="61" letter-spacing="1">2 × NVLink</text>
+<text x="597" y="534" letter-spacing="1.5">4 × 22 GB</text>
+</g></svg></figure>
 </article><div class="vi-rule" aria-hidden="true"></div></div></div>
 <div class="wrap">
 <article id="note-002" aria-labelledby="headline">
