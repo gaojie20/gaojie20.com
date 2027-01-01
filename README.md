@@ -64,3 +64,5 @@ M01 在同一台 MAGNE.AI MAG1 上轮换七组绑核方案。四颗大核加上�
 文章内列出了实验条件、样本数和测试局限。CSV 提供分组汇总，原始日志、设备标识及私有配置未公开。
 
 下载完整 [site/dist](site/dist/) 目录后，可离线打开中文 `index.html` 或英文 `en.html`。访问外部文章原文需要联网。
+
+[HW-05 · MAG1 的三个 NPU 算子名](site/src/stories/hw05-npu-ops.md) · [English](site/src/stories/hw05-npu-ops-en.md) · [网页](https://gaojie20.com/hw05-npu-ops) · [三项核对数据](site/public/assets/files/hw05-npu-ops.csv)

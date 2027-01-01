@@ -1,6 +1,6 @@
 # gaojie20 Lab 双语网站
 
-简体中文入口为 dist/index.html，英文入口为 dist/en.html。可直接打开文件，也可从本地 HTTP 服务预览。各语言 37 页，含 DeepSeek 研究首页、Qwen 专题、18 篇阶段短报和原有实验笔记、装机、数据等页面。旧文提供 105 条双语索引，外站原文和原版 PDF 保持原语言。HW-04 为双 RTX 4090 FE。双卡主图为独立 SVG 示意图，沿用原版双卡的摆放方式。详情页下方两张产品照片来自 [NVIDIA 官方产品图库](https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/)，不是装机实拍。
+简体中文入口为 dist/index.html，英文入口为 dist/en.html。可直接打开文件，也可从本地 HTTP 服务预览。各语言 40 页，含 DeepSeek 研究首页、Qwen 专题、18 篇阶段短报和原有实验笔记、装机、数据等页面。旧文提供 105 条双语索引，外站原文和原版 PDF 保持原语言。HW-04 为双 RTX 4090 FE。双卡主图为独立 SVG 示意图，沿用原版双卡的摆放方式。详情页下方两张产品照片来自 [NVIDIA 官方产品图库](https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/)，不是装机实拍。
 
 研究方案与记录为本地快照。src/agenda.mjs 记录计划，src/studies.mjs 按测试顺序维护中英短报和参考文献，src/Research.astro 管理项目摘要与指标。参考 lab-control 的 #15 及各分项，工单需要仓库权限。没有自动同步或在线调用。study-pairs.csv 与 study-l1.csv 来自本地 HW03 复审包的 A-pairs.csv 和 phase2a-2-L1/requests.csv，仅包含测量字段。更新时复核数据、引用和来源许可。使用 py -3.11 verify_research.py 检查研究计划、报告、引用、邮箱和 FE 图片。
 
@@ -15,7 +15,7 @@ npm run build
 py -3.11 -m http.server 4818 --bind 127.0.0.1 --directory dist
 ```
 
-在另一个终端的相同目录下运行 `py -3.11 check_site.py` 检查 74 页的链接、锚点、双语路由和不同屏宽的布局，截图在 qa/site 下。`py -3.11 verify.py` 复测搜索、图表、相册、筛选和下载。
+在另一个终端的相同目录下运行 `py -3.11 check_site.py` 检查 80 页的链接、锚点、双语路由和不同屏宽的布局，截图在 qa/site 下。`py -3.11 verify.py` 复测搜索、图表、相册、筛选和下载。
 
 2027-01-02 的五组直接选路试验见 study-direct。public/assets/files 中的 direct.csv 和 paired.csv 分别记录五组汇总和两轮计划 52 题的匹配用时（96 组完成 45 题，其中 44 题答对，余下字段留空），由 src/Direct.astro 读取。前者以秒为单位，后者的 _s 为首段秒数、_ms 为预填充毫秒数，F、W、M 分别表示 Flow、窗口和混合。原文追加单列。更新后执行 npm run build 和 verify_research.py，核对两种语言的排序、单位和下载。
 

@@ -45,7 +45,7 @@ const methods=[
 {slug==='notes'&&<div class="wrap inner">
  <div class="studyPlatforms">
   <div class="studyLinks"><b>HW-03 · 4 × RTX 2080 Ti</b><a href={url('index')+'#reports'}>DeepSeek · {t('阶段报告','Reports')} ↗</a><a href={url('qwen')+'#reports'}>Qwen · {t('阶段报告','Reports')} ↗</a></div>
-  <div class="studyLinks"><b>HW-05 · MAGNE.AI MAG1</b><a href={url('hw05')}>M01 · {t('CPU 绑核','CPU affinity')} ↗</a><a href={url('hw05-m02')}>M02 · Qwen2.5 1.5B ↗</a><a href={url('hw05-m02b')}>M02-B · {t('换核与卸载','Core switching')} ↗</a><a href={url('hw05-npu')}>NPU · 8 / 10 TOPS ↗</a><a href={url('hw05-npu-freq')}>NPU · {t('频率实测','Clock tests')} ↗</a></div>
+  <div class="studyLinks"><b>HW-05 · MAGNE.AI MAG1</b><a href={url('hw05')}>M01 · {t('CPU 绑核','CPU affinity')} ↗</a><a href={url('hw05-m02')}>M02 · Qwen2.5 1.5B ↗</a><a href={url('hw05-m02b')}>M02-B · {t('换核与卸载','Core switching')} ↗</a><a href={url('hw05-npu')}>NPU · 8 / 10 TOPS ↗</a><a href={url('hw05-npu-freq')}>NPU · {t('频率实测','Clock tests')} ↗</a><a href={url('hw05-npu-ops')}>NPU · {t('算子核对','Operators')} ↗</a></div>
  </div>
  <div class="choices" data-filter="notes">{['All','DeepSeek','Qwen','HW-03'].map((m,i)=><button aria-pressed={i===0?'true':'false'} data-topic={m}>{[t('全部','All'),'DeepSeek','Qwen',t('装机与水冷','Build log')][i]}</button>)}</div>
  {[...notes,['hw03','HW-03',pages.hw03,'','board']].map(([id,model,title,,img])=><a class="indexrow" data-model={model} href={url(id)}>

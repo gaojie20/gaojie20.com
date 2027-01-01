@@ -1,0 +1,39 @@
+---
+import {Content as Chinese} from './stories/hw05-npu-ops.md';
+import {Content as English} from './stories/hw05-npu-ops-en.md';
+import PlatformNav from './PlatformNav.astro';
+import {readFileSync} from 'node:fs';
+const {en,url,t,slug}=Astro.props;
+const source='https://github.com/gaojie20/gaojie20.com/blob/main/site/src/stories/'+slug+(en?'-en':'')+'.md';
+const file='./assets/files/hw05-npu-ops.csv';
+const rows=readFileSync('public/'+file.slice(2),'utf8').trim().split(/\r?\n/).slice(1).map(x=>x.split(','));
+if(rows.length!==3 || rows.some(([i,name,hits,exports],j)=>+i!==77+j||!name.endsWith('_NNA')||hits!=='1'||exports!=='0')) throw Error('Check NNA names');
+---
+<div class="wrap">
+ <PlatformNav {en} {url} {slug}/>
+ <div class="npuNote opsNote">
+  <article>
+   <div class="eyebrow"><i class="stripe"></i> HW-05 <span></span> {t('算子核对','OPERATORS')} · 2027-01-02</div>
+   {en?<English/>:<Chinese/>}
+   <div class="studyLinks"><a href={url('hw05-npu-freq')}>← {t('上篇 · 频率实测','Part 2 · Frequency tests')}</a><a href={source}>{t('在 GitHub 阅读','Read on GitHub')} ↗</a></div>
+  </article>
+  <aside>
+   <h2>{t('算子名称表','Operator names')}</h2>
+   <p>libunillmai.so · MAG1WW60-1</p>
+   {rows.map(([i,name])=><details><summary><span>{i}</span> {name}</summary><p>{t('只读区命中 1 次。相邻指针引用已核对。没有同名导出函数，执行情况待验证。','One match in read-only data. Adjacent pointer verified. No same-name function export. Execution unconfirmed.')}</p></details>)}
+   <p>{t('IMG 接口名称匹配','IMG interface names matched')}</p>
+   <div class="npuRead">95 / 95</div>
+   <a class="jump" download href={file}>{t('下载核对数据','Download records')} ↓ CSV</a>
+  </aside>
+ </div>
+</div>
+<style is:inline>
+.opsNote details{border-top:1px solid var(--line);padding:14px 0}
+.opsNote summary{cursor:pointer;font:600 15px var(--mono)}
+.opsNote summary span,.opsNote .jump{color:var(--red)}
+.opsNote aside .jump{display:inline-block;margin-top:12px;font-size:14px}
+.opsNote table{table-layout:auto}
+.opsNote tbody tr:last-child{color:inherit}
+.opsNote table code{white-space:nowrap}
+@media(max-width:480px){.opsNote table{font-size:12px}.opsNote td,.opsNote th{padding:10px 2px}}
+</style>

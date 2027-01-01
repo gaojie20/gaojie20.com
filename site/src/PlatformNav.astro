@@ -1,8 +1,8 @@
 ---
 const {en,url,slug}=Astro.props;
 const t=(a,b)=>en?b:a;
-const mobile=slug==='hw05'||slug==='hw05-m02'||slug==='hw05-m02b'||slug==='hw05-npu'||slug==='hw05-npu-freq',q=slug==='qwen';
-const topics=mobile?[['hw05',t('M01 · CPU 绑核','M01 · CPU affinity')],['hw05-m02','M02 · Qwen2.5'],['hw05-m02b',t('M02-B · 分段推理','M02-B · Split inference')],[slug==='hw05-npu'?'hw05-npu':'hw05-npu-freq','NPU']]:[['index','DeepSeek'],['qwen','Qwen']];
+const mobile=slug==='hw05'||slug==='hw05-m02'||slug==='hw05-m02b'||slug==='hw05-npu'||slug==='hw05-npu-freq'||slug==='hw05-npu-ops',q=slug==='qwen';
+const topics=mobile?[['hw05',t('M01 · CPU 绑核','M01 · CPU affinity')],['hw05-m02','M02 · Qwen2.5'],['hw05-m02b',t('M02-B · 分段推理','M02-B · Split inference')],[slug.startsWith('hw05-npu')?slug:'hw05-npu-ops','NPU']]:[['index','DeepSeek'],['qwen','Qwen']];
 ---
 <div class="platformChoice" role="navigation" aria-label={t('研究平台','Research platforms')}>
  <a href={url('index')} aria-current={!mobile?'true':undefined}><b>HW-03</b> <span>4 × RTX 2080 Ti <small><span class="pc-sep">· </span>{t('每卡 22 GB','22 GB each')} · Turing</small></span></a>

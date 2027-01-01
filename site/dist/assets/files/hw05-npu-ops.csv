@@ -1,0 +1,4 @@
+table_position,operator,exact_strings,named_dynamic_symbols,execution_verified
+77,MUL_MAT_NNA,1,0,unverified
+78,ATTN_BLOCK_NNA,1,0,unverified
+79,FFN_BLOCK_NNA,1,0,unverified
