@@ -70,12 +70,29 @@ const git="https://github.com/gaojie20/gaojie20.com";
 {slug==='hw05-m02'&&<style is:inline set:html={m02css}/>}
 {slug==='hw05'&&<style is:inline set:html={deviceCss}/>}
  {slug==='hw05'&&<link rel="stylesheet" href="./hw05.css" is:inline/>}
+<style is:inline>
+#menu .hw05Shortcuts{display:none}
+@media(max-width:930px){
+ #menu.open{max-height:calc(100dvh - 70px);overflow-y:auto}
+ #menu .hw05Shortcuts{display:flex;align-items:center;gap:clamp(12px,4vw,24px);margin:-4px 0 6px}
+ #menu .hw05Shortcuts a{height:44px;border:0;font-size:14px}
+ #menu .hw05Shortcuts a:first-child{font:600 12px var(--mono);color:var(--red)}
+}
+@media(max-width:360px){#menu .hw05Shortcuts a{font-size:12px}}
+</style>
 </head>
 <body id="home" data-page={slug}>
 <a class="skip" href="#main">{t('跳至正文','Skip to content')}</a>
 <header><div class="wrap bar">
  <a class="logo" href={url('index')}><img src="./assets/horizontal-standard.svg" width="531" height="104" alt="gaojie20 Lab"/></a>
- <nav id="menu" aria-label={t('主导航','Primary')}>{nav.map(([id,title])=><a href={route(id)} data-id={id} aria-current={id===active?'page':undefined}>{title}</a>)}</nav>
+ <nav id="menu" aria-label={t('主导航','Primary')}> {nav.map(([id,title])=><>
+  <a href={route(id)} data-id={id} aria-current={id===active?'page':undefined}>{title}</a>
+  {id==='rigs'&&<div class="hw05Shortcuts" role="group" aria-label={t('HW-05 移动研究','HW-05 mobile studies')}>
+   <a href={url('hw05')+'#reports'} aria-label={t('HW-05 阶段报告','HW-05 study reports')}>HW-05</a>
+   <a href={url('hw05')+'#m01'}>M01 · CPU</a>
+   <a href={url('hw05-m02')} aria-current={slug==='hw05-m02'?'page':undefined}>M02 · Qwen2.5</a>
+  </div>}
+ </>)}</nav>
  <div class="utilities">
   <button class="symbol" id="find" aria-label={search} title={search+'  /'}><I name="search" size={21}/></button>
   <a class="symbol git" href={git} target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><I name="github" size={22}/></a>
