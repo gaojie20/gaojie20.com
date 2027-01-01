@@ -10,6 +10,7 @@ export const topics = [
  ['m02',1,'M02','推理基线','Baseline'],
  ['m02b',1,'M02-B','分段推理','Split inference'],
  ['m02c',2,'M02-C','A16W8','A16W8'],
+ ['m02d',2,'M02-D','84 次任务','84 jobs'],
  ['npu-freq',2,'','频率','Clocks'],
  ['npu-ops',2,'','算子','Operators'],
  ['npu',2,'','规格','Specs'],
@@ -24,6 +25,7 @@ export function datasets(t){
  ['m02',t('Qwen2.5 1.5B 推理基线','Qwen2.5 1.5B baseline'),t('首字延迟 · 解码速率 · 总耗时','TTFT · Decode rate · Total time'),[['m02',t('请求','Requests')]]],
  ['m02b',t('换核与 GPU 分层卸载','Core switching and GPU offload'),t('分段耗时 · Vulkan · NPU 投影','Stage times · Vulkan · NPU projection'),[['m02b','CPU / GPU'],['m02b-npu','NPU']]],
  ['m02c',t('A16W8 生成时段','A16W8 text generation'),t('首次文字回调 · NPU 完成计数','First text callback · NPU job count'),[['m02c',t('请求','Requests')],['m02c-trace',t('采样','Trace')]]],
+ ['m02d',t('84 次任务的计数公式','The 84-job formula'),t('45 次请求 · 三项周期','45 requests · Timing triples'),[['m02d',t('请求','Requests')],['m02d-jobs',t('逐项','Timings')]]],
  ['npu-freq',t('AX3596 频率与驻留时间','AX3596 frequency and residency'),t('六轮 · 936 次运算','Six rounds · 936 calls'),[['npu-freq',t('汇总','Summary')],['npu-freq-calls',t('调用','Calls')],['npu-freq-samples',t('采样','Samples')],['npu-freq-states',t('驻留','States')]]],
  ['npu-ops',t('UniLLM 算子核对','UniLLM operator inspection'),t('三个 NNA 算子名','Three NNA operator names'),[['npu-ops',t('算子','Operators')]]],
  ['uniai',t('UniAI 应用评估','UniAI application review'),t('14 个仓库 · 六项本地检查','14 repositories · Six local checks'),[['uniai-checks',t('检查','Checks')]]]

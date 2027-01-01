@@ -42,3 +42,5 @@ HW-05 M02-B 在 hw05-m02b 和 hw05-m02b-en 对比三组 CPU 调度和三档 Vulk
 HW-05 NPU 续篇位于 hw05-npu-freq 和 hw05-npu-freq-en。NpuFrequency.astro 读取 hw05-npu-freq-states.csv 生成六档图表。构建后运行 `py -3.11 verify_npu_freq.py`，可离线核对四份 CSV 及两种语言的网页。每轮以 rows、run 联合标识。采样的 elapsed_ms 相对于本轮首条读数，源时间分辨率为 10 ms。window_ms 为本轮六档驻留增量之和。force_npu_freq_raw 只读采集，1,024 行组按 kHz 解读。工作点来自内核，通用时钟树读数保留在 clk_hz。两者的差异尚未解决。
 
 HW-05 M02-C 在 hw05-m02c 和 hw05-m02c-en 展示原厂 A16W8 的十次请求。EdgeGeneration.astro 读取两份 CSV。first_ms 为客户端首次文字回调，completed 是请求前后驱动完成增量。采样的 elapsed_s 以本轮首次采样为零点，completed、kicks 和 proc_us 也从首个读数起算。
+
+HW-05 M02-D · JobGroups.astro 按照 N = 84 × (⌈(P − C) / 64⌉ + D) 核对 45 条记录。P、C、D 对应 prefill、cached 和 decode。逐项计时缺测留空，组号从 1 开始。运行 py -3.11 verify_m02d.py 复核。

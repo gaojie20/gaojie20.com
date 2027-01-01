@@ -1,0 +1,78 @@
+---
+import {Content as Chinese} from './stories/hw05-m02d.md';
+import {Content as English} from './stories/hw05-m02d-en.md';
+import PlatformNav from './PlatformNav.astro';
+import {readFileSync} from 'node:fs';
+const {en,url,t,slug}=Astro.props;
+const file='./assets/files/hw05-m02d';
+const csv=(suffix)=>readFileSync('public/'+file.slice(2)+suffix+'.csv','utf8').trim().split(/\r?\n/).slice(1).map(x=>x.split(','));
+const jobs=csv('-jobs');
+const data=csv('').map(([run,key,p,c,f,d,k])=>({p:+p,c:+c,f:+f,d:+d,k:+k,us:jobs.filter(v=>v[0]===run&&v[1]===key).flatMap(v=>v.slice(5).map(x=>x?+x:null))}));
+if(data.length!==45 || data.some(r=>r.k!==84*(Math.ceil((r.p-r.c)/64)+r.d))) throw Error("M02-D counters");
+---
+<div class="wrap">
+ <PlatformNav {en} {url} {slug}/>
+ <div class="npuNote jobsD">
+ <article>
+  <div class="eyebrow"><i class="stripe"></i> HW-05 <span></span> M02-D · 2027-01-02</div>
+  {en?<English/>:<Chinese/>}
+  <div class="studyLinks"><a href={url('hw05-m02c')}>← M02-C</a><a href={url('hw05-npu-ops')}>{t('三个算子','Three operators')}</a><a href={'https://github.com/gaojie20/gaojie20.com/blob/main/site/src/stories/'+slug+(en?'-en':'')+'.md'}>GitHub ↗</a></div>
+ </article>
+ <aside id="chart">
+  <h2>{t('逐次核对公式','Check the formula')}</h2>
+  <label for="trialD">{t('请求 · 新输入 / 解码 token','Trial · New / decoded tokens')}</label>
+  <select id="trialD">{data.map((r,i)=><option selected={i===39} value={i}>#{i+1}　{r.f} / {r.d} {r.us.length?t('· 有计时','· Timed'):''}</option>)}</select>
+  <div aria-live="polite" class="mathD"><div id="lenD"></div><b id="eqD"></b><div id="actualD"></div></div>
+  <section id="detailD">
+   <label for="groupD">{t('选择一组 84 次任务','Inspect a set of 84 jobs')}</label><select id="groupD"></select>
+   <svg id="barsD" viewBox="0 0 336 150" role="img" aria-label={t('组内 84 次任务耗时，微秒','84 individual job times in microseconds')}></svg>
+   <div class="legendD"><b>A</b><b>B</b><b>C</b><span>× {t('缺测','Missing')}</span><span>μs</span></div>
+  </section>
+  <p id="noteD"></p>
+  <div class="linksD"><a download href={file+'.csv'}>{t('请求','Requests')} ↓ CSV</a><a download href={file+'-jobs.csv'}>{t('逐项计时','Timings')} ↓ CSV</a></div>
+ </aside>
+ </div>
+</div>
+<script is:inline define:vars={{data,en}}>
+(()=>{
+ const el=id=>document.getElementById(id),trial=el('trialD'),sel=el('groupD'),fmt=n=>n.toLocaleString('en-US');
+ function plot(){
+  const vals=data[+trial.value].us.slice(+sel.value*84,+sel.value*84+84),scale=Math.max(10000,...vals);
+  let svg='';
+  for(const n of [0,5000,10000]){
+   const y=128-n/scale*117;
+   svg+='<path d="M32 '+y+' H335" stroke="var(--line)"/><text x="28" text-anchor="end" y="'+(y+4)+'">'+(n?n/1000+'k':0)+'</text>';
+  }
+  vals.forEach((v,i)=>{
+   const x=33+3.6*i;
+   if([1,19,40,61,82].includes(i))svg+='<text x="'+x+'" text-anchor="middle" y="146">'+(Math.floor(i/3)+1)+'</text>';
+   svg+=v===null?'<text x="'+x+'" y="123">×</text>':'<rect width="2.8" x="'+x+'" y="'+(128-v/scale*117)+'" height="'+v/scale*117+'" fill="'+['#137977','#657b95','#db541b'][i%3]+'"><title>#'+(i+1)+' · '+v+' μs</title></rect>';
+  });
+  el('barsD').innerHTML=svg;
+ }
+ function show(){
+  const r=data[+trial.value],n=Math.ceil(r.f/64);
+  el('lenD').textContent='⌈('+r.p+' − '+r.c+') / 64⌉ = '+n;
+  el('eqD').textContent='84 × ('+n+' + '+r.d+') = '+fmt(84*(n+r.d));
+  el('actualD').textContent=(en?'Measured jobs · ':'驱动实测 · ')+fmt(r.k);
+  el('detailD').hidden=!r.us.length;
+  el('noteD').textContent=r.us.length?(en?'Each triple shows three positions. The operator names remain unknown.':'横轴为三项组号。A、B、C 表示位置，算子身份待核实。'):(en?'Per-job timing starts at trial 38.':'第 38 次请求起有逐项采样。');
+  sel.replaceChildren();
+  if(r.us.length){
+   for(let j=0;j<n+r.d;j++)sel.add(new Option(j<n?(en?'Prefill ':'预填充 ')+(j+1):(en?'Decode ':'解码 ')+(j-n+1),j));
+   plot();
+  }
+ }
+ trial.onchange=show;sel.onchange=plot;show();
+})();
+</script>
+<style is:inline>
+.jobsD article>p:nth-of-type(2) strong{display:block;padding:14px 0;font:600 clamp(14px,2.2vw,23px)/1.5 var(--mono);color:var(--red)}
+.jobsD aside{top:78px;scroll-margin-top:84px}.jobsD select{width:100%;background:transparent;border:1px solid var(--line);color:var(--ink);padding:8px 5px;font-size:16px}
+.jobsD label{margin:12px 0 5px;font-size:14px}.jobsD aside p{margin:8px 0 14px}.jobsD [hidden]{display:none}
+.mathD{margin-top:12px;font:500 15px/1.75 var(--mono);overflow-wrap:anywhere}.mathD b{color:var(--red);font-size:clamp(16px,1.4vw,19px)}
+.jobsD svg{width:100%;display:block;margin-top:12px}.jobsD svg text{fill:var(--gray);font:11px var(--mono)}
+.linksD,.legendD{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--gray)}.linksD{color:var(--red);justify-content:space-between}.legendD b{color:#137977}.legendD b:nth-child(2){color:#657b95}.legendD b:nth-child(3){color:#bd4212}
+.jobsD tbody tr:last-child{color:inherit}
+@media(max-height:820px){.jobsD aside{position:static}}
+</style>

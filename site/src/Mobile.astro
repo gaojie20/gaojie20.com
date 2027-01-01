@@ -10,10 +10,10 @@ import progress from './hw05-progress.json';
 const {en,url,t}=Astro.props;
 const rows=timeline(en,url,t),latest=rows[0];
 const measures=[
- ['10',t('次','runs'),t('A16W8 请求','A16W8 requests')],
- ['822','ms',t('后九次首段延迟中位数','First text · median of last 9')],
- ['4.52','s',t('写作任务采样窗口','Writing task window')],
- ['1,465',t('次','jobs'),t('窗口内 NPU 完成增量','NPU jobs in window')]
+ ['45',t('次','runs'),t('A16W8 推理请求','A16W8 requests')],
+ ['64','tokens',t('预填充分块大小','Prefill block size')],
+ ['84',t('次','jobs'),t('每块或每个解码 token','Per block or decoded token')],
+ ['20,412',t('次','jobs'),t('NPU 完成总增量','Total completions')]
 ];
 const resources=[
  ['MAGNE.AI','MAG1 · '+t('AI 架构','AI architecture'),'https://www.magne.ai/en/ai.html'],
@@ -37,7 +37,7 @@ const resources=[
   <figcaption><b>FIG. 01</b><i></i> HW-05 &nbsp;/&nbsp; MAGNE.AI MAG1</figcaption></figure>
  </section>
  <div class="rule"></div>
- <div class="metrics" aria-label="M02-C">{measures.map(([v,unit,label])=><a href={url('hw05-m02c')+'#chart'}><strong>{v}<small>{unit}</small></strong><span>{label}</span></a>)}</div>
+ <div class="metrics" aria-label="M02-D">{measures.map(([v,unit,label])=><a href={url('hw05-m02d')+'#chart'}><strong>{v}<small>{unit}</small></strong><span>{label}</span></a>)}</div>
  <div class="finding"><b>{t('阶段结论','Finding')} · {latest.phase}</b>
   <p>{latest.review?latest.review[en?'en':'zh'][4]:(en?latest.english:latest.zh)[2]}</p>
   <a class="jump" href={latest.href}>{t('最新报告','Latest report')} <I name="arrow"/></a>
