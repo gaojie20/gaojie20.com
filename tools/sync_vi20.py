@@ -70,6 +70,23 @@ def literal(value):
     return json.dumps(value, ensure_ascii=False).replace("<", r"\u003c")
 
 
+def kit_data(home):
+    """Embed previews so a catch-all host can serve them without asset routes."""
+    data = {}
+    for shape in ("horizontal", "mark", "stacked"):
+        for variant in ("standard", "reverse"):
+            key = f"{shape}-{variant}"
+            svg = (BRAND / f"01-logo/{key}.svg").read_text("utf8").encode()
+            data[key] = "data:image/svg+xml;base64," + encode(svg)
+    movie = BRAND / "05-motion/G20-intro.mp4"
+    data["film"] = "data:video/mp4;base64," + encode(movie.read_bytes())
+    home, count = re.subn(r'(<script type="application/json" id="kitData">).*?(</script>)',
+                          lambda m: m[1] + literal(data) + m[2], home, flags=re.S)
+    if count != 1:
+        raise ValueError("Missing Media Kit previews")
+    return home
+
+
 def main():
     paths = [ROOT / p for p in ("index.html", "lab/index.html", "hw03.html", "hw03-unlock.html",
                                 "hw03-flow.html")]
@@ -90,7 +107,7 @@ def main():
                                 routes, flags=re.M)
         if count != 1:
             raise ValueError(f"Missing {key} router")
-    output[0] += ROUTER + routes
+    output[0] = kit_data(output[0]) + ROUTER + routes
     for path, page in zip(paths, output):
         if path.read_text("utf8") != page:
             path.write_text(page, "utf8", newline="\n")

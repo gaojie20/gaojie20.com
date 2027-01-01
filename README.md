@@ -6,15 +6,17 @@
 
 ## 视觉识别
 
+[Media Kit](https://gaojie20.com/#media-kit) · [下载完整 VI（ZIP，25.9 MB）](https://raw.githubusercontent.com/gaojie20/gaojie20.com/main/downloads/gaojie20-Lab-VI-02.zip)
+
 [刻度二十](brand/) 收录标志、色板、字体与许可、模板和动态片头。可直接查看 [12 页 VI 手册](brand/gaojie20-Lab-VI-02.pdf)。
 
-网站共用样式在 [tools/vi20.css](tools/vi20.css)。更新标志、样式或页面内容后，用 Python 3.10 及以上版本安装 `fonttools[woff]`，运行 `python tools/sync_vi20.py`。脚本将字体子集和标志嵌入各页，并同步首页内嵌的实测库正文及三篇独立文章。实测库的脚本、基础样式和 CSV 仍由原有流程维护。
+网站共用样式在 [tools/vi20.css](tools/vi20.css)。更新标志、样式或页面内容后，用 Python 3.10 及以上版本安装 `fonttools[woff]`，运行 `python tools/sync_vi20.py`。脚本将字体子集和标志嵌入各页，将 Media Kit 的标志预览和片头嵌入首页，并同步首页内嵌的实测库正文及三篇独立文章。实测库的脚本、基础样式和 CSV 仍由原有流程维护。
 
 ## 平台档案
 
 **[HW-03 ｜ 四张 2080 Ti，每张 22 GB，晒晒我的 X299 四卡水冷工作站](HW03.md)**
 
-从五张装机实拍看四卡间距、五个冷头、四块冷排和双泵布局，再对照 NVLink 拓扑与一小时推理温度曲线。
+从十五张装机实拍看四卡间距、五个冷头、四块冷排和双泵布局，再对照 NVLink 拓扑与一小时推理温度曲线。
 
 [图文网页版](https://gaojie20.com/hw03/) · [原版五页 PDF](HW03.pdf) · [每分钟温度 CSV](hw03-thermal.csv) · [离线网页](hw03.html)
 
