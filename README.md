@@ -6,19 +6,19 @@
 
 ## 平台档案
 
-**[HW-03 ｜ 四张 2080 Ti，怎么装进一台水冷工作站？](HW03.md)**
+**[HW-03 ｜ 四张 2080 Ti，每张 22 GB，晒晒我的 X299 四卡水冷工作站](HW03.md)**
 
 从五张装机实拍看四卡间距、五个冷头、四块冷排和双泵布局，再对照 NVLink 拓扑与一小时推理温度曲线。
 
-[图文网页版](https://gaojie20.com/hw03/) · [五页 PDF](HW03.pdf) · [每分钟温度 CSV](hw03-thermal.csv) · [离线网页](hw03.html)
+[图文网页版](https://gaojie20.com/hw03/) · [原版五页 PDF](HW03.pdf) · [每分钟温度 CSV](hw03-thermal.csv) · [离线网页](hw03.html)
 
 ## 文章目录
 
 | 编号 | 独立文章 | 交互版 | 汇总数据 |
 |:---|:---|:---|:---|
-| 003 | [四张 RTX 2080 Ti 开核，跑 Qwen 快了多少？](LAB-NOTE-003.md) | [图文版](https://gaojie20.com/hw03-unlock/) · [PDF](LAB-NOTE-003.pdf) | [逐卡验证](hw03-unlock-cards.csv) · [52 轮对比](hw03-unlock-waves.csv) · [16 条首段记录](hw03-unlock-first.csv) |
-| 002 | [百万 token、60 分钟连续推理与本地编程实测](LAB-NOTE-002.md) | [长稳与缓存](https://gaojie20.com/#note-002) | [缓存 CSV](hw03-phase1d-cache.csv) · [长稳 CSV](hw03-phase1d-soak.csv) |
-| 001 | [四张 RTX 2080 Ti 实测 DeepSeek V4.1 Flash 1214](LAB-NOTE-001.md) | [推理基线](https://gaojie20.com/#bench) | [基线 CSV](hw03-phase1c-baseline.csv) |
+| 003 | [四张 2080 Ti，开核值不值？拿 Qwen 跑 52 轮看看](LAB-NOTE-003.md) | [图文版](https://gaojie20.com/hw03-unlock/) · [原版 PDF](LAB-NOTE-003.pdf) | [逐卡验证](hw03-unlock-cards.csv) · [52 轮对比](hw03-unlock-waves.csv) · [16 条首段记录](hw03-unlock-first.csv) |
+| 002 | [四张 2080 Ti 跑 DeepSeek 一小时，倒有 37 分钟在等它开口](LAB-NOTE-002.md) | [长稳与缓存](https://gaojie20.com/#note-002) | [缓存 CSV](hw03-phase1d-cache.csv) · [长稳 CSV](hw03-phase1d-soak.csv) |
+| 001 | [四张 2080 Ti 跑 DeepSeek V4.1 Flash，等了 45 秒，就回了 10 个 token](LAB-NOTE-001.md) | [推理基线](https://gaojie20.com/#bench) | [基线 CSV](hw03-phase1c-baseline.csv) |
 
 001 和 002 均于 2027-01-01 在 HW-03 上完成测试，采用四张改装至 22 GB 的 RTX 2080 Ti。
 
