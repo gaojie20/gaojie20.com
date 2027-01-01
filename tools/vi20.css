@@ -1,0 +1,163 @@
+/* Shared instrument identity. Build into the portable pages with sync_vi20.py. */
+:root {
+  --bg:var(--paper);
+  --line:#c4c6be;
+  --sub:var(--gray);
+  --muted:var(--gray);
+  --hot:var(--orange);
+  --link:#a32f06;
+  --mint:#566f74;
+  --sans:'Lab Plex','Lab Han','Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif;
+  --mono:'Lab Mono','Lab Han',Consolas,'Microsoft YaHei',monospace;
+  --ruler:linear-gradient(90deg,transparent calc(20% - 2px),var(--orange) calc(20% - 2px) calc(20% + 2px),transparent calc(20% + 2px)) 0 0/100% 100% no-repeat,
+    repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 10%) 0 0/100% 80% no-repeat,
+    repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 2%) 0 0/100% 47% no-repeat;
+}
+html,body{color:var(--ink);font-family:var(--sans)}
+body{background:var(--paper)}
+:focus-visible{outline:3px solid #ac3b11;outline-offset:4px}
+::selection{background:#ffccaf;color:var(--ink)}
+.vi-logo{display:inline-flex;align-items:center;flex-shrink:0;line-height:1}
+.vi-logo svg,.brand.vi-logo svg{display:block;width:clamp(188px,18.7vw,236px);height:auto}
+.vi-logo svg>path:nth-child(2){transform-origin:50px 41px;transform:rotate(-20deg)}
+@media(prefers-reduced-motion:no-preference){
+  .vi-logo:hover svg>path:nth-child(2){animation:needle .58s ease-out}
+  @keyframes needle{0%,100%{transform:rotate(-20deg)}40%{transform:rotate(-80deg)}75%{transform:rotate(-12deg)}}
+}
+.vi-rule{height:17px;background:var(--ruler);border-top:1.5px solid;pointer-events:none}
+body>header{border-top:5px solid var(--ink);border-bottom:1px solid var(--ink)}
+#home header .wrap{height:92px;gap:clamp(20px,3.6vw,55px)}
+#home header nav{gap:clamp(14px,2.1vw,32px);font-size:15px}
+#home .gh{font-family:var(--mono);font-size:14px}
+#home .library{background:var(--ink);color:var(--paper)}
+#home .library .wrap{padding-block:14px}
+#home .library .label{font:700 13px var(--mono);color:var(--ink);background:var(--orange);padding:3px 8px}
+#home .library .more{font:600 14px var(--mono);color:#ff9369}
+#home .library:hover .more{color:white}
+#home .band{background:var(--paper);border-bottom:0}
+#home .hero{padding:56px 0 49px;grid-template-columns:52% 48%}
+#home .art:before{display:none}
+#home .art svg{width:103%;left:0;max-height:112%}
+#home .eyebrow,.kicker,.meta,.eyebrow{font:600 13px/1.5 var(--mono);letter-spacing:.08em}
+#home .eyebrow b,.eyebrow i{width:11px;height:11px;border-radius:50%;background:var(--hot)}
+#home h1{font-size:clamp(44px,5.25vw,72px);letter-spacing:-.065em}
+#home h1 span{font-size:.505em;line-height:1.37;letter-spacing:-.042em}
+#home h1 i{margin-inline:.13em}
+#home h1 mark{background:linear-gradient(transparent 74%,var(--orange) 74%);color:inherit}
+#home .intro p{color:#353c3c;max-width:31em;line-height:1.85}
+#home .actions{display:flex;flex-wrap:wrap;gap:15px 21px;align-items:center}
+#home .actions a{white-space:nowrap;letter-spacing:-.02em}
+#home .primary,.export{background:var(--orange);color:var(--ink);font-weight:700;border:1px solid var(--ink);border-radius:3px}
+#home .primary:hover,.export:hover:not(:disabled){background:var(--ink);color:var(--paper)}
+#home .primary{padding:12px 18px}
+#home .band .vi-rule{margin-bottom:5px}
+#home :is(#headline,.bench-title) em{color:var(--link)}
+#home :is(#note-002,#bench)>p{color:#2d3434}
+#home .labplot,#home .chart,.chart{background:#fffdf6;border:1px solid #a9aeaa;border-top:3px solid var(--ink);border-radius:0}
+#home .chart{padding:25px 22px}
+#home .seg, .seg button,.filter :is(input,select),.pager button,.filters :is(input,select){border-radius:2px}
+#home .seg button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--ink);color:white;box-shadow:inset 0 -3px var(--orange)}
+#home .track,.chart .track{border-radius:0}
+#home .labplot .track:not(.single) i{background:var(--ink)}
+#home #waiting .row:nth-child(3) .track:not(.single) i{background:var(--orange)}
+#home .track i{border-radius:0}
+#home .readout{border-block-color:var(--ink)}
+#home .readout strong,.stat,.pages,table{font-variant-numeric:tabular-nums}
+#home .machine{border-radius:3px;background:linear-gradient(112deg,#c6cbc8,#e1e3db 49%,#c6cbc8);border:1px solid #949d9b;position:relative;padding-bottom:29px}
+#home .machine:after{position:absolute;content:"";left:5%;right:5%;height:14px;background:var(--ruler);bottom:6px;border-top:1px solid}
+#home .machine .meta{color:var(--ink)}
+#home .machine dl div{border-color:#909996}
+#home .machine dt{color:#363e40}
+#home .machine .txtlink{color:#7b2608}
+#home .number,#home .entry:hover,.eyebrow,.meta,.kicker{color:var(--link)}
+#home .entry{border-color:var(--line)}
+#home footer,body:has(.mast)>footer{background:var(--ink);color:var(--paper)}
+#home footer a:hover,body:has(.mast)>footer a:hover{color:#ff986c}
+#home footer .wrap{flex-wrap:wrap}
+body:has(.mast) header .top{min-height:88px}
+body:has(.mast) .mast{padding-bottom:50px}
+body:has(.mast) .mast:after{content:"";position:absolute;left:0;right:0;bottom:0;height:17px;background:var(--ruler);border-top:1px solid}
+body:has(.mast) .jump{bottom:52px;color:var(--link)}
+body:has(.mast) .silicon{border-radius:2px}
+body:has(.mast) .keys span:before{border-radius:1px}
+body:has(.mast) .tabs a[aria-current]{border-color:var(--orange);color:var(--link)}
+body:has(.mast) .top .back{font-weight:600}
+@media screen {
+  html:has(.vi-story),body:has(.vi-story){background:var(--metal)}
+  main.vi-story{background:var(--paper);color:var(--ink)}
+  .vi-story nav,.vi-story nav.buildnav{background:var(--ink);gap:12px 17px;padding-block:18px;align-items:center;flex-wrap:wrap;display:flex}
+  .vi-story nav .vi-logo{margin-right:auto}
+  .vi-story nav a:not(.vi-logo){color:var(--paper)}
+  .vi-story nav a:last-child{color:#ffa37b}
+  .vi-story nav .vi-logo svg{width:164px}
+  .vi-story header b{text-transform:none;color:var(--ink);font:700 13px var(--mono)}
+  .vi-story header b:before{content:"";display:inline-block;border-radius:50%;width:10px;height:10px;background:var(--orange);margin-right:8px}
+  .vi-story a:not(nav a),.vi-story h1 em,.vi-story .meta,.vi-story .kicker{color:var(--link)}
+  .vi-story h1{letter-spacing:-.035em}
+  .vi-story .hero:has(>img+div){background:var(--ink)}
+  .vi-story :is(.aside,footer){border-left-color:var(--orange)}
+  .vi-story .vi-rule{margin:0 6%}
+  .vi-story th{background:#dde1d9;color:var(--ink)}
+}
+@media(min-width:761px) and (max-width:1130px){
+  #home .actions{display:grid;grid-template-columns:max-content max-content;gap:14px 22px}
+}
+@media(max-width:380px){
+  body:has(.mast) .mast p{font-size:3.12vw;letter-spacing:-.03em}
+}
+@media print{
+  .vi-rule,.vi-story nav{display:none}
+}
+@media(max-width:1000px){
+  #home header .wrap{gap:17px}
+  #home header nav{gap:12px;font-size:14px}
+  #home h1{font-size:5.5vw}
+  #home .actions{gap:12px 18px}
+  #home .primary{padding:11px 14px}
+}
+@media(max-width:850px){
+  #home header .wrap{flex-wrap:wrap;height:auto;justify-content:space-between;gap:0;padding-top:16px}
+  #home header nav{order:3;width:100%;gap:5px;justify-content:space-between;padding:15px 0}
+}
+@media(max-width:760px){
+  .vi-logo svg,.brand.vi-logo svg{width:174px}
+  #home .hero{padding:30px 0 3px}
+  #home h1{font-size:clamp(33px,10.25vw,62px)}
+  #home h1 span{font-size:clamp(19px,5.48vw,33px)}
+  #home .art svg{width:100%}
+  #home .actions{display:grid;grid-template-columns:max-content max-content;gap:13px 20px}
+  #home .intro p{max-width:none}
+  #home .chart{padding:18px 11px}
+  #home .library .more{font-size:12px}
+  #home .eyebrow{font-size:12px;gap:8px}
+  #home .machine{padding-bottom:30px}
+  .vi-story nav,.vi-story nav.buildnav{padding:14px 5%;justify-content:space-between;gap:11px 9px}
+  .vi-story nav .vi-logo{width:100%}
+  .vi-story nav .vi-logo svg{width:156px}
+  .vi-story nav a{font-size:13px}
+}
+@media(max-width:740px){
+  body:has(.mast) .mast{padding-bottom:32px}
+  body:has(.mast) header .top{min-height:72px}
+}
+@media(max-width:470px){
+  #home header nav{font-size:13px}
+  #home .actions a{font-size:13px}
+  #home .actions{gap:11px 16px}
+  #home .library .label{font-size:11px}
+  #home .library .what{font-size:11px}
+  #home .eyebrow{letter-spacing:.045em}
+  #home .gh{font-size:13px}
+  .vi-story nav a{font-size:12px}
+  body:has(.mast) .brand svg{width:148px}
+}
+@media(max-width:365px){
+  #home header nav{font-size:12px;gap:0}
+  #home .wrap{padding-inline:15px}
+  #home .actions{gap:11px}
+  #home .actions a,.vi-story nav a{font-size:12px}
+  #home .eyebrow{font-size:11px}
+  .vi-story nav{gap:11px 6px}
+  body:has(.mast) .top{gap:6px}
+  body:has(.mast) .top a{font-size:12px}
+}

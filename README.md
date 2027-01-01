@@ -4,6 +4,12 @@
 
 [网站首页](https://gaojie20.com/) · [测试平台](https://gaojie20.com/#rigs) · [105 篇硬件旧文](https://gaojie20.com/#archive)
 
+## 视觉识别
+
+[刻度二十](brand/) 收录标志、色板、字体与许可、模板和动态片头。可直接查看 [12 页 VI 手册](brand/gaojie20-Lab-VI-02.pdf)。
+
+网站共用样式在 [tools/vi20.css](tools/vi20.css)。更新标志、样式或页面内容后，用 Python 3.10 及以上版本安装 `fonttools[woff]`，运行 `python tools/sync_vi20.py`。脚本将字体子集和标志嵌入各页，并同步首页内嵌的实测库正文及两篇独立文章。实测库的脚本、基础样式和 CSV 仍由原有流程维护。
+
 ## 平台档案
 
 **[HW-03 ｜ 四张 2080 Ti，每张 22 GB，晒晒我的 X299 四卡水冷工作站](HW03.md)**
