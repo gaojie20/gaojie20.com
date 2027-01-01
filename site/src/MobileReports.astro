@@ -20,6 +20,7 @@ const phases=[['CPU 绑核','CPU affinity'],['模型推理','Model inference'],[
   const link=key==='M01'?'#m01':key==='M02'?url('hw05-m02'):entry?url(entry.id):null;
   return <li>{link?<a class="jump" href={link}><b>{key}</b> {t(zh,eng)} <I name="arrow" size={14}/></a>:<><b>{key}</b> {t(zh,eng)}</>}<small>{entry?entry.review.status[en?1:0]:progress.plan[key]?t('计划项已勾选','Task checked'):t('计划内','Planned')}</small></li>
  })}</ol>
+ <div class="studyLinks"><a href={url('hw05-m02b')}>M02-B · {t('高频单核接手生成，能省多少时间？','Does switching to the prime core save time?')} ↗</a></div>
  <p class="timing">{t('按复审时间排序 · 北京时间','By review time · UTC+8')}</p>
  <div class="reports">{rows.map((s,i)=><details class="study" id={s.id} open={i===0}>
   <summary><time>{s.date}</time><b>{s.phase}</b><strong>{(en?s.english:s.zh)[0]}</strong><span></span></summary>

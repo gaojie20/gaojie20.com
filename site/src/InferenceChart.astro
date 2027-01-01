@@ -1,0 +1,45 @@
+---
+const {t,en,file,title,inputs,keys,labels,unit,ranking,values,median,peak,fastest,names,fmt}=Astro.props;
+const name=id=>names[id][0];
+const initial=inputs[inputs.length-1];
+---
+ <section class="infChart">
+  <div class="infHead"><h2>{title}</h2>
+   <a class="jump" href={'./'+file} download>{t('下载 36 条记录','36 measurements')} ↓ CSV</a>
+  </div>
+  <div class="infChoices">
+   <div role="group" aria-label={t('输入长度','Prompt length')}>{[...inputs].reverse().map(n=><button type="button" data-length={n} aria-pressed={n===initial?'true':'false'}>{n} token{en?'s':''}</button>)}</div>
+   <div role="group" aria-label={t('指标','Metric')}>{keys.map((key,i)=><button type="button" data-metric={key} aria-pressed={i===0?'true':'false'}>{labels[i]}</button>)}</div>
+  </div>
+  <div aria-live="polite">
+  {inputs.map(n=>keys.map((key,i)=>
+   <div data-ranking={n+'-'+key} hidden={n!==initial||i!==0}>
+    <div class="infHint"><span>{labels[i]} · {key==='gen'?t('越高越快','Higher is faster'):t('越短越快','Lower is faster')}</span><span>{unit(key)}</span></div>
+    {ranking(n,key).map(id=>{
+      const runs=values(id,n,key), med=median(id,n,key), scale=peak(n,key);
+      return <details class:list={['infRow',{gpu:id==='gpu'||id.startsWith('vk'),winner:fastest(n,key)===id}]}>
+       <summary><span>{name(id)}<small>{names[id][1]}</small></span>
+        <span class="infTrack" aria-hidden="true"><i style={'width:'+100*med/scale+'%'}></i><b style={'left:'+100*Math.min(...runs)/scale+'%;width:'+100*(Math.max(...runs)-Math.min(...runs))/scale+'%'}></b></span>
+        <strong>{fmt(med)}</strong>
+       </summary>
+       <div class="infRuns">{runs.map((v,j)=><span>R{j+1} <b>{fmt(v)} {unit(key)}</b></span>)}</div>
+      </details>
+    })}
+   </div>
+  ))}</div>
+  <p class="infCaption">{t('条形表示三轮中位数，细线标出范围。展开一行可查看三次实测值。切换指标或输入长度，横轴随之变化。','Bars show medians and lines span the observed range. Expand a row for all three trials. The scale changes with the metric and prompt length.')}</p>
+ </section>
+<script is:inline>
+(()=>{
+ const root=document.querySelector('.infChart');
+ function update(){
+   const active=attr=>root.querySelector('['+attr+'][aria-pressed="true"]').getAttribute(attr);
+   const key=active('data-length')+'-'+active('data-metric');
+   for(const el of root.querySelectorAll('[data-ranking]'))el.hidden=el.dataset.ranking!==key;
+ }
+ for(const btn of root.querySelectorAll('button'))btn.addEventListener('click',()=>{
+   for(const peer of btn.parentElement.querySelectorAll('button'))peer.setAttribute('aria-pressed',String(btn===peer));
+   update();
+ });
+})();
+</script>

@@ -5,6 +5,7 @@ const en=document.documentElement.lang==='en', t=(zh,eng)=>en?eng:zh;
 const {items,data,lab}=JSON.parse($('#payload').textContent);
 items.unshift({title:t('MAGNE.AI MAG1 八核实测 · 小核能帮上忙吗？','MAGNE.AI MAG1 CPU test · Do the four little cores help?'),type:t('测试平台','Hardware'),date:'2027-01-02',url:en?'./hw05-en.html':'./hw05.html',extra:'HW-05 M01 UNISOC T9100 CPU INT8 A55 A76'});
 items.splice(1,0,{title:t('MAGNE.AI MAG1 跑 Qwen2.5 1.5B，CPU 和 GPU 谁先出字？','Qwen2.5 1.5B on MAGNE.AI MAG1 · CPU or GPU for the first token?'),type:t('阶段报告','Study reports'),date:'2027-01-02',url:en?'./hw05-m02-en.html':'./hw05-m02.html',extra:'HW-05 M02 UNISOC T9100 CPU GPU Vulkan Mali-G57'});
+items.splice(2,0,{title:t('MAGNE.AI MAG1 · Qwen 换核、GPU 卸载与 NPU 实测','MAGNE.AI MAG1 · Qwen core switching, GPU offload and NPU tests'),type:t('阶段报告','Study reports'),date:'2027-01-02',url:en?'./hw05-m02b-en.html':'./hw05-m02b.html',extra:'HW-05 M02-B Qwen2.5 1.5B UniAI 1.0.48 AX3596 NNAPI Vulkan Mali-G57'});
 const menu=$('#menu'),toggle=$('#hamburger'),catalog=$('#catalog'),query=$('#query'),kind=$('#kind');
 function setMenu(v){menu.classList.toggle('open',v);toggle.setAttribute('aria-expanded',v)}
 toggle.onclick=()=>setMenu(!menu.classList.contains('open'));

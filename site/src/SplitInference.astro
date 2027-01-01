@@ -1,0 +1,148 @@
+---
+import InferenceChart from './InferenceChart.astro';
+import PlatformNav from './PlatformNav.astro';
+import { readFileSync } from 'node:fs';
+const {en,url,t,slug}=Astro.props;
+const file='assets/files/hw05-m02b.csv',fcFile='assets/files/hw05-m02b-npu.csv';
+const inputs=[128,512];
+const names={
+ trio:[t('三颗大核','Three cores'),'CPU 4–6'],
+ split:[t('首字后换核','Core switch'),'CPU 4–6 → 7'],
+ solo:[t('高频单核','Prime core'),'CPU 7'],
+ vk7:[t('卸载 7 层','7 layers'),'Mali-G57 · 7/29'],
+ vk14:[t('卸载 14 层','14 layers'),'Mali-G57 · 14/29'],
+ vk29:[t('全部卸载','All layers'),'Mali-G57 · 29/29']
+};
+function read(path){
+ const [header,...lines]=readFileSync('public/'+path,'utf8').trim().split(/\r?\n/);
+ const fields=header.split(',');
+ return lines.map(line=>{
+  const cells=line.split(',');
+  if(cells.length!==fields.length)throw Error('M02-B CSV width');
+  return Object.fromEntries(fields.map((k,i)=>[k,['config','output_format','device'].includes(k)?cells[i]:cells[i]===''?null:Number(cells[i])]));
+ });
+}
+const rows=read(file).map(r=>{
+ const tt=r.ttft_ns/1e9,gen=64e9/r.decode_ns,total=r.total_ns/1e9,cut=r.to17_ns/1e9;
+ const sw=r.config==='split',a=r.config==='solo'?128:112,b=sw?128:a;
+ if(!names[r.config]||!inputs.includes(r.input_tokens)||r.output_tokens!==65||
+    r.ttft_ns+r.decode_ns!==r.total_ns||!(tt>0&&tt<cut&&cut<total&&gen>0)||
+    (r.switch_ns>0)!==sw||r.prefill_mask!==a||r.decode_mask!==b||!(r.decode_cpus_observed>0)|| (r.decode_cpus_observed&~b)||
+    r.gpu_layers!==(r.config.startsWith('vk')?Number(r.config.slice(2)):0))throw Error('Invalid M02-B trial');
+ return {...r,tt,gen,total,cut};
+});
+const fc=read(fcFile);
+if(rows.length!==36||fc.length!==24||fc.some(r=>r.device!=='unisoc-npu'||r.over_one_lsb||r.max_abs_lsb>1||r.outputs!==1536*r.rows||!(r.compute_ns>0)))throw Error('M02-B evidence');
+const values=(id,n,key)=>{
+ const set=rows.filter(r=>r.config===id&&r.input_tokens===n).sort((a,b)=>a.round-b.round);
+ if(set.length!==3||set.some((x,i)=>x.round!==i+1))throw Error('Missing M02-B round');
+ return set.map(r=>r[key]);
+};
+const mid=v=>v.slice().sort((a,b)=>a-b)[(v.length-1)>>1];
+const median=(id,n,key)=>mid(values(id,n,key));
+const fmt=x=>x.toFixed(2);
+const keys=['total','tt','gen','cut'];
+const labels=[t('完整用时','Total time'),t('首字等待','First token'),t('生成速度','Decode'),t('到第 17 个','To token 17')];
+const unit=k=>k==='gen'?'tok/s':t('秒','s');
+const ranking=(n,k)=>Object.keys(names).sort((a,b)=>(median(a,n,k)-median(b,n,k))*(k==='gen'?-1:1));
+const fastest=(n,k)=>ranking(n,k)[0];
+const peak=(n,k)=>Math.max(...Object.keys(names).map(id=>Math.max(...values(id,n,k))));
+const secs=(id,n,k='total')=>fmt(median(id,n,k));
+const paired=(n,k)=>values('split',n,k).map((v,i)=>v-values('trio',n,k)[i]);
+const diffs=inputs.map(n=>paired(n,'total'));
+const ds=inputs.flatMap(n=>paired(n,'decode_ns')).map(x=>x/1e9);
+const signed=x=>(x>0?'+':'')+fmt(x);
+
+const wins=diffs.flat().filter(x=>x<0).length;
+const switches=rows.filter(r=>r.config==='split').map(r=>r.switch_ns/1e6);
+const batteries=rows.flatMap(r=>[r.battery_pre_c,r.battery_post_c]).filter(x=>x!=null);
+const buffers=['vk7','vk14','vk29'].map(id=>{
+ const sizes=new Set(rows.filter(r=>r.config===id).map(r=>r.vulkan_model_mib));
+ if(sizes.size!==1)throw Error('GPU buffer sizes changed across trials');
+ return fmt([...sizes][0]);
+});
+const count=kind=>rows.filter(r=>r.output_format===kind).length;
+const fcRows=[1,128].map(n=>{
+ const samples=fc.filter(r=>r.rows===n).sort((a,b)=>a.index-b.index);
+ if(samples.length!==12||samples.some((v,i)=>v.index!==i||v.warmup!==Number(!i)))throw Error('NPU sample count');
+ const ms=samples.slice(1).map(r=>r.compute_ns/1e6);
+ return {n,ms};
+});
+---
+<div class="wrap inference splitStudy">
+ <PlatformNav {en} {url} {slug}/>
+ <section class="infLead">
+  <div>
+   <div class="eyebrow"><i class="stripe"></i> HW-05 <span></span> M02-B · MAGNE.AI MAG1</div>
+   <h1>Qwen2.5 1.5B<br/>{t('首字后换核更快吗？','Switch cores after token one?')}</h1>
+   <p>{t('先让三颗大核读完提示词，生成第一个 token。接下来的 64 个交给高频单核，或者继续用这三颗大核。两档输入、三轮对照中，换核组仅有 '+wins+' 次先完成，六次后续生成都更慢。','Three cores read the prompt and produce the first token. The next 64 stay on those cores or move to the prime core. Switching finished first in '+wins+' of six paired trials. Decoding slowed in all six.')}</p>
+  </div>
+  <div class="infSummary">
+   <div class="infStamp">{t('512 入 · 65 出 · 三轮用时中位数','512 in · 65 out · median of three runs')}</div>
+   {['trio','split','solo'].map(id=><div><span>{names[id][1]}<b>{names[id][0]}</b></span><strong>{secs(id,512)}<small> {unit('total')}</small></strong></div>)}
+  </div>
+ </section>
+ <InferenceChart {...{t,en,file,inputs,keys,labels,unit,ranking,values,median,peak,fastest,names,fmt}} title={t('CPU 换核与 GPU 卸载','CPU scheduling and GPU offload')}/>
+ <section class="infRead">
+  <h2>{t('换核的时间花在哪？','Where does the time go?')}</h2>
+  <div>
+   <p>{t('六次换核操作用时 '+fmt(Math.min(...switches))+' 到 '+fmt(Math.max(...switches))+' 毫秒。它包含设置和检查线程可用核心、调整推理线程数的时间，已计入后续生成。','The six switches took '+fmt(Math.min(...switches))+' to '+fmt(Math.max(...switches))+' ms. This includes setting and checking CPU affinity and changing the thread count. Decode timing includes that cost.')}</p>
+   <p>{t('下表按轮相减。正数表示换核后用时更长，负数表示节省时间。','Each value subtracts the three-core time from the switched time in the same round. Negative values mean a saving.')}</p>
+   <table class="splitTable"><thead><tr><th>{t('输入','Input')}</th>{[1,2,3].map(i=><th>R{i} · s</th>)}</tr></thead>
+    <tbody>{inputs.map(n=>['tt','decode_ns','total'].map((k,i)=><tr class:list={{sum:i===2}}>
+     <th>{n} · {[t('首字','First'),t('后续','Decode'),t('合计','Total')][i]}</th>{paired(n,k).map(x=><td>{signed(k==='decode_ns'?x/1e9:x)}</td>)}
+    </tr>))}</tbody>
+   </table>
+   <p>{t('换核后的 64 个 token 每轮都多花了 '+fmt(Math.min(...ds))+' 到 '+fmt(Math.max(...ds))+' 秒。512 token 输入的第二轮，换核组在首字时已经领先 '+fmt(-paired(512,'tt')[1])+' 秒，最后保留了 '+fmt(-diffs[1][1])+' 秒优势。两组完整用时的中位数都取自这一轮。把各轮的用时差取中位数，换核反而多用 '+fmt(mid(diffs[1]))+' 秒。','The next 64 tokens took an extra '+fmt(Math.min(...ds))+' to '+fmt(Math.max(...ds))+' s after switching. In round two at 512 tokens, the switched run already led by '+fmt(-paired(512,'tt')[1])+' s at the first token and kept a '+fmt(-diffs[1][1])+' s lead at the finish. Both groups’ median total times came from that round. The median paired difference is an extra '+fmt(mid(diffs[1]))+' s after switching.')}</p>
+   <p>{t('512 token 输入下，三核全程的后续速度为 '+secs('trio',512,'gen')+' tok/s，切换后为 '+secs('split',512,'gen')+' tok/s。只看单核独立运行的速度，无法预测中途切换的收益。','At 512 input tokens the three cores decoded at '+secs('trio',512,'gen')+' tok/s, compared with '+secs('split',512,'gen')+' after the switch. The prime core’s standalone rate does not predict the gain from changing cores mid-request.')}</p>
+  </div>
+ </section>
+ <section class="infRead">
+  <h2>{t('Mali-G57 接手多少层？','How many layers on Mali-G57?')}</h2>
+  <div>
+   <p>{t('Vulkan 分别接手 7、14、29 层，主机端都用 CPU 4–6。输入 512 token 时，三组完成 65 个 token 的中位用时依次是 '+['vk7','vk14','vk29'].map(id=>secs(id,512)).join('、')+' 秒。','Vulkan handled 7, 14 or 29 layers with CPU 4–6 as host. For 512 input tokens, median time to 65 output tokens was '+['vk7','vk14','vk29'].map(id=>secs(id,512)).join(' / ')+' s respectively.')}</p>
+   <p>{t('三档的 Vulkan 模型缓冲区分别为 '+buffers.join('、')+' MiB。它只统计放在 Vulkan 侧的模型数据。减少卸载层数能缩小这个缓冲区，但本次两档部分卸载的后续生成都比全卸载慢。','Vulkan model buffers measured '+buffers.join(' / ')+' MiB. Only model data assigned to Vulkan is counted here. Both partial configurations used smaller buffers and decoded more slowly than full offload.')}</p>
+   <p>{t('输出长度固定，文本会变。'+count('spaced')+' 次在逗号后留空格，数到 19。'+count('compact')+' 次省略空格，数到 25。相同 token 数下，不能用数到几来衡量速度。','Output length was fixed. '+count('spaced')+' runs included a space after each comma and reached 19. '+count('compact')+' omitted the spaces and reached 25. The last number alone is a misleading measure of speed.')}</p>
+  </div>
+ </section>
+ <section class="infRead" id="npu">
+  <h2>IMG AX3596<br/>{t('单独测一次查询投影','One query projection')}</h2>
+  <div>
+   <p>{t('取同一 GGUF 的第 0 层注意力查询权重与偏置，把 1536 × 1536 权重矩阵重新量化为 INT8。用合成输入，通过 NNAPI 只指定 unisoc-npu 运行一个全连接算子。表中时间只覆盖同步执行，不能换算成整模型的 tok/s。','The first attention block supplied the query weights and bias. We requantized its 1536 × 1536 matrix to INT8, supplied synthetic activations and selected only unisoc-npu via NNAPI. These synchronous execution times cover a single fully connected operation and cannot be converted into model tokens per second.')}</p>
+   <table class="splitTable"><thead><tr><th>{t('输入行数','Rows')}</th><th>{t('中位数','Median')} · ms</th><th>{t('范围','Range')} · ms</th></tr></thead>
+    <tbody>{fcRows.map(({n,ms})=><tr><th>{n}</th><td>{fmt(mid(ms))}</td><td>{fmt(Math.min(...ms))}–{fmt(Math.max(...ms))}</td></tr>)}</tbody>
+   </table>
+   <p>{t('每档预热 1 次，计时 11 次。逐项与电脑的 INT32 累加再量化结果比较，所有输出的绝对误差都在 1 个量化单位以内。驱动名来自设备，芯片型号来自厂商规格。','Each batch size had one warmup and 11 timed runs. Every output was within one quantization step of the host INT32 reference after rescaling. The driver name comes from the device and the chip name from the vendor specification.')}</p>
+   <div class="studyLinks"><a href={'./'+fcFile} download>{t('NPU 逐次数据','NPU measurements')} ↓ CSV</a>
+    <a href="https://www.magne.ai/en/phone-specs.html">MAGNE.AI ↗</a>
+    <a href="https://developer.android.com/ndk/guides/neuralnetworks">Android NNAPI ↗</a></div>
+  </div>
+ </section>
+ <section class="infRead">
+  <h2>UniAI 1.0.48</h2>
+  <div>
+   <p>{t('手机自带的 uniai_testbench 返回版本 1.0.48。系统分区有独立的 Qwen2.5-1.5B-Instruct-UNI 模型，文件名为 Qwen2.5-1.5B-a16w8-feo.unillm，共 2,045,612,704 字节。','The built-in uniai_testbench reported version 1.0.48. The system partition contains a separate Qwen2.5-1.5B-Instruct-UNI model named Qwen2.5-1.5B-a16w8-feo.unillm (2,045,612,704 bytes).')}</p>
+   <p>{t('测试工具拒绝了 unillm 和 tflite 两个框架参数，提示仅接受 uir 或 unm。固件中也有 libunillmai.so，尚未确认它的调用方式和运算设备。上面六组整模型推理都使用公开的 Q4_K_M 权重。','The testbench rejected the unillm and tflite framework flags, reporting support for uir or unm. The firmware also includes libunillmai.so. Its invocation and execution device remain unverified. All six schedules above used the public Q4_K_M weights.')}</p>
+  </div>
+ </section>
+ <section class="infRead">
+  <h2>{t('如何计时','Timing and controls')}</h2>
+  <div>
+   <p>{t('MAG1WW60-1，Android 15，充电，系统自动调频。电池采样 '+Math.min(...batteries)+'–'+Math.max(...batteries)+' °C。首轮 7 层卸载缺少结束温度，CSV 留空。第二轮中途曾暂停等待降温。三轮轮换顺序，组间温度和时钟可能不同。','MAG1WW60-1, Android 15, charging with automatic frequency scaling. Battery samples ranged from '+Math.min(...batteries)+' to '+Math.max(...batteries)+' °C. The first 7-layer run lacks a post-run reading. Round two included a cooldown. Order rotates across three rounds. Temperatures and clocks may differ.')}</p>
+   <p>{t('llama.cpp 1.3.0，上下文 1024，批次 512，内部分块 256，关闭 Flash Attention。每组预热一次，每条请求清空 KV。128 token 提示包含填充词，512 token 还加入重复的英文段落。任务是从 1 数到 50，贪心采样 65 个 token。只测推理延迟，无法评价长文理解或翻译质量。','llama.cpp 1.3.0, context 1024, batch 512, microbatch 256, Flash Attention off. One warmup per process and a fresh KV cache per request. The 128-token prompt uses padding. The 512-token prompt also repeats an English paragraph. Both ask for a count to 50 and stop at 65 greedy tokens. This measures latency, not reading comprehension or translation quality.')}</p>
+   <p>{t('计时从送入已分词的提示开始。首字包含预填充和首次采样。后续速度用 64 除以后续秒数。第 17 个 token 是同一请求的中途读数。排除模型加载、分词和 ADB 传输。运行时的 29 层含输出层。','Timing starts with the tokenized prompt. First-token latency includes prefill and sampling. Decode rate divides 64 by elapsed seconds after token one. Token 17 is an intermediate reading from the same request. Model loading, tokenization and ADB transfer are excluded. The 29 layers include the output layer.')}</p>
+   <div class="studyLinks"><a href={url('hw05-m02')}>← M02 · Qwen2.5</a><a href={url('hw05')}>{t('设备档案','Device profile')} ↗</a><a href={'./'+file} download>{t('整模型记录','Model trials')} ↓ CSV</a></div>
+  </div>
+ </section>
+</div>
+<style is:inline>
+.splitStudy .eyebrow{white-space:nowrap}
+.splitStudy p{overflow-wrap:anywhere}
+.splitTable{width:100%;border-collapse:collapse;font:500 14px/1.6 var(--mono);margin:16px 0 22px}
+.splitTable th,.splitTable td{text-align:right;padding:10px 0;border-bottom:1px solid var(--line)}
+.splitTable .sum{background:#00000008;font-weight:600}
+.splitTable th:first-child{text-align:left}
+.splitTable thead th{font:500 13px/1.5 Plex,Han,sans-serif;color:var(--gray);border-bottom-color:var(--ink)}
+@media(max-width:380px){.splitStudy .eyebrow{gap:7px;font-size:10px;letter-spacing:.02em}}
+@media(max-width:600px){.splitTable,.splitTable thead th{font-size:12px}.splitStudy .infChoices>div:last-child{display:grid;grid-template-columns:1fr 1fr}.splitStudy .infRow summary{grid-template-columns:102px minmax(0,1fr) 73px}}
+</style>

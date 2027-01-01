@@ -2,7 +2,7 @@
 import Home from '../Home.astro';
 import {studies} from '../studies.mjs';
 export function getStaticPaths(){
- return ['qwen',...studies.map(s=>s.id),'notes','archive','lab','rigs','about','media','methods','001','002','003','004','005','hw03','hw04','hw05','hw05-m02'].flatMap(slug=>[false,true].map(en=>({params:{path:slug+(en?'-en':'')},props:{en,slug}})));
+ return ['qwen',...studies.map(s=>s.id),'notes','archive','lab','rigs','about','media','methods','001','002','003','004','005','hw03','hw04','hw05','hw05-m02','hw05-m02b'].flatMap(slug=>[false,true].map(en=>({params:{path:slug+(en?'-en':'')},props:{en,slug}})));
 }
 ---
 <Home {...Astro.props}/>

@@ -24,6 +24,12 @@
 
 @media(max-width:650px){.platformChoice+.phoneTopics small{display:none}.platformChoice+.phoneTopics>div{gap:18px}}
 @media(max-width:380px){.platformChoice+.phoneTopics a{font-size:12px}.platformChoice+.phoneTopics>div{gap:12px}}
+
+.platformChoice+.phoneTopics{height:auto;min-height:60px;gap:12px;flex-wrap:wrap}
+.platformChoice+.phoneTopics>div{flex-wrap:wrap;row-gap:10px;padding:12px 0}
+@media(max-width:900px){.platformChoice+.phoneTopics small{display:none}}
+.phoneTopics .topicShort{display:none}
+@media(max-width:520px){.phoneTopics .topicFull{display:none}.phoneTopics .topicShort{display:inline}.platformChoice+.phoneTopics>div{gap:8px;justify-content:space-between;width:100%}.platformChoice+.phoneTopics a{font-size:clamp(12px,3.3vw,14px);line-height:1.45;white-space:nowrap}.platformChoice+.phoneTopics a[aria-current]:before{margin-right:5px}}
 </style><style>
 #menu .hw05Shortcuts{display:none}
 @media(max-width:930px){
