@@ -8,7 +8,7 @@
 
 ## 网站维护
 
-新版中英文网站的 [Astro 源码](site/src/) 和 [构建与测试说明](site/README.md) 均在 `site/`。首页展示 [DeepSeek 研究](https://gaojie20.com/)，[Qwen 专题](https://gaojie20.com/qwen) 另列。两个项目共收录 15 篇阶段报告。
+新版中英文网站的 [Astro 源码](site/src/) 和 [构建与测试说明](site/README.md) 均在 `site/`。首页展示 [DeepSeek 研究](https://gaojie20.com/)，[Qwen 专题](https://gaojie20.com/qwen) 另列。两个项目共收录 16 篇阶段报告。
 
 在 `site/` 安装依赖并运行 `npm run build`，将源码与 `site/dist/` 同步提交。Cloudflare Pages 根据 [wrangler.toml](wrangler.toml) 发布主分支的 `site/dist/`。根目录的单文件页面与 `tools/sync_vi20.py` 仅用于旧版离线资料。
 
@@ -23,6 +23,8 @@
 ## 平台档案
 
 **[HW-05 ｜ MAGNE.AI MAG1 移动异构计算](https://gaojie20.com/hw05)** · [English](https://gaojie20.com/hw05-en) · [M01 逐次数据](site/public/assets/files/hw05-m01.csv)
+
+[M02 ｜ MAGNE.AI MAG1 上跑 Qwen2.5 1.5B，CPU 和 GPU 谁先出字？](https://gaojie20.com/hw05-m02) · [English](https://gaojie20.com/hw05-m02-en) · [36 条逐次数据](site/public/assets/files/hw05-m02.csv)
 
 M01 在同一台 MAGNE.AI MAG1 上轮换七组绑核方案。四颗大核加上四颗小核，反复读取每核 8 KiB 时吞吐中位数提高 6.9%，分段扫描 64 MiB 时未见稳定收益。共 98 次 INT8 点积测试。
 

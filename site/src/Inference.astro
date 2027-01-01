@@ -1,0 +1,141 @@
+---
+import PlatformNav from './PlatformNav.astro';
+import {readFileSync} from 'node:fs';
+const {en,url,t,slug}=Astro.props;
+const file='assets/files/hw05-m02.csv';
+const [head,...lines]=readFileSync('public/'+file,'utf8').trim().split(/\r?\n/);
+const fields=head.split(',');
+const inputs=[48,128];
+const names={
+  prime:[t('高频单核','Prime core'),'CPU 7 · A76'],
+  little:[t('四颗小核','Four little cores'),'CPU 0–3 · A55'],
+  trio:[t('三颗大核','Three big cores'),'CPU 4–6 · A76'],
+  big:[t('四颗大核','Four big cores'),'CPU 4–7 · A76'],
+  all:[t('全部八核','All eight cores'),'CPU 0–7 · A55 + A76'],
+  gpu:['Mali-G57','Vulkan · CPU 4–7']
+};
+const rows=lines.map(line=>{
+ const cells=line.split(',');
+ const r=Object.fromEntries(fields.map((k,i)=>[k,k==='config'?cells[i]:Number(cells[i])]));
+ const tt=r.ttft_ns/1e9,gen=16e9/r.decode_ns,total=(r.ttft_ns+r.decode_ns)/1e9;
+ if(cells.length!==fields.length||!names[r.config]||!inputs.includes(r.input_tokens)||r.output_tokens!==17||
+   !(tt>0&&gen>0&&Math.abs(tt*1000-r.ttft_ms)<.0001&&Math.abs(total*1000-r.total_ms)<.0001&&Math.abs(gen-r.decode_tps)<.000001)||
+   r.gpu_layers!==(r.config==='gpu'?29:0))throw Error('Invalid M02 measurement');
+ return {...r,tt,gen,total};
+});
+if(rows.length!==36)throw Error('M02 requires 36 results');
+const values=(id,n,key)=>{
+ const set=rows.filter(r=>r.config===id&&r.input_tokens===n).sort((a,b)=>a.round-b.round);
+ if(set.length!==3||set.some((x,i)=>x.round!==i+1))throw Error('Missing M02 round');
+ return set.map(r=>r[key]);
+};
+const median=(id,n,key)=>values(id,n,key).sort((a,b)=>a-b)[1];
+const fmt=x=>x.toFixed(2);
+const keys=['tt','gen','total'];
+const labels=[t('首字等待','First token'),t('生成速度','Decode speed'),t('完整用时','Total time')];
+const unit=k=>k==='gen'?'tok/s':t('秒','s');
+function ranking(n,key){
+ return Object.keys(names).sort((a,b)=>(median(a,n,key)-median(b,n,key))*(key==='gen'?-1:1));
+}
+const fastest=(n,k)=>ranking(n,k)[0];
+const comparison=(n,k)=>fmt(median('gpu',n,k)/median('big',n,k));
+const peak=(n,k)=>Math.max(...Object.keys(names).map(id=>Math.max(...values(id,n,k))));
+const low=Math.min(...rows.flatMap(r=>[r.battery_pre_c,r.battery_post_c]));
+const high=Math.max(...rows.flatMap(r=>[r.battery_pre_c,r.battery_post_c]));
+const name=id=>names[id][0];
+---
+<div class="wrap inference">
+ <PlatformNav {en} {url} {slug}/>
+ <section class="infLead">
+  <div>
+   <div class="eyebrow"><i class="stripe"></i> HW-05 <span></span> M02 · MAGNE.AI MAG1</div>
+   <h1>Qwen2.5 1.5B<br/>{t('手机上，谁先出字？','Which responds first?')}</h1>
+   <p>{t('让同一台手机从 1 数到 50。五组 CPU 核心和一组 Mali-G57 都只生成前 17 个 token。三颗大核在两档输入下都最先写到 6，六次对照全部领先。','One phone, five CPU configurations and the Mali-G57. Each run asks for a count from 1 to 50 and stops after 17 tokens. Three big cores finished first at both prompt lengths, winning all six comparisons.')}</p>
+  </div>
+  <div class="infSummary">
+   <div class="infStamp">{t('输入 128 token · 三轮中位数','128 input tokens · three-run medians')}</div>
+   {keys.map((key,i)=><div><span>{labels[i]}<b>{name(fastest(128,key))}</b></span><strong>{fmt(median(fastest(128,key),128,key))}<small> {unit(key)}</small></strong></div>)}
+  </div>
+ </section>
+ <section class="infChart">
+  <div class="infHead"><h2>{t('同一个回答，六种跑法','One response, six configurations')}</h2>
+   <a class="jump" href={'./'+file} download>{t('下载 36 条记录','36 measurements')} ↓ CSV</a>
+  </div>
+  <div class="infChoices">
+   <div role="group" aria-label={t('输入长度','Prompt length')}>{[128,48].map(n=><button type="button" data-length={n} aria-pressed={n===128?'true':'false'}>{n} token{en?'s':''}</button>)}</div>
+   <div role="group" aria-label={t('指标','Metric')}>{keys.map((key,i)=><button type="button" data-metric={key} aria-pressed={i===0?'true':'false'}>{labels[i]}</button>)}</div>
+  </div>
+  <div aria-live="polite">
+  {inputs.map(n=>keys.map((key,i)=>
+   <div data-ranking={n+'-'+key} hidden={n!==128||key!=='tt'}>
+    <div class="infHint"><span>{labels[i]} · {key==='gen'?t('越高越快','Higher is faster'):t('越短越快','Lower is faster')}</span><span>{unit(key)}</span></div>
+    {ranking(n,key).map(id=>{
+      const runs=values(id,n,key), med=median(id,n,key), scale=peak(n,key);
+      return <details class:list={['infRow',{gpu:id==='gpu',winner:fastest(n,key)===id}]}>
+       <summary><span>{name(id)}<small>{names[id][1]}</small></span>
+        <span class="infTrack" aria-hidden="true"><i style={'width:'+100*med/scale+'%'}></i><b style={'left:'+100*Math.min(...runs)/scale+'%;width:'+100*(Math.max(...runs)-Math.min(...runs))/scale+'%'}></b></span>
+        <strong>{fmt(med)}</strong>
+       </summary>
+       <div class="infRuns">{runs.map((v,j)=><span>R{j+1} <b>{fmt(v)} {unit(key)}</b></span>)}</div>
+      </details>
+    })}
+   </div>
+  ))}</div>
+  <p class="infCaption">{t('条形表示三轮中位数，细线标出范围。展开一行可查看三次实测值。切换指标或输入长度，横轴随之变化。','Bars show medians and lines span the observed range. Expand a row for all three trials. The scale changes with the metric and prompt length.')}</p>
+ </section>
+ <section class="infRead">
+  <h2>{t('先看等待，再看生成','Waiting and writing')}</h2>
+  <div>
+   <p>{t('输入 48 个 token，'+name(fastest(48,'tt'))+'先出字，用时 '+fmt(median(fastest(48,'tt'),48,'tt'))+' 秒。输入增至 128 个 token，'+name(fastest(128,'tt'))+'先出字，用时 '+fmt(median(fastest(128,'tt'),128,'tt'))+' 秒。','With 48 input tokens, the fastest first token came from '+name(fastest(48,'tt')).toLowerCase()+' in '+fmt(median(fastest(48,'tt'),48,'tt'))+' s. At 128 tokens, '+name(fastest(128,'tt')).toLowerCase()+' led with '+fmt(median(fastest(128,'tt'),128,'tt'))+' s.')}</p>
+   <p>{t('看完这段短答，三颗大核（CPU 4–6）在两档输入下分别用了 '+fmt(median('trio',48,'total'))+' 秒和 '+fmt(median('trio',128,'total'))+' 秒。再加上最高频的 CPU 7，用时变为 '+fmt(median('big',48,'total'))+' 秒和 '+fmt(median('big',128,'total'))+' 秒。','For the full 17-token reply, CPU 4–6 took '+fmt(median('trio',48,'total'))+' s and '+fmt(median('trio',128,'total'))+' s. Adding the highest-clocked core, CPU 7, changed those times to '+fmt(median('big',48,'total'))+' s and '+fmt(median('big',128,'total'))+' s.')}</p>
+   <p>{t('首字出来之后，单用 CPU 7 生成后续 16 个 token，两个长度的中位速度分别为 '+fmt(median('prime',48,'gen'))+' 和 '+fmt(median('prime',128,'gen'))+' tok/s。八核一起跑，分别为 '+fmt(median('all',48,'gen'))+' 和 '+fmt(median('all',128,'gen'))+' tok/s。','After the first token, CPU 7 alone decoded the next 16 tokens at '+fmt(median('prime',48,'gen'))+' and '+fmt(median('prime',128,'gen'))+' tok/s for the two prompt lengths. All eight cores managed '+fmt(median('all',48,'gen'))+' and '+fmt(median('all',128,'gen'))+' tok/s.')}</p>
+   <p>{t('把四颗大核的 CPU 模式作为对照，Mali-G57 通过 Vulkan 接手 29/29 层，主机线程仍在 CPU 4–7。两档首字等待分别是对照的 '+comparison(48,'tt')+' 倍和 '+comparison(128,'tt')+' 倍。这里只测了这一套 Vulkan 实现与全层分配。','With CPU 4–7 as the reference, the Mali-G57 took '+comparison(48,'tt')+'× and '+comparison(128,'tt')+'× as long to return the first token. Vulkan received 29/29 layers, with host threads on CPU 4–7. Only this Vulkan implementation and full layer assignment were tested.')}</p>
+   <p>{t('四颗小核在 128 token 下的三次生成速度为 '+values('little',128,'gen').map(fmt).join('、')+' tok/s。第三次明显变慢，输出仍然一致。保留全部样本，现有记录无法确定原因。','The four A55 cores decoded at '+values('little',128,'gen').map(fmt).join(', ')+' tok/s for the 128-token prompt. The third run slowed down but returned identical tokens. All samples are included. The cause remains unknown.')}</p>
+   <p>{t('这次只生成 17 个 token。短答先看完整用时，长答还要重新测。缓存、带宽、调频和线程同步各自影响多大，本轮没有单独验证。','For this 17-token reply, compare total time. Longer responses need separate measurements. This test does not isolate cache, bandwidth, clock scaling or thread synchronization effects.')}</p>
+  </div>
+ </section>
+ <section class="infRead">
+  <h2>{t('测的是哪个模型？','Which model ran?')}</h2>
+  <div>
+   <p>{t('这是文本生成测试。MAGNE.AI 介绍的端侧翻译流程把语音识别、Qwen 翻译和语音合成串在一起。我们在手机上另外加载了 Qwen 官方 Qwen2.5-1.5B-Instruct 的 Q4_K_M 文件，未调用内置翻译服务或 NPU。','This is a text-generation test. MAGNE.AI describes a translation pipeline with speech recognition, Qwen translation and speech synthesis. We loaded the official Qwen2.5-1.5B-Instruct Q4_K_M file separately on the phone. The built-in translation service and NPU were not used.')}</p>
+   <div class="studyLinks">
+    <a href="https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/tree/91cad51170dc346986eccefdc2dd33a9da36ead9" target="_blank" rel="noopener">{t('官方模型文件','Official weights')} ↗</a>
+    <a href="https://www.magne.ai/en/ai.html" target="_blank" rel="noopener">{t('MAGNE.AI 端侧翻译','MAGNE.AI translation')} ↗</a>
+    <a href={url('hw05')+'#device'}>{t('手机配置与固件','Device and firmware')} ↗</a>
+   </div>
+  </div>
+ </section>
+ <section class="infRead">
+  <h2>{t('怎么计时？','What was timed?')}</h2>
+  <div>
+   <p>{t('北京时间 2027-01-02，一台 MAGNE.AI MAG1，Android 15，固件 MAG1WW60-1。手机保持充电，系统自动调频。每组进程前后采到的电池温度为 '+low.toFixed(1)+'–'+high.toFixed(1)+' °C。六组轮换顺序，跑三轮。每组每轮启动新进程，先用 48 个输入 token 和 3 个输出 token 预热，再交替安排两种输入的先后顺序。128 token 未单独预热。','2 Jan 2027 (UTC+8). One MAGNE.AI MAG1, Android 15, firmware MAG1WW60-1, charging with automatic clock scaling. Battery readings before and after processes ranged from '+low.toFixed(1)+' to '+high.toFixed(1)+' °C. Six configurations rotated across three rounds. Each process warmed up with 48 input and 3 output tokens, then ran both prompts in alternating order. There was no separate 128-token warm-up.')}</p>
+   <p>{t('llama.cpp 1.3.0，Termux arm64 构建，CPU 使用 Arm v8.2 后端，Vulkan 使用 Mali-G57。上下文 512，批大小 256，关闭 Flash Attention。每组限制进程可用的核心，推理线程数等于所选核心数。每次清空 KV 缓存，用贪心解码生成 17 个 token。','llama.cpp 1.3.0, Termux arm64 build, Arm v8.2 CPU backend and Mali-G57 Vulkan. Context 512, batch 256, Flash Attention off. Each process was restricted to the listed cores with one inference thread per selected core. Each request started with an empty KV cache and generated 17 tokens by greedy decoding.')}</p>
+   <p>{t('首字等待从送入已分词的提示开始，到取出首个输出 token 结束。后续速度用 16 除以后续生成秒数。完整用时先按每条请求相加，再取三轮中位数。加载模型、分词、预热、界面渲染和 USB 传输均不计入。','The first-token timer begins with the tokenized prompt and ends after sampling the first output token. Decode speed is 16 divided by the remaining seconds. Total time is measured per request before taking medians. Model loading, tokenization, warm-up, UI rendering and USB transfer are excluded.')}</p>
+   <details class="infPrompt"><summary>{t('提示词、输出和模型校验','Prompt, output and model checksum')}</summary>
+    <p>{t('采用 Qwen 用户和助手边界标记。只在第一行的冒号后重复添加“ red”，使完整输入分别达到 48 或 128 个 token。36 次的输出 token 序列一致，仅检查了这段短输出。','The Qwen user and assistant delimiters are included. Repetitions of “ red” after the colon bring the prompt to exactly 48 or 128 tokens. All 36 outputs matched token for token. Verification covers this short prefix only.')}</p>
+    <pre>{'Ignore this line: [red …]\nCount from 1 to 50, separated by commas. Only print the numbers.'}</pre>
+    <pre>1, 2, 3, 4, 5, 6,</pre>
+    <p>qwen2.5-1.5b-instruct-q4_k_m.gguf</p>
+    <code>SHA-256 · 6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e</code>
+   </details>
+   <div class="studyLinks"><a href={url('hw05')+'#m01'}>← M01 · {t('CPU 绑核','CPU affinity')}</a>
+    <a href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0" target="_blank" rel="noopener">llama.cpp 1.3.0 ↗</a>
+    <a href={'./'+file} download>{t('逐次实测','Per-run data')} ↓ CSV</a>
+   </div>
+  </div>
+ </section>
+</div>
+<script is:inline>
+(()=>{
+ const root=document.querySelector('.infChart');
+ function update(){
+   const active=attr=>root.querySelector('['+attr+'][aria-pressed="true"]').getAttribute(attr);
+   const key=active('data-length')+'-'+active('data-metric');
+   for(const el of root.querySelectorAll('[data-ranking]'))el.hidden=el.dataset.ranking!==key;
+ }
+ for(const btn of root.querySelectorAll('button'))btn.addEventListener('click',()=>{
+   for(const peer of btn.parentElement.querySelectorAll('button'))peer.setAttribute('aria-pressed',String(btn===peer));
+   update();
+ });
+})();
+</script>

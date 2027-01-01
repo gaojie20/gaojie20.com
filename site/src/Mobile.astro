@@ -41,7 +41,7 @@ const victories=b=>stats(255,b).values.filter((v,i)=>v>stats(240,b).values[i]).l
      ['GPU / NPU','Mali-G57 MC4 · IMG AX3596']
     ].map(([label,value])=><div><dt>{label}</dt><dd>{value}</dd></div>)}
    </dl>
-   <a class="jump" href="#m01">{t('查看 M01 八核实测','See M01 CPU results')} ↓</a>
+   <div class="studyLinks"><a href={url('hw05-m02')}>M02 · Qwen2.5 1.5B ↗</a><a href="#m01">{t('M01 · 八核实测','M01 · CPU results')} ↓</a></div>
   </div>
    <a class="mdevice" href="https://www.magne.ai/en/media-kit.html" target="_blank" rel="noopener">
     <img src="./assets/mag1-white.png" width="2314" height="1724" fetchpriority="high" alt={t('白色 MAGNE.AI MAG1 六面视图','Six views of the white MAGNE.AI MAG1')}/>
@@ -108,7 +108,8 @@ const victories=b=>stats(255,b).values.filter((v,i)=>v>stats(240,b).values[i]).l
   <div>
    <p>{t('每核反复读取自己的 8 KiB 数据时，八核在七轮中赢了四大核 '+victories(0)+' 次。只用 CPU 4–6 三颗 A76，中位数也有 122.76 GMAC/s，与八核的 122.41 很接近。线程数翻倍，吞吐远没有翻倍。','Reusing 8 KiB per core, all eight cores beat the four big cores in '+victories(0)+' of seven rounds. Just three A76 cores (CPU 4–6) reached a median of 122.76 GMAC/s, close to 122.41 for all eight. Doubling the thread count produced a modest gain.')}</p>
    <p>{t('把 64 MiB 数据平分给各线程，读到末尾再从头读。八核中位数低了 1.8%，但按轮对比却赢了 '+victories(1)+' 次，不能据此断言小核拖了后腿。更稳定的现象是，单独用 CPU 7 扫描，七轮都比八核快。','Splitting 64 MiB across workers and looping over each slice changed the result. The eight-core median fell 1.8% below the four-core median, yet all eight won '+victories(1)+' paired rounds. There is no clear penalty for adding the little cores. CPU 7 alone, however, beat all eight in every streaming round.')}</p>
-   <p>{t('这个差异值得带到模型里复测。M02 将比较相同模型在 CPU 与 Mali-G57 上的首字等待和生成速度。这里测的是短时点积，不能直接换算成内存带宽或每秒生成的 token 数。','M02 will compare time to first token and generation speed on the CPU and Mali-G57 using the same model. These short dot-product trials cannot establish DRAM bandwidth or predict tokens per second.')}</p>
+   <a class="jump" href={url('hw05-m02')}>{t('阅读 M02 推理实测','Read the M02 inference results')} ↗</a>
+   <p>{t('这个差异值得带到模型里复测。M02 用 Qwen2.5 1.5B 比较了 CPU 与 Mali-G57 的首字等待和生成速度。这里测的是短时点积，不能直接换算成内存带宽或每秒生成的 token 数。','M02 compares time to first token and generation speed on the CPU and Mali-G57 using Qwen2.5 1.5B. These short dot-product trials cannot establish DRAM bandwidth or predict tokens per second.')}</p>
   </div>
  </section>
  <section class="mread">

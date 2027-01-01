@@ -45,7 +45,7 @@ const methods=[
 {slug==='notes'&&<div class="wrap inner">
  <div class="studyPlatforms">
   <div class="studyLinks"><b>HW-03 · 4 × RTX 2080 Ti</b><a href={url('index')+'#reports'}>DeepSeek · {t('阶段报告','Reports')} ↗</a><a href={url('qwen')+'#reports'}>Qwen · {t('阶段报告','Reports')} ↗</a></div>
-  <div class="studyLinks"><b>HW-05 · MAGNE.AI MAG1</b><a href={url('hw05')}>M01 · {t('CPU 绑核','CPU affinity')} ↗</a></div>
+  <div class="studyLinks"><b>HW-05 · MAGNE.AI MAG1</b><a href={url('hw05')}>M01 · {t('CPU 绑核','CPU affinity')} ↗</a><a href={url('hw05-m02')}>M02 · Qwen2.5 1.5B ↗</a></div>
  </div>
  <div class="choices" data-filter="notes">{['All','DeepSeek','Qwen','HW-03'].map((m,i)=><button aria-pressed={i===0?'true':'false'} data-topic={m}>{[t('全部','All'),'DeepSeek','Qwen',t('装机与水冷','Build log')][i]}</button>)}</div>
  {[...notes,['hw03','HW-03',pages.hw03,'','board']].map(([id,model,title,,img])=><a class="indexrow" data-model={model} href={url(id)}>
@@ -64,7 +64,7 @@ const methods=[
 {slug==='rigs'&&<article class="rigpage">
  <div><div class="metadata"><b>HW-05</b><span>{t('移动异构计算','Mobile computing')}</span></div><h2>MAGNE.AI MAG1</h2>
  <dl>{[['SoC','UNISOC T9100'],['RAM','12 GB LPDDR4X'],['GPU','Mali-G57 MC4']].map(([key,value])=><div><dt>{key}</dt><dd>{value}</dd></div>)}</dl>
- <a class="jump" href={url('hw05')}>{t('设备档案与 M01 实测','Device profile and M01 results')}<I name="arrow"/></a></div>
+ <a class="jump" href={url('hw05')}>{t('设备档案与实测','Device profile and results')}<I name="arrow"/></a></div>
  <a href={url('hw05')}><img src="./assets/mag1-white.png" alt={t('白色 MAGNE.AI MAG1 正面、背面与侧面','White MAGNE.AI MAG1, front, back and sides')}/><small>{t('官方产品图 · MAGNE.AI','Product render · MAGNE.AI')}</small></a>
 </article>}
 {slug==='rigs'&&<><h2 class="minor">HW-03 · {t('实测与数据','Tests and data')}</h2>{notes.map(([id,model,title])=><a class="asset" href={url(id)}><small>{id}</small><span>{title}</span><I name="arrow"/></a>)}<a class="asset" href={url('lab')+'#hardware'}>{pages.lab}<I name="arrow"/></a></>}

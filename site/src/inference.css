@@ -1,0 +1,44 @@
+.inference{padding-bottom:54px}
+.infLead,.infRead{display:grid;align-items:center;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8%;padding:48px 0}
+.infLead h1{font-size:clamp(36px,4.2vw,69px);line-height:1.16;letter-spacing:-.045em;margin:22px 0}
+.inference p{font-size:16px;line-height:1.82;color:var(--gray);margin-bottom:15px}
+.infSummary{border-top:3px solid var(--ink)}
+.infSummary>div{padding:13px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.infSummary span,.infStamp{font-size:13px;line-height:1.5;color:var(--gray)}
+.infSummary b{display:block;color:var(--ink);font-size:16px}
+.infSummary strong{font:600 clamp(25px,2.75vw,45px)/1.3 var(--mono);letter-spacing:-.04em;color:var(--red);white-space:nowrap}
+.infSummary small{font:500 13px var(--mono);letter-spacing:0;color:var(--ink)}
+.infChart,.infRead{border-top:1px solid var(--ink);padding:34px 0}
+.infHead,.infChoices,.infHint{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.inference h2{margin:0;font-size:clamp(23px,2.3vw,36px);line-height:1.3;letter-spacing:-.025em}
+.infChoices{margin:25px 0}
+.infChoices>div{display:flex;align-items:center;gap:3px}
+.infChoices button{font:600 14px/1.3 Plex,Han,sans-serif;cursor:pointer;color:var(--gray);padding:10px 15px;border:1px solid var(--line);background:transparent}
+.infChoices button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.infChoices button:hover{border-color:var(--orange)}
+.infHint{font:500 13px var(--mono);padding:0 0 10px;color:var(--gray);border-bottom:1px solid var(--ink)}
+.infRow{border-bottom:1px solid var(--line)}
+.infRow summary{display:grid;grid-template-columns:200px minmax(0,1fr) 110px;align-items:center;gap:28px;padding:14px 0;list-style:none;font-size:17px;font-weight:600;cursor:pointer}
+.infRow summary::-webkit-details-marker{display:none}
+.infRow summary:hover,.infRow[open] summary,.infPrompt summary:hover{color:var(--red)}
+.infRow small{display:block;font:500 12px/1.6 var(--mono);color:var(--gray)}
+.infRow strong{text-align:right;font:600 19px var(--mono)}
+.infRow strong:after{content:'+';color:var(--red);padding-left:12px}
+.infRow[open] strong:after{content:'−'}
+.infTrack{height:20px;position:relative;background:#dfded4}
+.infTrack i{height:100%;display:block;background:#83908d}
+.infRow.gpu i{background:#495b65}
+.infRow.winner i{background:var(--orange)}
+.infTrack b{position:absolute;top:calc(50% - 1px);height:2px;background:var(--ink);min-width:2px}
+.infRuns{display:flex;gap:12px 26px;flex-wrap:wrap;padding:4px 0 16px;font:12px/1.6 var(--mono);color:var(--gray)}
+.infRuns b{color:var(--ink)}
+.inference .infCaption{margin:18px 0 0;font-size:14px}
+.infRead{grid-template-columns:minmax(0,1fr) minmax(0,1.85fr);align-items:start}
+.infRead .studyLinks{margin:18px 0 0}
+.infPrompt{border-block:1px solid var(--line);padding:15px 0;margin:24px 0}
+.infPrompt summary{cursor:pointer;font-weight:600;font-size:15px}
+.infPrompt p{margin:16px 0 6px;font-size:14px}
+.infPrompt pre,.infPrompt code{font:13px/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.infPrompt pre{border-left:3px solid var(--orange);padding:6px 14px}
+@media(max-width:930px){.infLead,.infRead{grid-template-columns:1fr;gap:22px;padding:30px 0}.infLead h1{font-size:clamp(32px,6vw,52px)}.infRow summary{grid-template-columns:160px minmax(0,1fr) 86px;gap:14px}.infSummary>div{padding:9px 0}.infChoices button{font-size:13px;padding:9px 11px}}
+@media(max-width:600px){.inference p{font-size:14px}.infLead,.infRead,.infChart{padding:24px 0}.infLead{gap:10px}.infLead h1,:lang(en) .infLead h1{font-size:clamp(26px,7.8vw,42px)}.infRow summary{grid-template-columns:108px minmax(0,1fr) 66px;gap:8px;font-size:14px}.infRow small{font-size:10px;line-height:1.5}.infRow strong{font-size:14px}.infRow strong:after{padding-left:5px}.infTrack{height:15px}.infChoices{gap:8px;margin:20px 0}.infChoices button{font-size:12px;padding:9px 8px}.infChoices>div{width:100%}.infChoices button{flex:1}.infSummary b{font-size:14px}.infSummary small{font-size:11px}.infRuns{gap:7px 12px}.infRead .studyLinks{margin-bottom:5px}}

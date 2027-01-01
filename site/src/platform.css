@@ -21,3 +21,6 @@
 .platformChoice .pc-sep{display:none}
 }
 @media(max-width:380px){.platformChoice a{font-size:13px}.platformChoice small{font-size:9px}.platformChoice+.projects small{max-width:100px}}
+
+@media(max-width:650px){.platformChoice+.phoneTopics small{display:none}.platformChoice+.phoneTopics>div{gap:18px}}
+@media(max-width:380px){.platformChoice+.phoneTopics a{font-size:12px}.platformChoice+.phoneTopics>div{gap:12px}}
