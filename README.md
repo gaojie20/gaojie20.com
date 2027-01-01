@@ -4,6 +4,14 @@
 
 [网站首页](https://gaojie20.com/) · [测试平台](https://gaojie20.com/#rigs) · [105 篇硬件旧文](https://gaojie20.com/#archive)
 
+## 平台档案
+
+**[HW-03 ｜ 四张 2080 Ti，怎么装进一台水冷工作站？](HW03.md)**
+
+从五张装机实拍看四卡间距、五个冷头、四块冷排和双泵布局，再对照 NVLink 拓扑与一小时推理温度曲线。
+
+[图文网页版](https://gaojie20.com/hw03/) · [五页 PDF](HW03.pdf) · [每分钟温度 CSV](hw03-thermal.csv) · [离线网页](hw03.html)
+
 ## 文章目录
 
 | 编号 | 独立文章 | 交互版 | 汇总数据 |
