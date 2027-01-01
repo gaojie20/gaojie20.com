@@ -19,7 +19,8 @@ const source='https://github.com/gaojie20/gaojie20.com/blob/main/site/src/storie
    <label for="npuMHz">{t('假设主频','Assumed clock')} <b id="npuClock">1200 MHz</b></label>
    <input type="range" min="800" max="1200" step="10" value="1200" id="npuMHz" aria-valuetext="1200 MHz" aria-describedby="npuHint"/>
    <div class="npuTicks"><span>800</span><span>1000</span><span>1200</span></div>
-   <p id="npuHint">{t('滑动查看理论峰值。频率范围仅供演算，实机支持哪些档位仍待核实。','Move the slider to calculate peak throughput. The clock range is illustrative. Supported device clocks remain unverified.')}</p>
+   <p id="npuHint">{t('滑动查看理论峰值。范围仅供演算，实机记录的最高档为 1 GHz。','Move the slider to calculate theoretical peaks. The highest state we observed on this handset was 1 GHz.')}</p>
+   <a class="jump" style="display:inline-block;margin-top:14px;color:var(--red);font-size:15px" href={url('hw05-npu-freq')}>{t('读续篇 · 六轮频率实测','Part 2 · Six clock tests')} →</a>
   </aside>
  </div>
 </div>

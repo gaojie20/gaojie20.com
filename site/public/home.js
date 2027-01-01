@@ -7,6 +7,7 @@ items.unshift({title:t('MAGNE.AI MAG1 八核实测 · 小核能帮上忙吗？',
 items.splice(1,0,{title:t('MAGNE.AI MAG1 跑 Qwen2.5 1.5B，CPU 和 GPU 谁先出字？','Qwen2.5 1.5B on MAGNE.AI MAG1 · CPU or GPU for the first token?'),type:t('阶段报告','Study reports'),date:'2027-01-02',url:en?'./hw05-m02-en.html':'./hw05-m02.html',extra:'HW-05 M02 UNISOC T9100 CPU GPU Vulkan Mali-G57'});
 items.splice(2,0,{title:t('MAGNE.AI MAG1 · Qwen 换核、GPU 卸载与 NPU 实测','MAGNE.AI MAG1 · Qwen core switching, GPU offload and NPU tests'),type:t('阶段报告','Study reports'),date:'2027-01-02',url:en?'./hw05-m02b-en.html':'./hw05-m02b.html',extra:'HW-05 M02-B Qwen2.5 1.5B UniAI 1.0.48 AX3596 NNAPI Vulkan Mali-G57'});
 items.splice(3,0,{title:t('MAG1 的 NPU，为什么一处写 8 TOPS，另一处写 10 TOPS？','Why does the MAG1 NPU have two ratings, 8 and 10 TOPS?'),type:lab,date:'2027-01-02',url:en?'./hw05-npu-en.html':'./hw05-npu.html',extra:'HW-05 MAGNE.AI UNISOC T9100 T820 AX3596 UniAI GitHub devfreq 8TOPS 10TOPS 展锐 算力'});
+items.splice(4,0,{title:t('MAG1 的 NPU 跑到 1.2 GHz 了吗？','Did the MAG1 NPU reach 1.2 GHz?'),type:lab,date:'2027-01-02',url:en?'./hw05-npu-freq-en.html':'./hw05-npu-freq.html',extra:'HW-05 MAGNE.AI UNISOC T9100 AX3596 1.2GHz 1GHz 1000 MHz DVFS devfreq OPP 936 频率 驻留 clock residency'});
 const menu=$('#menu'),toggle=$('#hamburger'),catalog=$('#catalog'),query=$('#query'),kind=$('#kind');
 function setMenu(v){menu.classList.toggle('open',v);toggle.setAttribute('aria-expanded',v)}
 toggle.onclick=()=>setMenu(!menu.classList.contains('open'));

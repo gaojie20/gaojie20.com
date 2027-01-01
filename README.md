@@ -30,6 +30,10 @@
 
 [MAG1 的 NPU，为什么一处写 8 TOPS，另一处写 10 TOPS？](site/src/stories/hw05-npu.md) · [English](site/src/stories/hw05-npu-en.md) · [交互换算](https://gaojie20.com/hw05-npu) · [Interactive calculator](https://gaojie20.com/hw05-npu-en)
 
+[续篇 ｜ MAG1 的 NPU 跑到 1.2 GHz 了吗？](site/src/stories/hw05-npu-freq.md) · [English](site/src/stories/hw05-npu-freq-en.md) · [六档交互图](https://gaojie20.com/hw05-npu-freq) · [Interactive chart](https://gaojie20.com/hw05-npu-freq-en)
+
+[六轮汇总](site/public/assets/files/hw05-npu-freq.csv) · [36 组驻留计数](site/public/assets/files/hw05-npu-freq-states.csv) · [936 次计算](site/public/assets/files/hw05-npu-freq-calls.csv) · [1,133 条频率采样](site/public/assets/files/hw05-npu-freq-samples.csv)
+
 M01 在同一台 MAGNE.AI MAG1 上轮换七组绑核方案。四颗大核加上四颗小核，反复读取每核 8 KiB 时吞吐中位数提高 6.9%，分段扫描 64 MiB 时未见稳定收益。共 98 次 INT8 点积测试。
 
 **[HW-04 ｜ 双张 NVIDIA GeForce RTX 4090 Founders Edition](https://gaojie20.com/hw04)** · [English](https://gaojie20.com/hw04-en)

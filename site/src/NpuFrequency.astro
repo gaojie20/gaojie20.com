@@ -1,0 +1,61 @@
+---
+import { readFileSync } from 'node:fs';
+import { Content as Chinese } from './stories/hw05-npu-freq.md';
+import { Content as English } from './stories/hw05-npu-freq-en.md';
+import PlatformNav from './PlatformNav.astro';
+const { en,url,t,slug }=Astro.props;
+const source='https://github.com/gaojie20/gaojie20.com/blob/main/site/src/stories/'+slug+(en?'-en':'')+'.md';
+const file='./assets/files/hw05-npu-freq-states.csv';
+const records=readFileSync('public/'+file,'utf8').trim().split(/\r?\n/).slice(1).map(line=>{
+ const [rows,run,hz,start,end,ms,enabled,turbo]=line.split(',').map(Number);
+ if(!enabled || turbo || end-start!==ms || ms<0) throw Error('Invalid NPU state record');
+ return {rows,run,hz,ms};
+});
+const states=[...new Set(records.map(x=>x.hz))].sort((a,b)=>b-a).map(hz=>{
+ const series=records.filter(r=>r.hz===hz).sort((a,b)=>a.rows-b.rows||a.run-b.run);
+ if(series.length!==6||series.some((r,i)=>r.rows!==(i<3?128:1024)||r.run!==i%3+1)) throw Error('Incomplete run series');
+ const total=series.reduce((n,r)=>n+r.ms,0);
+ return {hz,series,total,max:Math.max(...series.map(r=>r.ms))};
+});
+if(states.length!==6||states[0].hz!==1e9||states[0].total!==2772) throw Error('Check NPU article against dataset');
+const fmt=n=>n.toLocaleString('en-US');
+---
+<div class="wrap">
+ <PlatformNav {en} {url} {slug}/>
+ <div class="npuNote freqNote">
+  <article>
+   <div class="eyebrow"><i class="stripe"></i> HW-05 <span></span> {t('NPU 实测 · 续篇','NPU TEST · PART 2')} · 2027-01-02</div>
+   {en?<English/>:<Chinese/>}
+   <div class="studyLinks"><a href={url('hw05-npu')}>← {t('上篇 · 8 和 10 TOPS','Part 1 · 8 and 10 TOPS')}</a><a href={source}>{t('在 GitHub 阅读','Read on GitHub')} ↗</a></div>
+  </article>
+  <aside aria-labelledby="timeHeading">
+   <h2 id="timeHeading">{t('每档停留了多久？','Time in each state')}</h2>
+   <label for="freqSelect">{t('内核工作档位','Kernel state')}
+    <select id="freqSelect">{states.map(s=><option value={s.hz}>{fmt(s.hz/1e6)} MHz</option>)}</select>
+   </label>
+   <div aria-live="polite">
+   {states.map((s,i)=><div data-state={s.hz} hidden={i!==0}>
+    <div class="npuRead"><strong>{fmt(s.total)}</strong> ms <small>{t('六轮合计','across six runs')}</small></div>
+    {[128,1024].map(size=><div class="freqSet">
+     <b>{fmt(size)} {t('行输入','input rows')}</b>
+     {s.series.filter(r=>r.rows===size).map(r=><div class="freqRow">
+      <span>{en?'Run '+r.run:'第 '+r.run+' 轮'}</span>
+      <i aria-hidden="true"><i style={{width:(100*r.ms/s.max)+'%'}}></i></i>
+      <b>{fmt(r.ms)} ms</b>
+     </div>)}
+    </div>)}
+   </div>)}
+   </div>
+   <p>{t('每条横线代表一轮，按所选档位中最长的一轮缩放。驻留时间包含调度和空闲。','Each bar covers one run, scaled to the longest time at the selected state. Totals include scheduling and idle time.')}</p>
+   <a class="jump" href={file} download>{t('下载 36 组计数','Download 36 counters')} ↓ CSV</a>
+  </aside>
+ </div>
+</div>
+<script is:inline>
+ const npuChoice=document.getElementById('freqSelect');
+ function showFrequency(){
+  document.querySelectorAll('.freqNote [data-state]').forEach(el=>{el.hidden=el.dataset.state!==npuChoice.value});
+ }
+ npuChoice.addEventListener('change',showFrequency);
+ window.addEventListener('pageshow',showFrequency);
+</script>

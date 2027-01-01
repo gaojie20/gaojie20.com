@@ -38,3 +38,5 @@ HW-05 的 Android 版本与板级字段由 src/device.mjs 读取 public/assets/f
 HW-05 M02 在 hw05-m02 和 hw05-m02-en 展示 MAGNE.AI MAG1 的 Qwen2.5-1.5B-Instruct Q4_K_M 实测。src/Inference.astro 读取 public/assets/files/hw05-m02.csv。每组包含三个轮次、两档输入。ttft_ns 为首个 token 采样完成时的累计纳秒数，decode_ns 对应后续 16 个 token。每条请求的 total_ms 先求和再按组取中位数。thermal、skin 与 battery 读数为每个进程启动前及退出后采集，两条请求共享。运行 py -3.11 verify_m02.py 检查全站链接、双语入口、明细、六种图表视图与 CSV。该脚本会在回环地址启动临时预览。
 
 HW-05 M02-B 在 hw05-m02b 和 hw05-m02b-en 对比三组 CPU 调度和三档 Vulkan 卸载。src/SplitInference.astro 从 hw05-m02b.csv 读取 36 次实测。to17_ns 是同一请求的中途读数。decode_ns 包括 switch_ns。hw05-m02b-npu.csv 是单算子实验，index 0 为预热。运行 `py -3.11 verify_m02b.py` 复核双语图表、逐次记录、下载、搜索和窄屏布局。
+
+HW-05 NPU 续篇位于 hw05-npu-freq 和 hw05-npu-freq-en。NpuFrequency.astro 读取 hw05-npu-freq-states.csv 生成六档图表。构建后运行 `py -3.11 verify_npu_freq.py`，可离线核对四份 CSV 及两种语言的网页。每轮以 rows、run 联合标识。采样的 elapsed_ms 相对于本轮首条读数，源时间分辨率为 10 ms。window_ms 为本轮六档驻留增量之和。force_npu_freq_raw 只读采集，1,024 行组按 kHz 解读。工作点来自内核，通用时钟树读数保留在 clk_hz。两者的差异尚未解决。

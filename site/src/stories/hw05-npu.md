@@ -2,6 +2,8 @@
 
 把 10 除以 8，正好多出 25%。可要说手里这台 MAG1 的 NPU 快了四分之一，还差两份记录。它跑到了多少 MHz？同一项计算又用了多长时间？
 
+**[续篇 · MAG1 的 NPU 跑到 1.2 GHz 了吗？](https://gaojie20.com/hw05-npu-freq)** 六轮共 936 次计算，内核最高记录到 1 GHz 档。
+
 ## 先看三个数字各自说的是什么
 
 [紫光展锐的 T9100 规格表](https://www.unisoc.com/cn/product/SmartPhone/T9100)把独立 NPU 列为 **8.0 TOPS**。这张表没有给出对应的 NPU 主频。表里的 2.7 GHz 属于 CPU，不能拿来算这笔账。

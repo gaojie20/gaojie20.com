@@ -2,6 +2,8 @@
 
 Dividing 10 by 8 gives a tidy 25% gain. To claim that this MAG1 actually runs a quarter faster, we would need two more records. What clock did the NPU reach, and how long did it take to finish the same work?
 
+**[Part 2 · Did the MAG1 NPU reach 1.2 GHz?](https://gaojie20.com/hw05-npu-freq-en)** The highest kernel state across 936 calls was 1 GHz.
+
 ## Where the ratings come from
 
 [UNISOC lists the T9100 NPU](https://www.unisoc.com/en/product/SmartPhone/T9100) at **8.0 TOPS**. Its product page gives no corresponding NPU clock. The 2.7 GHz figure on that page belongs to the CPU.
