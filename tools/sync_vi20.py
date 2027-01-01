@@ -1,4 +1,4 @@
-"""Refresh the portable website from brand/ and the three standalone pages.
+"""Refresh the portable website from brand/ and the standalone pages.
 
 Run with Python 3.10+ and fonttools[woff]. The router must work when a host
 serves index.html for every path, including requests for styles and fonts.
@@ -71,7 +71,8 @@ def literal(value):
 
 
 def main():
-    paths = [ROOT / p for p in ("index.html", "lab/index.html", "hw03.html", "hw03-unlock.html")]
+    paths = [ROOT / p for p in ("index.html", "lab/index.html", "hw03.html", "hw03-unlock.html",
+                                "hw03-flow.html")]
     home, routes = paths[0].read_text("utf8").split(ROUTER)
     pages = [GENERATED.sub("", page) for page in [home] + [p.read_text("utf8") for p in paths[1:]]]
     style = stylesheet("".join(pages) + (ROOT / "lab/lab.js").read_text("utf8"))
@@ -82,7 +83,7 @@ def main():
     if count != 1:
         raise ValueError("Missing lab router")
     # Keep a single shared stylesheet in the entry point, including on article routes.
-    for key, page in zip(("article", "entry"), output[2:]):
+    for key, page in zip(("article", "entry", "flowNote"), output[2:], strict=True):
         data = literal(page.replace(style, ""))
         routes, count = re.subn(rf"const {key} = new DOMParser\(\).parseFromString\(.*$",
                                 lambda m: f"const {key} = new DOMParser().parseFromString({data}, 'text/html');",
