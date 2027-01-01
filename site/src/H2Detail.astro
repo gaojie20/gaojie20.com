@@ -1,0 +1,53 @@
+---
+import {readFileSync} from 'node:fs';
+const {en,solo}=Astro.props;
+const t=(cn,eng)=>en?eng:cn;
+const file='assets/files/hw03-h2-q14.csv';
+const [heading,...lines]=readFileSync('public/'+file,'utf8').trim().split(/\r?\n/);
+const headers=heading.split(',');
+const runs=lines.map(line=>Object.fromEntries(line.split(',').map((value,i)=>[headers[i],value])));
+if(runs.length!==6||runs.some((r,i)=>r.run!=='L0'+(i+1)||+r.requests!==49||+r.q14_cells!==2560||+r.correct!==48+Number(r.target_ok))) throw Error('Unexpected H2 records');
+const correct=runs.reduce((n,r)=>n+Number(r.target_ok),0);
+---
+<div id="h2-q14" class="h2detail" role="region" aria-labelledby="hqtitle">
+ <div class="hqmeta">H2 · {t('六次独立复测','Six fresh starts')} · 2027.01.02</div>
+ <h3 id="hqtitle">{t('选中相同专家，末题仍有对有错','Same expert picks on request 14, different final answers')}</h3>
+ <div class="hqcount"><strong>288 / 288</strong><span>{t('前序回答正确','Earlier answers correct')}</span><strong>{correct} / 6</strong><span>{t('末题回答正确','Final answers correct')}</span></div>
+ <p>{t('上轮两次 H2 在第 14 次请求有 10 个位置选中了不同专家。本轮用相同顺序重复六次，仅第 49 次请求的首 token 有差异。前五次运行中，第 14 次预填充的 2,560 个位置选中的专家和排列顺序完全一致，末题却有两次答对、三次误答成题号。第六次在第三、第四个窗口各有两个位置换了专家，涉及第 37 至 39 层，末题仍误答成题号。','In the previous two H2 runs, expert membership differed at ten positions on request 14. Across six new identical 49-request sequences, only the final answer differed at the first token. The first five runs selected the same experts in the same order at all 2,560 layer and token positions in request 14 prefill. Two answered correctly and three repeated the question label. Run six changed membership at two positions in window three and two in window four, spanning layers 37–39. It also repeated the label.')}</p>
+ <table>
+  <caption>{t('按启动顺序对照第 14、15、49 次请求','Requests 14, 15 and 49 in run order')}</caption>
+  <thead><tr><th scope="col">{t('运行','Run')}</th><th scope="col">14a<br/>{t('驻留','VRAM')}</th><th scope="col">14b<br/>{t('驻留','VRAM')}</th><th scope="col">15<br/>{t('流式','Stream')}</th><th scope="col">49<br/>{t('流式','Stream')}</th><th scope="col">49<br/>{t('末题','Answer')}</th></tr></thead>
+  <tbody>{runs.map(r=><tr class="hqrow">
+   <th scope="row">{r.run}</th>
+   <td>{r.q14_l31_t34_vram}</td><td>{r.q14_l34_t35_vram}</td>
+   <td>{r.q15_stream_total}</td><td>{r.q49_stream_total}</td>
+   <td class:list={[{'hqbad':r.target_ok==='0'}]}><strong>{r.target_ok==='1'?t('正确','Right'):t('错答','Wrong')}</strong><span>{Number(r.first_s).toFixed(3)} s</span></td>
+  </tr>)}</tbody>
+ </table>
+ <p class="hqfine">{t('第 14 次新读 64 个 token，分为 16、16、16、15、1 五个窗口。14a、14b 两列驻留数分别取第 34 个新增 token 的第 31 层、第 35 个新增 token 的第 34 层（层从 0 计）。各位置选中六位专家，表中列出记录时位于显存的数量。流式计数为四卡报告值之和，可重复计数。秒数为末题首 token 等待时间。','Request 14 read 64 new tokens in windows of 16, 16, 16, 15 and 1. Columns 14a and 14b count resident experts out of six picks at new token 34, layer 31 and new token 35, layer 34. Layers start at zero. Stream counts sum reports across four GPUs and may count an expert more than once. Seconds measure time to first token on request 49.')}</p>
+ <p>{t('第六次是关键反例。它在第一个位置和两次答对的运行一样，都有两位专家驻留显存，但在第二个位置多了一位。第 15 次的流式计数在这六次中恰好按末题对错分开，值得继续追踪。仅凭计数无法判断错因。','Run six is the counterexample. It had two experts in VRAM at the first location, just like the two correct runs, but one more at the second location. Request 15 stream counts separated the two outcomes in these six runs. The counts alone cannot establish why the answers differed.')}</p>
+ <p class="hqfine">{t('固定阈值 96、A0 和同一份初始校准。末题均复用 7,693 个 token，单段 Flow 新读 112 个。此次逐层记录未覆盖 Flow 预填充，也没有首 token 前的完整分数。六次同题复测不能估计通用错误率，线上仍保留自动选路。','Each run used threshold 96, A0 and a fresh copy of the same calibration. The final request reused 7,693 tokens and read 112 in one Flow pass. The layer trace omits Flow prefill and does not include full scores before the first token. Six repeats of one item cannot estimate a general error rate. Automatic routing remains the default.')}</p>
+ <div class="hqlinks"><a href={'./'+file} download>{t('下载六次复测数据','Download six runs')} ↓ CSV</a>{!solo&&<a href={'./study-direct'+(en?'-en':'')+'.html#h2-q14'}>{t('本节固定链接','Link to this section')} ↗</a>}</div>
+</div>
+<style is:inline>
+#h2-q14{display:block;width:100%;margin:2.5rem 0 1.5rem;padding-top:1.1rem;scroll-margin-top:5rem;text-align:left;color:var(--ink);border-top:2px solid var(--ink);overflow-wrap:anywhere}
+#h2-q14 .hqmeta,#h2-q14 .hqorder,#h2-q14 .hqlinks{font:500 12px/1.65 var(--mono);color:var(--gray)}
+#h2-q14 h3{margin:.65rem 0 1rem;font-size:clamp(21px,2.2vw,30px);line-height:1.24;letter-spacing:-.025em;text-wrap:balance}
+#h2-q14 p{font-size:15px;line-height:1.7;margin:1rem 0;max-width:none}
+#h2-q14 .hqcount{display:grid;grid-template-columns:auto 1fr auto 1fr;align-items:center;gap:4px 12px;padding:16px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+#h2-q14 .hqcount strong{font:600 clamp(18px,2vw,25px)/1.3 var(--mono);letter-spacing:-.04em}
+#h2-q14 .hqcount span{font-size:13px;color:var(--gray)}
+#h2-q14 table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:14px;line-height:1.35}
+#h2-q14 caption{font-size:14px;font-weight:600;text-align:left;padding:1rem 0 .55rem}
+#h2-q14 th,#h2-q14 td{padding:9px 6px;text-align:center;border-bottom:1px solid #15181942;white-space:normal}
+#h2-q14 thead th{font-weight:500;color:var(--gray);font-size:12px;border-top:1px solid #15181942}
+#h2-q14 th:first-child{text-align:left;width:12%;padding-left:0}
+#h2-q14 td span,#h2-q14 tbody th span{display:block;margin:2px 0;font:500 12px/1.4 var(--mono);color:var(--gray)}
+#h2-q14 td.hqbad{background:#ff521510}
+#h2-q14 .hqbad strong{color:#a42a00}
+#h2-q14 .hqorder{margin-top:9px;font-size:11px}
+#h2-q14 p.hqfine{color:var(--gray);font-size:13px}
+#h2-q14 .hqlinks{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;color:var(--ink)}
+#h2-q14 .hqlinks a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:620px){#h2-q14 .hqcount{grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:auto auto;align-items:start}#h2-q14 .hqcount span,#h2-q14 table{font-size:12px}#h2-q14 th,#h2-q14 td{padding:8px 3px}#h2-q14 td span{font-size:10px}#h2-q14 thead th{font-size:11px}}
+</style>
