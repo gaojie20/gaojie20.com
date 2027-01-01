@@ -12,5 +12,5 @@ const topics=mobile?[['hw05',t('M01 · CPU 绑核','M01 · CPU affinity')]]:[['i
  <div role="navigation" aria-label={t('平台内研究','Research on this platform')}>
   {topics.map(([id,title])=><a aria-current={id===slug?'page':undefined} href={url(id)+(mobile?'#m01':'')}>{title}</a>)}
  </div>
- <small>{t('研究记录截至','RECORDS THROUGH')} {q?'2026-12-31':'2027-01-02'}</small>
+ <small>{t('研究记录截至','RECORDS THROUGH')} {Astro.props.through??(q?'2026-12-31':'2027-01-02')}</small>
 </div>

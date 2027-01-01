@@ -6,6 +6,9 @@ export const source=(en,url)=>{
  const csv=(name,zh,eng)=>['gaojie20 Lab',t(zh,eng)+' [DS/OL]. 2027-01-01. CSV',data+name+'.csv'];
  const note=(id,title)=>['gaojie20 Lab','LAB NOTE '+id+'. '+title+' [EB/OL]. 2027-01-01',url(id)];
  return {
+  ...Object.fromEntries(reviews.filter(e=>e.measurements).map(e=>['evidence-'+e.key,
+    ['gaojie20 Lab',t('复核数据摘要','Review evidence')+' [DS/OL]. '+e.date+', '+e.key,
+     'https://github.com/gaojie20/gaojie20.com/blob/main/site/src/hw03-progress.json']])),
   maya:['mw00','MayaEngine [CP/OL]. v1.2.48',maya],
   code:['mw00','MayaEngine. ds4_model.cu, L30366–30513 [CP/OL]. 580ba5b',maya+'/blob/580ba5b5aeb9c1d21c952ab5e4ce896f2374d0a8/src/ds4/ds4_model.cu#L30366-L30513'],
   ds:['DeepSeek','DeepSeek AI [EB/OL]. GitHub',repo+'deepseek-ai'],
@@ -175,3 +178,12 @@ export const studies=[
  'DFlash2 reached 160.82 tok/s for one stream. MTP 3 reached 306.62 tok/s across four. MTP 3, dual Qwen3.8 and DFlash2 passed 125, 124 and 94 cases. DFlash2 served two at once, so four-request results include queue time.',
  'Retain Qwen3.8 for routine use. After DeepSeek stability review, compare first-pass success and time to completion on held-out tasks.'],'q'),
 ];
+
+// HW03 AI reviews
+import progress from './hw03-progress.json' with {type:'json'};
+const reviews=Object.values(progress).filter(e=>e.state).sort((a,b)=>a.date.localeCompare(b.date));
+for(const e of reviews){
+ const row=D(e.key,e.phase,e.date,e.methodRefs,e.resultRefs,e.zh.slice(0,4),e.en.slice(0,4),e.topic);
+ studies.push({...row,review:e});
+}
+studies.sort((a,b)=>a.topic.localeCompare(b.topic)||a.date.slice(0,16).localeCompare(b.date.slice(0,16)));
