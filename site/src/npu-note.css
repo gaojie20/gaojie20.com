@@ -1,0 +1,34 @@
+.npuNote{display:grid;grid-template-columns:minmax(0,780px) minmax(270px,350px);gap:clamp(36px,6vw,100px);justify-content:space-between;align-items:start;padding:clamp(36px,4vw,68px) 0 56px}
+.npuNote article{min-width:0;font-size:clamp(16px,1.3vw,19px);line-height:1.88;overflow-wrap:anywhere}
+.npuNote h1,:lang(en) .npuNote h1{font-size:clamp(32px,3.7vw,58px);white-space:normal;line-height:1.2;letter-spacing:-.035em;text-wrap:balance;margin:20px 0 24px}
+.npuNote h2{font-size:clamp(23px,2vw,32px);line-height:1.4;letter-spacing:-.02em;margin:42px 0 14px}
+.npuNote article p{margin:0 0 18px}
+.npuNote article p:first-of-type{font-size:1.12em;line-height:1.7;color:var(--gray)}
+.npuNote article a{color:var(--red);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.npuNote article a:hover{color:var(--ink)}
+.npuNote article code{font:500 .85em var(--mono);background:rgba(82,94,95,.08);padding:.1em .24em}
+.npuNote table{border-collapse:collapse;width:100%;margin:24px 0;font:500 clamp(12px,1.1vw,16px)/1.5 var(--mono);font-variant-numeric:tabular-nums}
+.npuNote :is(td,th){padding:12px 6px;border-bottom:1px solid var(--line);text-align:right}
+.npuNote :is(td,th):first-child{text-align:left;padding-left:0}
+.npuNote th{border-top:2px solid var(--ink);font-family:Plex,Han,sans-serif}
+.npuNote tbody tr:last-child{color:var(--red)}
+.npuNote aside{position:sticky;top:104px;border-top:4px solid var(--orange);border-bottom:1px solid var(--line);padding:20px 0 24px}
+.npuNote aside h2{margin:0;font-size:21px}
+.npuRead{font:600 17px var(--mono);padding:12px 0 20px}
+.npuRead output{font-size:clamp(42px,4vw,58px);letter-spacing:-.05em;color:var(--red)}
+.npuNote label,.npuTicks{display:flex;align-items:center;justify-content:space-between;font-size:15px}
+.npuNote label b,.npuTicks{font:500 14px var(--mono)}
+.npuNote input{display:block;width:100%;height:36px;margin:0;accent-color:var(--red);cursor:pointer}
+.npuTicks{color:var(--gray);font-size:12px}
+.npuNote aside p{color:var(--gray);margin-top:18px;font-size:14px}
+@media(max-width:880px){
+ .npuNote{display:flex;flex-direction:column;gap:0;align-items:stretch}
+ .npuNote article{display:contents}
+ .npuNote article>*{order:2}
+ .npuNote article :is(.eyebrow,h1,p:first-of-type){order:0}
+ .npuNote aside{position:static;order:1;margin-top:12px}
+ .npuNote h1,:lang(en) .npuNote h1{font-size:clamp(29px,6.8vw,44px)}
+ .npuNote table{margin:8px 0 18px}
+ .npuNote :is(td,th){padding:10px 2px}
+}
+@media(max-width:360px){.npuNote table{font-size:11px}}

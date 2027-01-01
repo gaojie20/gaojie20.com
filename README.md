@@ -28,6 +28,8 @@
 
 [HW-05 M02-B ｜ MAGNE.AI MAG1 分阶段绑核、GPU 卸载与 NPU 查询投影](https://gaojie20.com/hw05-m02b) · [English](https://gaojie20.com/hw05-m02b-en) · [36 条整模型记录](site/public/assets/files/hw05-m02b.csv) · [NPU 单算子](site/public/assets/files/hw05-m02b-npu.csv)
 
+[MAG1 的 NPU，为什么一处写 8 TOPS，另一处写 10 TOPS？](site/src/stories/hw05-npu.md) · [English](site/src/stories/hw05-npu-en.md) · [交互换算](https://gaojie20.com/hw05-npu) · [Interactive calculator](https://gaojie20.com/hw05-npu-en)
+
 M01 在同一台 MAGNE.AI MAG1 上轮换七组绑核方案。四颗大核加上四颗小核，反复读取每核 8 KiB 时吞吐中位数提高 6.9%，分段扫描 64 MiB 时未见稳定收益。共 98 次 INT8 点积测试。
 
 **[HW-04 ｜ 双张 NVIDIA GeForce RTX 4090 Founders Edition](https://gaojie20.com/hw04)** · [English](https://gaojie20.com/hw04-en)

@@ -1,0 +1,36 @@
+---
+import PlatformNav from './PlatformNav.astro';
+import { Content as Chinese } from './stories/hw05-npu.md';
+import { Content as English } from './stories/hw05-npu-en.md';
+const {en,url,t,slug}=Astro.props;
+const source='https://github.com/gaojie20/gaojie20.com/blob/main/site/src/stories/'+slug+(en?'-en':'')+'.md';
+---
+<div class="wrap">
+ <PlatformNav {en} {url} {slug}/>
+ <div class="npuNote">
+  <article>
+   <div class="eyebrow"><i class="stripe"></i> HW-05 <span></span> {t('规格核对','SPEC CHECK')} · 2027-01-02</div>
+   {en?<English/>:<Chinese/>}
+   <div class="studyLinks"><a href={source}>{t('在 GitHub 阅读','Read on GitHub')} ↗</a><a href={url('hw05')}>{t('返回 MAG1 研究','Back to MAG1 studies')} ↗</a></div>
+  </article>
+  <aside aria-labelledby="npuCalc">
+   <h2 id="npuCalc">{t('换个频率算一算','Try another clock')}</h2>
+   <div class="npuRead"><output id="npuPeak" for="npuMHz">9.8304</output> TOPS</div>
+   <label for="npuMHz">{t('假设主频','Assumed clock')} <b id="npuClock">1200 MHz</b></label>
+   <input type="range" min="800" max="1200" step="10" value="1200" id="npuMHz" aria-valuetext="1200 MHz" aria-describedby="npuHint"/>
+   <div class="npuTicks"><span>800</span><span>1000</span><span>1200</span></div>
+   <p id="npuHint">{t('滑动查看理论峰值。频率范围仅供演算，实机支持哪些档位仍待核实。','Move the slider to calculate peak throughput. The clock range is illustrative. Supported device clocks remain unverified.')}</p>
+  </aside>
+ </div>
+</div>
+<script is:inline>
+(()=>{
+ const slider=document.getElementById('npuMHz');
+ slider.addEventListener('input',()=>{
+  const label=slider.value+' MHz';
+  slider.setAttribute('aria-valuetext',label);
+  document.getElementById('npuClock').textContent=label;
+  document.getElementById('npuPeak').value=(4096*2*slider.valueAsNumber/1e6).toFixed(4);
+ });
+})();
+</script>
