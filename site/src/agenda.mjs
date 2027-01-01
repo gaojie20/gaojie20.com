@@ -7,7 +7,7 @@ return q?[
  ['04','3A',t('独立留出集','Held-out tasks'),t('待 DeepSeek 长稳复核后，按相同任务比较四种部署的首次通过率、返工次数和完成时间。','After DeepSeek stability review, compare four deployments on first-pass success, retries and completion time.',),16],
 ]:[
  ['P0','2A-2',t('指定路径对照','Forced prefill routes'),t('固定新读 642 token，比较两条指定路径与自动组。专家布局有差异。','Compare both forced routes with Auto at 642 new tokens. Placement varied.'),17],
- ['P1','2A-2',t('阈值与历史校准','Threshold and calibration'),t('已完成 26 档扫描。先复核链路与计时异常，再在相同专家布局下复验 128 与自动组。','Review link and timing anomalies from the trials. Compare 128 with Auto at matched placement after the 26-length sweep.'),30],
+ ['P1','2A-2',t('阈值与历史校准','Threshold and calibration'),t('已完成 26 档扫描和五组直接对照。复核两轮计时、追加复用和链路事件，保留原校准。','Review the two passes, append reuse and link events from the five-policy trial. Keep calibration history.'),30],
  ['P2','2A-3',t('缓存恢复与正确性','Cache restoration'),t('选路基线确定后复测 8K、16K 追加，检查改写、取消和跨会话污染。','Once routing is fixed, retest appends at 8K and 16K, edits, cancellation and session isolation.'),18],
  ['P2','2B',t('专家缓存与分层','Expert placement'),t('以 14 线程为基线，对照 10、12、16、18 线程。分开调整专家缓存和显存分配，每档至少三次。','Compare 10, 12, 16 and 18 threads against 14. Vary cache and VRAM allocation separately, with at least three trials each.'),19],
  ['P2','2C',t('推测解码','Speculative decoding'),t('冻结分层配置，比较 DSpark 关闭、自动和启用。核查接受率、显存、有效输出与答案一致性。','Freeze placement. Compare DSpark off, automatic and enabled on acceptance, memory, useful output and consistency.'),20],

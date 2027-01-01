@@ -1,0 +1,78 @@
+---
+import {readFileSync} from 'node:fs';
+const {en,solo}=Astro.props;
+const t=(a,b)=>en?b:a;
+function read(name){
+  const [heading,...rows]=readFileSync('public/assets/files/'+name+'.csv','utf8').trim().split(/\r?\n/);
+  const cols=heading.split(',');
+  return rows.map(line=>{
+    const cells=line.split(',');
+    if (cells.length!==cols.length) throw Error('Invalid timing row');
+    return Object.fromEntries(cols.map((c,i)=>[c,cells[i]]));
+  });
+}
+const arms=read('direct').sort((a,b)=>+a.common45_s- +b.common45_s);
+const pairs=read('paired');
+if(arms.length!==5 || pairs.length!==52) throw Error('Incomplete timing data');
+const metrics=[
+ ['common45_s',t('共同 45 题','45 shared prompts')],
+ ['common44_s',t('共同答对 44 题','44 correct pairs')],
+ ['traced43_s',t('逐层可核 43 题','43 traced pairs')],
+ ['mean_s',t('完整 52 题','Full 52 prompts')],
+ ['round1_s',t('第一轮','First pass')],
+ ['round2_s',t('反向第二轮','Reverse pass')],
+ ['p95_s','P95'],
+ ['short_s',t('32–112 均值','32–112 mean')],
+ ['crossover_s',t('127–144 均值','127–144 mean')],
+ ['long_s',t('160–643 均值','160–643 mean')],
+ ['append_first_s',t('原文末尾追加','Original append')],
+ ['setup_s',t('建链耗时','Setup time')],
+ ['all_requests_s',t('58 题全程','All 58 requests')],
+];
+const peak=Math.max(...arms.map(r=>+r.common45_s));
+const label=k=>k==='Auto'?t('自动','Auto'):k.slice(1);
+const full=arms.filter(r=>r.attempted==='52');
+const grid=pairs.filter(r=>r.round==='1').sort((a,b)=>+a.new- +b.new).map(r=>{
+  const rev=pairs.find(b=>b.round==='2' && b.new===r.new);
+  const vals=full.map(a=>(+r[a.arm+'_s']+ +rev[a.arm+'_s'])/2);
+  return {n:r.new,vals,best:Math.min(...vals)};
+});
+---
+<figure class="directChart">
+ <div class="directHead">
+  <figcaption><span style="font:inherit;color:inherit" data-head={t('首段等待时间','Time to first response')} data-total={t('请求总耗时','Total request time')}>{t('首段等待时间','Time to first response')}</span> <span>/ {t('秒','s')}</span></figcaption>
+  <select aria-label={t('选择比较范围','Choose a timing metric')}>{metrics.map(([key,title])=><option value={key}>{title}</option>)}</select>
+ </div>
+ <div class="directBars" aria-live="polite">
+ {arms.map(a=><div class:list={['directRow',{quickest:+a.common45_s===+arms[0].common45_s}]} data-timings={JSON.stringify(metrics.map(([key])=>a[key]===''?null:+a[key]))}>
+  <span>{label(a.arm)}</span><div><i style={'width:'+100*(+a.common45_s)/peak+'%'}></i></div><strong>{(+a.common45_s).toFixed(3)}</strong>
+ </div>)}
+ </div>
+ <small>{t('越短越快，橙色为最快。96 组在共同 45 题中答错 1 题后停止，缺测的指标只列另外四组。P95 取 52 次中从快到慢的第 50 个值。','Orange marks the shortest wait. Policy 96 stopped after one wrong answer in 45 prompts. Metrics missing for 96 show four policies. P95 is the 50th of 52 sorted times.')}</small>
+ {solo&&<details class="directGrid"><summary>{t('展开 26 档实测明细','Show all 26 lengths')}</summary>
+ <table><caption>{t('四个完整组的两轮首段均值（秒），粗体为每行最快。','Four complete policies, mean seconds across both passes. Bold marks the fastest per row.')}</caption>
+ <thead><tr><th scope="col">Token</th>{full.map(a=><th scope="col">{label(a.arm)}</th>)}</tr></thead>
+ <tbody>{grid.map(row=><tr><th scope="row">{row.n}</th>{row.vals.map(v=><td class:list={{fast:v===row.best}}>{v.toFixed(3)}</td>)}</tr>)}</tbody>
+ </table></details>}
+ <div class="directFiles"><a href="./assets/files/direct.csv" download>{t('五组汇总','Five policies')} ↓ CSV</a><a href="./assets/files/paired.csv" download>{t('逐题用时与对错','Timings and accuracy')} ↓ CSV</a></div>
+</figure>
+<script is:inline>
+(()=>{
+ const box=document.currentScript.previousElementSibling,select=box.querySelector('select'),bars=box.querySelector('.directBars');
+ const rows=Array.from(bars.children).map(el=>({el,values:JSON.parse(el.dataset.timings)}));
+ select.addEventListener('change',()=>{
+   const idx=select.selectedIndex,sorted=rows.slice().sort((a,b)=>(a.values[idx]??Infinity)-(b.values[idx]??Infinity));
+   const heading=box.querySelector('figcaption [data-head]');
+   heading.textContent=['setup_s','all_requests_s'].includes(select.value)?heading.dataset.total:heading.dataset.head;
+   const max=Math.max(...rows.map(r=>r.values[idx]||0));
+   for(const {el,values} of sorted){
+     el.hidden=values[idx]===null;
+     if(el.hidden) continue;
+     el.querySelector('strong').textContent=values[idx].toFixed(3);
+     el.querySelector('i').style.width=(100*values[idx]/max)+'%';
+     el.classList.toggle('quickest',values[idx]===sorted[0].values[idx]);
+     bars.append(el);
+   }
+ });
+})();
+</script>

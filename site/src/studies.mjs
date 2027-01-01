@@ -30,6 +30,10 @@ export const source=(en,url)=>{
   l1:csv('study-l1','单种子追加路径','Single-seed append routes'),
   flow:csv('hw03-flow','固定路径对照','Forced paths'),
   threshold:csv('hw03-threshold','新读长度扫描','New-token sweep'),
+  direct:['gaojie20 Lab',t('五组直接选路汇总','Five routing policies')+' [DS/OL]. 2027-01-02. CSV',data+'direct.csv'],
+  paired:['gaojie20 Lab',t('两轮逐题首段与预填充计时','Paired first-response and prefill times')+' [DS/OL]. 2027-01-02. CSV',data+'paired.csv'],
+  marks:['mw00','MayaEngine. ds4_marks.hpp, L98–130 [CP/OL]. 580ba5b',maya+'/blob/580ba5b5aeb9c1d21c952ab5e4ce896f2374d0a8/src/ds4/ds4_marks.hpp#L98-L130'],
+  ring:['mw00','MayaEngine. ds4_model.cu, L8494–8542 [CP/OL]. 580ba5b',maya+'/blob/580ba5b5aeb9c1d21c952ab5e4ce896f2374d0a8/src/ds4/ds4_model.cu#L8494-L8542'],
   cal:csv('hw03-calibration','校准历史对照','Calibration history')
  }
 };
@@ -116,6 +120,15 @@ export const studies=[
  'Seven independent processes covered 26 lengths from 32 to 643 tokens. Forced routes were tested in opposing orders. Auto was tested with and without calibration history.',
  'All 198 short answers were correct. At 32 tokens, Windows averaged 0.606 s to first response and Flow 1.597 s. Equal-weight replay of 22 cases up to 512 tokens yielded a tied minimum of 54.401 s for thresholds 113–127. These cutoffs were not tested individually. W1 started with different expert placement.',
  'Retain A0 and calibration history. After link review, compare 128 against Auto under matched placement, with 96 and 160 as adjacent controls.']),
+ D('direct','2A-2 · P1','2027-01-02 00:13–00:49',['sweep','code','ring','marks'],['direct','paired'],[
+ "DeepSeek 固定在 128 token 切换，会比自动选路快吗？",
+ "同一台四卡 HW-03 依次运行 160、自动、128、512、96。每组独立启动，模型、初始专家布局、历史校准副本和三道预热题一致。固定阈值按引擎分段生效。计划每组用相同的 7693-token 前缀做两轮各 26 道短题，第二轮换题并反序。最后重放一次 8K 原文和末尾追加。",
+ "共完成 281 次请求，280 次答对。96 组在第二轮新读 112 token 时答错，按计划停止，末两题逐层记录不全。五组共有 45 题，含错题的平均首段以自动组最短（2.198 秒），只看逐层记录完整的 43 题排名不变。四个完整组中，自动组在 52 题中有 50 题比 128 快，平均首段为 2.136 秒，128 为 2.697 秒。两组有 41 题的路由、Flow 分段和窗口计数相同，仍全部由自动组领先。计入建链和追加后，两组全程分别为 217.235 和 217.082 秒。原文追加都新读 642 token，自动组拆为 130＋512，128 组整段读完。每组只启动一个有效进程，无法分离缓存、测速和顺序的影响。首次装载因监控超时中止，没有产生请求，恢复服务并复验监控后从头测量。",
+ "保留自动选路和历史校准。下一次对调启动顺序，控制建链路径和尾部恢复点，核对相同选路下的专家驻留差异。"],[
+ "Does a fixed 128-token cutoff beat automatic routing?",
+ "HW-03 ran 160, Auto, 128, 512 and 96 in separate processes. All used the same model, initial expert placement, calibration snapshot and three warm-up prompts. Cutoffs apply to individual prefill segments. The protocol specified two passes of 26 prompts sharing 7,693 tokens, with new questions in reverse order on pass two. An 8K document and one append followed.",
+ "Of 281 requests, 280 were correct. Policy 96 stopped on an incorrect 112-token case in pass two. Its last two traces were incomplete. Auto led on 45 common prompts including the error (2.198 s), with rankings unchanged on 43 fully traced prompts. Auto beat 128 on 50 of 52 prompts, averaging 2.136 s to first response against 2.697 s. Auto also won all 41 pairs with matching routes, Flow segments and window counts. With setup and append included, elapsed times were 217.235 and 217.082 s respectively. Both read 642 tokens on the append. Auto split them into 130 and 512, while 128 read one segment. One completed process per policy leaves cache state, startup measurements and run order confounded. A monitoring timeout interrupted the first load before any request. We restored service and rechecked monitoring before restarting the comparison.",
+ "Keep automatic routing and calibration history. Reverse the launch order and control the setup path and tail restore point to compare expert residency on matched routes."]),
  D('q35','Qwen3.5 · 35B-A3B','2026-03',['llama','qwen'],['qdata'],[
  'Qwen3.5 的历史推理计时',
  '复核 llama.cpp 的 93 组引擎计时。权重采用 Q4_K Medium，上下文上限为 32,768。',

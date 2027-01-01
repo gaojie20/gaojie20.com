@@ -4,9 +4,11 @@
 
 [简体中文](https://gaojie20.com/) · [English](https://gaojie20.com/en) · [实验笔记](https://gaojie20.com/notes) · [实测数据](https://gaojie20.com/lab) · [测试平台](https://gaojie20.com/rigs) · [105 篇硬件旧文](https://gaojie20.com/archive)
 
+[DeepSeek 五组选路实测](https://gaojie20.com/study-direct) · [English](https://gaojie20.com/study-direct-en) · [五组汇总](site/public/assets/files/direct.csv) · [配对题用时与对错](site/public/assets/files/paired.csv)
+
 ## 网站维护
 
-新版中英文网站的 [Astro 源码](site/src/) 和 [构建与测试说明](site/README.md) 均在 `site/`。首页展示 [DeepSeek 研究](https://gaojie20.com/)，[Qwen 专题](https://gaojie20.com/qwen) 另列。两个项目共收录 14 篇阶段报告。
+新版中英文网站的 [Astro 源码](site/src/) 和 [构建与测试说明](site/README.md) 均在 `site/`。首页展示 [DeepSeek 研究](https://gaojie20.com/)，[Qwen 专题](https://gaojie20.com/qwen) 另列。两个项目共收录 15 篇阶段报告。
 
 在 `site/` 安装依赖并运行 `npm run build`，将源码与 `site/dist/` 同步提交。Cloudflare Pages 根据 [wrangler.toml](wrangler.toml) 发布主分支的 `site/dist/`。根目录的单文件页面与 `tools/sync_vi20.py` 仅用于旧版离线资料。
 

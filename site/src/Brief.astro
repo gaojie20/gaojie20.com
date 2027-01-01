@@ -1,5 +1,6 @@
 ---
 import {studies,source} from './studies.mjs';
+import Direct from './Direct.astro';
 import I from './Icon.astro';
 const {en,url,study:s,solo=false}=Astro.props;
 const t=(a,b)=>en?b:a;
@@ -14,6 +15,7 @@ const email='mailto:gaojie20@gmail.com?subject='+encodeURIComponent('HW-03 / '+s
 <h1>{title}</h1><div class="by">gaojie20 Lab · {s.date} · UTC+8</div></>}
 {[[t('方法','Methods'),method,s.method],[t('结果与局限','Results'),result,s.result],[t('下一步','Next step'),next,[]]].map(([heading,body,ids])=>
 <section><h3>{heading}</h3><p>{body}{ids.map(key=><sup><a href={'#'+s.id+'-'+key}>[{keys.indexOf(key)+1}]</a></sup>)}</p></section>)}
+{s.id==='study-direct'&&<Direct {en} {solo}/>}
 <section class="reference"><h3>{t('参考文献','References')}</h3>
 <ol>{keys.map((k,i)=>{const [author,name,href]=refs[k];return <li id={s.id+'-'+k}><b>[{i+1}]</b><a href={href} target={href.startsWith('http')?'_blank':undefined} rel="noopener">{author}. {name} {href.startsWith('http')?'↗':'→'}</a></li>})}</ol></section>
 <div class="briefEnd">{solo?<a href={url(root)+'#reports'}>{t('返回研究进展','Research timeline')}</a>:<a class="jump" href={url(s.id)}>{t('独立阅读','Open report')} <I name="arrow" size={16}/></a>}<a href={email}>{t('邮件讨论','Discuss by email')} ↗</a></div>

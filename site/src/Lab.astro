@@ -36,14 +36,14 @@ const context=t([
 ]);
 const groups=[['qwen','Qwen',t('单路写作和四路并发，谁更快？','One writer or four concurrent requests?'),t('中文写作每档三轮，取中位数。每条最多生成 512 个 token。DFlash2 同时运行两路，四路数据包含排队。','Three-run medians on Chinese writing, up to 512 tokens per request. DFlash2 runs two at once, so four requests include queuing.'),'compare',[0,1,2,3,4,5],['003']],
  ['deepseek','DeepSeek',t('一模一样的材料，末尾加一句呢？','What happens when I append a line?'),t('首次提交、重放与追加取三轮中位数，修改位置各测一次。93 条重建记录来自已有请求，不重复计数。','Fresh, replay and append use three-run medians. Edits ran once each. The 93 reconstructed rows revisit existing requests.'),'cache',[6,7,8,9],['001','002']],
- ['routing',t('选路','Routing'),t('32 到 643 个 token，在哪儿换路？','Where does Flow pull ahead?'),t('最新实测 · LAB NOTE 005。选择实测档位查看两轮结果，换路阈值为事后重算。','LAB NOTE 005. Inspect both measured passes. The threshold comparison is a retrospective calculation.'),'threshold',[],['005','004']],
+ ['routing',t('选路','Routing'),t('32 到 643 个 token，在哪儿换路？','Where does Flow pull ahead?'),t('LAB NOTE 005。选择实测档位查看两轮结果，换路阈值为事后重算。','LAB NOTE 005. Inspect both measured passes. The threshold comparison is a retrospective calculation.'),'threshold',[],['005','004']],
  ['hardware','RTX 2080 Ti',t('四张卡，两轮校验','Four cards, two verification runs'),t('2026 年 12 月 31 日 · HW-03。分别核对引导读数、计算结果和链路计数。','December 31, 2026 · HW-03. Boot readings, compute checks and link counters are assessed separately.'),'compute',[10,11,12],['003','hw03']]];
-const files=['requests','waves','telemetry','cards','link','reconstruction','hw03-flow','hw03-threshold','hw03-calibration','hw03-thermal','hw03-phase1c-baseline','hw03-phase1d-cache','hw03-phase1d-soak','hw03-unlock-cards','hw03-unlock-first','hw03-unlock-waves'];
+const files=['direct','paired','requests','waves','telemetry','cards','link','reconstruction','hw03-flow','hw03-threshold','hw03-calibration','hw03-thermal','hw03-phase1c-baseline','hw03-phase1d-cache','hw03-phase1d-soak','hw03-unlock-cards','hw03-unlock-first','hw03-unlock-waves'];
 ---
 <div class="wrap database">
 <div class="dbnav">{groups.map(g=><a href={'#'+g[0]}>{g[1]}</a>)}<a href="#records">{t('逐条记录','Records')}</a><a href="#files">{t('数据下载','Downloads')}</a></div>
 {groups.map(([id,label,name,description,plot,indices,links],i)=><section id={id} class="research">
-<div class="researchIntro"><div class="metadata"><b>0{i+1} /</b> {label}</div><h2>{name}</h2><p>{description}</p>{links.map(k=><a class="jump" href={url(k)}>{k==='hw03'?t('平台档案','Build log'):'LAB NOTE '+k}<I name="arrow" size={16}/></a>)}</div>
+<div class="researchIntro"><div class="metadata"><b>0{i+1} /</b> {label}</div><h2>{name}</h2><p>{description}</p>{id==='routing'&&<a class="jump" href={url('study-direct')}>{t('五组选路实测','Five routing policies')}<I name="arrow" size={16}/></a>}{links.map(k=><a class="jump" href={url(k)}>{k==='hw03'?t('平台档案','Build log'):'LAB NOTE '+k}<I name="arrow" size={16}/></a>)}</div>
 <div><div class="plot" data-plot={plot}></div>
 {indices.map(j=><details><summary>{title[j]}</summary><p>{context[j]}</p><Table rows={stats[j]}/></details>)}</div></section>)}
 <section id="records"><div class="sectionhead"><h2><i>05</i>{t('逐条实测记录','Request explorer')}</h2><button class="jump" id="export">{t('导出筛选结果','Export CSV')}<I name="download"/></button></div>
