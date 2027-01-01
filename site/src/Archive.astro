@@ -1,0 +1,33 @@
+---
+import I from './Icon.astro';
+import topics from './topics.json';
+import snapshot from './engagement.json';
+const {en,old}=Astro.props;
+const t=(a,b)=>en?b:a;
+const labels={all:t('全部','All'),build:t('平台与装机','Builds'),gpu:'GPU',cpu:'CPU',board:t('主板','Motherboards'),ssd:'SSD',display:t('电视与显示器','TVs & monitors'),laptop:t('笔记本','Laptops'),net:t('网络与软件','Networking & software'),other:t('其他','Other')};
+const counts=t(['点赞','收藏','评论'],['Likes','Saves','Comments']);
+const articles=old.map(x=>{
+ const id=x.url.split('/').at(-2);
+ return {...x,id,tags:topics[id],stats:snapshot.posts[id]||[null,null,null]};
+});
+const years=[...new Set(articles.map(o=>o.date.slice(0,4)))];
+---
+<div class="wrap inner" id="old">
+ <div class="topics" role="group" aria-label={t('文章分类','Article topics')}>
+ {Object.entries(labels).map(([key,name])=><button data-cat={key} aria-pressed={key==='all'?'true':'false'}>{name}<sup>{articles.filter(x=>key==='all'||x.tags.includes(key)).length}</sup></button>)}
+ </div>
+ <div class="tools">
+ <label><I name="search"/><input id="term" type="search" aria-label={t('搜索文章','Find posts')} placeholder={t('搜索文章、型号或年份','Find a title, model or year')}/></label>
+ <select id="year" aria-label={t('年份','Year')}><option value="">{t('全部年份','All years')}</option>{years.map(x=><option>{x}</option>)}</select>
+ <select id="order" aria-label={t('排序','Order by')}>{['new','old','likes','saves','comments'].map((k,i)=><option value={k}>{t(['最新发布','最早发布','点赞最多','收藏最多','评论最多'],['Newest first','Oldest first','Most likes','Most saves','Most comments'])[i]}</option>)}</select>
+ </div>
+ <div class="credit"><b id="totalOld" role="status"></b><span><a href="https://zhiyou.smzdm.com/member/9466388266/article/" target="_blank" rel="noopener">SMZDM ↗</a> · {snapshot.asOf} {t('公开数据快照 · K 为约数','snapshot · K is rounded')}</span></div>
+ <div class="archiveLine heading"><span>{t('发表日期','Published')}</span><span>{t('文章','Article')}</span>{counts.map(label=><span>{label}</span>)}<span></span></div>
+ <div class="listPosts">
+ {articles.map(o=><a class="entry archiveLine" data-other={o.extra} data-id={o.id} data-tags={o.tags.join(' ')} target="_blank" rel="noopener" href={o.url}>
+ <time>{o.date}</time><div><strong>{o.title}</strong><div class="tagNames">{o.tags.map(k=>labels[k]).join('   /   ')}</div></div>
+ {o.stats.map((v,i)=><span class="stat" data-num={v?Number(v.replace('K',''))*(v.includes('K')?1000:1):-1}><small>{counts[i]}</small>{v||'—'}</span>)}<I name="diag" size={17}/></a>)}
+ </div>
+ <div class="noMatches" hidden>{t('没有匹配的文章。','No matching articles.')} <button type="button">{t('清除筛选','Clear filters')}</button></div>
+ <div class="pager"><button data-prev aria-label={t('上一页','Previous')}>←</button><span></span><button data-next aria-label={t('下一页','Next')}>→</button></div>
+</div>

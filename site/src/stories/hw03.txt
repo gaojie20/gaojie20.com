@@ -1,0 +1,73 @@
+When I [reviewed the W790 WS](https://post.smzdm.com/p/avxl9l67/), I spent ages complaining about PCIe slot spacing. If there are four long slots, can you actually fit four double-width cards?
+Here’s the machine under my own desk. Still X299, still the 18-core i9-7980XE. Four Dell reference RTX 2080 Ti cards with 22 GB each. Don’t waste time looking for the blowers in this photo.
+!0 01 · Side panel off. The CPU block sits above four GPU blocks, the pump and reservoir are on the right and a radiator runs along the top. Look for three short silver fittings between the cards.
+I took that picture in autumn 2026. On New Year’s Day 2027 I ran DeepSeek for an hour. The hottest card hit 51°C. The tightest one had 340 MiB free. Different cards, as it turns out.
+### Why I kept half a monitor in the shot
+Here’s an older shot. The case was on the desk, I hadn’t tidied up, and I’d caught half a Lenovo monitor and a plastic bag. Easy enough to crop them out.
+!1 02 · Count four blocks on the left and GPUs 0 to 3 on the right.
+Crop the monitor, though, and how would you know if those were 11 GB or 22 GB cards? Zoom in on Memory-Usage. It says 6 MiB before the slash and 22528 MiB after. Divide by 1024 and you get 22. Four copies of 22528.
+Check the timestamp. July 29, 2023 at 2:43 a.m. What was I running at that hour? GPU utilization, all four cards, zero.
+The GPUs were getting their rest. I was the only one still up.
+## Can I still get a hand in there?
+I found two photos from before I pulled the blowers off.
+!2 03 · Four GEFORCE RTX labels in a row. Ignore the extra half a fan in the lower right.
+Imagine a seller photographing just one card with the caption “Four available, condition as shown”. Fair enough?
+!3 04 · The first I/O bracket has round holes. The other three have triangles.
+Pick the left one for the listing and the other three already fail the description. What interested me more was the intake facing the camera. Which way does the second card’s intake face?
+### Which slot would you try first?
+For a single card most of us would go straight for the long slot nearest the CPU. I started at the opposite end.
+!4 05 · The black plate at the bottom is the GPU backplate. Three white-edged long slots are empty.
+A straight-on board photo is great for counting slots. The card just happens to hide the one spot I needed to see. Let’s lower the camera.
+!5 06 · IN on the left, OUT on the right. Follow the bevel to the N-RTX2080TI-X marking.
+Follow the bracket down. It extends past the board, with headers and black wires along that bottom edge. Easy to reach on an open bench. Now put a 40 mm radiator and three fans directly underneath.
+That’s why I worked up from the bottom card. A return hose has to turn there too. A compression fitting is useless if you can’t get two fingers around it.
+I picked the standard Cooler Master HAF 700. Power leads exit on one side and the fittings are staggered. I had to leave room for four cards, four radiators and the hand that will eventually have to take them out.
+!6 07 · Count the four blocks and check the gap above the bottom radiator.
+!7 Another angle on the machine under my desk.
+### Parts list
+@0
+### How many screws to swap an SSD?
+Eight 16 GB DDR4-3200 modules, four either side of the CPU. Two per channel, 128 GB in total. There are three SSDs too. You might have spotted two in photo 05.
+!8 08 · From the top, slot, 970 PRO, slot, 970 PRO, slot. One more slot below.
+!9 09 · Same board. Two white labels on the NVLink bridges, three silver fittings to their right. Where did the 970 PROs go?
+Swapping M.2 drives in my old reviews took one screw. Say I wanted to replace the upper drive in photo 09. How many screws now?
+The SSD still has one. Tell me where you’d put the screwdriver.
+!10 10 · Intel SSD DC P3600, 1.6 TB, lower left. My boot drive, with a screwdriver conveniently provided.
+Both 1 TB Samsung 970 PROs share the chipset uplink. Behind the tray, seemingly miles away, the Intel drive has a direct line to the CPU.
+I used to measure one drive at a time. When model data spills onto disk I’d like to see bytes read alongside the time I spend waiting.
+That Great Wall 2,000 W figure is the PSU nameplate. The 480-odd watts below come from the GPUs. I’d need a meter at the outlet for whole-system draw.
+## Five blocks, four radiators, twelve fans
+My favorite part of water cooling was how thin the cards got. Four blowers off, four full-cover blocks on. There’s barely room for a bend between cards, so I used three Barrow 22–31 mm telescoping connectors there. Black EPDM tubing handles the longer runs.
+!11 11 · Three little silver connectors carry water. Two NVLink bridges carry data. Different counts.
+!12 12 · Four DIMMs either side of the CPU block. The bends and compression fittings take up space too.
+### Cooling inventory
+@1
+Three 140 mm fans on each 420 and three 120 mm fans on each 360. That makes twelve. Check the thickness before copying this list. The standard HAF 700 compatibility chart lists 30 mm. All four of mine are 40 mm.
+A centimeter doesn’t sound like much until two radiators meet at a corner with a swivel fitting. Counting radiator mounts will only get you so far.
+Compare shots 09 and 10. The reservoir and pump are on the right up front. A separate pump sits above the PSU at the back. I didn’t photograph every pass through the tray, so I’ll leave the complete loop diagram for another day.
+## Four cards. How many bridges?
+Count the white labels and the silver fittings in photo 09. Leave out one of those three fittings and I doubt I’d be writing this. Buy three bridges and I’d have one left over.
+!13 13 · Two 2WAY 2SLOT 16X NVLINK BRIDGE boards. Look closely at the labels. Even the serial numbers are consecutive.
+I’d rather see the back of a bridge before buying. 2WAY means two cards per bridge. 2SLOT tells me the spacing. A hose can be cut to length. What am I supposed to do with a bridge that’s a slot too long?
+Hang on, you might say. Isn’t GPU 1 between GPU 0 and GPU 2?
+!14 14 · System enumeration on December 31, 2026. Root port limits above, NVLink pairs below.
+The OS assigned those numbers. Measure physical slot pitch to choose the bridge. Use nvidia-smi topo -m to see which logical IDs it connects.
+### Where did 0 → 2 → 1 → 3 come from?
+The four root ports top out at ×8, ×8, ×16 and ×8. Both 0 to 2 and 1 to 3 show NV2 with two active links each. Crossing from 2 to 1 still takes PCIe.
+I laid out the Maya layers in that order. Two of three handoffs get a direct link. I’ll need to try the same workload in several orders to put a speed figure on it.
+### What happens when one of the four fills up?
+22 × 4 makes 88 GB. Weights, caches and scratch space rarely split evenly. When GPU 0 can’t fit its next allocation, spare room on the others may not help. I always check the smallest remaining margin first.
+Ubuntu 22.04.5 LTS, standalone CUDA 12.8, Maya 1.2.48 built for SM75, 14 CPU threads, 32,768-token context and one concurrent request.
+## An hour later
+DeepSeek V4.1 Flash 1214, IQ2_XXS mixed with IQ4_NL Engram tables. All 175 requests returned in 60 minutes and 15 seconds.
+!15 15 · GPU core temperature means by minute. The final interval includes the extra 15 seconds. The peaks in the table come from individual samples.
+@2
+### Three different cards top three columns
+GPU 2 ran hottest at 51°C. GPU 1 had the highest mean draw, about 128 W. GPU 0 had just 340 MiB free. The four boards averaged about 485 W combined and peaked together at 686.30 W.
+How much cooler than the original blowers? I didn’t record matching room and coolant temperatures or run the same workload on air. Two links accumulated Flit CRC events and another counter was saturated. Data, Replay and Recovery saw no increase during the soak. The bridges still need checking.
+A separate 16K prompt took 0.062 seconds to start on an exact replay. Append about 130 tokens in the same message and that jumped to 30.44 seconds. Both figures are three-run medians.
+Four radiators and twelve fans. I could squeeze in another radiator and I’d probably still be waiting that half minute. The cache is next on my list.
+!16 16 · In photo 02 it was on the desk. I finally got it underneath.
+I’ve spent this entire post working out where to put my hand once all four cards are in.
+Now where do I put my legs?
+[Minute samples](hw03-thermal.csv) · [Inference baseline](LAB-NOTE-001.md) · [Long-context tests](LAB-NOTE-002.md) · [HAF 700 specifications](https://www.coolermaster.com/en-sg/products/haf-700.html)

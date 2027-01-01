@@ -1,0 +1,37 @@
+lab
+Metric|3.8 dual|1 stream · tok/s|2 streams · tok/s|4 streams · tok/s|First token · 1 stream, ms|Median first token · 4 streams, ms|Code decode · tok/s|Draft acceptance|Tokens per step|Startup · s|Peak per card · MiB|Peak °C|Peak boards · W
+Task · first visible text, s|3.8 dual|Generate 4K|Generate 32K|Retrieve ≈25K|Retrieve ≈41K|Retrieve ≈60K|Retrieve ≈76K|Over limit|Retrieve ≈163K|Untested
+Task|3.8 dual|Merge closed intervals / 31|Minimum window / 31|Subarray sums / 31|Nested decoding / 31|Deduplicate and sort / 31|Cases passed / 155|All correct, no imports / 5|Strict formatting / 10|Lenient formatting / 10
+Setup|Decode tok/s|First chunk s|Total s
+Series and setup|Decode tok/s|First chunk s|Total s|Precision · FP16 ×4|Precision · FP8 pair A|Precision · FP8 pair B|Speculation · MTP 4|Speculation · DFlash2
+Engine metric|Min|Median|Max|Prefill tok/s|Decode tok/s
+Minutes|Requests|Mean tok/s|Four GPUs W|Peak °C
+Workload|Requests|Decode tok/s|Statistic|1C fresh|Median|1D retest|Mean|Fixes and features|Agent tools
+Phase|Result|Evidence|1A Build|Pass|CUDA 12.8, 13 SM75 device ELF files|1B Static checks|Partial|7/7 shards, 231.891 GiB, gap in service continuity|1C Load|HTTP ready in 81.003 s, stability open|1D Soak|Load passed, coding and cancellation issues remain|2A-0 Audit|Throttling identified, other causes possible
+Phase|Median expert|Median CPU expert share|Three baselines|Long prefix|Code|Tools|Soak
+GPU|TPC candidates|SMs both runs|GEMM 5 min|GEMM 30 min|Peak °C
+Qwen3.8 workload|Nov 15|Dec 31|FP16 · 1 writer, tok/s|FP16 · 4 writers, tok/s|Dual FP8 · 1 writer, tok/s|Dual FP8 · 4 writers, tok/s|FP16 · 4 retrievals, s|Dual FP8 · 4 retrievals, s
+Path · GB/s|Forward|Reverse|Both|2 · Host RAM
+001
+Item|Test configuration|GPU|4 × RTX 2080 Ti, 22 GB each, full-cover blocks|CPU and RAM|Model|Quantization|IQ2_XXS mixed, IQ4_NL Engram|Engine|Maya 1.2.48, auto placement, TP1, 14 CPU threads|Generation|32,768 context, one stream, temperature 0, reasoning and drafting off
+Target|Actual tokens|Runs|Output per run|Median TTFT s|Median tok/s
+002
+Target|Fresh|Replay|Append|Middle edit
+Minutes|Requests|Mean tok/s|Four GPUs W|Peak MiB/card|Peak °C
+Isolated task|Passed|Multi-file reading|Fixes, original tests|Features and regression|Planted issues found|Acceptable fixes|Tool workflows
+003
+GPU|Candidate TPCs|SMs both runs|5 min GEMM|30 min GEMM|Peak temp
+FP16 × 4|Run 1|Run 2|Run 3|Nov 15|Dec 31
+Qwen3.8 workload|Nov 15|Dec 31|Change|FP16 · 1 writer|FP16 · 2 writers|FP16 · 4 writers|Dual FP8 · 1 writer|Dual FP8 · 2 writers|Dual FP8 · 4 writers|FP16 · 2 retrievals|FP16 · 4 retrievals|Dual FP8 · 2 retrievals|Dual FP8 · 4 retrievals
+Date / round|First|Second|Third|Fourth|Batch end
+004
+Run|Route|Prefill s|First s|Chain s|CPU experts
+Run|Flow est. s|Windows est. s|Route|Prefill s
+hw03
+Part|Build|CPU|Intel Core i9-7980XE · 18 cores, 36 threads|Motherboard|Memory|Kingston DDR4-3200 · 8 × 16 GB, quad channel, 128 GB|Graphics|4 × Dell reference RTX 2080 Ti, TU102, modified to 22 GB each|Interconnect|Two NVLink bridges · GPU 0 ↔ 2 and GPU 1 ↔ 3|System SSD|Work SSDs|Case|Cooler Master HAF 700 standard|PSU|Great Wall Dragon Gold 2000 W
+Component|Model|Qty|GPU block|Bykski N-RTX2080TI-X full cover|4|CPU block|1|420 radiator|BP Dragon II · 420 × 40 mm|2|360 radiator|Bykski · 360 × 40 mm|Fans|Qianfeng 140 / 120|6 each|Pump and reservoir|1 set|Separate pump|1|Between GPUs|Barrow 22–31 mm telescoping|3|Fittings|BPTA compression / 90° rotary|16 / 10|Service|Bykski rotary tee / vent plug|1 each|Tubing|Black EPDM|Cut to fit
+GPU|Mean temp|Peak temp|Mean board power|Min free VRAM
+005
+New tokens|Flow mean s|Windows mean s|First saving s|Reverse saving s
+Threshold|First s|Reverse s|Mean total s|Extra ms/question
+Process|CPU experts|Setup s|Calibration s|Scan s|Total s|Windows 1|Auto 1|No history|Auto 2|Windows 2

@@ -1,0 +1,28 @@
+Last time, moving a DeepSeek follow-up to Flow on four 2080 Ti cards saved eleven seconds. Why not leave Flow on for everything and spare Maya the guesswork?
+Try a shorter question. At 32 new tokens, the first Flow prefill took 1.553 seconds. Windows, working sixteen tokens at a time, took 0.521. I spent a whole extra second waiting for the GPU route.
+## How did I get down to 32 tokens?
+In the [previous test](LAB-NOTE-004.md) I added 130 tokens to the original text. The engine reread 512 as well, giving 642. Adding even one word that way makes it hard to test a few dozen tokens.
+This time I fixed a long inventory list in the system message. Each question asked for a two-digit answer. I picked 26 lengths from 32 to 643, checked the actual new token count on each and verified that the first 7,693 tokens were reused every time. The count includes the message template.
+Flow moves some of the required expert weights onto the cards for batched computation. Windows reads up to sixteen tokens at a time and leaves some experts to the CPU. With only two or three windows, avoiding transfers saves a lot. As the count rises, so does the cost of traversing the layers repeatedly.
+I ran Flow first, then Windows. For the second pass I reversed both the route order and the question order. Each length got the same question on both routes. The chart times the wait from submission to the first text. The opening comparison uses the engine’s own prefill timer.
+@0
+## Where should the switch happen?
+At all eight lengths from 32 through 112, Windows had the shorter mean wait. At all 14 tested lengths from 160 up, Flow won both passes. At 127, 128, 129 and 144 the winner changed when I reversed the order.
+At 128, Flow saved 0.271 seconds on the first pass and cost an extra 0.335 on the second. At 256, it saved 0.860 and 2.629 seconds. Keeping the previous threshold of 512 would still send that 256-token question through Windows.
+**A little bookkeeping.** Give each of the 22 questions from 32 through 512 equal weight. Pick the recorded Flow time at or above a candidate threshold and Windows below it. The shortest mean total across the two passes was **54.401 seconds**, tied from 113 through 127. We didn’t test any lengths between 112 and 127, so all fifteen integers make the same choices.
+@1
+I measured both routes and recalculated the thresholds from those observations. I didn’t restart the model for each threshold. The first pass alone favored 97, the reverse pass 130 through 144. At 128 the mean penalty per question was 7.3 milliseconds. Initial GPU expert counts differed by 31 on the first pass. On the reverse pass both layouts matched layer by layer. Ordering, placement and model state could all matter.
+## Why look beyond 512 separately?
+The threshold applies to each segment sent for computation. On the first forced Flow pass, 512 and 513 ran as single segments. The 642-token question split into 130 and 512. Both used Flow and prefill took 6.004 seconds. In the previous experiment the first 642-token append ran as one segment in 4.230 seconds. Both the input and restoration method changed. Splitting alone can’t account for the entire gap on this evidence.
+In the first Auto run, all three calibration questions read 642 new tokens. The first used Flow for both segments. The next put the first 130 through Windows and the remaining 512 through Flow. A single label for the whole request would lose that distinction.
+## What if I remove the routing history?
+Maya looks up past results by the split of experts across host and device memory. Two parameters estimate the variety of experts and adjust Flow time. Windows also learns time per window inside the current process.
+I made two copies of the calibration file and removed only the routing history from one. Both runs left 6,127 experts on the CPU. I checked the initial GPU expert IDs layer by layer. Each read the material, answered three 642-token calibration questions, then ran the same 26 lengths in the same order.
+One setup segment contained 1,552 tokens. With history, Maya priced Windows at 5.75 seconds and Flow at 8.82, choosing Windows. Without history it priced Windows at 62.80 seconds and Flow at 8.45, choosing Flow. Setup fell from 61.116 to 39.413 seconds.
+I might have stopped there and recommended clearing the history. Then the 26 questions went from 61.082 to 87.703 seconds. Include calibration too and the run with history took 139.040 seconds, versus 146.344 without it.
+@2
+Each row is a new process. A dash means the three calibration questions were skipped. Total time includes pauses from first submission to last answer and excludes model loading. Compare Auto 1 with No history. Even with matched initial placement, startup CPU measurements were 16.1 and 18.7 GB/s, so history alone may not explain the gap.
+## What will I set on this rig?
+I’ll test **128** against 96, 160 and Auto next. It sits near the crossover and at a Maya calibration boundary. For now I’m keeping Auto and the original calibration file. Both Auto runs with history beat forced Flow on the 26 questions alone. Add setup and the picture changes. All 198 short answers were correct, but there was only one question per length. I can’t pick a winner for a day of coding and writing from that.
+**Setup.** HW-03, four 22 GB RTX 2080 Ti cards. DeepSeek V4.1 Flash 1214, IQ2_XXS Mixed, IQ4_NL Engram. Maya 1.2.48, TP1, 14 CPU threads, 32K context, one stream. MAYA_DS4_PROMPT_PICK used length:2 for Flow and length:1024 for Windows on the scan segments. Auto omitted it. I checked GPU streaming segments and per-layer route counts. Logging itself adds overhead. NVLink errors increased and a counter saturated. I haven’t inferred causality.
+%refs

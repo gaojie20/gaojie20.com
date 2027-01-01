@@ -1,0 +1,105 @@
+---
+import Research from './Research.astro';
+import Brief from './Brief.astro';
+import {studies} from './studies.mjs';
+import I from './Icon.astro';
+import archive from './archive.json';
+import data from './data.json';
+import Interior from './Interior.astro';
+const {en,slug='index'}=Astro.props;
+const isHome=slug==='index', study=studies.find(s=>s.id===slug);
+const url=(id,lang=en)=>'./'+(id==='index'&&lang?'en':id+(lang?'-en':''))+'.html';
+const canonical=(lang)=>'https://gaojie20.com/'+(isHome&&!lang?'':url(slug,lang).slice(2,-5));
+const route=(id)=>url(({home:'index',data:'lab'})[id]||id);
+const active=isHome||slug==='qwen'?'home':study?'notes':slug==='lab'?'data':slug.startsWith('hw')?'rigs':['about','media','methods'].includes(slug)?'about':slug==='notes'||slug.startsWith('0')?'notes':slug;
+
+const t=(zh,eng)=>en?eng:zh;
+
+const nav=[['home',t('首页','Home')],['notes',t('实验笔记','Lab notes')],['data',t('实测数据','Benchmarks')],['rigs',t('测试平台','Hardware')],['archive',t('文章档案','Archive')],['about',t('关于实验室','About')]];
+const art='./assets/hw03'+(en?'-en':'')+'.svg';
+const notes=[
+ ['005','DeepSeek V4.1',t('DeepSeek 只读几十个 token，还该让显卡接手吗？','Should the GPU take over for just a few dozen new tokens?'),'/hw03-threshold/','open'],
+ ['004','DeepSeek V4.1',t('同样多读 642 个 token，DeepSeek 怎么就差了 11 秒？','Same 642 tokens. Why did DeepSeek take 11 seconds longer?'),'/hw03-flow/','plumbed'],
+ ['003','Qwen 3.8',t('四张 2080 Ti，开核值不值？拿 Qwen 跑 52 轮看看','Was unlocking four 2080 Ti cards worth it? 52 rounds with Qwen'),'/hw03-unlock/','blower-io'],
+ ['002','DeepSeek V4.1',t('四张 2080 Ti 跑 DeepSeek 一小时，倒有 37 分钟在等它开口','An hour with DeepSeek, 37 minutes waiting for the first token'),'/#note-002','lights'],
+ ['001','DeepSeek V4.1',t('等了 45 秒，DeepSeek V4.1 Flash 就回了 10 个 token','45 seconds for a 10-token reply from DeepSeek V4.1 Flash'),'/#bench','block']
+];
+const types={'存储':'Storage','工作站':'Workstations','平台与超频':'Overclocking','显卡与计算':'Graphics','整机与装机':'PC builds','展会与写作':'Events & writing','影音与外设':'Peripherals','笔记本':'Laptops','网络与软件':'Networking & software'};
+const old=archive.map(([date,category,zh,id,eng])=>({title:t(zh,eng),extra:t(eng,zh),type:t(category,types[category]),date,url:'https://post.smzdm.com/p/'+id+'/'}));
+const lab=t('实验笔记','Lab notes'), platform=t('测试平台','Hardware');
+const stories=notes.map(([no,model,title,link])=>({title,date:'2027-01-01',type:lab,url:url(no),extra:'HW-03 2080 Ti '+model+' '+no}));
+const pages={qwen:'Qwen · '+t('多版本推理对照','Inference comparison'),...Object.fromEntries(studies.map(s=>[s.id,(en?s.english:s.zh)[0]])),notes:lab,rigs:platform,lab:t('实测数据库','Benchmark database'),about:t('关于实验室','About the lab'),archive:t('文章档案','Archive'),media:'Media Kit',methods:t('测试方法','Methodology'),hw03:t('四张 2080 Ti，每张 22 GB，晒晒我的 X299 四卡水冷工作站','Inside my X299 workstation with four water-cooled 22 GB RTX 2080 Ti cards'),hw04:t('双卡 RTX 4090 FE 工作站','Dual RTX 4090 FE workstation'),...Object.fromEntries(notes.map(n=>[n[0],n[2]]))};
+const items=[...stories,...studies.map(s=>({title:pages[s.id],date:s.date.slice(0,10),type:t('阶段报告','Study reports'),url:url(s.id),extra:'HW-03 '+s.phase+(s.topic==='q'?' Qwen':' DeepSeek')})),...['index','qwen'].map(id=>({title:id==='index'?'DeepSeek V4.1 Flash · HW-03':pages[id],date:'HW-03',type:t('研究项目','Studies'),url:url(id),extra:'2080 Ti'})),...['notes','rigs','lab','about','archive','media','methods'].map(id=>({title:pages[id],type:t('站内页面','Pages'),date:'LAB',extra:id,url:url(id)})),{title:t('晒晒我的 X299 四卡水冷工作站','Inside my water-cooled X299 workstation'),date:'HW-03',type:platform,url:url('hw03'),extra:'RTX 2080 Ti NVLink 22GB 装机'}, {title:t('双卡 RTX 4090 FE 工作站','Dual RTX 4090 FE workstation'),date:'HW-04',type:platform,url:url('hw04'),extra:'Xeon W9-3495X'},...old];
+const search=t('搜索','Search'), close=t('关闭','Close'), str=t('HW-03 四卡本地推理研究、研究方案、阶段报告与原始数据。','HW-03 local inference research, protocols, reports and data.');
+const articleTag='';
+const git="https://github.com/gaojie20/gaojie20.com";
+---
+<!doctype html>
+<html lang={t('zh-CN','en')}>
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{!isHome?pages[slug]+' · gaojie20 Lab':t('gaojie20 Lab · 硬件与本地 AI 实测','gaojie20 Lab · Hardware & local AI benchmarks')}</title>
+<meta name="description" content={isHome?str:pages[slug]+' · '+str}/>
+<link rel="canonical" href={canonical(en)}/>
+<link rel="alternate" hreflang="zh-CN" href={canonical(false)}/>
+<link rel="alternate" hreflang="en" href={canonical(true)}/>
+<link rel="alternate" hreflang="x-default" href={canonical(false)}/>
+{isHome&&!en&&<script is:inline>
+  const legacy = new Map([['#rigs','rigs'],['#archive','archive'],['#media-kit','media'],['#bench','001'],['#note-002','002'],['#load-chart','002#plot'],['#wait-chart','002#plot'],['#brief','notes']]);
+  function followBookmark() {
+    const target = legacy.get(location.hash);
+    if (target && location.protocol !== 'file:') location.replace('/'+target);
+  }
+  followBookmark();
+  addEventListener('hashchange',followBookmark);
+</script>}
+<link rel="icon" href="./assets/mark-standard.svg"/>
+<link rel="preload" as="font" href="./assets/plex.woff2" type="font/woff2" crossorigin/>
+<link rel="preload" as="font" href="./assets/han.woff2" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="./assets/tokens.css" is:inline/>
+<link rel="stylesheet" href="./home.css" is:inline/>
+<link rel="stylesheet" href="./pages.css" is:inline/>
+<link rel="stylesheet" href="./library.css" is:inline/>
+<link rel="stylesheet" href="./research.css" is:inline/>
+</head>
+<body id="home" data-page={slug}>
+<a class="skip" href="#main">{t('跳至正文','Skip to content')}</a>
+<header><div class="wrap bar">
+ <a class="logo" href={url('index')}><img src="./assets/horizontal-standard.svg" width="531" height="104" alt="gaojie20 Lab"/></a>
+ <nav id="menu" aria-label={t('主导航','Primary')}>{nav.map(([id,title])=><a href={route(id)} data-id={id} aria-current={id===active?'page':undefined}>{title}</a>)}</nav>
+ <div class="utilities">
+  <button class="symbol" id="find" aria-label={search} title={search+'  /'}><I name="search" size={21}/></button>
+  <a class="symbol git" href={git} target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><I name="github" size={22}/></a>
+  <div class="lang"><a class="switch" aria-current={!en?'page':undefined} href={url(slug,false)} lang="zh-CN" aria-label="简体中文">中</a><span>/</span><a class="switch" aria-current={en?'page':undefined} href={url(slug,true)} aria-label="English" lang="en">EN</a></div>
+  <button id="hamburger" class="symbol" aria-expanded="false" aria-controls="menu" aria-label={t('菜单','Menu')}><I name="menu" size={22}/><I name="close" size={22}/></button>
+ </div>
+</div></header>
+<main id="main">
+ {study?<Brief {...{en,url,study}} solo/>:slug==='qwen'?<Research {...{en,url,slug,art}}/>:!isHome?<Interior {...{en,slug,pages,url,notes,old,art,git}}/>:<>
+ <Research {...{en,url,slug,art}}/>
+<section id="data" class="band"><div class="wrap section">
+ <div class="sectionhead"><h2><i>03</i>{t('实验数据','Measurements')}<small>{t('BENCHMARKS','')}</small></h2><a class="jump" href={url('lab')+'#records'}>{t('实测数据库','All records')}<I name="diag"/></a></div>
+ <div class="experiments">{[t('首段等待','First response'),t('生成速度','Decode speed'),t('四卡温度','GPU temperature'),t('整组功耗','GPU power')].map((name,i)=><button data-chart={i} aria-pressed={i===0?'true':'false'}>{name}</button>)}</div>
+ <div class="labgrid"><div class="explain" aria-live="polite"><div class="metadata">HW-03 &nbsp; / &nbsp; 4 × RTX 2080 Ti</div><h3 id="graphTitle"></h3><p id="graphCopy"></p>
+ <div class="sources"><a id="source">{t('阅读实测','Read note')}{articleTag}<I name="diag" size={15}/></a><a id="download" download>CSV <I name="download" size={15}/></a></div></div>
+ <div id="visual"></div></div>
+</div></section>
+
+</>}
+</main>
+<footer id="about"><div class="wrap">
+<div class="footmain"><div><img alt="gaojie20 LAB" width="210" height="41" src="./assets/horizontal-reverse.svg"/><p>{t('独立硬件评测与本地推理研究','Independent hardware and local inference research')}</p><a class="mail" href="mailto:gaojie20@gmail.com">gaojie20@gmail.com ↗</a></div>
+<div><b>{t('实验室','Lab')}</b><a href={route('notes')}>{lab}</a><a href={route('rigs')}>{platform}</a><a href={route('archive')}>{t('文章档案','Archive')}</a></div>
+<div><b>{t('数据','Data')}</b><a href={url('index')+'#data'}>{t('实测精选','Highlights')}</a><a href={url('lab')}>{t('实测数据库','Test database')} ↗</a><a href={url('lab')+'#files'}>{t('数据下载','Downloads')} ↗</a></div>
+<div><b>{t('关于','About')}</b><a href={url('about')}>{pages.about}</a><a href={url('methods')}>{pages.methods}</a><a href={url('media')}>Media Kit</a><a href={git}>GitHub ↗</a><a href={git+'/issues'}>{t('问题反馈','Feedback')} ↗</a></div></div>
+<div class="rule"></div><div class="copy"><span>© 2027 gaojie20 Lab</span><a href="#home">{t('回到顶部','Back to top')} ↑</a></div>
+</div></footer>
+<dialog id="big"><div class="dialogbar"><b>HW-03 / 4 × RTX 2080 Ti</b><button class="symbol" data-close aria-label={close}><I name="close"/></button></div><img src={art} alt="RTX 2080 Ti × 4"/><a href={url('hw03')} class="jump">{t('查看装机实拍','See build photos')}<I name="diag"/></a></dialog>
+<dialog id="catalog" aria-labelledby="dialogHeading"><div class="dialogbar"><h2 id="dialogHeading">{t('搜索实验室','Search the lab')}</h2><button class="symbol" data-close aria-label={close}><I name="close" size={25}/></button></div>
+<div class="tools"><label><I name="search"/><input type="search" id="query" placeholder={t('搜索标题、型号或年份','Search by title, hardware or year')} aria-label={search}/></label><select id="kind" aria-label={t('分类','Category')}><option value="">{t('全部分类','All topics')}</option><option value="old">{t('文章档案','Archive')}</option>{[...new Set(items.map(x=>x.type))].map(k=><option value={k}>{k}</option>)}</select></div>
+<div class="total" role="status"></div><div class="results"></div></dialog>
+<script type="application/json" id="payload" is:inline set:html={JSON.stringify({items,data:isHome?data:null,lab,platform}).replace(/</g,'\\u003c')}></script>
+<script src="./home.js" defer is:inline></script>
+{!isHome&&<script src="./pages.js" defer is:inline></script>}
+{['archive','media'].includes(slug)&&<script src="./library.js" defer is:inline></script>}
+</body></html>

@@ -1,0 +1,6 @@
+input_target_k,fresh_ttft_median_s_n3,replay_ttft_median_s_n3,append_ttft_median_s_n3,middle_edit_ttft_s_n1
+2,9.138,0.058,10.089,12.708
+8,23.624,0.055,24.652,28.783
+16,31.08,0.062,30.441,45.058
+24,39.769,0.067,41.558,63.069
+28,46.079,0.067,47.227,71.913

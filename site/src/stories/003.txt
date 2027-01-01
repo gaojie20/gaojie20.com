@@ -1,0 +1,56 @@
+Here’s a quiz. I’ve got four RTX 2080 Ti cards. Three report 72 SMs, one reports 70. Give all four half an hour of matrix multiplication. Which one comes last?
+I’d have bet on the 70. Have a look at the machine first.
+!0 HW-03 under water. Both test passes reported 72, 72, 70 and 72 SMs for GPUs 0 through 3.
+GPU 2 is the short one. It finished 1,006,752 operations. GPU 0, with its full 72 SMs, did 984,912. That’s 21,840 in favor of the smaller card.
+I didn’t build this thing to run matrix multiplies all day. Writing 512 tokens in Qwen3.8 took 8.284 seconds in November and 8.359 seconds after the December change. All that work for a slower machine? Four-way long-document retrieval cut the wait by 6.27 seconds. Let’s follow the numbers.
+## Where did the extra 896 cores come from?
+Changing each Dell blower card from 11 to 22 GB let it hold more data. Here I’m looking at compute units that were disabled on TU102. Doubling memory leaves the SM count alone.
+A full TU102 has 72 SMs and a standard 2080 Ti has 68. Each TPC contains two SMs, each worth 64 CUDA cores. One missing TPC costs 128 cores.
+Before the change I had 68 × 4 × 64 = 17,408 cores. Afterwards the four readings totaled 286 SMs, or 18,304 cores. That’s 896 more, about **5.15%**.
+Did I just copy those four 68s from a spec sheet? I went back through loader.log. Four transitions. 68 to 72, 68 to 72, then 68 to just 70. The last card went to 72 again.
+## Why did one stop at 70?
+The read-only inspection at 13:32 on December 31, 2026 listed 2, 2, 1 and 2 candidate TPCs. The other TPC on GPU 2 was marked [DEF] for a defect. It stayed off throughout.
+### What counts as a verified change?
+Punch four 72s into a calculator and you’ll claim 1,024 extra cores. Take away the 128 on that one TPC and the total checks out.
+Booting Ubuntu, seeing the new units in software and getting correct answers are three separate checks. Here’s what I could verify.
+**01 · Card identity.** I matched each card by PCI location. All four started with 34 TPCs and 68 SMs in the boot log. That lets me follow the same third card across readings.
+**02 · Inventory.** The read-only check gave seven candidate TPCs, or 14 SMs. Extrapolating from the first card would add those phantom 128 cores again.
+**03 · Boot record.** The test used nv-uefi-unlocker v2.3.0-rc7. The Turing GSP check and an EFI backup preceded a separate one-time boot. The default order stayed intact. Two configs shared a filename, so I checked the installation copy to identify the one used.
+**04 · In the OS.** The boot log shows three transitions to 72 and one to 70. The PyTorch readings I recorded agree. So do the five-minute individual tests and the 30-minute run together.
+**05 · Return to baseline.** At collection time the system was still in the modified session. A one-time boot entry alone can’t confirm a return to stock. I still need to check the original SM counts and repeat the same workload in that state.
+[NVIDIA GPU UEFI assistant ↗](https://x.ai/bot/uQcX0CedFoYzJOVZcCJOa) · JerryKao / x.ai
+One question for the assistant is why one candidate TPC on GPU 2 corresponds to 70 SMs in the OS. The original boot log contains all four before and after readings. The read-only inspection and PyTorch values come from my notes, with no separate terminal transcript.
+[Pre-release notes for v2.3.0-rc7](https://github.com/physicsdolphin/nv-uefi-unlocker/releases/tag/v2.3.0-rc7)
+Changes to the boot environment can prevent startup. I’d want a backup, a working independent boot path and a recovery plan before touching it.
+### Two passes on four cards
+I gave each GPU five minutes, 18 GiB of memory and 21 scans. At 14:37 I started a simultaneous 30-minute run with 20 GiB per card and 125 scans. GEMM used 4096 × 4096 matrices, FP16 input and FP32 accumulation. Both passes agreed on the SM counts. All four cards returned zero compute errors.
+@0
+Total GEMMs came to 4,026,272. GPU 0 came last. Even GPUs 1 and 3 with their identical SM counts didn’t tie.
+The memory scans were running too. I’d want scan times, effective clocks and power-limit histories before drawing any conclusions about which card to buy.
+### What about pairs?
+With two pairs of cards I ran 556 Qwen3.8 writing and retrieval requests. Across compute tests, transitions and inference, CRC counters at the link endpoints rose by 9,548. Replay rose by 161. Recovery stayed flat.
+The 20 GiB scan didn’t cover every byte of a 22 GB card. Both ends of a link can count the same event. Those 9,548 counts can’t tell us how many answers were wrong, or whether the unlock caused anything.
+## One user or four?
+I compared vLLM records from November 15 and December 31, 2026, 46 days apart. FP16 spread one model across four GPUs. Single-stream writing used 58 input and 512 output tokens. Unrounded median completion time increased by about 74 milliseconds.
+With four streams writing 2,048 tokens per batch, median throughput climbed from 99.952 to 103.847 tok/s, up 3.90%. An easy headline, until you look at run one.
+### All three FP16 writing runs, four streams, tok/s
+@1
+That first December run at 97.889 lost to every November run. The next two broke 103. You could have written opposite headlines by stopping a run apart. All three stay in.
+### Split the four cards in two
+Each pair now hosted one instance. Look at November four-way writing. FP16 did 99.952 tok/s. Two FP8 instances did 213.728 on the same four cards. That dwarfs the few percent we just looked at.
+FP8 is the configuration label. It doesn’t establish native FP8 arithmetic on Turing. Parallelism changed too, so precision alone can’t explain the gap.
+@2
+The first six rows show median aggregate throughput over three runs, higher is better. The last four are median batch seconds over two runs, lower is better. Changes use unrounded values. Four-way writing gained 3.90% on FP16 and lost 3.16% on dual FP8. Which one would you put on the box?
+## Where did the 6.27 seconds go?
+FP16 four-way retrieval fell from 55.215 to 48.942 seconds. Each request read 20,093 tokens and returned 49. All 16 requests across two rounds on each date passed their original checks.
+Could the model save six seconds just by writing those last few words faster? I sorted the four first responses in each round by arrival time.
+### Four requests in, two waves out
+@3
+On December 31, round 40, the first two started at 23.01 and 23.90 seconds. The others started at 47.43 and 48.32. Two users had the whole answer before the other two had their first word.
+After the last response started, the batch took another 0.628 seconds in November and 0.640 in December. That tail actually grew by about 0.012 seconds. Median time to the last first chunk fell from 54.586 to 48.302 seconds, saving 6.284.
+The unrounded batch saving was 6.273 seconds. Almost all of it came before the last stream started answering. I can’t yet separate queuing, scheduling and prompt processing.
+## Would I do it again?
+For a solo chat with Qwen? I’d leave the water loop alone for those seventy-odd milliseconds. Especially since I lost them.
+What I want to see is when the second pair starts work, and how long it spends reading those 20,000 tokens.
+The two runs were 46 days apart with imperfectly matched clocks, caches and software. I need the same software and power limits, a baseline run, a changed run and a restored baseline, recording each card’s SM count every time. When the six seconds follow that switch both ways, I’ll give it credit.
+[Hardware archive](HW03.md) · [Link and compute checks](https://gaojie20.com/lab/#hardware) · [Turing architecture](https://developer.nvidia.com/blog/nvidia-turing-architecture-in-depth/) · [NVIDIA specifications, Table 2](https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=29)

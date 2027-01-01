@@ -1,0 +1,7 @@
+---
+const {rows}=Astro.props;
+---
+<div class="scrolltable" tabindex="0" role="region" aria-label={rows[0].join(' / ')}>
+<table><thead><tr>{rows[0].map(v=><th scope="col">{v}</th>)}</tr></thead>
+<tbody>{rows.slice(1).map(r=><tr><th scope="row">{r[0]}</th>{r.slice(1).map(v=><td>{v}</td>)}</tr>)}</tbody></table>
+</div>

@@ -1,0 +1,55 @@
+---
+import zh from './stories.json';
+import english from './stories-en.json';
+import I from './Icon.astro';
+import Table from './Table.astro';
+const {en,slug,pages,url,notes,art}=Astro.props;
+const t=(a,b)=>en?b:a;
+const blocks=(en?english:zh)[slug];
+const toc=blocks.filter(x=>x.kind==='head');
+const build=slug==='hw03';
+const downloads={
+ '001':['hw03-phase1c-baseline.csv'],'002':['hw03-phase1d-cache.csv','hw03-phase1d-soak.csv'],
+ '003':['hw03-unlock-cards.csv','hw03-unlock-waves.csv','hw03-unlock-first.csv','LAB-NOTE-003.pdf'],
+ '005':['hw03-threshold.csv','hw03-calibration.csv'],'004':['hw03-flow.csv'],hw03:['hw03-thermal.csv','HW03.pdf']
+}[slug];
+const names={'001':[t('推理基线','Baseline')],'002':[t('缓存测试','Prompt cache'),t('连续负载','Soak test')],'003':[t('逐卡校验','GPU checks'),t('52 轮对照','52 rounds'),t('首段等待','First chunks'),t('原版文章','Original · ZH')],'005':[t('26 档扫描','26 lengths'),t('校准对照','Calibration')],'004':[t('追加测试','Five runs')],hw03:[t('温度与功耗','Thermals'),t('原版装机','Original · ZH')]}[slug];
+const interp={'001':['26.40 tok/s','45.44 s','11'], '002':['175','37:22','51 °C'],'003':['+896','52','6.27 s'],'005':['26','32–643','198'],'004':['642','4.26 s','15.36 s'],hw03:['88 GB','4 × GPU','12']}[slug];
+const caption={'001':t(['29K 解码','首段等待','新请求'],['29K decode','First response','Fresh runs']),'002':t(['完成请求','累计等待','最高温度'],['Requests','Waiting · m:s','Peak temp']),'003':t(['CUDA 核心','测试轮次','检索耗时差'],['CUDA cores','Rounds','Retrieval gap']),'005':t(['测试档位','新读 token','短答正确'],['Lengths','New tokens','Correct replies']),'004':t(['新读 token','F1 首段','W1 首段'],['New tokens','F1 first text','W1 first text']),hw03:t(['显存总量','分体水冷','冷排风扇'],['Total VRAM','Water-cooled','Radiator fans'])}[slug];
+const model=build?'X299':notes.find(n=>n[0]===slug)[1];
+const chain=['hw03','001','002','003','004','005'],pos=chain.indexOf(slug);
+const minutes=Math.ceil(blocks.reduce((a,b)=>a+(b.kind==='copy'?(en?b.val.split(' ').length:b.val.length):0),0)/(en?215:360));
+---
+<div class="reading" aria-hidden="true"></div>
+<div class="wrap reader">
+<div class="readerTitle">
+ <div class="eyebrow"><i class="stripe"></i>{build?'HW-03':'LAB NOTE '+slug} <span></span>{model}</div>
+ <h1>{!en&&slug==='005'?<>DeepSeek 只读<span class="keep">几十个 token，</span><wbr/>还该让显卡接手吗？</>:!en&&build?<>四张 2080 Ti，<span class="keep">每张 22 GB，</span><wbr/>晒晒我的 X299 四卡水冷工作站</>:pages[slug]}</h1>
+ <div class="by">gaojie20 <i></i><time>2027-01-01</time><i></i>{t('约 '+minutes+' 分钟',minutes+' min read')}<button class="copyURL" data-copy>{t('复制链接','Copy link')} <I name="diag" size={14}/></button></div>
+</div>
+<div class="rule"></div>
+<div class="readgrid">
+ <aside class="contents"><h2>{t('文章目录','In this article')}</h2>
+ <button class="tocToggle" aria-expanded="false">{t('文章目录','In this article')}<span aria-hidden="true">＋</span></button>
+ {toc.map((b,i)=><a href={'#'+b.id}><span>{String(i+1).padStart(2,'0')}</span>{b.val.replace(/^[一二三四五]、/,'')}</a>)}
+ <a href="#resources"><span>↓</span>{t('数据与下载','Downloads')}</a>
+ </aside>
+ <article class="prose">
+ {blocks.map(b=>b.kind==='head'?<h2 id={b.id}>{b.val}</h2>:b.kind==='sub'?<h3 id={b.id}>{b.val}</h3>:b.kind==='copy'?<p class:list={[{callout:b.val.startsWith('▲')}]} set:html={b.val}/>:b.kind==='table'?<Table rows={b.val}/>:b.kind==='plot'?<div class="plot" id={b.id} data-plot={b.val}></div>:<figure class="plate">
+ <button data-enlarge aria-label={t('放大图片','Enlarge image')}><img loading="lazy" src={'./assets/files/'+b.val} alt={b.caption}/><I name="expand"/></button>
+ <figcaption>{b.caption}</figcaption></figure>)}
+ <section id="resources"><h2>{t('数据与下载','Downloads')}</h2>
+ {downloads.map((file,i)=><a class="asset" href={'./assets/files/'+file} download><span>{names[i]}</span><small>{file.split('.').pop().toUpperCase()}</small><I name="download"/></a>)}
+ </section>
+ </article>
+ <aside class="facts"><h2>{t('本次记录','At a glance')}</h2>
+ {interp.map((v,i)=><div><strong>{v}</strong>{caption[i]}</div>)}
+ <a href={url(build?'rigs':'hw03')}><img src={art} alt="HW-03"/>HW-03 · 4 × 2080 Ti ↗</a>
+ <a href={url('lab')}>{t('四卡实测库','Benchmark data')} ↗</a>
+ <a href="#resources">{t('下载数据','Get the data')} ↓</a>
+ </aside>
+</div>
+<div class="nextstory">{[chain[pos-1]||'rigs',chain[pos+1]||'notes'].map((id,i)=><a href={url(id)}><small>{i?t('下一篇 →','Next →'):t('← 上一篇','← Previous')}</small>{pages[id]}</a>)}</div>
+</div>
+<dialog class="photoViewer"><div class="dialogbar"><b>{build?'HW-03':'LAB NOTE '+slug}</b><button class="symbol" data-close aria-label={t('关闭','Close')}><I name="close"/></button></div>
+<img alt=""/><div class="dialogbar"><button data-step="-1" aria-label={t('上一张','Previous')}>←</button><span aria-live="polite"></span><button data-step="1" aria-label={t('下一张','Next')}>→</button></div></dialog>

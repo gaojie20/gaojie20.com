@@ -1,0 +1,58 @@
+---
+import Table from './Table.astro';
+import I from './Icon.astro';
+import tables from './summaries.json';
+const {en,t=(a,b)=>en?b:a,url,pages}=Astro.props;
+const stats=tables[Number(en)];
+const title=t(['三套部署的取舍','长输入与三处标记检索','代码与格式正确性','Qwen3.8 · 从 Eager 到 CUDA Graph','Qwen3.8 · 精度与投机解码','Qwen3.5 · 93 组 llama.cpp 计时','60 分钟连续负载','任务与生成速度','DeepSeek 分阶段验收','专家调用与调度','逐卡计算验证','跨日期对照','卡间传输带宽'],['Three deployments compared','Long prompts and three-marker retrieval','Code and format checks','Qwen3.8 · Eager vs CUDA Graph','Qwen3.8 · Precision and speculative decoding','Qwen3.5 · 93 llama.cpp timings','One-hour continuous load','Decode speed by workload','DeepSeek validation by phase','Expert routing','Per-card compute checks','Comparison across dates','Interconnect bandwidth']);
+const context=t([
+'Qwen3.8-27B 使用两组 TP2、MTP 4 和 FP16 KV。Qwen4-35B-A3B 使用 TP2 × PP2 和 FP8 KV。三组均为 FP8 权重、FP16 计算，温度 0，关闭思考。启动可能包含首次编译。',
+'两组 Qwen4 都通过 162,583 token 检索，Qwen3.8 的 76,331 token 请求超过 65,536 上限。检索每档一次，计时到首段正文。',
+'每题生成一次，按 30 个固定种子和 1 个边界用例判分。DFlash2 的区间合并答案无法解析。宽松格式允许去除围栏或单字段包装。',
+'预热后单次客户端估算。另测 TP4 上的 MTP 4，输入 4096、输出 128 时，解码中位数从 25.37 升至 91.65 tok/s。',
+'每行取 3 次中位数。两批使用各自基线。双卡 FP8 仅权重量化，计算与 KV 仍用 FP16。',
+'2026 年 3 月存档。Q4_K Medium，上下文 32,768。按日志配对，缺少统一题集、客户端首字和正确性分数。',
+'3,615.19 秒，175 次请求完成传输，输入 1,086,911 token，输出 38,038 token。首段可能包含思考。项目与历史标识核验通过 62/65。',
+'不同任务的解码统计口径不同，连续测试的端到端速度包含等待时间。',
+'DeepSeek V4.1 Flash 1214，IQ2_XXS 混合量化，Engram IQ4_NL，Maya 1.2.48，TP1，14 个 CPU 线程，上下文 32,768。',
+'权重由显存、主存和存储共同承载。CPU 专家比例表示计算分工。',
+'四张卡起始均为 68 个 SM，校验后共 286 个 SM。每张卡先跑 5 分钟，再四卡同时跑 30 分钟。',
+'相隔 46 天，缺少完全一致的对照环境，无法单独归因于开核。',
+'链路两端合计 CRC 增量 9,548、Replay 161、Recovery 0。端点可能重复计数，不能直接换算成错误回答数。'
+],[
+'Qwen3.8-27B used two TP2 instances with MTP 4 and FP16 KV. Qwen4-35B-A3B used TP2 × PP2 and FP8 KV. All used FP8 weights, FP16 compute, zero temperature and reasoning off. Startup may include compilation.',
+'Both Qwen4 setups passed retrieval at 162,583 tokens. The 76,331-token prompt exceeded the 65,536 cap on Qwen3.8. One trial per retrieval length, timed to visible text.',
+'One generation per task, 30 seeded cases and one edge case. The DFlash2 interval solution did not parse. Lenient scoring can strip fences or one wrapper field.',
+'One client estimate after warm-up. In a separate TP4 trial with 4,096 in and 128 out, MTP 4 raised median decode from 25.37 to 91.65 tok/s.',
+'Medians of three with a separate baseline for each batch. FP8 pairs used FP16 compute and KV.',
+'March 2026, Q4_K Medium, context 32,768. Paired engine logs lack a common prompt suite, client first-token timings and correctness scores.',
+'175 completed transfers over 3,615.19 seconds, 1,086,911 input and 38,038 output tokens. First chunks may include reasoning. Identity checks passed 62/65.',
+'Statistics vary by workload. End-to-end rates include time spent waiting.',
+'DeepSeek V4.1 Flash 1214, IQ2_XXS mixed, IQ4_NL Engram. Maya 1.2.48, TP1, 14 CPU threads and a 32,768-token context.',
+'Weights span VRAM, RAM and storage. CPU expert share measures the division of expert work.',
+'All four started at 68 SMs each. Both passes showed 286 in total. Five minutes per card, then 30 minutes together.',
+'These runs were 46 days apart without matched controls. The change cannot be attributed to unlocking alone.',
+'Counters summed across endpoints rose by 9,548 CRC, 161 Replay and zero Recovery events. Endpoints may double count. These are not answer error counts.'
+]);
+const groups=[['qwen','Qwen',t('单路写作和四路并发，谁更快？','One writer or four concurrent requests?'),t('中文写作每档三轮，取中位数。每条最多生成 512 个 token。DFlash2 同时运行两路，四路数据包含排队。','Three-run medians on Chinese writing, up to 512 tokens per request. DFlash2 runs two at once, so four requests include queuing.'),'compare',[0,1,2,3,4,5],['003']],
+ ['deepseek','DeepSeek',t('一模一样的材料，末尾加一句呢？','What happens when I append a line?'),t('首次提交、重放与追加取三轮中位数，修改位置各测一次。93 条重建记录来自已有请求，不重复计数。','Fresh, replay and append use three-run medians. Edits ran once each. The 93 reconstructed rows revisit existing requests.'),'cache',[6,7,8,9],['001','002']],
+ ['routing',t('选路','Routing'),t('32 到 643 个 token，在哪儿换路？','Where does Flow pull ahead?'),t('最新实测 · LAB NOTE 005。选择实测档位查看两轮结果，换路阈值为事后重算。','LAB NOTE 005. Inspect both measured passes. The threshold comparison is a retrospective calculation.'),'threshold',[],['005','004']],
+ ['hardware','RTX 2080 Ti',t('四张卡，两轮校验','Four cards, two verification runs'),t('2026 年 12 月 31 日 · HW-03。分别核对引导读数、计算结果和链路计数。','December 31, 2026 · HW-03. Boot readings, compute checks and link counters are assessed separately.'),'compute',[10,11,12],['003','hw03']]];
+const files=['requests','waves','telemetry','cards','link','reconstruction','hw03-flow','hw03-threshold','hw03-calibration','hw03-thermal','hw03-phase1c-baseline','hw03-phase1d-cache','hw03-phase1d-soak','hw03-unlock-cards','hw03-unlock-first','hw03-unlock-waves'];
+---
+<div class="wrap database">
+<div class="dbnav">{groups.map(g=><a href={'#'+g[0]}>{g[1]}</a>)}<a href="#records">{t('逐条记录','Records')}</a><a href="#files">{t('数据下载','Downloads')}</a></div>
+{groups.map(([id,label,name,description,plot,indices,links],i)=><section id={id} class="research">
+<div class="researchIntro"><div class="metadata"><b>0{i+1} /</b> {label}</div><h2>{name}</h2><p>{description}</p>{links.map(k=><a class="jump" href={url(k)}>{k==='hw03'?t('平台档案','Build log'):'LAB NOTE '+k}<I name="arrow" size={16}/></a>)}</div>
+<div><div class="plot" data-plot={plot}></div>
+{indices.map(j=><details><summary>{title[j]}</summary><p>{context[j]}</p><Table rows={stats[j]}/></details>)}</div></section>)}
+<section id="records"><div class="sectionhead"><h2><i>05</i>{t('逐条实测记录','Request explorer')}</h2><button class="jump" id="export">{t('导出筛选结果','Export CSV')}<I name="download"/></button></div>
+<p>{t('1,237 条 vLLM 请求、382 条 Maya 请求及 93 组 llama.cpp 计时。空白字段表示未记录。点击行可查看所有字段。','1,237 vLLM requests, 382 Maya requests and 93 llama.cpp timings. Blank fields were not recorded. Select a row for all fields.')}</p>
+<div class="tools"><label><I name="search"/><input type="search" id="filter" aria-label={t('记录搜索','Record search')} placeholder={t('搜索任务或批次','Search tasks or series')}/></label>
+<select id="series" aria-label={t('批次','Series')}><option value="">{t('全部批次','All series')}</option></select><select id="conc" aria-label={t('并发','Streams')}><option value="">{t('全部并发','All streams')}</option></select></div>
+<div class="total" id="hits" role="status"></div>
+<div class="scrolltable" tabindex="0"><table><thead><tr>{t(['批次','序号','任务','并发','输入','输出','复用','首段 s','正文 s','总耗时 s','预填充 tok/s','解码 tok/s','原检查'],['Series','ID','Task','Streams','Input','Output','Reused','First s','Visible s','Total s','Prefill tok/s','Decode tok/s','Check']).map(v=><th>{v}</th>)}</tr></thead><tbody id="rows"></tbody></table></div>
+<div class="pager"><button data-prev aria-label={t('上一页','Previous')}>←</button><span></span><button data-next aria-label={t('下一页','Next')}>→</button></div>
+<dialog id="record"><div class="dialogbar"><b>{t('原始记录','Raw record')}</b><button data-close class="symbol" aria-label={t('关闭','Close')}><I name="close"/></button></div><dl></dl></dialog></section>
+<section id="files"><h2 class="minor">{t('下载完整数据','Full datasets')}</h2><div class="downloads">{files.map(f=><a class="asset" download href={'./assets/files/'+f+'.csv'}>{f}.csv<I name="download" size={16}/></a>)}</div></section>
+</div>

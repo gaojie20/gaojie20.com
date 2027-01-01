@@ -1,0 +1,25 @@
+Back when I [tested SSDs](https://post.smzdm.com/p/579684/), the figure I wanted was the write speed after the SLC cache ran out. Now that I’m running language models, the first question I get is how many tokens per second these old cards can push.
+Pick the nicest number from my four memory-modded RTX 2080 Ti cards running DeepSeek V4.1 Flash 1214 and you get **26.40 tok/s**. Pretty good for Turing, right?
+Now read across that row. A 29,000-token prompt took 45.82 seconds from start to finish. I spent 45.44 seconds looking at a blank screen. Ten tokens later it was all over.
+## What’s under the desk?
+Same X299 board, i9-7980XE, eight sticks of memory for 128 GB. Four Dell reference blower cards, each rebuilt with 22 GB of VRAM and a full-cover water block. [Here’s how I squeezed them in.](HW03.md)
+That’s 88 GB in total. Maya 1.2.48 split the work across VRAM, system RAM and disk. Keep that in mind when comparing this with a rig that holds the whole model on its GPUs. Startup took about 81 seconds with the OS page cache left alone. I started the stopwatch at each request.
+@0
+## Who finishes 512 tokens first?
+Look at 2K and 8K. Three runs each, identical output lengths. Switch the chart from decode speed to first response.
+The 8K run wins on paper, 23.40 tok/s against 22.70. But the first piece of text took 24.36 seconds instead of 9.28. You won’t make up those extra 15.08 seconds with a 0.70 tok/s lead over just 512 tokens.
+Here are the actual input and output counts. Leave them out and that 26.40 at the top looks awfully tempting.
+@1
+All 11 fresh prompts had zero prefix reuse. Pooling the raw runs gives a median of 21.90 tok/s and 9.60 seconds to first response. Taking a median of the five rows weights the last two single runs too heavily.
+## Do ten tokens count as a pass?
+They do. I wrote the question.
+I buried one record in a long synthetic document and asked for its unique ID and warehouse name. It found both and stopped. Ten tokens were enough for that check. I wouldn’t use them to predict how fast it writes an essay.
+The configured limit was 32,768. The longest actual input was 29,000. The material varied between sizes too, so these results don’t establish a trend of faster generation with longer prompts.
+## Send it again, word for word
+The third run at 512 actually contained 513 tokens and took 3.26 seconds to get going. I replayed it exactly. It reused 512 of the 513 and started answering in **0.047 seconds**.
+Both replies were 256 tokens. The second still took about 12 seconds to finish.
+How often do you keep pasting exactly the same code? I usually read the answer and add one more requirement. Would the cache remember the rest? [I tried that next.](LAB-NOTE-002.md)
+## Measurement notes
+**Time to first token (TTFT)** runs from the HTTP request to the first nonempty chunk. Reasoning was disabled, so that was also the first visible text. Decode rates come from engine timings.
+**Scope.** The 11 fresh requests exclude warm replays, conversations, reasoning runs and separate coding tasks. The grouped CSV alone cannot reproduce the pooled medians.
+**Stability.** About 493 seconds of inference, with no out-of-memory events or lost cards. NVLink CRC Flit counters rose and one was saturated. The model loaded and ran on all four GPUs. A longer test was still due.

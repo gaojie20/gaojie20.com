@@ -1,0 +1,37 @@
+Last time I found that sending DeepSeek the same thing twice was quick. So I tried a much bigger chunk of code, roughly 28K tokens. The replay started in 0.067 seconds.
+Then I did what I normally do after reading an answer. I left the original message intact and tacked about 130 tokens onto the end.
+**47.2 seconds.**
+It took 46.079 seconds the first time around. If I’d stopped at the exact replay, I’d have written a glowing review of the cache.
+## How much of that 28K did it remember?
+My least favorite SSD benchmark was one that fit entirely in cache. Language model caches work differently, but change the workload and the results can still make you check the units twice.
+I tested five lengths with a fresh prompt, an identical replay, an append in the same message and an edit in the middle. Select 28K below. Each value is in seconds to the first nonempty chunk.
+Fresh, replay and append use three-run medians. Each middle edit ran once.
+@0
+At 28K the replay bar is barely a hair wide. Append a line and you’re back at 47.227 seconds. Too much input? Even at 2K I got 9.138 seconds fresh, 0.058 on replay and 10.089 after an append.
+Across all five sizes, only two of 15 appends actually reused input. None of the five middle edits did. Switch to another project and back again and all five hit, with reuse of at least 99.85%.
+A single cache toggle tells me very little. Next time I want the same code and the same follow-up, once appended to the original and once in a new message. Then I’ll log the restore point for each.
+## How much can it write in an hour?
+DeepSeek V4.1 Flash 1214 ran on all four cards in HW-03, one request at a time. The run lasted 3,615.19 seconds. It read 1,086,911 tokens and wrote 38,038 over 175 requests.
+Most of that million went in. Sum the time from hitting Enter to seeing the first chunk and you get **37 minutes and 22 seconds**. About 37 seconds out of every minute went into waiting.
+First responses consumed 62% of the run. Everything else took 38%.
+Divide 38,038 by 3,615.19 and you get 10.52 tok/s including reading, writing and gaps between requests. The 28.25 tok/s you may have seen elsewhere is the median decode rate on eight separate programming exercises. Dividing one by the other would give these old cards a pretty unfair review.
+I split the hour into ten-minute intervals to see whether the rig was slowing down.
+@1
+Requests are grouped by start time. The last interval runs to the end of the last request. Power is GPU board telemetry only.
+Mean decode speed stayed between 27.56 and 27.83 tok/s. The four boards averaged 485.3 W together and hit a simultaneous peak of 686.3 W. The hottest GPU reached 51°C. The loop looks fine to me.
+The tightest card had just **340 MiB** free. Four 22 GB cards sound like room for more context. I’ll leave the limit at 32K for now.
+## Five fixes passed. Two grams broke one.
+@2
+All five fixes passed the original tests on isolated Python projects. Then I added two weights to the shipping calculator, 1.001 kg and 1.003 kg. Two grams apart, and the floating-point boundary check fell over. The 5/5 stays on the sheet. Those two cases stay in my test suite.
+All three new features worked. One multi-file answer hit the output cap. The model spotted all seven planted issues and proposed six acceptable fixes.
+Next I asked it to reproduce faults, edit copies and rerun tests. It finished all three workflows in 36 requests and 33 tool calls. Weighted by input tokens, reuse was **90.17%**. Earlier I counted hits per append. Here I counted reused tokens in a different workload.
+One oddity after cancelling a stream. I asked for 17 plus 26. Responses once came back with 39. Messages got the sum right and added the equation. It had just found bugs across several files. That little arithmetic test is going back on my list. A single incident can’t tell me whether cancellation caused it.
+## Would I keep this machine for work?
+All 175 requests finished streaming. I’m happy with that part. I’d still add those two shipping tests before using the calculator.
+Tools ran through a small local executor. The actual Codex CLI and Claude Code clients each need a separate trial. The first thing I want to investigate is where those 37 minutes went.
+## Setup and limits
+HW-03, Phase 1D. Core i9-7980XE, 128 GB DDR4, four water-cooled RTX 2080 Ti cards modified to 22 GB each. Maya, DeepSeek V4.1 Flash 1214, TP1, concurrency one, 14 CPU threads and a 32,768-token context. Lengths are approximate. Cache trials allowed up to 256 output tokens. The first chunk may include reasoning before visible text.
+Interval speeds are arithmetic means of request rates. Memory and temperature use single-card peaks. Transport completed for all 175 requests. Content checks were separate, with 62/65 passes on the soak tasks and historical identifiers.
+Measurable NVLink CRC Flit counts rose by 2,563. One counter was saturated, so the true increase is unknown. Replay, CRC Data and Recovery stayed flat. The logs don’t establish a cause for wrong answers. The continuous run passed and overall acceptance was partial.
+## Data and definitions
+In the cache CSV, n3 means a three-run median and n1 a single measurement. In the continuous-load CSV, end_min_nominal is the nominal end minute. [Browse the request records](https://gaojie20.com/lab/#records).

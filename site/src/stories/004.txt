@@ -1,0 +1,38 @@
+Paste a little over eight thousand tokens, read the answer and add one sentence. Surely the next response should be quick, since it has read most of that already?
+Four 22 GB RTX 2080 Ti cards took 4.26 seconds to show the first text. Change one setting, same text, same follow-up, and I waited 15.36 seconds. Both answers were three tokens. The slower run even decoded faster.
+## Where did those eleven seconds go?
+The first prompt was 8,205 tokens. The expanded one was 8,335, an increase of 130. The log reported 7,693 reused. So the last 512 from the previous prompt got read again. Add 130 and we have 642. Arithmetic alone can’t identify the restore point.
+Processing those 642 tokens before generation is called prefill. It took 4.230 seconds on the first run and 15.296 on the second. Generating the three tokens then took 131 and 100 milliseconds respectively. A 31-millisecond saving feels pretty small after eleven extra seconds staring at the screen.
+@0
+First response starts at the follow-up request and stops at its first text. Chain time spans the initial submission through the end of the follow-up, including the pause. Loading and three warm-ups per run are excluded. F and W are forced routes. Auto stands alone.
+I reversed the order and Flow saved another 11.091 seconds to first response. The two Flow runs averaged 4.170 seconds, the two Windows runs 15.264. Including the initial read, the whole chain dropped from 36.302 to 25.689 seconds, down 29.2%.
+## Move the weights or read sixteen at a time?
+DeepSeek V4.1 Flash 1214 still leaves over 50 GB of expert weights in host memory on this 88 GB rig. Which experts a layer needs depends on the text.
+**Flow** processes input in chunks. When many tokens in a layer need the same expert, the GPU can bring its weights over and do the work together. Finding room and moving data take time. Short prompts may not pay that back.
+**Windows** here means the windowing algorithm. Each window holds up to 16 tokens. That gives 40 complete windows and two tokens left over. The predictor prices 41 windows. Restore boundaries may cause more splits. Each window traverses the layers and the CPU handles some experts.
+In the first pair, CPU experts accounted for 0.1% on Flow and 32.9% on Windows. That’s a split of expert work. Task Manager CPU utilization measures something else.
+## Why did Maya sometimes pick the slower route?
+I had four earlier follow-ups, each with 642 tokens left to read. Put the estimates next to the prefill timings.
+@1
+The first two estimates were just 0.23 seconds apart. On run three, Windows was priced at 1.69 seconds and prefill actually took 14.847. The two timers cover different work. We also don’t know what Flow would have done on that run. Hence the paired experiment.
+A few details in Maya 1.2.48 caught my eye.
+**How much remains?** Under the original settings, chunkable segments of 2,048 tokens or more go straight to Flow. The initial 8K qualifies. The remaining 642 go to the predictor.
+**Where are the weights?** Flow pricing estimates the number of distinct experts, transfer size and bandwidth. Windows estimates work per window and CPU rate. When at least 90% of the relevant expert data is in host RAM, Windows only has to look faster. Below 90%, it has to cost at most half as much as Flow. All four previous cases reported 100%.
+**What did the engine remember?** Maya keeps historical parameters by input length and CPU-side expert count. One parameter, m, affects the estimated variety of experts. Another, k, adjusts Flow time.
+Across the four earlier chains, GPU space for experts varied from 19.72 to 19.99 GB. That extra 0.27 GB fit 31 experts. The CPU count went from 6,158 to 6,127, m from 0.195 to 0.06955 and k from 1.518 to 1.272. Starting conditions already differed before request one. Startup CPU rates varied as well.
+Would more warm-ups help? All three 8,192-token prompts went straight to Flow, giving the short-window predictor no samples. Windows can remember time per window inside the current process. Restart and that average disappears. Some Flow calibration survives in a file.
+## One token either side of the threshold
+Maya reads a setting at startup that picks the route based on the actual segment left to process.
+**MAYA_DS4_PROMPT_PICK=length:512** let the chunkable 642-token segment take Flow.
+**MAYA_DS4_PROMPT_PICK=length:643** put the threshold one token above it. The follow-up used Windows. The initial 8K still used Flow.
+For Auto I removed the setting. This parser doesn’t recognize the literal value “flow”.
+Only the threshold moved. Single tokens, insufficient chunk buffers and excessive restore markers still have their own engine constraints. Only the final append fell below 643 in these five chains. In normal chat, the change can route other short inputs through windows too.
+Auto priced Windows at 3.73 seconds and Flow at 7.46. It picked Windows. Prefill took 15.142 seconds and the first text arrived at 15.181. Auto and the first forced Windows run both had 6,158 CPU experts.
+## What would I actually change?
+The 31-expert difference ran in opposite directions across the two pairs. Regroup by CPU count and F1 beat W2 by 10.902 seconds of prefill at 6,127. F2 beat W1 by 11.248 seconds at 6,158. This is a post-hoc grouping of the same four observations. Equal counts don’t guarantee identical experts in VRAM.
+For this material I’d test 512 again. Forced Flow saved an average of **11.075 seconds**, or 72.8%, on the follow-up prefill. If you only submit a single long question, you can’t bank that saving.
+Next I want to try 96, 128, 256, 511 and 512 remaining tokens. I also need longer output, code and retrieval tests. Floating-point rounding can differ between routes. Correct three-token answers tell me very little about hundreds of lines of code.
+### Test conditions and source
+HW-03, four 22 GB RTX 2080 Ti cards, DeepSeek V4.1 Flash 1214, IQ2_XXS Mixed and IQ4_NL Engram. Maya 1.2.48, TP1, 14 CPU threads, 32K context, one stream. Each run reloaded with a copy of the same calibration file and three 8,192-token warm-ups. A monotonic clock timed first response and full chain. The engine timed prefill.
+I checked process settings and startup thresholds. All four GPUs logged Flow streaming. Windows was inferred from the threshold, new length, CPU expert share and absence of a Flow entry for that segment. One synthetic sample, OS page cache left intact. NVLink Flit counts rose and one counter saturated. These logs can’t establish link health or causality.
+%refs

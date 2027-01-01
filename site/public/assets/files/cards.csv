@@ -1,0 +1,5 @@
+gpu,candidate_tpc,protected_tpc,candidate_cuda,sm_5min,gemm_5min,errors_5min,sm_30min,gemm_30min,errors_30min
+0,2,0,256,72,165616,0,72,984912,0
+1,2,0,256,72,171136,0,72,1015184,0
+2,1,1,128,70,169568,0,70,1006752,0
+3,2,0,256,72,171472,0,72,1019424,0

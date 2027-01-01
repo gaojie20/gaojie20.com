@@ -1,0 +1,75 @@
+---
+import Archive from './Archive.astro';
+import Media from './Media.astro';
+import I from './Icon.astro';
+import Article from './Article.astro';
+import Lab from './Lab.astro';
+import db from './database.json';
+import data from './data.json';
+import soak from './soak.json';
+import summaries from './summaries.json';
+const {slug,en,pages,url,notes,old,art,git}=Astro.props;
+const t=(a,b)=>en?b:a;
+const post=slug.startsWith('0')||slug==='hw03';
+const group=slug.startsWith('0')?'notes':slug.startsWith('hw')?'rigs':slug==='media'||slug==='methods'?'about':'index';
+const rigs=[['hw03','Turing','4 × RTX 2080 Ti',art,'Intel Core i9-7980XE','128 GB DDR4','4 × 22 GB'],['hw04','Ada Lovelace','2 × RTX 4090 FE','./assets/dual-4090-fe.svg','Intel Xeon w9-3495X','256 GB DDR5 ECC','2 × 24 GB']];
+const blurb={
+notes:['五篇实验笔记，一台四卡工作站。每次只改一点，看看时间到底花在哪儿。','Five experiments on one four-GPU workstation. I change one thing at a time and follow the timing data.'],
+lab:['HW-03  /  4 × RTX 2080 Ti 22 GB  /  2026.03 — 2027.01','HW-03  /  4 × RTX 2080 Ti 22 GB  /  MAR 2026 — JAN 2027'],
+archive:['2015 — 2023 · 什么值得买','2015 — 2023 · SMZDM · Originals in Chinese'],
+about:['我是 gaojie20。第一篇写的是电源，后来测 SSD、攒工作站，现在拿这些机器跑大模型。','I’m gaojie20. I started with a power supply, reviewed SSDs and built workstations. Now I use them to run language models.'],
+media:['刻度二十 · 品牌标志、数字图标、应用模板与 VI 手册','Scale 20 · Marks, digital icons, templates and brand guidelines'],
+methods:['读一张跑分表之前，我习惯先看三件事。机器怎么配，秒表从哪儿按，一共跑了几遍。','Three things I check before reading a benchmark. Which rig, where the timer starts and how many runs.'],
+rigs:['两代显卡，两套工作站。按平台查看配置、装机过程和相关实测。','Two generations of GPUs. Explore each build, its specifications and the tests behind it.'],
+hw04:['HW-04  /  ADA LOVELACE  /  2 × 24 GB','HW-04  /  ADA LOVELACE  /  2 × 24 GB']
+};
+const charts={compare:db.compare,latency:db.latency,scan:db.scan,cal:db.cal,base:data.base,flow:data.flow,soak,records:slug==='lab'?db.records:[],tables:summaries[Number(en)]};
+const codes=['notes','lab','rigs','archive','about','media','methods','hw04'];
+const methods=[
+ [t('先把机器对上号','Start with the rig'),t('看平台编号、GPU 数量、单卡显存和模型放置方式。四张 22 GB 的总容量是 88 GB，分配大块显存时还要看每张卡各剩多少。','Check the rig ID, GPU count, memory per card and model placement. Four 22 GB cards total 88 GB. A large allocation still depends on each card’s free space.'),'hw03'],
+ [t('等到第一段，还是等到写完？','Which clock are we reading?'),t('首段等待从提交算到收到第一个非空片段。开启思考后，正文可能更晚才出现。整轮吞吐用总输出除以整轮实际耗时，解码速度则用引擎自己的计时。','First chunk measures time from submission to the first nonempty fragment. Visible text can come later with reasoning. Batch throughput divides all output by wall time. Decode speed uses engine timing.'),'001'],
+ [t('把缓存状态分开记','Record the cache state'),t('新输入、原样重放、末尾追加和中间改字分开测。每次记录实际读取和复用的 token 数。命中次数与复用 token 占比是两个不同的量。','Separate fresh prompts, exact replays, appends and edits. Count tokens read and reused. A hit rate counts requests, while a reuse ratio counts tokens.'),'002'],
+ [t('同样的题，换个顺序再来','Reverse the order'),t('对照同一题、同一输出限制，保留每一轮数据。跨日期的结果会受软件、频率和缓存影响。重算的阈值要和真正启动过的配置分开读。','Use matched questions and output caps. Keep every run. Software, clocks and caches can change between dates. Label simulated thresholds separately from measured configurations.'),'005'],
+ [t('一小时里还要看什么？','What else happens in an hour?'),t('功耗采用四卡同步采样，峰值取同一时刻的合计。温度和显存还要看最吃紧的一张。传输完成、内容正确、链路计数分别记录。','Sum power samples at the same instant for the four-board peak. Check individual temperature and memory limits. Track completed transfers, correct answers and link counters separately.'),'lab']
+];
+---
+<div class="wrap crumbs"><a href={url('index')}>{t('首页','Home')}</a><span>/</span>{group!=='index'&&<><a href={url(group)}>{pages[group]}</a><span>/</span></>}{post?(slug==='hw03'?'HW-03':'LAB NOTE '+slug):pages[slug]}</div>
+{post?<Article {...Astro.props}/>:<>
+<div class="wrap subhero">
+<div><div class="eyebrow"><i class="stripe"></i> G20 <span></span> {['FIELD NOTES','DATA LAB','TEST RIGS','ARCHIVE','PROFILE','BRAND ASSETS','METHODS','HW-04'][codes.indexOf(slug)]}</div>
+<h1>{pages[slug]}<em>.</em></h1>
+<p>{blurb[slug][Number(en)]}</p></div>
+{slug==='about'||slug==='hw04'?<img class="heroSmall" src={slug==='about'?'./assets/open.jpg':'./assets/dual-4090-fe.svg'} alt={slug==='about'?'HW-03':'HW-04 · 2 × NVIDIA GeForce RTX 4090 Founders Edition'}/>:slug==='media'?<a class="jump" href="#manual">{t('预览 VI 手册','Preview guidelines')} <I name="down"/></a>:slug==='archive'?<div class="archiveCount"><b>{old.length}</b> {t('篇文章','posts')}</div>:slug==='lab'?<a href="#records" class="btn hot">1,712 {t('条记录','records')}<I name="down"/></a>:slug==='notes'?<a class="jump" href={url('archive')}>{pages.archive} · 105 <I name="arrow"/></a>:<img class="stamp" src="./assets/mark-standard.svg" alt=""/>}
+</div>
+<div class="rule wrap"></div>
+{slug==='notes'&&<div class="wrap inner">
+ <div class="studyLinks"><a href={url('index')+'#reports'}>DeepSeek · {t('阶段报告','Reports')} ↗</a><a href={url('qwen')+'#reports'}>Qwen · {t('阶段报告','Reports')} ↗</a></div>
+ <div class="choices" data-filter="notes">{['All','DeepSeek','Qwen','HW-03'].map((m,i)=><button aria-pressed={i===0?'true':'false'} data-topic={m}>{[t('全部','All'),'DeepSeek','Qwen',t('装机与水冷','Build log')][i]}</button>)}</div>
+ {[...notes,['hw03','HW-03',pages.hw03,'','board']].map(([id,model,title,,img])=><a class="indexrow" data-model={model} href={url(id)}>
+ <div class="photo"><img src={'./assets/'+(img==='board'?'files/hw03-board':img)+'.jpg'} alt=""/></div>
+ <div><div class="metadata"><b>{id==='hw03'?'HW-03':'LAB NOTE '+id}</b><span>{model}</span></div><h2>{title}</h2><p>{id==='hw03'?t('装机实拍','Photo essay'):'HW-03'} &nbsp; / &nbsp; 2027-01-01</p></div><I name="diag" size={26}/></a>)}
+</div>}
+{slug==='archive'&&<Archive {...Astro.props}/>}
+{slug==='lab'&&<Lab {...Astro.props}/>}
+{['rigs','hw04'].includes(slug)&&<div class="wrap inner">{rigs.filter(r=>slug==='rigs'||r[0]==='hw04').map(([id,arch,gpu,pic,cpu,ram,mem])=><article class="rigpage">
+ <div><div class="metadata"><b>{id.toUpperCase().replace('HW','HW-')}</b><span>{arch}</span></div><h2>{gpu}</h2>
+ <dl>{[['CPU',cpu],['RAM',ram],['VRAM',mem]].map(([key,value])=><div><dt>{key}</dt><dd>{value}</dd></div>)}</dl>
+ {slug==='rigs'?<a class="jump" href={url(id)}>{id==='hw03'?t('四卡装机实录','Read the build log'):t('进入平台档案','View rig profile')}<I name="arrow"/></a>:<p>{t('本机安装两张 NVIDIA GeForce RTX 4090 Founders Edition，每张显存 24 GB。下方 PNY 单卡评测使用另一张样卡，数据不代表本机双卡性能。','HW-04 uses two NVIDIA GeForce RTX 4090 Founders Edition cards with 24 GB each. The PNY review uses a separate sample and does not measure this dual-GPU system.')}</p>}</div>
+ {slug==='rigs'?<a href={url(id)}><img src={pic} alt={gpu}/>{id==='hw04'&&<small>{t('双卡示意图','Dual-GPU illustration')}</small>}</a>:<a class="jump" href={url('rigs')}>{t('查看全部平台','All hardware')}<I name="arrow"/></a>}
+</article>)}
+{slug==='rigs'&&<><h2 class="minor">HW-03 · {t('实测与数据','Tests and data')}</h2>{notes.map(([id,model,title])=><a class="asset" href={url(id)}><small>{id}</small><span>{title}</span><I name="arrow"/></a>)}<a class="asset" href={url('lab')+'#hardware'}>{pages.lab}<I name="arrow"/></a></>}
+{slug==='hw04'&&<><div class="fePair">{[1,2].map(n=><img src={'./assets/rtx-4090-fe-'+n+'.jpg'} alt={'NVIDIA RTX 4090 FE · '+n}/>)}</div><a class="jump" href="https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/" target="_blank" rel="noopener">{t('细节照片 · NVIDIA 官网','Detail photos courtesy of NVIDIA')} ↗</a><h2 class="minor">{t('相关硬件评测','Related reviews')}</h2>{[2,3,7].map(i=><a class="entry" href={old[i].url} target="_blank" rel="noopener"><time>{old[i].date}</time><span>{old[i].type}{en?' · ZH':''}</span><strong>{old[i].title}</strong><I name="diag"/></a>)}</>}
+</div>}
+{slug==='methods'&&<div class="wrap inner">{methods.map(([name,desc,id],i)=><div class="method"><span class="metadata">0{i+1} /</span><div><h2>{name}</h2><p>{desc}</p></div><a class="jump" href={url(id)}>{t('查看实例','Example')}<I name="arrow"/></a></div>)}</div>}
+{slug==='about'&&<div class="wrap inner">
+<div class="bio"><h2>{t('从一颗螺丝说起','It started with a screw')}</h2>
+<div><p>{t('以前测 SSD，换一块 M.2，拧一颗螺丝就行。等我给 X299 塞进四张水冷显卡，才发现螺丝还是那一颗，螺丝刀却下不去了。','Reviewing SSDs used to mean undoing one screw to swap an M.2 drive. I put four water-cooled GPUs in my X299 machine. Same screw. Now I can’t get the screwdriver in.')}</p>
+<p>{t('这些配置单上看不到的事，值得留张照片。跑模型也是一样，除了每秒能写多少，我还想知道，按完回车得等多久，改一行代码又要重新读多少。','That’s the kind of detail worth a photograph. With models, I want to know how long I’ll wait after pressing Enter and how much gets read again when I change one line of code.')}</p>
+<a class="jump" href={url('hw03')}>{t('看看这台机器','See the build')} <I name="arrow"/></a></div></div>
+<a class="asset" href="mailto:gaojie20@gmail.com">gaojie20@gmail.com <I name="diag"/></a>
+{['methods','archive','media'].map(id=><a class="asset" href={url(id)}>{pages[id]}<I name="arrow"/></a>)}<a class="asset" href={git+'/issues'}>GitHub / {t('问题反馈','Feedback')}<I name="diag"/></a>
+</div>}
+{slug==='media'&&<Media {...Astro.props}/>}
+</>}
+{(post||slug==='lab')&&<script type="application/json" id="charts" is:inline set:html={JSON.stringify(charts).replace(/</g,'\\u003c')}/>}
+<div id="toast" role="status"></div>

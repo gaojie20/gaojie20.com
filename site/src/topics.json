@@ -1,0 +1,361 @@
+{
+ "372750": [
+  "other"
+ ],
+ "388570": [
+  "gpu"
+ ],
+ "395800": [
+  "build"
+ ],
+ "395814": [
+  "net"
+ ],
+ "405388": [
+  "build"
+ ],
+ "415492": [
+  "cpu",
+  "board"
+ ],
+ "418156": [
+  "build"
+ ],
+ "436706": [
+  "laptop",
+  "ssd"
+ ],
+ "440585": [
+  "build",
+  "board"
+ ],
+ "446322": [
+  "build"
+ ],
+ "449242": [
+  "board"
+ ],
+ "451964": [
+  "laptop"
+ ],
+ "463197": [
+  "net"
+ ],
+ "471259": [
+  "net"
+ ],
+ "471629": [
+  "gpu"
+ ],
+ "489850": [
+  "net"
+ ],
+ "490049": [
+  "other"
+ ],
+ "493384": [
+  "laptop"
+ ],
+ "496951": [
+  "laptop",
+  "ssd"
+ ],
+ "500391": [
+  "gpu"
+ ],
+ "503219": [
+  "net"
+ ],
+ "504054": [
+  "other"
+ ],
+ "504729": [
+  "laptop",
+  "ssd"
+ ],
+ "511963": [
+  "ssd"
+ ],
+ "512045": [
+  "build"
+ ],
+ "514098": [
+  "build"
+ ],
+ "522210": [
+  "board"
+ ],
+ "522886": [
+  "build",
+  "cpu",
+  "board"
+ ],
+ "522993": [
+  "build",
+  "gpu",
+  "cpu",
+  "ssd"
+ ],
+ "527256": [
+  "laptop",
+  "cpu"
+ ],
+ "533615": [
+  "build",
+  "cpu"
+ ],
+ "543604": [
+  "cpu"
+ ],
+ "544415": [
+  "build"
+ ],
+ "558831": [
+  "ssd"
+ ],
+ "559197": [
+  "other"
+ ],
+ "561867": [
+  "ssd"
+ ],
+ "562551": [
+  "build",
+  "gpu"
+ ],
+ "573283": [
+  "cpu"
+ ],
+ "576781": [
+  "build"
+ ],
+ "579684": [
+  "ssd"
+ ],
+ "605493": [
+  "build",
+  "gpu",
+  "cpu"
+ ],
+ "619451": [
+  "build",
+  "gpu",
+  "cpu"
+ ],
+ "625809": [
+  "ssd"
+ ],
+ "638865": [
+  "cpu"
+ ],
+ "661878": [
+  "build",
+  "gpu"
+ ],
+ "661900": [
+  "ssd"
+ ],
+ "670734": [
+  "other"
+ ],
+ "a7n5pkl9": [
+  "ssd"
+ ],
+ "awzvqr22": [
+  "ssd"
+ ],
+ "avxl9l67": [
+  "build",
+  "cpu",
+  "board"
+ ],
+ "agqv6me3": [
+  "build",
+  "cpu",
+  "board"
+ ],
+ "am8x373d": [
+  "build",
+  "cpu",
+  "board"
+ ],
+ "ao90r8gm": [
+  "display"
+ ],
+ "a7n8xxdo": [
+  "ssd"
+ ],
+ "am84x354": [
+  "gpu"
+ ],
+ "a602dgqz": [
+  "net"
+ ],
+ "apvo9nd7": [
+  "other"
+ ],
+ "allg0k4o": [
+  "cpu",
+  "board"
+ ],
+ "a30p3qok": [
+  "ssd"
+ ],
+ "a60g4knn": [
+  "gpu"
+ ],
+ "a30kqx4r": [
+  "build",
+  "cpu",
+  "board"
+ ],
+ "awkvgdmm": [
+  "ssd"
+ ],
+ "a4dz2ld8": [
+  "gpu"
+ ],
+ "anx2lmd2": [
+  "other"
+ ],
+ "ag49m80w": [
+  "ssd"
+ ],
+ "a6dn3vxn": [
+  "ssd"
+ ],
+ "ag4v8z6m": [
+  "gpu"
+ ],
+ "anxvver2": [
+  "build",
+  "cpu",
+  "board"
+ ],
+ "aoxmmppr": [
+  "ssd"
+ ],
+ "amx9669z": [
+  "ssd"
+ ],
+ "az3oqk5o": [
+  "build",
+  "cpu",
+  "board"
+ ],
+ "ag4qqovw": [
+  "build",
+  "board"
+ ],
+ "az5gooro": [
+  "gpu"
+ ],
+ "a785np8d": [
+  "build"
+ ],
+ "a6lxgk9o": [
+  "ssd"
+ ],
+ "adwg5qwz": [
+  "gpu"
+ ],
+ "andllzgv": [
+  "build",
+  "cpu",
+  "board"
+ ],
+ "adwnkm5d": [
+  "build"
+ ],
+ "ar0vlzwg": [
+  "build",
+  "cpu",
+  "board"
+ ],
+ "ax02ooz3": [
+  "build"
+ ],
+ "apz3xe39": [
+  "cpu",
+  "board"
+ ],
+ "a8303wrq": [
+  "board"
+ ],
+ "awx0e0dk": [
+  "build",
+  "cpu",
+  "board"
+ ],
+ "aqn96l6x": [
+  "ssd"
+ ],
+ "adwrn0on": [
+  "gpu"
+ ],
+ "a4wkpk5w": [
+  "build"
+ ],
+ "av7mww74": [
+  "ssd"
+ ],
+ "amm5nx94": [
+  "ssd"
+ ],
+ "akm7pd28": [
+  "display"
+ ],
+ "az59g6zp": [
+  "display"
+ ],
+ "a6ln842e": [
+  "ssd"
+ ],
+ "a78el8xl": [
+  "gpu",
+  "board"
+ ],
+ "ax08n93d": [
+  "display"
+ ],
+ "aoo656o9": [
+  "ssd"
+ ],
+ "alpz3okg": [
+  "build",
+  "gpu",
+  "cpu"
+ ],
+ "av7kge0n": [
+  "ssd"
+ ],
+ "a6lndkvn": [
+  "build",
+  "board"
+ ],
+ "a5k65ex8": [
+  "build"
+ ],
+ "aek8mqeq": [
+  "build",
+  "cpu"
+ ],
+ "azwpmg0r": [
+  "other"
+ ],
+ "axw79mmw": [
+  "laptop"
+ ],
+ "a0rk975z": [
+  "net"
+ ],
+ "akn60579": [
+  "net"
+ ],
+ "a5e8ze6l": [
+  "gpu"
+ ],
+ "aw3n9384": [
+  "laptop"
+ ]
+}

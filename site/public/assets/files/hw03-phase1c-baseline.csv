@@ -1,0 +1,6 @@
+target_input_tokens,decode_median_tokens_per_sec,ttft_median_sec,requests,output_tokens_per_request
+512,20.60,3.26,3,256
+2048,22.70,9.28,3,512
+8192,23.40,24.36,3,512
+16384,21.30,28.21,1,256
+29000,26.40,45.44,1,10

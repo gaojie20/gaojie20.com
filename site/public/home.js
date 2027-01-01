@@ -1,0 +1,96 @@
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const en=document.documentElement.lang==='en', t=(zh,eng)=>en?eng:zh;
+const {items,data,lab}=JSON.parse($('#payload').textContent);
+const menu=$('#menu'),toggle=$('#hamburger'),catalog=$('#catalog'),query=$('#query'),kind=$('#kind');
+function setMenu(v){menu.classList.toggle('open',v);toggle.setAttribute('aria-expanded',v)}
+toggle.onclick=()=>setMenu(!menu.classList.contains('open'));
+document.addEventListener('click',e=>{if(!toggle.contains(e.target))setMenu(false)});
+let current=0;
+all('.switch').forEach(a=>a.onclick=e=>{
+ e.preventDefault();
+ const u=new URL(a.href);
+ u.search=location.search;u.hash=location.hash;
+ if(current)u.searchParams.set('chart',current);
+ location.assign(u);
+});
+const norm=s=>s.toLowerCase().replace(/[\s._-]+/g,'');
+function results(){
+ const term=norm(query.value), filter=kind.value;
+ const list=items.filter(x=>(!filter||(filter==='old'?x.url.includes('smzdm.com'):x.type===filter))&&norm([x.title,x.type,x.date,x.extra].join(' ')).includes(term));
+ $('.total').textContent=t('共 '+list.length+' 条结果',list.length+' '+(list.length===1?'result':'results'));
+ const box=$('.results');box.replaceChildren();box.scrollTop=0;
+ if(!list.length) box.textContent=t('没有匹配的记录。试试 4090、Xeon 或 2023。','No matches. Try 4090, Xeon or 2023.');
+ for(const x of list){
+  const a=document.createElement('a'),meta=document.createElement('small');
+  a.href=x.url;
+  if(x.url.startsWith('.'))a.onclick=()=>catalog.close();else{a.target='_blank';a.rel='noopener'}
+  meta.textContent=x.date+'  /  '+x.type+(en&&x.url.includes('smzdm')?' · ZH':'');
+  a.append(meta,document.createTextNode(x.title+(x.url.startsWith('#')?' ↓':' ↗')));box.append(a)
+ }
+}
+query.oninput=kind.onchange=results;
+function browse(f=''){
+ setMenu(false);query.value=''; kind.value=f;
+ $('#dialogHeading').textContent=f===lab?lab:f==='old'?t('历史文章','Archive'):t('搜索实验室','Search the lab');
+ results();catalog.showModal();query.focus()
+}
+$('#find').onclick=()=>browse();
+all('[data-browse]').forEach(el=>el.onclick=()=>browse(el.dataset.browse));
+if($('.zoom'))$('.zoom').onclick=()=>$('#big').showModal();
+all('[data-close]').forEach(el=>el.onclick=()=>el.closest('dialog').close());
+all('dialog').forEach(d=>d.onclick=e=>{if(e.target===d){const b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientY<b.top||e.clientX>b.right||e.clientY>b.bottom)d.close()}});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&catalog.open&&!e.isComposing){e.preventDefault();catalog.close();return}
+ if(e.key==='Escape'&&menu.classList.contains('open')){setMenu(false);toggle.focus()}
+ if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!$('dialog[open]')){e.preventDefault();browse()}
+});
+if(!data)return;
+const charts=[
+ [t('固定新读量下的首段延迟','First response at 642 new tokens'),t('固定新读 642 token。橙色表示指定 Flow，自动组选择 Windows。','Each run processed 642 new tokens. Orange indicates forced Flow. Auto selected Windows.'),'flow','/hw03-flow/'],
+ [t('解码速率与输入长度','Decode rate by input length'),t('各档报告解码速率中位数。29,000 档仅输出 10 token，不适合估计持续速率。','Rates are medians. Only ten tokens were generated at 29,000, too few to infer a sustained rate.'),'phase1c-baseline','/#bench'],
+ [t('连续负载下的逐卡温度','GPU temperature under load'),t('按采样区间计算单卡平均温度，时间单位为分钟。','Mean temperature by GPU and interval. Time is measured in minutes.'),'thermal','/hw03/#test'],
+ [t('四卡板载总功率','Combined board power'),t('同步采样四卡功率并按区间取均值，不计 CPU 与散热系统。','Interval means of synchronized board power, excluding CPU and cooling.'),'thermal','/hw03/#test']
+];
+const visual=$('#visual');
+function bars(i){
+ const values=i?data.base.map(x=>[Number(x.target_input_tokens).toLocaleString('en-US'),x.decode_median_tokens_per_sec,false]):data.flow.map(x=>[x.run+' / '+(x.route==='flow'?'Flow':'Win'),Number(x.ttft_s).toFixed(3),x.route==='flow']);
+ const max=Math.max(...values.map(v=>Number(v[1])));
+ visual.innerHTML=`<div class="graphcap"><span>${i?t('目标输入 / token','Input / tokens'):t('轮次 / 路径','Run / route')}</span><span>${i?'token/s ↑':t('首段等待 / 秒 ↓','First response / s ↓')}</span></div>`+
+ values.map(([label,num,flow],k)=>`<div class="barline ${(flow||i&&k===values.length-1)?'best':''}"><span>${label}</span><div><i style="width:${num/max*100}%"></i></div><strong>${num}</strong></div>`).join('')
+}
+function curves(power){
+ const rows=data.therm, keys=power?['four_gpu_mean_W']:[0,1,2,3].map(i=>'gpu'+i+'_mean_C'),unit=power?' W':' °C';
+ const colors=['#ff6932','#83cdbb','#f6d17c','#c4b6ee'];
+ const vals=rows.flatMap(r=>keys.map(k=>Number(r[k]))),step=power?10:2;
+ const min=Math.floor(Math.min(...vals)/step)*step, max=Math.ceil(Math.max(...vals)/step)*step;
+ const x=i=>100*i/(rows.length-1), y=v=>96-(v-min)/(max-min)*92;
+ const lines=keys.map((k,i)=>`<polyline fill="none" stroke="${colors[i]}" stroke-width="2" vector-effect="non-scaling-stroke" points="${rows.map((r,j)=>x(j)+','+y(r[k])).join(' ')}"/>`).join('');
+ visual.innerHTML=`<div class="graphcap"><span>${min} – ${max}${unit}</span><span id="interval"></span></div>
+ <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="curves" aria-hidden="true">${[4,27,50,73,96].map(v=>`<line x1="0" x2="100" y1="${v}" y2="${v}" stroke="#484c4b" vector-effect="non-scaling-stroke"/>`).join('')}${lines}<line id="marker" y1="0" y2="100" stroke="#fff" vector-effect="non-scaling-stroke" stroke-dasharray="3 3"/></svg>
+ <input class="graphRange" aria-label="${t('时间段','Interval')}" type="range" min="0" max="${rows.length-1}" value="29"/><div class="legend" aria-live="polite"></div>`;
+ const range=$('.graphRange');
+ range.oninput=()=>{
+  const i=+range.value,r=rows[i];
+  $('#interval').textContent=r.minute_start+' – '+r.minute_end+' min';
+  range.setAttribute('aria-valuetext',$('#interval').textContent);
+  ['x1','x2'].forEach(a=>$('#marker').setAttribute(a,x(i)));
+  $('.legend').innerHTML=keys.map((k,j)=>`<span><b style="background:${colors[j]}"></b>${power?t('四卡合计','Total'):'GPU '+j} ${Number(r[k]).toFixed(1)}${unit}</span>`).join('')
+ };
+ range.oninput();
+ $('.curves').onpointermove=$('.curves').onclick=e=>{
+  if(e.type==='pointermove'&&e.pointerType==='touch')return;
+  const b=e.currentTarget.getBoundingClientRect();range.value=Math.round((e.clientX-b.left)/b.width*(rows.length-1));range.oninput()
+ }
+}
+function select(i){
+ current=i;
+ for(const el of all('[data-chart]'))el.setAttribute('aria-pressed',+el.dataset.chart===i);
+ const [title,copy,file,url]=charts[i];$('#graphTitle').textContent=title;$('#graphCopy').textContent=copy;
+ $('#download').href='./assets/hw03-'+file+'.csv';$('#source').href='./'+['004','001','hw03','hw03'][i]+(en?'-en':'')+'.html'+(i>1?'#test':'#plot');
+ if(i<2)bars(i);else curves(i===3)
+}
+all('[data-chart]').forEach(el=>el.onclick=()=>select(+el.dataset.chart));
+const initial=Number(new URL(location.href).searchParams.get('chart'));select(charts[initial]?initial:0)
+})();

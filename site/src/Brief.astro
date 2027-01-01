@@ -1,0 +1,21 @@
+---
+import {studies,source} from './studies.mjs';
+import I from './Icon.astro';
+const {en,url,study:s,solo=false}=Astro.props;
+const t=(a,b)=>en?b:a;
+const [title,method,result,next]=en?s.english:s.zh;
+const refs=source(en,url),keys=[...new Set([...s.method,...s.result])];
+const root=s.topic==='q'?'qwen':'index';
+const seq=studies.filter(x=>x.topic===s.topic),idx=seq.indexOf(s);
+const email='mailto:gaojie20@gmail.com?subject='+encodeURIComponent('HW-03 / '+s.phase+' / '+title);
+---
+<article class:list={['brief',{solo,wrap:solo}]}>
+{solo&&<><div class="crumbs"><a href={url(root)+'#reports'}>← {s.topic==='q'?'Qwen':'DeepSeek'}</a> / HW-03 / {s.phase}</div>
+<h1>{title}</h1><div class="by">gaojie20 Lab · {s.date} · UTC+8</div></>}
+{[[t('方法','Methods'),method,s.method],[t('结果与局限','Results'),result,s.result],[t('下一步','Next step'),next,[]]].map(([heading,body,ids])=>
+<section><h3>{heading}</h3><p>{body}{ids.map(key=><sup><a href={'#'+s.id+'-'+key}>[{keys.indexOf(key)+1}]</a></sup>)}</p></section>)}
+<section class="reference"><h3>{t('参考文献','References')}</h3>
+<ol>{keys.map((k,i)=>{const [author,name,href]=refs[k];return <li id={s.id+'-'+k}><b>[{i+1}]</b><a href={href} target={href.startsWith('http')?'_blank':undefined} rel="noopener">{author}. {name} {href.startsWith('http')?'↗':'→'}</a></li>})}</ol></section>
+<div class="briefEnd">{solo?<a href={url(root)+'#reports'}>{t('返回研究进展','Research timeline')}</a>:<a class="jump" href={url(s.id)}>{t('独立阅读','Open report')} <I name="arrow" size={16}/></a>}<a href={email}>{t('邮件讨论','Discuss by email')} ↗</a></div>
+{solo&&<div class="nextstory">{[seq[idx-1],seq[idx+1]].map((x,i)=>x&&<a href={url(x.id)}><small>{i?t('后续实验 →','Next →'):t('← 前序实验','← Previous')}</small>{(en?x.english:x.zh)[0]}</a>)}</div>}
+</article>
