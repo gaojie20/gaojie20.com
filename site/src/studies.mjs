@@ -3,7 +3,7 @@
 export const control='https://github.com/gaojie20/lab-control/';
 export const source=(en,url)=>{
  const t=(a,b)=>en?b:a,repo='https://github.com/',maya=repo+'mw00/MayaEngine',data='./assets/files/';
- const csv=(name,zh,eng)=>['gaojie20 Lab',t(zh,eng)+' [DS/OL]. 2027-01-01. CSV',data+name+'.csv'];
+ const csv=(name,zh,eng,date='2027-01-01')=>['gaojie20 Lab',t(zh,eng)+' [DS/OL]. '+date+'. CSV',data+name+'.csv'];
  const note=(id,title)=>['gaojie20 Lab','LAB NOTE '+id+'. '+title+' [EB/OL]. 2027-01-01',url(id)];
  return {
   maya:['mw00','MayaEngine [CP/OL]. v1.2.48',maya],
@@ -30,6 +30,7 @@ export const source=(en,url)=>{
   l1:csv('study-l1','单种子追加路径','Single-seed append routes'),
   flow:csv('hw03-flow','固定路径对照','Forced paths'),
   threshold:csv('hw03-threshold','新读长度扫描','New-token sweep'),
+  replay513:csv('hw03-replay-513','22 档与 23 档阈值重放','Threshold replay across 22 and 23 lengths','2027-01-02'),
   cal:csv('hw03-calibration','校准历史对照','Calibration history')
  }
 };
@@ -116,6 +117,15 @@ export const studies=[
  'Seven independent processes covered 26 lengths from 32 to 643 tokens. Forced routes were tested in opposing orders. Auto was tested with and without calibration history.',
  'All 198 short answers were correct. At 32 tokens, Windows averaged 0.606 s to first response and Flow 1.597 s. Equal-weight replay of 22 cases up to 512 tokens yielded a tied minimum of 54.401 s for thresholds 113–127. These cutoffs were not tested individually. W1 started with different expert placement.',
  'Retain A0 and calibration history. After link review, compare 128 against Auto under matched placement, with 96 and 160 as adjacent controls.']),
+ D('replay-513','2A-2 · P1','2027-01-02 00:18',['sweep','code'],['threshold','replay513'],[
+ '补入 513 token 样本后，重放结果是否改变？',
+ '复核原有 26 档扫描。按每档两轮的首段延迟均值，先重放 32–512 token 的 22 档，再加入 513 token 这一档。各档等权，达到阈值时取 Flow，低于阈值时取 Windows。',
+ '两组重放的最低耗时区间均为 113–127 token。阈值设为 128 时，22 档和 23 档的平均首段延迟较各自最低值分别增加 7.291 和 6.974 毫秒。112 与 127 之间缺少采样点，多个阈值产生相同的选路。重放无法模拟切换路径后的缓存和校准变化。',
+ '保留 A0 和历史校准。在专家布局和预热条件一致时，直接比较阈值 128 与自动选路。'],[
+ 'Does adding the 513-token case change the replay result?',
+ 'We revisited the 26-length sweep using mean time to first response across two passes at each length. We replayed 22 lengths from 32 to 512 tokens, then added the 513-token case. Each length received equal weight. We selected Flow at or above the threshold and Windows below it.',
+ 'Thresholds of 113–127 tokens tied for the lowest latency in both replays. At 128, mean latency exceeded the respective minima by 7.291 ms across 22 lengths and 6.974 ms across 23. No lengths were sampled strictly between 112 and 127, so several thresholds made identical routing decisions. Replay cannot capture changes to caches or calibration after switching routes.',
+ 'Retain A0 and its calibration history. Compare 128 directly with automatic routing under matched expert placement and warm-up conditions.']),
  D('q35','Qwen3.5 · 35B-A3B','2026-03',['llama','qwen'],['qdata'],[
  'Qwen3.5 的历史推理计时',
  '复核 llama.cpp 的 93 组引擎计时。权重采用 Q4_K Medium，上下文上限为 32,768。',

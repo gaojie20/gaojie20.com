@@ -6,7 +6,7 @@
 
 ## 网站维护
 
-新版中英文网站的 [Astro 源码](site/src/) 和 [构建与测试说明](site/README.md) 均在 `site/`。首页展示 [DeepSeek 研究](https://gaojie20.com/)，[Qwen 专题](https://gaojie20.com/qwen) 另列。两个项目共收录 14 篇阶段报告。
+新版中英文网站的 [Astro 源码](site/src/) 和 [构建与测试说明](site/README.md) 均在 `site/`。首页展示 [DeepSeek 研究](https://gaojie20.com/)，[Qwen 专题](https://gaojie20.com/qwen) 另列。两个项目共收录 15 篇阶段报告。
 
 在 `site/` 安装依赖并运行 `npm run build`，将源码与 `site/dist/` 同步提交。Cloudflare Pages 根据 [wrangler.toml](wrangler.toml) 发布主分支的 `site/dist/`。根目录的单文件页面与 `tools/sync_vi20.py` 仅用于旧版离线资料。
 
