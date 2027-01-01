@@ -12,11 +12,11 @@
       "csvSHA256": "dd6f50d0736b07c952b5066b430c064fdfa455416fdaa68cf434693d21271c3a",
       "date": "2027-01-02 01:25",
       "en": [
-        "Impact of Small Working Set on Throughput with Eight-Core Configuration",
-        "Re-examined CPU dot-product benchmarks from a single sample device, comparing four big cores versus all eight cores under repeated small working set reads and segmented large working set scans, with paired-round analysis.",
-        "Under small working sets, eight-core achieves higher median throughput. In large working set scanning, the eight-core median is slightly lower but wins over half rounds, with median round-wise relative difference near zero, indicating no stable advantage. Median shifts and pairwise variations show significant divergence between configurations. Only reflects short-term CPU dot-product baseline performance and cannot infer actual model inference speed or root cause of differences.",
-        "Recommend measuring first-token latency and subsequent generation speed under identical models and inputs with different core partitions.",
-        "In small working set repetition, eight-core outperforms four big cores, demonstrating significant modulation by workset size."
+        "Does the working set change the benefit of adding the little cores?",
+        "We reanalyzed INT8 dot products on the MAG1, comparing four big cores with all eight cores. Each worker repeatedly read 8 KiB or scanned its share of a 64 MiB buffer. We matched runs by round and compared the ratio of the two median throughputs with the median of the paired relative changes.",
+        "With repeated reads, median throughput was 6.9% higher on eight cores. During scans, eight cores won 4 of 7 rounds, yet their median throughput was 1.8% lower. The median change within matched rounds was +0.03%. The two group medians can come from different rounds. We found no consistent benefit from adding the little cores during scans. These short dot-product tests cannot predict model inference speed.",
+        "Compare core assignments with the same model and inputs, measuring time to first token separately from subsequent decoding speed.",
+        "Adding the little cores raised median throughput for repeated reads of a small working set but gave no consistent gain during scans."
       ],
       "file": "hw05-m01.csv",
       "key": "hw05-m01-38",
@@ -73,22 +73,22 @@
       "version": "31503f695135ab8c",
       "writer": "Qwen3-4B-Instruct-2507",
       "zh": [
-        "小工作集下八核配置对点积吞吐的影响",
-        "复核单台样机CPU点积试验，对比四大核与全部八核，在相同轮次中分别分析小工作集反复读取和大工作集分段扫描场景下的同轮配对表现。",
-        "小工作集条件下，八核配置的吞吐中位数更高。大工作集扫描中八核中位数略低但赢得过半轮次，逐轮相对差中位数接近零，表明扫描过程未呈现稳定优势，两组中位数与逐轮配对变化差异显著。仅反映短时CPU点积基线性能，无法推断实际模型推理速度，亦不能确定性能差异的根本成因。",
-        "建议在相同模型和输入下，对比分核配置，独立测量首字延迟与后续生成速度以验证影响机制。",
-        "在小工作集反复读取场景中，八核配置优于四大核，体现工作集规模对点积吞吐的显著调节作用。"
+        "加入小核后，点积吞吐的变化是否取决于工作集？",
+        "复算 MAG1 上的 INT8 点积记录。固定四颗大核作为对照，再加入四颗小核。分别考察每核反复读取 8 KiB 数据和各线程分段扫描合计 64 MiB 数据两种条件。按轮号配对，比较两组吞吐中位数之比与逐轮相对变化的中位数。",
+        "反复读取时，八核吞吐中位数比四大核高 6.9%。分段扫描时，八核在 7 轮中赢了 4 轮，吞吐中位数却低 1.8%。先按轮计算相对变化，再取中位数，结果为 +0.03%。单独取两组中位数时，居中的观测值未必来自同一轮。现有记录未显示八核在扫描时有稳定收益。短时点积结果不能直接预测模型推理速度。",
+        "建议在同一模型和输入条件下比较不同绑核策略，分别测量首字等待和后续生成速度。",
+        "反复读取小工作集时，八核吞吐中位数更高。分段扫描时，加入小核没有带来稳定收益。"
       ]
     },
     "hw05-m02-40": {
       "csvSHA256": "873c6e2d3e0cf1710efc11763cc4eae4f34a19d1e043a08bb5cf2e4f8e5d246a",
       "date": "2027-01-02 01:54",
       "en": [
-        "Latency Consistency Assessment on Mobile Model Inference",
-        "Same-quantized model tested with two input lengths, fixed output length. Median values of first-token latency, generation speed and total time are compared across prime core, three big cores, and Mali GPU.",
-        "Three big cores show shortest total time in all cases. Prime core has faster post-first-generation on long inputs but longer initial delay. Mali GPU consistently lags overall. Partial review passed. Results valid only for current device and short output under specific model.",
-        "Extend input load to assess steady-state performance.",
-        "Prime core exhibits faster post-first generation, yet significantly higher first-token latency compared to three big cores, highlighting the latter's advantage in response initiation."
+        "Does faster decoding mean an earlier finish?",
+        "We reanalyzed short responses from Qwen2.5 1.5B on the MAG1. Prompts contained 48 or 128 tokens, and each response contained 17 tokens. We compared completion times within each round across five CPU core assignments and the Mali GPU. The table shows four configurations, with separate three-run medians for time to first token, decoding rate and total elapsed time.",
+        "Three big cores finished first in all six comparisons across the two prompt lengths. With 128 input tokens, the prime core decoded slightly faster than three big cores (9.46 vs. 9.37 tok/s) but took longer to produce the first token (5.69 vs. 2.33 s) and to finish (7.37 vs. 4.03 s). The Mali GPU took 16.84 s to finish. The review was partial. These results apply only to short responses on this device and model, not to long responses or sustained workloads.",
+        "Hold the prompt constant and increase response length in steps to compare completion times. Measure steady-state decoding speed separately under sustained load.",
+        "Three big cores finished short responses first. With the longer prompt, the prime core decoded slightly faster but took longer to produce the first token."
       ],
       "file": "hw05-m02.csv",
       "key": "hw05-m02-40",
@@ -189,11 +189,11 @@
       "version": "c2ad93664c61ce73",
       "writer": "Qwen3-4B-Instruct-2507",
       "zh": [
-        "移动端模型响应时序一致性复核",
-        "在相同量化模型下，采用两档输入长度进行测试，固定输出长度，对比高频单核、三大核CPU及Mali GPU的首字延迟、后续生成速率与总用时，取各指标中位数作为代表。",
-        "三大核CPU在所有输入场景下总用时最短。长输入下高频单核后续生成速率较快，但首字等待显著更长，表明响应质量不能仅由生成速度判断。Mali GPU整体响应慢于三大核，存在明显延迟累积。复核为部分通过，结果仅适用于当前设备与特定模型的短输出场景，无法外推至其他模型或持续负载环境。",
-        "建议延长输入负载并记录系统在稳态下的性能表现。",
-        "高频单核虽后续生成快，但首字延迟显著高于三大核，凸显三大核在响应启动阶段的优越性。"
+        "生成速度更快，整段响应也会更早完成吗？",
+        "复算 MAG1 上 Qwen2.5 1.5B 的短输出测试。输入分别为 48 和 128 个 token，输出固定为 17 个 token。逐轮比较五种 CPU 绑核方案和 Mali GPU 的完整响应时间。下表选列四种配置，分别计算首字等待、后续生成速度和完整用时的三轮中位数。",
+        "三颗大核在两档输入的六次同轮比较中均最早完成。输入 128 个 token 时，高频单核的后续生成速度略高于三颗大核（9.46 对 9.37 tok/s），但首字等待更长（5.69 对 2.33 秒），完整用时也更长（7.37 对 4.03 秒）。Mali GPU 的完整用时为 16.84 秒。本阶段仅部分通过复核。结果限于当前设备、模型和短输出条件，不能外推至长输出或持续负载。",
+        "建议固定输入，逐档增加输出长度，再比较各配置的完整用时。持续负载下另行记录稳态生成速度。",
+        "本轮短输出测试中，三颗大核最早完成响应。高频单核在较长输入下生成稍快，但首字等待更长。"
       ]
     }
   }
