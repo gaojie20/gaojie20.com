@@ -10,7 +10,7 @@
 
 [刻度二十](brand/) 收录标志、色板、字体与许可、模板和动态片头。可直接查看 [12 页 VI 手册](brand/gaojie20-Lab-VI-02.pdf)。
 
-网站共用样式在 [tools/vi20.css](tools/vi20.css)。更新标志、样式或页面内容后，用 Python 3.10 及以上版本安装 `fonttools[woff]`，运行 `python tools/sync_vi20.py`。脚本将字体子集和标志嵌入各页，将 Media Kit 的标志预览和片头嵌入首页，并同步首页内嵌的实测库正文及三篇独立文章。实测库的脚本、基础样式和 CSV 仍由原有流程维护。
+网站共用样式在 [tools/vi20.css](tools/vi20.css)。更新标志、样式或页面内容后，用 Python 3.10 及以上版本安装 `fonttools[woff]`，运行 `python tools/sync_vi20.py`。脚本将字体子集和标志嵌入各页，将 Media Kit 的标志预览和片头嵌入首页，并同步首页内嵌的实测库正文及四篇独立文章。实测库的脚本、基础样式和 CSV 仍由原有流程维护。
 
 ## 平台档案
 
@@ -24,6 +24,7 @@
 
 | 编号 | 独立文章 | 交互版 | 汇总数据 |
 |:---|:---|:---|:---|
+| 005 | [DeepSeek 只读几十个 token，还该让显卡接手吗？](LAB-NOTE-005.md) | [交互图表](https://gaojie20.com/hw03-threshold/) · [离线版](hw03-threshold.html) | [26 档数据](hw03-threshold.csv) · [校准对照](hw03-calibration.csv) |
 | 004 | [同样多读 642 个 token，DeepSeek 怎么就差了 11 秒？](LAB-NOTE-004.md) | [Flow 与窗口对照](https://gaojie20.com/hw03-flow/) · [离线版](hw03-flow.html) | [五次追加 CSV](hw03-flow.csv) |
 | 003 | [四张 2080 Ti，开核值不值？拿 Qwen 跑 52 轮看看](LAB-NOTE-003.md) | [图文版](https://gaojie20.com/hw03-unlock/) · [原版 PDF](LAB-NOTE-003.pdf) | [逐卡验证](hw03-unlock-cards.csv) · [52 轮对比](hw03-unlock-waves.csv) · [16 条首段记录](hw03-unlock-first.csv) |
 | 002 | [四张 2080 Ti 跑 DeepSeek 一小时，倒有 37 分钟在等它开口](LAB-NOTE-002.md) | [长稳与缓存](https://gaojie20.com/#note-002) | [缓存 CSV](hw03-phase1d-cache.csv) · [长稳 CSV](hw03-phase1d-soak.csv) |

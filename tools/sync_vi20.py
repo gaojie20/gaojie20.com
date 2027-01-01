@@ -89,7 +89,7 @@ def kit_data(home):
 
 def main():
     paths = [ROOT / p for p in ("index.html", "lab/index.html", "hw03.html", "hw03-unlock.html",
-                                "hw03-flow.html")]
+                                "hw03-flow.html", "hw03-threshold.html")]
     home, routes = paths[0].read_text("utf8").split(ROUTER)
     pages = [GENERATED.sub("", page) for page in [home] + [p.read_text("utf8") for p in paths[1:]]]
     style = stylesheet("".join(pages) + (ROOT / "lab/lab.js").read_text("utf8"))
@@ -100,7 +100,7 @@ def main():
     if count != 1:
         raise ValueError("Missing lab router")
     # Keep a single shared stylesheet in the entry point, including on article routes.
-    for key, page in zip(("article", "entry", "flowNote"), output[2:], strict=True):
+    for key, page in zip(("article", "entry", "flowNote", "thresholdNote"), output[2:], strict=True):
         data = literal(page.replace(style, ""))
         routes, count = re.subn(rf"const {key} = new DOMParser\(\).parseFromString\(.*$",
                                 lambda m: f"const {key} = new DOMParser().parseFromString({data}, 'text/html');",
