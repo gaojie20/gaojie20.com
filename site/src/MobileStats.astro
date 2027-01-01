@@ -1,0 +1,18 @@
+---
+const {table,en}=Astro.props;
+---
+<div class="mobileStats" role="region" tabindex="0" aria-label={table.caption[en?1:0]}>
+<table>
+ <caption>{table.caption[en?1:0]}</caption>
+ <thead><tr>{table.headers[en?1:0].map(label=><th scope="col">{label}</th>)}</tr></thead>
+ <tbody>{table.rows.map(row=><tr><th scope="row">{row[en?1:0]}</th>{row.slice(2).map(value=><td>{value}</td>)}</tr>)}</tbody>
+</table>
+</div>
+<style is:inline>
+.mobileStats{max-width:100%;min-width:0;overflow-x:auto;margin:24px 0}
+.mobileStats table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mobileStats th,.mobileStats td{border-bottom:1px solid #b9b8ae;text-align:right;padding:12px 10px}
+.mobileStats th:first-child,.mobileStats caption{text-align:left;padding-left:0}
+.mobileStats caption{font-size:15px;font-weight:600;margin:0 0 10px}
+.mobileStats thead{border-top:1px solid currentColor}
+</style>

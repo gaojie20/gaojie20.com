@@ -1,21 +1,24 @@
 ---
 import {studies,source} from './studies.mjs';
+import MobileStats from './MobileStats.astro';
 import Direct from './Direct.astro';
 import I from './Icon.astro';
 const {en,url,study:s,solo=false}=Astro.props;
 const t=(a,b)=>en?b:a;
 const [title,method,result,next]=en?s.english:s.zh;
 const refs=source(en,url),keys=[...new Set([...s.method,...s.result])];
-const root=s.topic==='q'?'qwen':'index';
+const mobile=s.topic==='mobile',hardware=mobile?'HW-05':'HW-03';
+const root=mobile?'hw05':s.topic==='q'?'qwen':'index';
 const seq=studies.filter(x=>x.topic===s.topic),idx=seq.indexOf(s);
-const email='mailto:gaojie20@gmail.com?subject='+encodeURIComponent('HW-03 / '+s.phase+' / '+title);
+const email='mailto:gaojie20@gmail.com?subject='+encodeURIComponent(hardware+' / '+s.phase+' / '+title);
 ---
 <article class:list={['brief',{solo,wrap:solo}]}>
-{solo&&<><div class="crumbs"><a href={url(root)+'#reports'}>← {s.topic==='q'?'Qwen':'DeepSeek'}</a> / HW-03 / {s.phase}</div>
+{solo&&<><div class="crumbs"><a href={url(root)+'#reports'}>← {mobile?'MAG1':s.topic==='q'?'Qwen':'DeepSeek'}</a> / {hardware} / {s.phase}</div>
 <h1>{title}</h1><div class="by">gaojie20 Lab · {s.date} · UTC+8</div></>}
 {s.review&&<div class="by">{t('复核','Review')} · {s.review.status[en?1:0]} · {t('AI 辅助撰写','AI-assisted writing')}</div>}
 {[[t('方法','Methods'),method,s.method],[t('结果与局限','Results'),result,s.result],[t('下一步','Next step'),next,[]]].map(([heading,body,ids])=>
 <section><h3>{heading}</h3><p>{body}{ids.map(key=><sup><a href={'#'+s.id+'-'+key}>[{keys.indexOf(key)+1}]</a></sup>)}</p></section>)}
+{mobile&&s.review.table&&<MobileStats {en} table={s.review.table}/>}
 {s.id==='study-direct'&&<Direct {en} {solo}/>}
 <section class="reference"><h3>{t('参考文献','References')}</h3>
 <ol>{keys.map((k,i)=>{const [author,name,href]=refs[k];return <li id={s.id+'-'+k}><b>[{i+1}]</b><a href={href} target={href.startsWith('http')?'_blank':undefined} rel="noopener">{author}. {name} {href.startsWith('http')?'↗':'→'}</a></li>})}</ol></section>

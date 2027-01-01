@@ -1,4 +1,5 @@
 ---
+import MobileReports from './MobileReports.astro';
 import PlatformNav from './PlatformNav.astro';
 import {studies,source,control} from './studies.mjs';
 import {agenda} from './agenda.mjs';
@@ -43,6 +44,7 @@ const names={ds:'DeepSeek',weight:'AtomicChat · GGUF',maya:'MayaEngine 1.2.48',
 <div class="rule"></div>
 <div class="metrics">{measures.map(([v,unit,label,id],i)=><a href={!q&&i%2?'#plan':url('study-'+id)}><strong>{v}<small>{unit}</small></strong><span>{label}</span></a>)}</div>
 <div class="finding"><b>{t('阶段结论','Finding')}</b><p>{newest.review?newest.review[en?'en':'zh'][4]:(q?t('单路写作以 DFlash2 吞吐最高，四路以 MTP 3 合计吞吐最高。并发上限不同，暂不据此更换 Qwen3.8 日常服务。','DFlash2 led single-stream writing. MTP 3 led aggregate four-stream throughput. Concurrency limits differed, so Qwen3.8 remains in service.'):t("五组共同完成的 45 题中，自动组首段最快。96 组遇到错答后停止。52 道配对题中，自动选路比固定 128 快了 50 题，平均首段少等 0.561 秒。计入建链、预热和原文追加后，两组全程只差 0.15 秒。继续使用自动选路。","Auto led across 45 shared prompts. The 96-token policy stopped on a wrong answer. Auto beat a fixed cutoff of 128 on 50 of 52 prompts. The mean wait fell by 0.561 s. With setup, warm-up and append included, elapsed times differed by just 0.15 s. Auto remains in use."))}</p><a class="jump" href={url(newest.id)}>{t('最新报告','Latest report')} <I name="arrow"/></a></div>
+{!q&&<MobileReports {en} {url} compact/>}
 <section id="plan" class="chapter">
 <div class="sectionhead"><h2><i>01</i>{t('研究设计与计划','Study design')}</h2><a class="jump" href={control+'issues/15'} target="_blank" rel="noopener">{t('总计划 #15 · 需权限','Plan #15 · restricted')} <I name="diag" size={16}/></a></div>
 <div class="protocol">

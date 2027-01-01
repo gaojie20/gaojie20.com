@@ -1,5 +1,7 @@
 ---
 import {device,p} from './device.mjs';
+import MobileReports from './MobileReports.astro';
+import {mobileReviews} from './studies.mjs';
 import PlatformNav from './PlatformNav.astro';
 import {readFileSync} from 'node:fs';
 const {en,url,t}=Astro.props;
@@ -25,7 +27,7 @@ const pct=b=>(delta(b)>=0?'+':'−')+Math.abs(delta(b)).toFixed(1)+'%';
 const victories=b=>stats(255,b).values.filter((v,i)=>v>stats(240,b).values[i]).length;
 ---
 <div class="wrap mobilelab">
-<PlatformNav {en} {url} slug="hw05"/>
+<PlatformNav {en} {url} slug="hw05" through={mobileReviews.at(-1)?.date.slice(0,10)}/>
  <section class="deviceIntro" id="device">
   <div class="deviceSummary">
    <div class="eyebrow"><i class="stripe"></i> HW-05 <span></span> {t('移动异构计算','MOBILE COMPUTING')}</div>
@@ -71,6 +73,7 @@ const victories=b=>stats(255,b).values.filter((v,i)=>v>stats(240,b).values[i]).l
    <p class="deviceNote">{t('内存类型、UFS 版本、GPU 核数和 NPU 型号采用厂商规格。2027-01-02 在 M01 结束后通过 ADB 补采。产品名使用 MAGNE.AI MAG1，表中保留 Android 返回的制造商、品牌和型号原值。硬件修订字段为 0，启动属性 ro.boot.hardware.revision 为空，PCB 版次未确认。','RAM type, UFS version, GPU core count and NPU model follow vendor specifications. Captured via ADB after M01 on 2 Jan 2027. MAGNE.AI MAG1 is the product name. The table preserves the manufacturer, brand and model reported by Android. The revision field reads 0 and ro.boot.hardware.revision is empty. The PCB revision remains unconfirmed.')}</p>
    <a class="jump" href="./assets/files/hw05-device.json" download>{t('下载 ADB 设备档案','Download ADB profile')} ↓ JSON</a>
  </details>
+ <MobileReports {en} {url}/>
  <div class="mhead" id="m01">
   <div>
    <div class="eyebrow"><i class="stripe"></i> HW-05 <span></span> M01 · INT8</div>

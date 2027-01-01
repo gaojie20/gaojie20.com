@@ -1,0 +1,200 @@
+{
+  "plan": {
+    "M01": true,
+    "M02": true,
+    "M03": false,
+    "M04": false,
+    "M05": false,
+    "M06": false
+  },
+  "reports": {
+    "hw05-m01-38": {
+      "csvSHA256": "dd6f50d0736b07c952b5066b430c064fdfa455416fdaa68cf434693d21271c3a",
+      "date": "2027-01-02 01:25",
+      "en": [
+        "Impact of Small Working Set on Throughput with Eight-Core Configuration",
+        "Re-examined CPU dot-product benchmarks from a single sample device, comparing four big cores versus all eight cores under repeated small working set reads and segmented large working set scans, with paired-round analysis.",
+        "Under small working sets, eight-core achieves higher median throughput. In large working set scanning, the eight-core median is slightly lower but wins over half rounds, with median round-wise relative difference near zero, indicating no stable advantage. Median shifts and pairwise variations show significant divergence between configurations. Only reflects short-term CPU dot-product baseline performance and cannot infer actual model inference speed or root cause of differences.",
+        "Recommend measuring first-token latency and subsequent generation speed under identical models and inputs with different core partitions.",
+        "In small working set repetition, eight-core outperforms four big cores, demonstrating significant modulation by workset size."
+      ],
+      "file": "hw05-m01.csv",
+      "key": "hw05-m01-38",
+      "stage": "M01",
+      "state": "PASS",
+      "status": [
+        "复核通过",
+        "Reviewed"
+      ],
+      "table": {
+        "caption": [
+          "INT8 点积 · 98 次实测 · 吞吐中位数（GMAC/s）",
+          "INT8 dot product · 98 trials · median throughput (GMAC/s)"
+        ],
+        "headers": [
+          [
+            "工作集",
+            "四大核",
+            "八核",
+            "中位数之比变化",
+            "逐轮变化中位数",
+            "八核胜次"
+          ],
+          [
+            "Working set",
+            "Big cores",
+            "All cores",
+            "Δ of medians",
+            "Median paired Δ",
+            "Wins"
+          ]
+        ],
+        "rows": [
+          [
+            "每核 8 KiB · 复用",
+            "8 KiB per core · reuse",
+            "114.55",
+            "122.41",
+            "+6.9%",
+            "+8.74%",
+            "6/7"
+          ],
+          [
+            "合计 64 MiB · 扫描",
+            "64 MiB total · scan",
+            "10.92",
+            "10.73",
+            "-1.8%",
+            "+0.03%",
+            "4/7"
+          ]
+        ]
+      },
+      "version": "31503f695135ab8c",
+      "writer": "Qwen3-4B-Instruct-2507",
+      "zh": [
+        "小工作集下八核配置对点积吞吐的影响",
+        "复核单台样机CPU点积试验，对比四大核与全部八核，在相同轮次中分别分析小工作集反复读取和大工作集分段扫描场景下的同轮配对表现。",
+        "小工作集条件下，八核配置的吞吐中位数更高。大工作集扫描中八核中位数略低但赢得过半轮次，逐轮相对差中位数接近零，表明扫描过程未呈现稳定优势，两组中位数与逐轮配对变化差异显著。仅反映短时CPU点积基线性能，无法推断实际模型推理速度，亦不能确定性能差异的根本成因。",
+        "建议在相同模型和输入下，对比分核配置，独立测量首字延迟与后续生成速度以验证影响机制。",
+        "在小工作集反复读取场景中，八核配置优于四大核，体现工作集规模对点积吞吐的显著调节作用。"
+      ]
+    },
+    "hw05-m02-40": {
+      "csvSHA256": "873c6e2d3e0cf1710efc11763cc4eae4f34a19d1e043a08bb5cf2e4f8e5d246a",
+      "date": "2027-01-02 01:54",
+      "en": [
+        "Latency Consistency Assessment on Mobile Model Inference",
+        "Same-quantized model tested with two input lengths, fixed output length. Median values of first-token latency, generation speed and total time are compared across prime core, three big cores, and Mali GPU.",
+        "Three big cores show shortest total time in all cases. Prime core has faster post-first-generation on long inputs but longer initial delay. Mali GPU consistently lags overall. Partial review passed. Results valid only for current device and short output under specific model.",
+        "Extend input load to assess steady-state performance.",
+        "Prime core exhibits faster post-first generation, yet significantly higher first-token latency compared to three big cores, highlighting the latter's advantage in response initiation."
+      ],
+      "file": "hw05-m02.csv",
+      "key": "hw05-m02-40",
+      "stage": "M02",
+      "state": "PARTIAL",
+      "status": [
+        "部分通过",
+        "Partial"
+      ],
+      "table": {
+        "caption": [
+          "CPU 与 GPU 对照 · 三轮中位数",
+          "CPU and GPU · medians of three runs"
+        ],
+        "headers": [
+          [
+            "配置",
+            "输入 token",
+            "首字（秒）",
+            "生成 tok/s",
+            "总用时（秒）"
+          ],
+          [
+            "Config",
+            "Input tokens",
+            "First token (s)",
+            "Decode tok/s",
+            "Total (s)"
+          ]
+        ],
+        "rows": [
+          [
+            "高频单核",
+            "Prime core",
+            "48",
+            "2.13",
+            "9.31",
+            "3.85"
+          ],
+          [
+            "三颗大核",
+            "Three big cores",
+            "48",
+            "0.92",
+            "9.72",
+            "2.56"
+          ],
+          [
+            "四颗大核",
+            "Four big cores",
+            "48",
+            "1.14",
+            "7.69",
+            "3.23"
+          ],
+          [
+            "Mali GPU",
+            "Mali GPU",
+            "48",
+            "4.25",
+            "4.30",
+            "7.96"
+          ],
+          [
+            "高频单核",
+            "Prime core",
+            "128",
+            "5.69",
+            "9.46",
+            "7.37"
+          ],
+          [
+            "三颗大核",
+            "Three big cores",
+            "128",
+            "2.33",
+            "9.37",
+            "4.03"
+          ],
+          [
+            "四颗大核",
+            "Four big cores",
+            "128",
+            "3.01",
+            "7.57",
+            "5.08"
+          ],
+          [
+            "Mali GPU",
+            "Mali GPU",
+            "128",
+            "13.03",
+            "4.21",
+            "16.84"
+          ]
+        ]
+      },
+      "version": "c2ad93664c61ce73",
+      "writer": "Qwen3-4B-Instruct-2507",
+      "zh": [
+        "移动端模型响应时序一致性复核",
+        "在相同量化模型下，采用两档输入长度进行测试，固定输出长度，对比高频单核、三大核CPU及Mali GPU的首字延迟、后续生成速率与总用时，取各指标中位数作为代表。",
+        "三大核CPU在所有输入场景下总用时最短。长输入下高频单核后续生成速率较快，但首字等待显著更长，表明响应质量不能仅由生成速度判断。Mali GPU整体响应慢于三大核，存在明显延迟累积。复核为部分通过，结果仅适用于当前设备与特定模型的短输出场景，无法外推至其他模型或持续负载环境。",
+        "建议延长输入负载并记录系统在稳态下的性能表现。",
+        "高频单核虽后续生成快，但首字延迟显著高于三大核，凸显三大核在响应启动阶段的优越性。"
+      ]
+    }
+  }
+}
