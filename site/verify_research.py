@@ -8,16 +8,19 @@ with sync_playwright() as pw:
  p.set_default_timeout(4500)
  errors=[]
  p.on('pageerror',lambda e:errors.append(str(e)))
- for slug,n in [('index',9),('en',9),('qwen',5),('qwen-en',5)]:
+ for slug,n in [('index',10),('en',10),('qwen',5),('qwen-en',5)]:
   for width in [1440,390]:
    p.set_viewport_size({'width':width,'height':920})
    p.goto(base+slug+'.html')
    p.evaluate("document.fonts.ready")
    assert p.locator('.study').count()==n
+   latest=p.locator('.study').first.get_attribute('id')
+   suffix='-en' if slug in ('en','qwen-en') else ''
+   assert p.locator('.finding .jump').get_attribute('href')=='./'+latest+suffix+'.html'
    assert p.locator('.milestone:visible').count()==4
    assert p.locator('footer a.mail').get_attribute('href')=='mailto:gaojie20@gmail.com'
    p.locator('.lead .line').click()
-   if n==9:
+   if not slug.startswith('qwen'):
     p.click('.showPlan')
     assert p.locator('.milestone:visible').count()==12
     assert p.evaluate('document.documentElement.scrollWidth===innerWidth')
@@ -26,7 +29,7 @@ with sync_playwright() as pw:
    p.locator('.lead .hot').click()
    p.screenshot(path=f'qa/site/{slug}-study{width}.jpg')
    p.click('#reverse')
-   assert p.locator('.study').first.get_attribute('id')==('study-build' if n==9 else 'study-q35')
+   assert p.locator('.study').first.get_attribute('id')==('study-build' if not slug.startswith('qwen') else 'study-q35')
    p.click('#reverse')
    p.locator('.study[open] sup a').first.click()
    assert p.locator('.reference li:target').count()==1
