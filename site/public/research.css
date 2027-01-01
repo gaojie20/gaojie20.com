@@ -81,7 +81,7 @@ body .brief.solo h1{font-size:clamp(28px,3.4vw,50px);white-space:normal;line-hei
 .finding{flex-wrap:wrap;gap:10px}.finding p{width:100%}
 }
 @media(max-width:730px){
-.projects{height:48px}.projects>div{gap:18px}.projects small{font-size:10px}.projects a{font-size:13px}
+.projects{height:48px;gap:8px}.projects>div{gap:18px}.projects small{font-size:10px}.projects a{font-size:13px}
 .project .lead h1{font-size:min(8.4vw,49px);margin:17px 0;line-height:1.26}
 .project .lead p{max-width:100%;font-size:15px}
 .project .hero{gap:10px;padding:24px 0 18px}

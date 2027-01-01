@@ -20,7 +20,7 @@ archive:['2015 — 2023 · 什么值得买','2015 — 2023 · SMZDM · Originals
 about:['我是 gaojie20。第一篇写的是电源，后来测 SSD、攒工作站，现在拿这些机器跑大模型。','I’m gaojie20. I started with a power supply, reviewed SSDs and built workstations. Now I use them to run language models.'],
 media:['刻度二十 · 品牌标志、数字图标、应用模板与 VI 手册','Scale 20 · Marks, digital icons, templates and brand guidelines'],
 methods:['读一张跑分表之前，我习惯先看三件事。机器怎么配，秒表从哪儿按，一共跑了几遍。','Three things I check before reading a benchmark. Which rig, where the timer starts and how many runs.'],
-rigs:['两代显卡，两套工作站。按平台查看配置、装机过程和相关实测。','Two generations of GPUs. Explore each build, its specifications and the tests behind it.'],
+rigs:['两套 GPU 工作站和一台 MAG1 手机。按平台查看配置、装机过程和相关实测。','Two GPU workstations and one MAG1 phone. Explore the systems and their test results.'],
 hw04:['HW-04  /  ADA LOVELACE  /  2 × 24 GB','HW-04  /  ADA LOVELACE  /  2 × 24 GB']
 };
 const charts={compare:db.compare,latency:db.latency,scan:db.scan,cal:db.cal,base:data.base,flow:data.flow,soak,records:slug==='lab'?db.records:[],tables:summaries[Number(en)]};
@@ -43,7 +43,7 @@ const methods=[
 </div>
 <div class="rule wrap"></div>
 {slug==='notes'&&<div class="wrap inner">
- <div class="studyLinks"><a href={url('index')+'#reports'}>DeepSeek · {t('阶段报告','Reports')} ↗</a><a href={url('qwen')+'#reports'}>Qwen · {t('阶段报告','Reports')} ↗</a></div>
+ <div class="studyLinks"><a href={url('index')+'#reports'}>DeepSeek · {t('阶段报告','Reports')} ↗</a><a href={url('qwen')+'#reports'}>Qwen · {t('阶段报告','Reports')} ↗</a><a href={url('hw05')}>MAG1 · M01 ↗</a></div>
  <div class="choices" data-filter="notes">{['All','DeepSeek','Qwen','HW-03'].map((m,i)=><button aria-pressed={i===0?'true':'false'} data-topic={m}>{[t('全部','All'),'DeepSeek','Qwen',t('装机与水冷','Build log')][i]}</button>)}</div>
  {[...notes,['hw03','HW-03',pages.hw03,'','board']].map(([id,model,title,,img])=><a class="indexrow" data-model={model} href={url(id)}>
  <div class="photo"><img src={'./assets/'+(img==='board'?'files/hw03-board':img)+'.jpg'} alt=""/></div>
@@ -51,7 +51,14 @@ const methods=[
 </div>}
 {slug==='archive'&&<Archive {...Astro.props}/>}
 {slug==='lab'&&<Lab {...Astro.props}/>}
-{['rigs','hw04'].includes(slug)&&<div class="wrap inner">{rigs.filter(r=>slug==='rigs'||r[0]==='hw04').map(([id,arch,gpu,pic,cpu,ram,mem])=><article class="rigpage">
+{['rigs','hw04'].includes(slug)&&<div class="wrap inner">
+{slug==='rigs'&&<article class="rigpage">
+ <div><div class="metadata"><b>HW-05</b><span>{t('移动异构计算','Mobile computing')}</span></div><h2>MAG1 · UNISOC T9100</h2>
+ <dl>{[['CPU','4 × A76 + 4 × A55'],['RAM','12 GB LPDDR4X'],['GPU','Mali-G57 MC4'],['NPU','IMG AX3596']].map(([key,value])=><div><dt>{key}</dt><dd>{value}</dd></div>)}</dl>
+ <a class="jump" href={url('hw05')}>M01 · {t('八核点积实测','Eight-core CPU test')}<I name="arrow"/></a></div>
+ <a href={url('hw05')}><img src="./assets/mag1-white.webp" alt={t('白色 MAG1 正面、背面与侧面','White MAG1, front, back and sides')}/><small>{t('官方产品图 · MAGNE.AI','Product render · MAGNE.AI')}</small></a>
+</article>}
+{rigs.filter(r=>slug==='rigs'||r[0]==='hw04').map(([id,arch,gpu,pic,cpu,ram,mem])=><article class="rigpage">
  <div><div class="metadata"><b>{id.toUpperCase().replace('HW','HW-')}</b><span>{arch}</span></div><h2>{gpu}</h2>
  <dl>{[['CPU',cpu],['RAM',ram],['VRAM',mem]].map(([key,value])=><div><dt>{key}</dt><dd>{value}</dd></div>)}</dl>
  {slug==='rigs'?<a class="jump" href={url(id)}>{id==='hw03'?t('四卡装机实录','Read the build log'):t('进入平台档案','View rig profile')}<I name="arrow"/></a>:<p>{t('本机安装两张 NVIDIA GeForce RTX 4090 Founders Edition，每张显存 24 GB。下方 PNY 单卡评测使用另一张样卡，数据不代表本机双卡性能。','HW-04 uses two NVIDIA GeForce RTX 4090 Founders Edition cards with 24 GB each. The PNY review uses a separate sample and does not measure this dual-GPU system.')}</p>}</div>

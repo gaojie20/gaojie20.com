@@ -1,0 +1,85 @@
+---
+import {readFileSync} from 'node:fs';
+const {en,url,t}=Astro.props;
+const csv='assets/files/hw05-m01.csv';
+const lines=readFileSync('public/'+csv,'utf8').trim().split(/\r?\n/).slice(1);
+const trials=lines.map(l=>{
+ const [round,slot,cores,mask,stream,blocks,ns,rate]=l.split(',');
+ const actual=+blocks*8192/+ns;
+ if(!Number.isFinite(actual)||Math.abs(actual-Number(rate))>0.000001)throw Error('M01 throughput');
+ return {round:+round,mask:+mask,stream:+stream,rate:actual};
+});
+const groups=[[1,'0','1 × A55'],[16,'4','1 × A76'],[128,'7','1 × A76 ★'],[15,'0–3','4 × A55'],[112,'4–6','3 × A76'],[240,'4–7','4 × A76'],[255,'0–7',t('全部八核','All eight')]];
+function stats(mask,mode){
+ const rows=trials.filter(s=>s.mask===mask&&s.stream===mode).sort((a,b)=>a.round-b.round);
+ if(rows.length!==7||rows.some((r,i)=>r.round!==i+1))throw Error('M01 rounds');
+ const values=rows.map(x=>x.rate),sorted=[...values].sort((a,b)=>a-b);
+ return {values,med:sorted[3],min:sorted[0],max:sorted[6]};
+}
+const modes=[t('每核 8 KiB，反复读取','8 KiB reused per core'),t('共 64 MiB，分段扫描','64 MiB split across cores')];
+const fmt=n=>n.toFixed(2);
+const delta=b=>100*(stats(255,b).med/stats(240,b).med-1);
+const pct=b=>(delta(b)>=0?'+':'−')+Math.abs(delta(b)).toFixed(1)+'%';
+const victories=b=>stats(255,b).values.filter((v,i)=>v>stats(240,b).values[i]).length;
+---
+<div class="wrap mobilelab">
+ <div class="projects"><div><a href={url('index')}>DeepSeek</a><a href={url('qwen')}>Qwen</a><a aria-current="page" href={url('hw05')}>MAG1</a></div><small>2027-01-02</small></div>
+ <div class="mhead">
+  <div>
+   <div class="eyebrow"><i class="stripe"></i> HW-05 <span></span> M01 · INT8</div>
+   <h1>{t('大核已经在忙了，','Four big cores.')}<br/>{t('小核还能帮多少？','Add four more?')}</h1>
+   <p>{t('在 MAG1 上跑同一段 INT8 点积，先用四颗大核，再加四颗小核。只改变数据的读法，八核的表现就不一样了。','The MAG1 ran the same INT8 dot product on four big cores, then on all eight. The benefit of adding the little cores depended on how the data was read.')}</p>
+  </div>
+  <div class="mresults">
+   <div>{t('四大核 → 全八核 · 中位数变化','Four big → all eight · change in median')}</div>
+   {modes.map((label,b)=><div><strong>{pct(b)}</strong><span>{label}<br/>{fmt(stats(240,b).med)} → {fmt(stats(255,b).med)} GMAC/s</span></div>)}
+  </div>
+ </div>
+ <section class="mplot">
+  <div class="mlegend"><h2>{t('七组绑核，逐轮看结果','Seven core configurations')}</h2><a class="jump" href={'./'+csv} download>98 {t('条数据','trials')} ↓ CSV</a></div>
+  <p>{t('每行是七轮中位数。细线标出最小值和最大值。两幅图的横轴刻度不同，点击任意一行查看每轮数据。','Bars show seven-run medians. Lines span the observed range. The panels have different scales. Open any row for all seven trials.')}</p>
+  <div class="mcharts">{modes.map((label,b)=>{
+   const peak=Math.max(...groups.map(([m])=>stats(m,b).max));
+   const scale=Math.ceil(peak/(b?2:20))*(b?2:20);
+   return <div><h3>{label}</h3>
+    <div class="mscale"><span>CPU</span><span>0</span><span>{scale} GMAC/s</span></div>
+    {groups.map(([mask,cores,name])=>{
+     const {med,min,max,values}=stats(mask,b);
+     return <details class:list={['mrow',{marked:mask>=240}]}>
+      <summary><span>{name}<small>CPU {cores}</small></span>
+       <span class="mbar" aria-hidden="true"><i style={'width:'+100*med/scale+'%'}></i><b style={'left:'+100*min/scale+'%;width:'+100*(max-min)/scale+'%'}></b></span>
+       <strong>{fmt(med)}</strong></summary>
+      <div class="msamples">{values.map((v,i)=><span>R{i+1}<b>{fmt(v)}</b></span>)}</div>
+     </details>
+    })}
+   </div>
+  })}</div>
+  <p>★ {t('CPU 7 是频率上限最高的 A76。1 GMAC/s 表示每秒完成十亿次乘加。','CPU 7 is the A76 with the highest clock ceiling. One GMAC/s means a billion multiply-accumulates per second.')}</p>
+ </section>
+ <section class="mread">
+  <h2>{t('多四颗核，什么时候有用？','When do the little cores help?')}</h2>
+  <div>
+   <p>{t('每核反复读取自己的 8 KiB 数据时，八核在七轮中赢了四大核 '+victories(0)+' 次。只用 CPU 4–6 三颗 A76，中位数也有 122.76 GMAC/s，与八核的 122.41 很接近。线程数翻倍，吞吐远没有翻倍。','Reusing 8 KiB per core, all eight cores beat the four big cores in '+victories(0)+' of seven rounds. Just three A76 cores (CPU 4–6) reached a median of 122.76 GMAC/s, close to 122.41 for all eight. Doubling the thread count produced a modest gain.')}</p>
+   <p>{t('把 64 MiB 数据平分给各线程，读到末尾再从头读。八核中位数低了 1.8%，但按轮对比却赢了 '+victories(1)+' 次，不能据此断言小核拖了后腿。更稳定的现象是，单独用 CPU 7 扫描，七轮都比八核快。','Splitting 64 MiB across workers and looping over each slice changed the result. The eight-core median fell 1.8% below the four-core median, yet all eight won '+victories(1)+' paired rounds. There is no clear penalty for adding the little cores. CPU 7 alone, however, beat all eight in every streaming round.')}</p>
+   <p>{t('这个差异值得带到模型里复测。M02 将比较相同模型在 CPU 与 Mali-G57 上的首字等待和生成速度。这里测的是短时点积，不能直接换算成内存带宽或每秒生成的 token 数。','M02 will compare time to first token and generation speed on the CPU and Mali-G57 using the same model. These short dot-product trials cannot establish DRAM bandwidth or predict tokens per second.')}</p>
+  </div>
+ </section>
+ <section class="mread">
+  <div>
+   <h2>{t('平台与测法','Hardware and protocol')}</h2>
+   <a class="mdevice" href="https://www.magne.ai/en/media-kit.html" target="_blank" rel="noopener">
+    <img src="./assets/mag1-white.webp" width="2314" height="1724" loading="lazy" alt={t('白色 MAG1 六面视图','Six views of the white MAG1')}/>
+    <span>{t('官方产品图','Official product render')} · MAGNE.AI ↗</span>
+   </a>
+  </div>
+  <div>
+   <h3>MAG1 · UNISOC T9100</h3>
+   <p>{t('Android 15 · 12 GB · Mali-G57。CPU 0–3 为四颗 A55，4–6 为三颗 A76，7 为一颗高频 A76。系统报告的频率上限依次为 2.184、2.301 和 2.704 GHz。本轮只测 CPU。','Android 15 · 12 GB · Mali-G57. CPU 0–3 are A55 cores, CPU 4–6 are A76 cores and CPU 7 is a higher-clocked A76. The three reported ceilings are 2.184, 2.301 and 2.704 GHz. M01 tests the CPU only.')}</p>
+   <p>{t('北京时间 2027-01-02，单台样机，充电、唤醒、系统自动调频。每次启动前电池温度 32.6–33.5 °C，机身温度读数 33–34 °C。七轮轮换组合顺序，每组两种读法交替先后。','2 Jan 2027 (UTC+8). One handset, awake and charging with stock frequency scaling. Pre-trial battery readings ranged from 32.6 to 33.5 °C and skin readings from 33 to 34 °C. The seven groups rotated across seven rounds. The two access patterns alternated order.')}</p>
+   <p>{t('每核一个线程，执行 Arm SDOT。每个 8 KiB 合成数据块与循环使用的 64 字节向量做点积，逐块检查结果。预热约 250 ms，共同计时 800 ms，计入末批收尾。总块数 × 8192 ÷ 实际纳秒数即 GMAC/s。308 个线程的起止核心与计算校验全部通过。','One pinned worker per core runs Arm SDOT with a repeating 64-byte vector. Every synthetic 8 KiB block is checked against a reference. A roughly 250 ms warm-up precedes an 800 ms shared window including final batch overrun. GMAC/s equals total blocks × 8192 divided by elapsed nanoseconds. All 308 worker records passed endpoint affinity and arithmetic checks.')}</p>
+   <p>{t('CSV 中 stream=0 表示每核 8 KiB，stream=1 表示合计 64 MiB。百分比取两组中位数之比，胜次按同一轮配对。未锁频、未测硬件计数器，无法单独区分调频、缓存与内存争用的影响。','In the CSV, stream=0 selects 8 KiB per core and stream=1 selects 64 MiB total. Percent changes compare medians. Wins use matched rounds. With clocks unlocked and no hardware counters, frequency changes, cache effects and memory contention cannot be isolated.')}</p>
+   <p><a class="jump" href="https://www.unisoc.com/cn/product/SmartPhone/T9100" target="_blank" rel="noopener">{t('展锐 T9100 规格','UNISOC T9100 specifications')} ↗</a>　<a class="jump" href="https://www.magne.ai/en/ai.html" target="_blank" rel="noopener">{t('MAG1 官方 AI 架构','MAG1 AI architecture')} ↗</a></p>
+   <a class="jump" href={url('rigs')}>{t('全部测试平台','All hardware')} ↗</a>
+  </div>
+ </section>
+</div>
