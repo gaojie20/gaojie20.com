@@ -1,0 +1,32 @@
+{
+  "platform": "HW-05",
+  "product": "MAGNE.AI MAG1",
+  "getprop": {
+    "ro.product.manufacturer": "MagneAI",
+    "ro.product.brand": "MaQ",
+    "ro.product.name": "MAG1",
+    "ro.product.model": "MA1",
+    "ro.product.device": "MAG1",
+    "ro.boot.hwmodel": "MA1",
+    "ro.product.board": "gk5",
+    "ro.hardware": "gk5",
+    "ro.board.platform": "ums9620",
+    "ro.soc.manufacturer": "Spreadtrum",
+    "ro.soc.model": "UMS9620S",
+    "ro.revision": "0",
+    "ro.boot.hardware.revision": "",
+    "ro.boot.ddr_size": "12288M",
+    "ro.product.cpu.abilist": "arm64-v8a,armeabi-v7a,armeabi",
+    "ro.build.version.release": "15",
+    "ro.build.version.sdk": "35",
+    "ro.build.version.security_patch": "2026-03-05",
+    "ro.build.id": "AP3A.240905.015.A2",
+    "ro.build.display.id": "MAG1WW60-1",
+    "ro.build.type": "userdebug"
+  },
+  "uname -r": "5.15.170-android13-8-g123978c57a69-ab215",
+  "wm size": "Physical size: 1080x2388",
+  "uniai_testbench --version": "Current UniAI version : 1.0.48.",
+  "GLES": "ARM, Mali-G57, OpenGL ES 3.2 v1.r49p1-04eac0.2848c17a2fd4e9340e06555168eaa3c9",
+  "captured_date_utc8": "2027-01-02"
+}

@@ -1,4 +1,5 @@
 ---
+import {device,p} from './device.mjs';
 import PlatformNav from './PlatformNav.astro';
 import {readFileSync} from 'node:fs';
 const {en,url,t}=Astro.props;
@@ -25,11 +26,56 @@ const victories=b=>stats(255,b).values.filter((v,i)=>v>stats(240,b).values[i]).l
 ---
 <div class="wrap mobilelab">
 <PlatformNav {en} {url} slug="hw05"/>
- <div class="mhead">
+ <section class="deviceIntro" id="device">
+  <div class="deviceSummary">
+   <div class="eyebrow"><i class="stripe"></i> HW-05 <span></span> {t('移动异构计算','MOBILE COMPUTING')}</div>
+   <h1>MAGNE.AI MAG1</h1>
+   <dl class="deviceFacts primaryFacts">
+    {[
+     [t('系统','System'),'Android '+p['ro.build.version.release']+' · API '+p['ro.build.version.sdk']],
+     [t('固件','Firmware'),p['ro.build.display.id']+' · '+p['ro.build.type']],
+     [t('型号 / 主板','Model / board'),p['ro.product.model']+' / '+p['ro.product.board']+' · '+p['ro.board.platform']],
+     ['SoC','UNISOC T9100 · '+p['ro.soc.model']],
+     ['CPU','4 × Cortex-A76 + 4 × Cortex-A55'],
+     ['RAM / UFS','12 GB LPDDR4X · UFS 3.1'],
+     ['GPU / NPU','Mali-G57 MC4 · IMG AX3596']
+    ].map(([label,value])=><div><dt>{label}</dt><dd>{value}</dd></div>)}
+   </dl>
+   <a class="jump" href="#m01">{t('查看 M01 八核实测','See M01 CPU results')} ↓</a>
+  </div>
+   <a class="mdevice" href="https://www.magne.ai/en/media-kit.html" target="_blank" rel="noopener">
+    <img src="./assets/mag1-white.png" width="2314" height="1724" fetchpriority="high" alt={t('白色 MAGNE.AI MAG1 六面视图','Six views of the white MAGNE.AI MAG1')}/>
+    <span>{t('官方产品图','Official product render')} · MAGNE.AI ↗</span>
+   </a>
+ </section>
+ <details class="adbMore">
+  <summary>{t('ADB 实机档案 · 构建版本、内核与驱动','ADB device profile · Build, kernel and drivers')}</summary>
+   <dl class="deviceFacts">
+    {[
+      [t('系统与 API','System and API'),'Android '+p['ro.build.version.release']+' · API '+p['ro.build.version.sdk']],
+      [t('固件与构建类型','Firmware and build type'),p['ro.build.display.id']+' · '+p['ro.build.type']],
+      [t('Android 构建 ID','Android build ID'),p['ro.build.id']],
+      [t('系统安全补丁','System security patch'),p['ro.build.version.security_patch']],
+      [t('Linux 内核','Linux kernel'),device['uname -r']],
+      [t('制造商 / 品牌字段','Manufacturer / brand'),p['ro.product.manufacturer']+' / '+p['ro.product.brand']],
+      [t('产品名 / 型号','Product / model'),p['ro.product.name']+' / '+p['ro.product.model']],
+      [t('主板代号 / 平台','Board / platform'),p['ro.product.board']+' / '+p['ro.board.platform']],
+      [t('芯片标识','SoC identifier'),p['ro.soc.manufacturer']+' '+p['ro.soc.model']],
+      [t('硬件修订字段','Hardware revision field'),'ro.revision = '+p['ro.revision']],
+      [t('启动内存 / 首选 ABI','Boot RAM / primary ABI'),p['ro.boot.ddr_size']+' / '+p['ro.product.cpu.abilist'].split(',')[0]],
+      [t('显示分辨率','Display resolution'),device['wm size'].split(': ')[1].replace('x',' × ')],
+      [t('GPU 与驱动','GPU and driver'),device.GLES.replace(/^ARM, /,'').replace(', ',' · ').replace(/-[a-f0-9]{6,}\..*$/, '')],
+      ['UniAI',device['uniai_testbench --version'].split(' : ')[1].replace(/\.$/,'')]
+    ].map(([label,value])=><div><dt>{label}</dt><dd>{value}</dd></div>)}
+   </dl>
+   <p class="deviceNote">{t('内存类型、UFS 版本、GPU 核数和 NPU 型号采用厂商规格。2027-01-02 在 M01 结束后通过 ADB 补采。产品名使用 MAGNE.AI MAG1，表中保留 Android 返回的制造商、品牌和型号原值。硬件修订字段为 0，启动属性 ro.boot.hardware.revision 为空，PCB 版次未确认。','RAM type, UFS version, GPU core count and NPU model follow vendor specifications. Captured via ADB after M01 on 2 Jan 2027. MAGNE.AI MAG1 is the product name. The table preserves the manufacturer, brand and model reported by Android. The revision field reads 0 and ro.boot.hardware.revision is empty. The PCB revision remains unconfirmed.')}</p>
+   <a class="jump" href="./assets/files/hw05-device.json" download>{t('下载 ADB 设备档案','Download ADB profile')} ↓ JSON</a>
+ </details>
+ <div class="mhead" id="m01">
   <div>
    <div class="eyebrow"><i class="stripe"></i> HW-05 <span></span> M01 · INT8</div>
-   <h1>{t('大核已经在忙了，','Four big cores.')}<br/>{t('小核还能帮多少？','Add four more?')}</h1>
-   <p>{t('在 MAG1 上跑同一段 INT8 点积，先用四颗大核，再加四颗小核。只改变数据的读法，八核的表现就不一样了。','The MAG1 ran the same INT8 dot product on four big cores, then on all eight. The benefit of adding the little cores depended on how the data was read.')}</p>
+   <h2>{t('大核已经在忙了，','Four big cores.')}<br/>{t('小核还能帮多少？','Add four more?')}</h2>
+   <p>{t('在 MAGNE.AI MAG1 上跑同一段 INT8 点积，先用四颗大核，再加四颗小核。只改变数据的读法，八核的表现就不一样了。','The MAGNE.AI MAG1 ran the same INT8 dot product on four big cores, then on all eight. The benefit of adding the little cores depended on how the data was read.')}</p>
   </div>
   <div class="mresults">
    <div>{t('四大核 → 全八核 · 中位数变化','Four big → all eight · change in median')}</div>
@@ -66,15 +112,8 @@ const victories=b=>stats(255,b).values.filter((v,i)=>v>stats(240,b).values[i]).l
   </div>
  </section>
  <section class="mread">
+  <h2>{t('测试方法','Test protocol')}</h2>
   <div>
-   <h2>{t('平台与测法','Hardware and protocol')}</h2>
-   <a class="mdevice" href="https://www.magne.ai/en/media-kit.html" target="_blank" rel="noopener">
-    <img src="./assets/mag1-white.png" width="2314" height="1724" loading="lazy" alt={t('白色 MAG1 六面视图','Six views of the white MAG1')}/>
-    <span>{t('官方产品图','Official product render')} · MAGNE.AI ↗</span>
-   </a>
-  </div>
-  <div>
-   <h3>MAG1 · UNISOC T9100</h3>
    <p>{t('Android 15 · 12 GB · Mali-G57。CPU 0–3 为四颗 A55，4–6 为三颗 A76，7 为一颗高频 A76。系统报告的频率上限依次为 2.184、2.301 和 2.704 GHz。本轮只测 CPU。','Android 15 · 12 GB · Mali-G57. CPU 0–3 are A55 cores, CPU 4–6 are A76 cores and CPU 7 is a higher-clocked A76. The three reported ceilings are 2.184, 2.301 and 2.704 GHz. M01 tests the CPU only.')}</p>
    <p>{t('北京时间 2027-01-02，单台样机，充电、唤醒、系统自动调频。每次启动前电池温度 32.6–33.5 °C，机身温度读数 33–34 °C。七轮轮换组合顺序，每组两种读法交替先后。','2 Jan 2027 (UTC+8). One handset, awake and charging with stock frequency scaling. Pre-trial battery readings ranged from 32.6 to 33.5 °C and skin readings from 33 to 34 °C. The seven groups rotated across seven rounds. The two access patterns alternated order.')}</p>
    <p>{t('每核一个线程，执行 Arm SDOT。每个 8 KiB 合成数据块与循环使用的 64 字节向量做点积，逐块检查结果。预热约 250 ms，共同计时 800 ms，计入末批收尾。总块数 × 8192 ÷ 实际纳秒数即 GMAC/s。308 个线程的起止核心与计算校验全部通过。','One pinned worker per core runs Arm SDOT with a repeating 64-byte vector. Every synthetic 8 KiB block is checked against a reference. A roughly 250 ms warm-up precedes an 800 ms shared window including final batch overrun. GMAC/s equals total blocks × 8192 divided by elapsed nanoseconds. All 308 worker records passed endpoint affinity and arithmetic checks.')}</p>

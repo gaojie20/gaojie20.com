@@ -3,7 +3,7 @@
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const en=document.documentElement.lang==='en', t=(zh,eng)=>en?eng:zh;
 const {items,data,lab}=JSON.parse($('#payload').textContent);
-items.unshift({title:t('MAG1 八核实测 · 小核能帮上忙吗？','MAG1 CPU test · Do the four little cores help?'),type:t('测试平台','Hardware'),date:'2027-01-02',url:en?'./hw05-en.html':'./hw05.html',extra:'HW-05 M01 UNISOC T9100 CPU INT8 A55 A76'});
+items.unshift({title:t('MAGNE.AI MAG1 八核实测 · 小核能帮上忙吗？','MAGNE.AI MAG1 CPU test · Do the four little cores help?'),type:t('测试平台','Hardware'),date:'2027-01-02',url:en?'./hw05-en.html':'./hw05.html',extra:'HW-05 M01 UNISOC T9100 CPU INT8 A55 A76'});
 const menu=$('#menu'),toggle=$('#hamburger'),catalog=$('#catalog'),query=$('#query'),kind=$('#kind');
 function setMenu(v){menu.classList.toggle('open',v);toggle.setAttribute('aria-expanded',v)}
 toggle.onclick=()=>setMenu(!menu.classList.contains('open'));

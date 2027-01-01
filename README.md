@@ -22,9 +22,9 @@
 
 ## 平台档案
 
-**[HW-05 ｜ MAG1 移动异构计算](https://gaojie20.com/hw05)** · [English](https://gaojie20.com/hw05-en) · [M01 逐次数据](site/public/assets/files/hw05-m01.csv)
+**[HW-05 ｜ MAGNE.AI MAG1 移动异构计算](https://gaojie20.com/hw05)** · [English](https://gaojie20.com/hw05-en) · [M01 逐次数据](site/public/assets/files/hw05-m01.csv)
 
-M01 在同一台 MAG1 上轮换七组绑核方案。四颗大核加上四颗小核，反复读取每核 8 KiB 时吞吐中位数提高 6.9%，分段扫描 64 MiB 时未见稳定收益。共 98 次 INT8 点积测试。
+M01 在同一台 MAGNE.AI MAG1 上轮换七组绑核方案。四颗大核加上四颗小核，反复读取每核 8 KiB 时吞吐中位数提高 6.9%，分段扫描 64 MiB 时未见稳定收益。共 98 次 INT8 点积测试。
 
 **[HW-04 ｜ 双张 NVIDIA GeForce RTX 4090 Founders Edition](https://gaojie20.com/hw04)** · [English](https://gaojie20.com/hw04-en)
 

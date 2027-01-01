@@ -27,8 +27,10 @@ Media Kit 由 Media.astro 和 media_assets.py 生成。50 个文件包括 24 个
 
 Cloudflare Pages 的发布目录由仓库根目录 wrangler.toml 指定为 site/dist。修改源文件后执行 npm run build，将源码和 site/dist 一并提交。站内旧地址兼容规则见 public/_redirects 和 src/Home.astro。
 
-HW-05 MAG1 与工作站研究并行。src/Mobile.astro 在构建时读取 public/assets/files/hw05-m01.csv，按 blocks × 8192 / elapsed_ns 复算 GMAC/s。每种组合须有七轮。stream=0 为每核 8 KiB，stream=1 为合计 64 MiB。逐次数据已移除设备标识和时间戳。图表使用 public/hw05.css，入口见研究项目、实测数据、实验笔记、平台与站内搜索。复核时打开两种语言的 hw05 页面，展开明细并核对 CSV。
+HW-05 MAGNE.AI MAG1 与工作站研究并行。src/Mobile.astro 在构建时读取 public/assets/files/hw05-m01.csv，按 blocks × 8192 / elapsed_ns 复算 GMAC/s。每种组合须有七轮。stream=0 为每核 8 KiB，stream=1 为合计 64 MiB。逐次数据已移除设备标识和时间戳。图表使用 public/hw05.css，入口见研究项目、实测数据、实验笔记、平台与站内搜索。复核时打开两种语言的 hw05 页面，展开明细并核对 CSV。
 
-HW-05 产品图取自 [MAGNE.AI 官方媒体资料](https://www.magne.ai/en/media-kit.html)的[透明底白色 MAG1 六面图](https://www.magne.ai/assets/media-kit/phone-white.png)，图片归 MAGNE.AI 所有，供本次报道使用。
+HW-05 产品图取自 [MAGNE.AI 官方媒体资料](https://www.magne.ai/en/media-kit.html)的[透明底白色 MAGNE.AI MAG1 六面图](https://www.magne.ai/assets/media-kit/phone-white.png)，图片归 MAGNE.AI 所有，供本次报道使用。
 
 研究导航由 src/PlatformNav.astro 维护。先选择 HW-03 或 HW-05，再选择该平台的课题。测试平台列表按 HW-03、HW-04、HW-05 排列。
+
+HW-05 的 Android 版本与板级字段由 src/device.mjs 读取 public/assets/files/hw05-device.json。品牌展示名使用 MAGNE.AI MAG1，设备自报字段原样保留。平台导航与设备档案的样式由 src/platform.css 和 src/device.css 按页面内联，避免旧缓存导致编号与名称连写。
