@@ -1,0 +1,37 @@
+---
+import {mobileReviews} from './studies.mjs';
+import progress from './hw05-progress.json';
+import Brief from './Brief.astro';
+import I from './Icon.astro';
+const {en,url,compact=false}=Astro.props;
+const t=(cn,eng)=>en?eng:cn;
+const rows=mobileReviews.slice().reverse(),latest=rows[0];
+const phases=[['CPU 绑核','CPU affinity'],['模型推理','Model inference'],['异构后端','Compute backends'],['并发与争用','Concurrency'],['持续负载','Sustained load'],['能效','Energy efficiency']];
+---
+{latest&&<div class="finding" data-hw05-latest>
+ <b><a href={url('hw05')+'#reports'}>HW-05 · {latest.phase}</a></b>
+ <p>{latest.review[en?'en':'zh'][4]}</p>
+ <a class="jump" href={url(latest.id)}>{t('阅读报告','Read report')} <I name="arrow" /></a>
+</div>}
+{!compact&&<section class="chapter" id="reports">
+ <div class="sectionhead"><h2>{t('阶段报告','Study reports')}</h2></div>
+ <ol class="mobileStages">{phases.map(([zh,eng],i)=>{
+  const key='M0'+(i+1),entry=rows.find(s=>s.phase===key);
+  const link=key==='M01'?'#m01':key==='M02'?url('hw05-m02'):entry?url(entry.id):null;
+  return <li>{link?<a class="jump" href={link}><b>{key}</b> {t(zh,eng)} <I name="arrow" size={14}/></a>:<><b>{key}</b> {t(zh,eng)}</>}<small>{entry?entry.review.status[en?1:0]:progress.plan[key]?t('计划项已勾选','Task checked'):t('计划内','Planned')}</small></li>
+ })}</ol>
+ <p class="timing">{t('按复审时间排序 · 北京时间','By review time · UTC+8')}</p>
+ <div class="reports">{rows.map((s,i)=><details class="study" id={s.id} open={i===0}>
+  <summary><time>{s.date}</time><b>{s.phase}</b><strong>{(en?s.english:s.zh)[0]}</strong><span></span></summary>
+  <Brief {...{en,url,study:s}}/>
+ </details>)}</div>
+</section>}
+<style is:inline>
+.mobileStages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));list-style:none;gap:16px;padding:0;margin:28px 0;font-size:15px}
+.mobileStages li{border-top:1px solid #83847c;padding:12px 0}
+.mobileStages a.jump{gap:5px;font:inherit;min-height:44px;margin:-12px 0}
+.mobileStages a.jump b{margin:0}
+.mobileStages b{color:#af3806;margin-right:5px}
+.mobileStages small{display:block;margin-top:8px}
+[data-hw05-latest] b{white-space:nowrap}
+</style>

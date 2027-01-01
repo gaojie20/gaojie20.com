@@ -9,6 +9,10 @@ export const source=(en,url)=>{
   ...Object.fromEntries(reviews.filter(e=>e.measurements).map(e=>['evidence-'+e.key,
     ['gaojie20 Lab',t('复核数据摘要','Review evidence')+' [DS/OL]. '+e.date+', '+e.key,
      'https://github.com/gaojie20/gaojie20.com/blob/main/site/src/hw03-progress.json']])),
+  ...Object.fromEntries(mobileReviews.flatMap(({review:e})=>[
+    [e.key+'-source',['gaojie20 Lab',e.stage+' · '+t('测试记录','Test protocol')+' [EB/OL]',url(e.file==='hw05-m02.csv'?'hw05-m02':'hw05')+(e.file==='hw05-m01.csv'?'#m01':e.file?'':'#reports')]],
+    [e.key+'-data',['gaojie20 Lab',e.stage+' · '+t('复核数据','Review data')+' [DS/OL]. '+e.date.slice(0,10)+(e.file?' · CSV':''),e.file?data+e.file:'https://github.com/gaojie20/gaojie20.com/blob/main/site/src/hw05-progress.json']]
+  ])),
   maya:['mw00','MayaEngine [CP/OL]. v1.2.48',maya],
   code:['mw00','MayaEngine. ds4_model.cu, L30366–30513 [CP/OL]. 580ba5b',maya+'/blob/580ba5b5aeb9c1d21c952ab5e4ce896f2374d0a8/src/ds4/ds4_model.cu#L30366-L30513'],
   ds:['DeepSeek','DeepSeek AI [EB/OL]. GitHub',repo+'deepseek-ai'],
@@ -187,3 +191,10 @@ for(const e of reviews){
  studies.push({...row,review:e});
 }
 studies.sort((a,b)=>a.topic.localeCompare(b.topic)||a.date.slice(0,16).localeCompare(b.date.slice(0,16)));
+
+// HW05 mobile studies
+import mobileProgress from './hw05-progress.json' with {type:'json'};
+export const mobileReviews=Object.values(mobileProgress.reports)
+ .sort((a,b)=>a.date.localeCompare(b.date)||a.key.localeCompare(b.key))
+ .map(e=>({...D(e.key,e.stage,e.date,[e.key+'-source'],[e.key+'-data'],e.zh.slice(0,4),e.en.slice(0,4),'mobile'),review:e}));
+studies.push(...mobileReviews);
