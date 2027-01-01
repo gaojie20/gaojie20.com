@@ -1,0 +1,70 @@
+---
+import PlatformNav from './PlatformNav.astro';
+import { Content as Chinese } from './stories/hw05-uniai.md';
+import { Content as English } from './stories/hw05-uniai-en.md';
+const {en,url,t,slug}=Astro.props;
+const git='https://github.com/gaojie20/gaojie20.com';
+const study=git+'/blob/main/site/src/stories/'+slug+(en?'-en':'')+'.md';
+const paths=[
+ {tab:t('查手册','Manual'),state:t('拟议方案','Proposed'),stages:[
+  ['MAG1',t('提交问题与文档编号','Submit a question and document ID')],
+  [t('工作站','Workstation'),t('检索段落，调用模型服务','Retrieve passages and call a model')],
+  ['MAG1',t('点开引文，核对 PDF 原页','Open the cited PDF page')]],
+  note:t('已验证客户端请求和文本分页。检索准确率与手机等待时间尚待测试。','We checked client requests and text page order. Retrieval accuracy and handset latency remain untested.')},
+ {tab:t('离线翻译','Translate'),state:t('待获接口','Access needed'),stages:[
+  ['MAG1',t('选中一段已缓存的原文','Select cached text')],
+  ['FIH SDK / AAR',t('请求本地翻译服务','Request on-device translation')],
+  ['MAG1',t('断开网络核对译文','Check the translation offline')]],
+  note:t('需要厂商开放相应能力。GitHub 上的 HTTP 客户端无法代替 FIH 接口。','This route needs vendor access. The HTTP client on GitHub cannot replace the FIH interface.')},
+ {tab:t('测 NPU','Test NPU'),state:t('此前实测','Prior test'),stages:[
+  ['INT8',t('输入合成矩阵','Supply a synthetic matrix')],
+  ['Android NNAPI',t('只指定 unisoc-npu','Select only unisoc-npu')],
+  ['devfreq',t('比对采样和各档驻留时间','Compare samples and time in state')]],
+  note:t('此前六轮测试的最高工作档位为 1 GHz。该实验独立于本次接口验证。','The earlier six runs recorded a top state of 1 GHz. That experiment was independent of the interface checks.')}
+];
+---
+<div class="wrap">
+ <PlatformNav {en} {url} {slug}/>
+ <div class="npuNote uniStudy">
+  <article>
+   <div class="eyebrow"><i class="stripe"></i> HW-05 <span></span> {t('开源研究','OPEN SOURCE')} · 2027-01-02</div>
+   {en?<English/>:<Chinese/>}
+   <div class="studyLinks">
+    <a href={study}>{t('在 GitHub 阅读','Read on GitHub')} ↗</a>
+    <a href={url('hw05-npu-freq')}>{t('NPU 频率实测','NPU frequency tests')} ↗</a>
+    <a href={url('hw05')}>{t('MAG1 研究','MAG1 studies')} ↗</a>
+   </div>
+  </article>
+  <aside aria-labelledby="routeTitle">
+   <h2 id="routeTitle">{t('这一步在哪里算？','Where does it run?')}</h2>
+   <div class="uniSwitch" role="group" aria-labelledby="routeTitle">
+    {paths.map((x,i)=><button type="button" aria-pressed={String(i===0)} aria-controls={'path-'+i}>{x.tab}</button>)}
+   </div>
+   <div aria-live="polite">
+    {paths.map((x,i)=><div id={'path-'+i} hidden={i!==0}>
+     <ol>{x.stages.map(([label,value])=><li><b>{label}</b><span>{value}</span></li>)}</ol>
+     <p><strong>{x.state}</strong> · {x.note}</p>
+     {i===2&&<a href={url('hw05-npu-freq')}>{t('查看六轮记录','View all six runs')} →</a>}
+    </div>)}
+   </div>
+   <div class="uniFiles">
+    <a href="./assets/files/hw05-uniai-checks.csv" download>{t('六项检查结果','Six checks')} ↓ CSV</a>
+    <a href={git+'/tree/main/tools/hw05-uniai'}>{t('复现脚本','Test script')} ↗</a>
+   </div>
+  </aside>
+ </div>
+</div>
+<script is:inline>
+(()=>{
+ const menu=document.querySelector('.uniSwitch');
+ const choices=[...menu.querySelectorAll('button')];
+ menu.addEventListener('click',e=>{
+  const selected=e.target.closest('button');
+  if(!selected) return;
+  choices.forEach(btn=>{
+   btn.setAttribute('aria-pressed',String(selected===btn));
+   document.getElementById(btn.getAttribute('aria-controls')).hidden=selected!==btn;
+  });
+ });
+})();
+</script>

@@ -43,7 +43,7 @@ const victories=b=>stats(255,b).values.filter((v,i)=>v>stats(240,b).values[i]).l
      ['GPU / NPU','Mali-G57 MC4 · IMG AX3596']
     ].map(([label,value])=><div><dt>{label}</dt><dd>{value}</dd></div>)}
    </dl>
-   <div class="studyLinks"><a href={url('hw05-m02')}>M02 · Qwen2.5 1.5B ↗</a><a href={url('hw05-m02b')}>M02-B · {t('换核与卸载','Core switching')} ↗</a><a href={url('hw05-npu-freq')}>NPU · {t('频率实测','Clock tests')} ↗</a><a href={url('hw05-npu-ops')}>NPU · {t('算子核对','Operators')} ↗</a><a href="#m01">{t('M01 · 八核实测','M01 · CPU results')} ↓</a></div>
+   <div class="studyLinks"><a href={url('hw05-m02')}>M02 · Qwen2.5 1.5B ↗</a><a href={url('hw05-m02b')}>M02-B · {t('换核与卸载','Core switching')} ↗</a><a href={url('hw05-npu-freq')}>NPU · {t('频率实测','Clock tests')} ↗</a><a href={url('hw05-npu-ops')}>NPU · {t('算子核对','Operators')} ↗</a><a href={url('hw05-uniai')}>uniai-lab · {t('14 个仓库','14 repositories')} ↗</a><a href="#m01">{t('M01 · 八核实测','M01 · CPU results')} ↓</a></div>
   </div>
    <a class="mdevice" href="https://www.magne.ai/en/media-kit.html" target="_blank" rel="noopener">
     <img src="./assets/mag1-white.png" width="2314" height="1724" fetchpriority="high" alt={t('白色 MAGNE.AI MAG1 六面视图','Six views of the white MAGNE.AI MAG1')}/>

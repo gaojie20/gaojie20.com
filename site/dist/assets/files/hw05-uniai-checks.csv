@@ -1,0 +1,7 @@
+case,source,route_or_input,observed
+chat,uniai@1.20.1,/v1/chat/completions,MAG1
+stream,uniai@1.20.1,/v1/chat/completions,MAG1
+embedding,uniai@1.20.1,/v1/embeddings,2x1024
+provider_only,uniai@1.20.1,/v1/embeddings,empty_model_1024
+negative_control,uniai@1.20.1,/v1/v1/chat/completions,mock_404
+page_order,pdf2md-ts@1.1.1,synthetic_text_pdf,2_pages_in_order

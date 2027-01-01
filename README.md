@@ -34,6 +34,8 @@
 
 [六轮汇总](site/public/assets/files/hw05-npu-freq.csv) · [36 组驻留计数](site/public/assets/files/hw05-npu-freq-states.csv) · [936 次计算](site/public/assets/files/hw05-npu-freq-calls.csv) · [1,133 条频率采样](site/public/assets/files/hw05-npu-freq-samples.csv)
 
+[uniai-lab 的 14 个仓库，哪些能用在 MAG1 上？](site/src/stories/hw05-uniai.md) · [English](site/src/stories/hw05-uniai-en.md) · [中文网页](https://gaojie20.com/hw05-uniai) · [Web report](https://gaojie20.com/hw05-uniai-en) · [本地检查脚本](tools/hw05-uniai/) · [六项结果](site/public/assets/files/hw05-uniai-checks.csv)
+
 M01 在同一台 MAGNE.AI MAG1 上轮换七组绑核方案。四颗大核加上四颗小核，反复读取每核 8 KiB 时吞吐中位数提高 6.9%，分段扫描 64 MiB 时未见稳定收益。共 98 次 INT8 点积测试。
 
 **[HW-04 ｜ 双张 NVIDIA GeForce RTX 4090 Founders Edition](https://gaojie20.com/hw04)** · [English](https://gaojie20.com/hw04-en)
