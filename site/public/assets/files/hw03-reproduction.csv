@@ -1,0 +1,5 @@
+run,arm,idx,reused,new,route,ok,ttft_s,prefill_ms,cuda0_ms,cuda0_experts,trace_match
+original,H7,48,7693,112,flow,1,1.396917,1388,1374,22,1
+repeat,H7,48,7693,112,flow,1,1.440907,1430,1404,22,1
+original,H1,48,7693,112,flow,0,2.023902,2014,2001,231,0
+repeat,H1,48,7693,112,flow,0,1.9774,1968,1956,231,1

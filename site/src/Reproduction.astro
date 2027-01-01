@@ -1,0 +1,69 @@
+---
+import {readFileSync} from 'node:fs';
+const {en,solo}=Astro.props;
+const t=(a,b)=>en?b:a;
+const file="assets/files/hw03-reproduction.csv";
+const [header,...lines]=readFileSync("public/"+file,"utf8").trim().split(/\r?\n/);
+const columns=header.split(',');
+const data=lines.map(line=>Object.fromEntries(line.split(',').map((cell,i)=>[columns[i],cell])));
+if(data.length!==4 || data.some(r=>r.route!=='flow'||r.new!=='112'||r.reused!=='7693')) throw Error('Unexpected reproduction rows');
+const peak=Math.max(...data.map(x=>+x.ttft_s));
+---
+<div role="region" class="repro18" id="reproduction" aria-labelledby="repro18title">
+ <div class="r18meta">{t('错题复测','Error replay')} &nbsp; / &nbsp; 2027.01.02</div>
+ <h3 id="repro18title">{t('阈值设为 96 时，同一道题再次答错','The 96-token threshold repeated the same error')}</h3>
+ <p>{t('两组各自重放前 48 个请求，再给出同一道题。四次记录都从缓存恢复 7,693 个 token，新增的 112 个 token 都走单段 Flow。自动组两次都答对，96 组两次给出相同的错误答案。仅看末题走哪条路径，解释不了这项差异。','Each run replayed 48 requests before the same test question. All four observations restored 7,693 tokens and read 112 new tokens in one Flow pass. Auto was correct both times. The 96-token policy missed twice. The final route alone cannot explain the difference.')}</p>
+ <table>
+  <caption>{t('第 49 个请求 · 首段等待时间（秒）','Request 49 · Time to first response (s)')}</caption>
+  <thead><tr>
+   <th scope="col">{t('策略','Policy')}</th><th scope="col">{t('轮次','Run')}</th><th scope="col">{t('答案','Answer')}</th><th scope="col">{t('首段 / 秒','First / s')}</th>
+  </tr></thead>
+  <tbody>{data.map(r=><tr>
+   <th scope="row">{r.arm==='H7'?t('自动','Auto'):'96'} <span>{r.arm}</span></th>
+   <td>{r.run==='original'?t('上轮','Prior'):t('复测','Replay')}</td>
+   <td class:list={{r18miss:r.ok==='0'}}>{r.ok==='1'?t('正确','Correct'):t('错误','Wrong')}</td>
+   <td><div><i aria-hidden="true"><b style={{width:100*(+r.ttft_s)/peak+'%'}}></b></i>{(+r.ttft_s).toFixed(3)}</div></td>
+  </tr>)}</tbody>
+ </table>
+ <p>{t('两组前 48 次请求都答对了，其中 10 次的选路或分段不同。到第 49 题时，逻辑卡 CUDA0 流式读入的专家数在两轮中都相同，自动组为 22，96 组为 231。这个差异值得追查，但不能据此认定错因。','Both policies got the first 48 requests right, but their routes or segments differed on 10 of them. On request 49, logical device CUDA0 streamed 22 experts under Auto and 231 under the 96-token policy in both runs. These counts do not establish the cause of the error.')}</p>
+ <p class="r18note">{t('上轮 96 组末两题缺少部分逐层记录。本轮首次建链因读取文件过早中止，退出后确认记录完整，随后从头重跑。表中仅列到达目标题的运行。保留自动选路，缓存是否影响答案仍待验证。','The earlier 96 run had incomplete layer traces for the last two requests. This time an early file read interrupted setup. The trace was complete on exit, and the run restarted from scratch. Only runs reaching request 49 appear here. Auto remains the baseline. The effect of cache state is still open.')}</p>
+ <div class="r18links">
+  <a href={'./'+file} download>{t('下载四条记录','Download four observations')} ↓ CSV</a>
+  {!solo && <a href={'./study-direct'+(en?'-en':'')+'.html#reproduction'}>{t('复测固定链接','Replay permalink')} ↗</a>}
+ </div>
+</div>
+<style is:inline>
+#reproduction.repro18{display:block;width:100%;overflow-wrap:anywhere;margin:2.4rem 0 1rem;border-top:2px solid var(--ink);padding-top:1.15rem;scroll-margin-top:5rem;color:var(--ink);text-align:left;min-width:0}
+.repro18 .r18meta,.repro18 .r18links{font:600 12px/1.6 var(--mono);letter-spacing:.035em;text-transform:uppercase}
+.repro18 .r18meta{color:var(--gray)}
+.repro18 h3{margin:.55rem 0 .7rem;font-size:clamp(20px,2.3vw,30px);line-height:1.24;letter-spacing:-.025em;text-wrap:balance}
+.repro18 p{margin:.5rem 0 1rem;font-size:15px;line-height:1.7}
+.repro18 table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.4;font-variant-numeric:tabular-nums}
+.repro18 caption{padding:.4rem 0;text-align:left;font-size:13px;font-weight:600}
+.repro18 th,.repro18 td{padding:9px 0;text-align:left;border-bottom:1px solid #15181930;white-space:nowrap}
+.repro18 thead th{font-weight:500;color:var(--gray);font-size:12px;border-top:1px solid var(--ink)}
+.repro18 th span{color:var(--gray);font:12px var(--mono)}
+.repro18 tr:nth-child(2) td,.repro18 tr:nth-child(2) th{border-bottom-color:var(--ink)}
+.repro18 .r18miss{color:#a42a00;font-weight:700}
+.repro18 tr>:last-child{text-align:right;width:42%}
+.repro18 td div{display:flex;align-items:center;gap:12px;font:500 14px var(--mono)}
+.repro18 i{display:block;flex:1;background:#15181912}
+.repro18 b{display:block;background:var(--ink);height:8px}
+.repro18 tr:nth-child(even) b{background:var(--orange)}
+.repro18 .r18note{color:var(--gray);font-size:13px;margin-top:1rem}
+.repro18 .r18links{display:flex;gap:.4rem 1.5rem;flex-wrap:wrap}
+.repro18 .r18links a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:560px){.repro18 table,.repro18 td div{font-size:12px}.repro18 td div{gap:5px}.repro18 tr>:last-child{width:32%}.repro18 th span{display:block;font-size:10px}}
+#reproduction.repro18 table{table-layout:fixed;min-width:0;width:100%}
+#reproduction.repro18 thead th:first-child{width:19%}
+#reproduction.repro18 thead th:nth-child(2){width:17%}
+#reproduction.repro18 thead th:nth-child(3){width:21%}
+#reproduction.repro18 thead th:last-child{width:43%}
+@media(max-width:560px){
+ #reproduction.repro18 thead th{font-size:11px}
+ #reproduction.repro18 thead th:first-child{width:20%}
+ #reproduction.repro18 thead th:nth-child(2){width:21%}
+ #reproduction.repro18 thead th:nth-child(3){width:24%}
+ #reproduction.repro18 thead th:last-child{width:35%}
+}
+</style>
