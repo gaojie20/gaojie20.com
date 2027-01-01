@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>gaojie20 Lab · 本地 AI 与硬件实测</title>
-<meta name="description" content="4 张 RTX 2080 Ti 22 GB 实测 DeepSeek V4.1 Flash，比较不同上下文长度下的解码速度和首字延迟。另收录 gaojie20 的显卡、工作站与存储评测。">
+<meta name="description" content="4 张 RTX 2080 Ti 22 GB 实测 DeepSeek V4.1 Flash，连续推理 60 分钟，比较长上下文缓存、代码修复和多轮工具调用的实际表现。另收录 gaojie20 的显卡、工作站与存储评测。">
 <link rel="canonical" href="https://gaojie20.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M2 13 20 3 38 13 20 23Z' fill='%23ff5b21'/%3E%3Cpath d='M2 18 20 28 38 18v9L20 37 2 27Z' fill='%2321262b'/%3E%3C/svg%3E">
 <style>
@@ -66,16 +66,51 @@ section{padding:36px 0 44px}.title{gap:15px;margin-bottom:19px}.title h2{gap:8px
 .machines{grid-template-columns:1fr;gap:14px}.filter{width:100%}.filter input{flex:1;min-width:0;width:0}.filter select{max-width:41%}.entry{grid-template-columns:98px 1fr 20px;gap:6px;font-size:15px;padding:16px 0}.entry .tag,.entry .mono{font-size:12px}.entry strong{grid-column:span 2;font-weight:550}.entry .arr{grid-column:3;grid-row:1/3}.pager{gap:5px;font-size:12px}.pager .flex{gap:7px}.eyebrow{font-size:11px}}
 @media(max-width:375px){.actions{font-size:13px;gap:12px}.title{gap:9px}.seg button{padding:5px 7px}.intro p{font-size:14px}.summary{grid-template-columns:1fr}.summary span{grid-column:auto}.chart .row{gap:5px}.tag{white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+#note-002{max-width:930px;margin:auto;padding:56px 0 44px}
+#headline{font-size:clamp(27px,3.25vw,43px);line-height:1.38;letter-spacing:-.043em;margin:20px 0 22px;text-wrap:balance}
+#note-002 p{color:#374145;line-height:1.95;margin:15px 0;font-size:17px;max-width:50em}
+#note-002 p.lead{font-size:19px}
+#note-002 h3{margin-top:44px;font-size:clamp(21px,2.3vw,28px);line-height:1.35}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid #a8afaf;margin-top:30px;padding-block:23px}
+.readout div{padding:0 8%;border-left:1px solid var(--line)}.readout div:first-child{padding-left:0;border:none}
+.readout span,.labplot .caption{font-size:13px;color:var(--muted)}
+.readout strong{display:block;font-size:clamp(27px,3.2vw,44px);line-height:1.3;letter-spacing:-.045em}.readout small{font:14px var(--mono);letter-spacing:0}
+.labplot{margin:24px 0;border-block:1px solid #abb0ac;padding:20px 0}.labplot .flex{flex-wrap:wrap;gap:12px}
+.labplot figcaption,.labplot .txtlink{font-weight:bold;font-size:14px}
+.labplot .seg button{padding:5px 13px}
+.labplot .row{grid-template-columns:90px 1fr 74px;gap:12px;font-size:14px}
+.labplot .row span:first-child{font-family:inherit}.labplot .row b{text-align:right}
+#waiting,#periodPlot{margin:15px 0}
+.labplot .track i{background:#38444a}#waiting .row:nth-child(3) .track:not(.single) i{background:var(--hot)}
+.labplot .track.single i{background:repeating-linear-gradient(120deg,#fc551e 0 4px,#ffc1a0 4px 6px)}
+.labplot .track i{min-width:1px}
+.labplot .caption{line-height:1.65}
+.timebar{display:grid;grid-template-columns:62% 38%;margin:22px 0;background:#273136;color:white;font-size:14px;text-align:center}
+.timebar b{padding:10px 0}.timebar b:first-child{background:#ff6937;color:#131a1e}
+.evidence{display:grid;grid-template-columns:31% 1fr;gap:5%;align-items:center}
+.evidence dd{font:600 15px var(--mono)}.evidence dl{border-bottom:1px solid var(--line)}
+.labmethod{max-width:none;border-block:1px solid var(--line);padding:18px 0;margin:28px 0 18px}
+#note-002 .labmethod p,.endnote{font-size:14px}.endnote{font-weight:600}
+#bench{border-top:1px solid var(--line)}
+@media(max-width:760px){
+#note-002{padding:34px 0}#headline{font-size:clamp(22px,5.65vw,30px);letter-spacing:-.035em}
+#note-002 p,#note-002 p.lead{font-size:16px}.readout{display:block;padding-block:10px}
+.readout div,.readout div:first-child{border:none;padding:5px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px}
+.readout strong{font-size:23px}.readout small{font-size:11px}
+.evidence{display:block}.labplot .row{grid-template-columns:65px 1fr 58px;gap:7px;font-size:13px}.labplot .seg button{padding:6px 10px;font-size:12px}
+.labplot .caption{font-size:12px}.labplot .seg{max-width:100%}.labplot .txtlink,.endnote{font-size:13px}
+#note-002 h3{margin-top:32px}.actions{flex-wrap:wrap}
+}
 </style></head>
 <body id="home"><header><div class="wrap">
 <a class="brand" href="#home" aria-label="gaojie20 Lab 首页"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M1 12 20 2 39 12 20 22Z" fill="#ff571a"/><path fill="currentColor" d="M1 17 20 27 39 17v6L20 33 1 23zm0 10 19 10 19-10v4L20 41 1 31Z"/></svg>gaojie20 <em>LAB</em></a>
-<nav aria-label="主导航"><a href="#bench">推理实测</a><a href="#rigs">测试平台</a><a href="#archive">文章档案</a></nav>
+<nav aria-label="主导航"><a href="#note-002">长稳实测</a><a href="#bench">推理基线</a><a href="#rigs">测试平台</a><a href="#archive">文章档案</a></nav>
 <a class="gh" href="https://github.com/gaojie20" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.8 11.8 0 0 0-3.73 23c.59.11.8-.25.8-.57v-2.18c-3.29.71-3.98-1.39-3.98-1.39-.54-1.36-1.31-1.72-1.31-1.72-1.07-.74.08-.72.08-.72 1.19.09 1.81 1.22 1.81 1.22 1.05 1.81 2.76 1.28 3.43.98.1-.77.41-1.28.75-1.58-2.63-.3-5.39-1.32-5.39-5.85 0-1.29.46-2.35 1.22-3.18-.12-.3-.53-1.51.12-3.14 0 0 1-.32 3.25 1.21a11.3 11.3 0 0 1 5.92 0c2.26-1.53 3.25-1.21 3.25-1.21.65 1.63.24 2.84.12 3.14a4.6 4.6 0 0 1 1.22 3.18c0 4.55-2.77 5.54-5.41 5.84.43.37.8 1.09.8 2.2v3.34c0 .32.22.69.82.57A11.8 11.8 0 0 0 12 .5Z"/></svg>GitHub ↗</a></div></header>
 <main><div class="band"><div class="wrap"><article class="hero">
-<div class="intro"><div class="eyebrow"><b></b>LAB NOTE &nbsp; 001 <time>2027-01-01</time></div>
+<div class="intro"><div class="eyebrow"><b></b>LAB NOTE &nbsp; 002 <time>2027-01-01</time></div>
 <h1>4<i>×</i> RTX 2080 Ti<span>实测 DeepSeek V4.1 Flash</span></h1>
-<p>四张改装至 22 GB 的图灵显卡，能把本地推理跑到多快？从 512 到 29,000 个输入 token，记录生成速度和等待第一个字的时间。</p>
-<div class="actions"><a href="#bench" class="primary">查看实测数据 <span>↓</span></a><a class="txtlink" href="#archive">浏览 105 篇旧文 <span>↗</span></a></div></div>
+<p>连续跑了 60 分钟，四张 22 GB 水冷显卡处理了超过 100 万个输入 token。写代码时，为什么有时一眨眼就能看到回复，有时却要等上近一分钟？</p>
+<div class="actions"><a href="#note-002" class="primary">阅读最新实测 <span>↓</span></a><a class="txtlink" href="#bench">首篇基线测试 <span>↓</span></a></div></div>
 <figure class="art">
 <svg role="img" aria-label="HW-03 四张水冷显卡的分层结构示意图" viewBox="0 0 570 430" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -130,7 +165,60 @@ section{padding:36px 0 44px}.title{gap:15px;margin-bottom:19px}.title h2{gap:8px
 </svg></figure>
 </article></div></div>
 <div class="wrap">
+<article id="note-002" aria-labelledby="headline">
+<div class="eyebrow"><b></b>LAB NOTE &nbsp; 002 <time>2027-01-01</time></div>
+<h2 id="headline">四张 RTX 2080 Ti 跑 DeepSeek V4.1 Flash<br>百万 token、60 分钟连续推理与本地编程实测</h2>
+<p class="lead">把一份约 28K 的代码材料原样再发一遍，首个片段只等了 0.067 秒。在同一条消息末尾补上约 130 个 token，等待却变成了 47.2 秒。对经常改代码的人来说，这两次请求之间的差距，比生成速度更值得关注。</p>
+<div class="readout">
+<div><span>连续负载 · 协议完成</span><strong>175 / 175</strong></div>
+<div><span>修复与开发 · 解码中位数</span><strong>28.25 <small>tok/s</small></strong></div>
+<div><span>长稳窗口 · 综合输出吞吐</span><strong>10.52 <small>tok/s</small></strong></div>
+</div>
+<h3>同一份输入，改几个字要等多久？</h3>
+<p>我选了五档输入长度，分别测试首次提交、原样重发、在同条消息末尾追加，以及修改中间一段。切换输入长度，可以看到四种操作从发出请求到收到第一个非空片段各用了多久。</p>
+<figure class="labplot">
+<div class="flex"><figcaption>首个片段等待时间 · 秒</figcaption><div class="seg" role="group" aria-label="选择输入长度">
+<button data-len="0">2K</button><button data-len="1">8K</button><button data-len="2">16K</button><button data-len="3">24K</button><button data-len="4" aria-pressed="true">28K</button>
+</div></div>
+<div id="waiting" aria-live="polite"></div>
+<div class="flex"><span class="caption">前 3 项各取 3 次中位数，斜纹为单次测量。横轴固定为 0–75 秒。</span><button class="txtlink" id="cacheCsv">下载缓存 CSV ↓</button></div>
+</figure>
+<p>15 次追加只有 2 次复用了输入缓存。五次中部修改都没有复用。换到另一个项目再切回来，五次却都能找回原项目标识，最低复用率达到 99.85%。这组结果提示，下一步应当固定代码内容，单独比较消息边界与缓存恢复点的影响。</p>
+<h3>一分钟里，有多少时间在等第一个字？</h3>
+<p>这台 HW-03 单并发连续工作了 3,615.19 秒，累计读入 1,086,911 个 token，输出 38,038 个。把 175 次首个片段的等待时间加起来，约有 <strong>37 分 22 秒</strong>。折算到平均每分钟，约 37 秒都在等回复开始。</p>
+<div class="timebar" role="img" aria-label="等待首个片段占 62%，其余时间占 38%"><b>等待 62%</b><b>其余 38%</b></div>
+<p>按整个窗口计算，每秒实际输出 10.52 个 token，包含了读入材料、生成和请求间隔。另做的 8 道编程题，单看开始输出后的解码速度，中位数达到 28.25 tok/s。两项采用不同任务与计时方式，不能直接拿来计算性能损失。</p>
+<figure class="labplot">
+<div class="flex"><figcaption>连续负载 · 每 10 分钟一组</figcaption>
+<div class="seg" role="group" aria-label="选择连续负载指标"><button data-soak="1" aria-pressed="true">解码</button><button data-soak="2">功耗</button><button data-soak="3">显存</button><button data-soak="4">温度</button></div></div>
+<div id="periodPlot" aria-live="polite"></div>
+<div class="flex"><span class="caption">按请求开始时间分组，最后一组计至请求结束。功耗只计四张显卡。</span><button class="txtlink" id="soakCsv">下载长稳 CSV ↓</button></div>
+</figure>
+<p>六段混合负载的平均解码速度在 27.56–27.83 tok/s 之间。四卡平均合计 485.3 W，同时采样峰值 686.3 W，最高温度 51℃。更需要留意的是显存，余量最少的一张卡只剩 <strong>340 MiB</strong>。在这套配置上，我会先保持 32K 上限。</p>
+<h3>能把代码交给它改吗？</h3>
+<div class="evidence">
+<dl>
+<div><dt>多文件理解</dt><dd>2 / 3</dd></div>
+<div><dt>修复 · 原定用例</dt><dd>5 / 5</dd></div>
+<div><dt>功能开发</dt><dd>3 / 3</dd></div>
+<div><dt>审查 · 发现预埋问题</dt><dd>7 / 7</dd></div>
+<div><dt>审查 · 修复建议达标</dt><dd>6 / 7</dd></div>
+<div><dt>隔离工具流程</dt><dd>3 / 3</dd></div>
+</dl>
+<div><p>在隔离的小型 Python 项目里，五道修复题首轮都通过了预设用例。给运费计算补上 1.001 和 1.003 千克两个边界值，浮点判断就出了错。多文件理解还有一道题触及输出上限，没能答完。</p>
+<p>三组工具流程共发出 36 次请求、调用工具 33 次，都能复现失败、修改副本并复测。按输入 token 加权，复用率达到 <strong>90.17%</strong>。这些多轮任务与改写长消息的测试不同，还需用相同材料做对照。</p></div>
+</div>
+<p>本次使用本地最小执行器。取消流式输出后再问 17 + 26，Responses 有一次答成了 39，Messages 算对但多写了算式。单次结果不足以锁定原因。正式的 Codex CLI 和 Claude Code 客户端仍需单独验收。</p>
+<details class="labmethod"><summary>测试配置、指标口径与 NVLink 局限</summary>
+<p>数据来自 HW-03 Phase 1D。四张改装至 22 GB 的 RTX 2080 Ti，使用 Maya 运行 DeepSeek V4.1 Flash 1214，TP1，单并发，14 个 CPU 线程，上下文上限 32,768。输入长度为近似档位，缓存测试每次最多生成 256 个 token。首个片段可能包含推理内容，正文出现时间可能更晚。</p>
+<p>每段解码取请求速率的算术平均。显存和温度取该段单卡最高采样值。175 次请求均完成协议传输，内容正确性另行检查。长稳项目与历史标识核验通过 62/65。时间占比取累计首片段等待除以连续测试时长，包含预填充及其他首片段前开销。</p>
+<p>长稳窗口内，可测的 NVLink CRC Flit 计数合计增加 2,563，一条链路计数已经饱和，真实增量未知。同期 Replay、CRC Data 和 Recovery 均无新增。仅凭这些记录无法判定内容错误的原因。连续运行测试通过，整体验收为部分通过。</p>
+</details>
+<div class="flex endnote"><a href="#bench">上一篇 · 四卡推理基线 ↓</a><a href="#home">回到顶部 ↑</a></div>
+</article>
+
 <section id="bench">
+<div class="eyebrow"><b></b>LAB NOTE &nbsp; 001 <time>2027-01-01</time></div><br>
 <div class="title"><h2><span class="number">01 /</span> 推理实测</h2>
 <div class="seg" role="group" aria-label="指标"><button aria-pressed="true" data-idx="1">解码速度</button><button aria-pressed="false" data-idx="2">首字延迟</button></div></div>
 <div class="chart" aria-live="polite">
@@ -304,4 +392,32 @@ function render(){
 }
 function jump(delta){page+=delta;render();$('archive').scrollIntoView()}
 $('q').oninput=$('cat').onchange=()=>{page=0;render()};$('prev').onclick=()=>jump(-1);$('next').onclick=()=>jump(1);render();
+</script><script>
+(()=>{
+ const times=[[2, 9.138, 0.058, 10.089, 12.708], [8, 23.624, 0.055, 24.652, 28.783], [16, 31.08, 0.062, 30.441, 45.058], [24, 39.769, 0.067, 41.558, 63.069], [28, 46.079, 0.067, 47.227, 71.913]],periods=[["0-10", 27.563, 489.069, 21661.0, 51.0, 30.0], ["10-20", 27.611, 484.782, 21661.0, 50.0, 28.0], ["20-30", 27.719, 483.817, 21661.0, 51.0, 31.0], ["30-40", 27.833, 488.313, 21661.0, 50.0, 27.0], ["40-50", 27.82, 486.338, 21661.0, 51.0, 30.0], ["50-60", 27.686, 480.447, 21661.0, 51.0, 29.0]];
+ const bar=(key,n,max,precision,single=false)=>'<div class="row"><span>'+key+'</span><div class="track'+(single?' single':'')+'"><i style="width:'+100*n/max+'%"></i></div><b>'+n.toFixed(precision)+'</b></div>';
+ function controls(key,initial,fn){
+   const group=document.querySelectorAll('[data-'+key+']');
+   function select(i){group.forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset[key]===i)));fn(i)}
+   group.forEach(btn=>btn.onclick=()=>select(+btn.dataset[key]));select(initial);
+ }
+ controls('len',4,i=>{
+   const [k,...values]=times[i];
+   $('waiting').innerHTML='<div class="caption">'+k+'K 输入 · 秒</div>'+values.map((v,j)=>bar(['首次提交','原样重放','末尾追加','中部修改'][j],v,75,3,j===3)).join('');
+ });
+ controls('soak',1,i=>{
+   const spec=[null,['平均解码速度 · tok/s',30,2],['四卡平均总功耗 · W',550,1],['单卡显存峰值 · MiB',22528,0],['单卡最高温度 · ℃',60,0]][i];
+   $('periodPlot').innerHTML='<div class="caption">分钟　/　'+spec[0]+'　·　刻度 0–'+spec[1]+'</div>'+periods.map(row=>bar(row[0],row[i],spec[1],spec[2])).join('');
+ });
+ function exportRows(id,file,header,data){
+   $(id).onclick=()=>{
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([[header,...data.map(r=>r.join(','))].join('\r\n')],{type:'text/csv;charset=utf-8'}));
+    a.download='hw03-phase1d-'+file+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+   };
+ }
+ exportRows('cacheCsv','cache','input_target_k,fresh_ttft_median_s_n3,replay_ttft_median_s_n3,append_ttft_median_s_n3,middle_edit_ttft_s_n1',times);
+ exportRows('soakCsv','soak','start_min,end_min_nominal,mean_decode_tok_per_s,mean_4gpu_w,max_single_gpu_mib,max_gpu_c,requests',periods.map(([range,...v])=>[...range.split('-'),...v]));
+})();
+
 </script></body></html>
