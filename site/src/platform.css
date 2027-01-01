@@ -34,3 +34,5 @@
  .hwTopics a:first-child{justify-content:start}
  .hwTopics a:last-child{justify-content:end}
 }
+
+@media(max-width:480px){.hwTopics{display:grid;grid-template-columns:repeat(3,1fr);gap:0 5px}.hwTopics a,.hwTopics a:first-child,.hwTopics a:last-child{justify-content:center}}

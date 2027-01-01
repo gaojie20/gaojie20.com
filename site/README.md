@@ -44,3 +44,5 @@ HW-05 NPU 续篇位于 hw05-npu-freq 和 hw05-npu-freq-en。NpuFrequency.astro �
 HW-05 M02-C 在 hw05-m02c 和 hw05-m02c-en 展示原厂 A16W8 的十次请求。EdgeGeneration.astro 读取两份 CSV。first_ms 为客户端首次文字回调，completed 是请求前后驱动完成增量。采样的 elapsed_s 以本轮首次采样为零点，completed、kicks 和 proc_us 也从首个读数起算。
 
 HW-05 M02-D · JobGroups.astro 按照 N = 84 × (⌈(P − C) / 64⌉ + D) 核对 45 条记录。P、C、D 对应 prefill、cached 和 decode。逐项计时缺测留空，组号从 1 开始。运行 py -3.11 verify_m02d.py 复核。
+
+HW-05 M02-E · Attribution.astro 读取 hw05-m02e-vote.csv，按区间内出现次数最多的路径比对。未决与不一致记录保留。运行 py -3.11 verify_m02e.py 核对。

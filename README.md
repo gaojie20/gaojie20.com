@@ -72,3 +72,5 @@ M01 在同一台 MAGNE.AI MAG1 上轮换七组绑核方案。四颗大核加上�
 HW-05 M02-C · [MAG1 内置 Qwen 与 AX3596](https://gaojie20.com/hw05-m02c) · [English](https://gaojie20.com/hw05-m02c-en) · [逐请求 CSV](site/public/assets/files/hw05-m02c.csv) · [第二轮采样](site/public/assets/files/hw05-m02c-trace.csv)
 
 HW-05 M02-D · [MAG1 的 84 次任务](https://gaojie20.com/hw05-m02d) · [English](https://gaojie20.com/hw05-m02d-en) · [45 次请求](site/public/assets/files/hw05-m02d.csv) · [三项计时](site/public/assets/files/hw05-m02d-jobs.csv)
+
+HW-05 M02-E · [MAG1 算子归因](https://gaojie20.com/hw05-m02e) · [English](https://gaojie20.com/hw05-m02e-en) · [区间复核](site/public/assets/files/hw05-m02e-vote.csv)

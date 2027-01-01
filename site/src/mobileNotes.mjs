@@ -24,7 +24,10 @@ const notes=[
  ['Does the AX3596 participate in text generation with Qwen2.5 1.5B A16W8?','Run ten EDGE_ONLY requests in two sessions. Inspect service mappings and device handles. Compare driver counts between text callbacks with idle intervals around each request.','The NPU completed 1,465 jobs in a 4.52 s window during the writing task. Idle counts were unchanged. This supports AX3596 participation during generation. Device-wide counters cannot attribute work to individual layers.','Vary input and output lengths independently and inspect operator traces to explain the common divisor of 84 across job counts.' ]],
  ['m02d','M02-D','2027-01-02',
  ['驱动任务为何总是 84 的倍数？','独立改变输入和解码长度，以 SDK 日志核对 45 次请求，并在分块边界复测。','新增输入每 64 个 token 分一块。每个输入块和每个解码 token 各对应 84 次任务。五轮累计 20,412 次，45 次预测都与实测一致。','核对每组三项任务与 NNA 算子的关系。'],
- ['Why do driver counts come in multiples of 84?','Vary input and decode lengths and check 45 requests against SDK logs, including block boundaries.','Each 64-token input block and each decoded token accounted for 84 jobs. All 45 predictions matched the 20,412 completions across five sessions.','Check how timing triples relate to named NNA operators.']]
+ ['Why do driver counts come in multiples of 84?','Vary input and decode lengths and check 45 requests against SDK logs, including block boundaries.','Each 64-token input block and each decoded token accounted for 84 jobs. All 45 predictions matched the 20,412 completions across five sessions.','Check how timing triples relate to named NNA operators.' ]],
+ ['m02e','M02-E','2027-01-02',
+ ['三项任务对应哪些 NPU 算子？','核对实际加载的 UniLLM 库，按调用栈和驱动计数独立复核。','952 组三项依次对应注意力块、矩阵乘法和前馈网络块。快速采样中 1,079 个区间相符，11 个未决，2 个不一致。','分开测量前馈网络的计算、权重流量与主机等待。'],
+ ['Which NPU operators run in each triple?','Check the loaded UniLLM library and compare stack samples with driver counts.','All 952 triples followed attention, matrix multiplication and feed-forward order. Of 1,092 intervals, 1,079 agreed, 11 were undecided and two differed.','Separate feed-forward compute, weight traffic and host waits.']]
 ];
 
 export function timeline(en,url,t){

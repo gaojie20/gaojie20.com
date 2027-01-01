@@ -1,0 +1,64 @@
+---
+import {Content as Chinese} from './stories/hw05-m02e.md';
+import {Content as English} from './stories/hw05-m02e-en.md';
+import PlatformNav from './PlatformNav.astro';
+import {readFileSync} from 'node:fs';
+const {en,url,t,slug}=Astro.props;
+const file='./assets/files/hw05-m02e';
+const names=['ATTN_BLOCK_NNA','MUL_MAT_NNA','FFN_BLOCK_NNA'];
+const rows=readFileSync('public/'+file.slice(2)+'-vote.csv','utf8').trim().split(/\r?\n/).slice(1).map(s=>{
+ const v=s.split(',');
+ return [...v.slice(4,7).map(Number),names.indexOf(v[7])];
+});
+if(rows.length!==1092||rows.filter((x,i)=>x[3]===i%3).length!==1079)throw Error('M02-E vote mismatch');
+---
+<div class="wrap">
+ <PlatformNav {en} {url} {slug}/>
+ <div class="npuNote attribution">
+ <article>
+  <div class="eyebrow"><i class="stripe"></i> HW-05 <span></span> M02-E · 2027-01-02</div>
+  {en?<English/>:<Chinese/>}
+  <div class="studyLinks"><a href={url('hw05-m02d')}>← M02-D</a><a href={url('hw05-npu-ops')}>{t('算子名称表','Operator names')}</a><a href={'https://github.com/gaojie20/gaojie20.com/blob/main/site/src/stories/'+slug+(en?'-en':'')+'.md'}>GitHub ↗</a></div>
+ </article>
+ <aside id="chart">
+  <h2>{t('核对算子归因','Check attribution')}</h2>
+  <p>{t('快速采样 · 1,092 个区间','Fast run · 1,092 intervals')}</p>
+  <label for="sampleE">{t('选择区间','Select interval')}<b id="idxE">#249</b></label>
+  <input id="sampleE" type="range" min="1" max="1092" value="249"/>
+  <div class="actionE"><button id="prevE" aria-label={t('前一项','Previous')}>←</button><button id="skipE">{t('下一处例外','Next exception')}</button><button id="nextE" aria-label={t('后一项','Next')}>→</button></div>
+  <div aria-live="polite"><strong id="matchE"></strong>
+  {names.map((label,i)=><div class="countE"><span>{'ABC'[i]} · {label}</span><b>0</b><i></i></div>)}</div>
+  <p>{t('条形长度表示调用栈样本数。平票或没有样本时保留为未决。','Bars show stack sample counts. Ties and empty intervals stay open.')}</p>
+  <div class="filesE">{[['',t('请求','Requests')],['-vote',t('区间','Intervals')],['-jobs',t('计时','Timings')]].map(([s,label])=><a download href={file+s+'.csv'}>{label} ↓ CSV</a>)}</div>
+ </aside>
+ </div>
+</div>
+<script is:inline define:vars={{rows,en}}>
+(()=>{
+ const el=id=>document.getElementById(id),s=el('sampleE');
+ function show(i){
+  i=(i+rows.length)%rows.length;s.value=i+1;
+  const r=rows[i],j=i%3,win=r[3];
+  el('idxE').textContent='#'+(i+1);
+  el('matchE').textContent=(en?'Position ':'位置 ')+'ABC'[j]+' · '+(win<0?(en?'Open':'未决'):win===j?(en?'Match':'相符'):(en?'Mismatch':'不一致'));
+  document.querySelectorAll('.countE').forEach((b,k)=>{
+   b.querySelector('b').textContent=r[k];b.querySelector('i').style.width=(r[k]*100/Math.max(1,...r.slice(0,3)))+'%';
+  });
+ }
+ s.oninput=()=>show(+s.value-1);
+ el('prevE').onclick=()=>show(+s.value-2);
+ el('nextE').onclick=()=>show(+s.value);
+ el('skipE').onclick=()=>{for(let k=+s.value;k<+s.value+rows.length;k++){let i=k%rows.length;if(rows[i][3]!==i%3){show(i);break}}};
+ show(+s.value-1);
+})();
+</script>
+<style is:inline>
+.attribution aside{scroll-margin-top:90px;top:86px}.attribution label{margin-top:12px}.attribution tbody tr:last-child{color:inherit}
+.attribution table{table-layout:auto}.attribution article table:first-of-type{font-size:clamp(11px,1.1vw,15px)}
+.actionE,.filesE{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.actionE button{border:1px solid var(--line);padding:7px 11px;cursor:pointer;color:var(--ink);font:500 14px Plex,Han,sans-serif;background:transparent;min-width:40px}
+.actionE button:hover{border-color:var(--red)}.filesE{color:var(--red);font-size:14px;margin-top:14px}
+#matchE{display:block;margin:18px 0 8px}.countE{display:grid;grid-template-columns:1fr auto;font:500 14px var(--mono);gap:6px;padding:7px 0}
+.countE i{height:6px;background:#17716c;grid-column:1/-1}.countE+.countE i{background:#405f85}.countE+.countE+.countE i{background:#be4816}
+@media(max-height:740px){.attribution aside{position:static}}
+</style>
