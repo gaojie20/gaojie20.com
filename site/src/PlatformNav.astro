@@ -1,0 +1,16 @@
+---
+const {en,url,slug}=Astro.props;
+const t=(a,b)=>en?b:a;
+const mobile=slug==='hw05',q=slug==='qwen';
+const topics=mobile?[['hw05',t('M01 · CPU 绑核','M01 · CPU affinity')]]:[['index','DeepSeek'],['qwen','Qwen']];
+---
+<div class="rigswitch" role="navigation" aria-label={t('研究平台','Research platforms')}>
+ <a href={url('index')} aria-current={!mobile?'true':undefined}><b>HW-03</b><span>4 × RTX 2080 Ti <small>{t('每卡 22 GB','22 GB each')} · Turing</small></span></a>
+ <a href={url('hw05')} aria-current={mobile?'true':undefined}><b>HW-05</b><span>MAG1 <small>UNISOC T9100</small></span></a>
+</div>
+<div class="projects">
+ <div role="navigation" aria-label={t('平台内研究','Research on this platform')}>
+  {topics.map(([id,title])=><a aria-current={id===slug?'page':undefined} href={url(id)}>{title}</a>)}
+ </div>
+ <small>{t('研究记录截至','RECORDS THROUGH')} {q?'2026-12-31':'2027-01-02'}</small>
+</div>

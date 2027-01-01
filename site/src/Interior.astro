@@ -43,7 +43,10 @@ const methods=[
 </div>
 <div class="rule wrap"></div>
 {slug==='notes'&&<div class="wrap inner">
- <div class="studyLinks"><a href={url('index')+'#reports'}>DeepSeek · {t('阶段报告','Reports')} ↗</a><a href={url('qwen')+'#reports'}>Qwen · {t('阶段报告','Reports')} ↗</a><a href={url('hw05')}>MAG1 · M01 ↗</a></div>
+ <div class="studyPlatforms">
+  <div class="studyLinks"><b>HW-03 · 4 × RTX 2080 Ti</b><a href={url('index')+'#reports'}>DeepSeek · {t('阶段报告','Reports')} ↗</a><a href={url('qwen')+'#reports'}>Qwen · {t('阶段报告','Reports')} ↗</a></div>
+  <div class="studyLinks"><b>HW-05 · MAG1</b><a href={url('hw05')}>M01 · {t('CPU 绑核','CPU affinity')} ↗</a></div>
+ </div>
  <div class="choices" data-filter="notes">{['All','DeepSeek','Qwen','HW-03'].map((m,i)=><button aria-pressed={i===0?'true':'false'} data-topic={m}>{[t('全部','All'),'DeepSeek','Qwen',t('装机与水冷','Build log')][i]}</button>)}</div>
  {[...notes,['hw03','HW-03',pages.hw03,'','board']].map(([id,model,title,,img])=><a class="indexrow" data-model={model} href={url(id)}>
  <div class="photo"><img src={'./assets/'+(img==='board'?'files/hw03-board':img)+'.jpg'} alt=""/></div>
@@ -52,18 +55,18 @@ const methods=[
 {slug==='archive'&&<Archive {...Astro.props}/>}
 {slug==='lab'&&<Lab {...Astro.props}/>}
 {['rigs','hw04'].includes(slug)&&<div class="wrap inner">
-{slug==='rigs'&&<article class="rigpage">
- <div><div class="metadata"><b>HW-05</b><span>{t('移动异构计算','Mobile computing')}</span></div><h2>MAG1 · UNISOC T9100</h2>
- <dl>{[['CPU','4 × A76 + 4 × A55'],['RAM','12 GB LPDDR4X'],['GPU','Mali-G57 MC4'],['NPU','IMG AX3596']].map(([key,value])=><div><dt>{key}</dt><dd>{value}</dd></div>)}</dl>
- <a class="jump" href={url('hw05')}>M01 · {t('八核点积实测','Eight-core CPU test')}<I name="arrow"/></a></div>
- <a href={url('hw05')}><img src="./assets/mag1-white.webp" alt={t('白色 MAG1 正面、背面与侧面','White MAG1, front, back and sides')}/><small>{t('官方产品图 · MAGNE.AI','Product render · MAGNE.AI')}</small></a>
-</article>}
 {rigs.filter(r=>slug==='rigs'||r[0]==='hw04').map(([id,arch,gpu,pic,cpu,ram,mem])=><article class="rigpage">
  <div><div class="metadata"><b>{id.toUpperCase().replace('HW','HW-')}</b><span>{arch}</span></div><h2>{gpu}</h2>
  <dl>{[['CPU',cpu],['RAM',ram],['VRAM',mem]].map(([key,value])=><div><dt>{key}</dt><dd>{value}</dd></div>)}</dl>
  {slug==='rigs'?<a class="jump" href={url(id)}>{id==='hw03'?t('四卡装机实录','Read the build log'):t('进入平台档案','View rig profile')}<I name="arrow"/></a>:<p>{t('本机安装两张 NVIDIA GeForce RTX 4090 Founders Edition，每张显存 24 GB。下方 PNY 单卡评测使用另一张样卡，数据不代表本机双卡性能。','HW-04 uses two NVIDIA GeForce RTX 4090 Founders Edition cards with 24 GB each. The PNY review uses a separate sample and does not measure this dual-GPU system.')}</p>}</div>
  {slug==='rigs'?<a href={url(id)}><img src={pic} alt={gpu}/>{id==='hw04'&&<small>{t('双卡示意图','Dual-GPU illustration')}</small>}</a>:<a class="jump" href={url('rigs')}>{t('查看全部平台','All hardware')}<I name="arrow"/></a>}
 </article>)}
+{slug==='rigs'&&<article class="rigpage">
+ <div><div class="metadata"><b>HW-05</b><span>{t('移动异构计算','Mobile computing')}</span></div><h2>MAG1 · UNISOC T9100</h2>
+ <dl>{[['CPU','4 × A76 + 4 × A55'],['RAM','12 GB LPDDR4X'],['GPU','Mali-G57 MC4'],['NPU','IMG AX3596']].map(([key,value])=><div><dt>{key}</dt><dd>{value}</dd></div>)}</dl>
+ <a class="jump" href={url('hw05')}>M01 · {t('八核点积实测','Eight-core CPU test')}<I name="arrow"/></a></div>
+ <a href={url('hw05')}><img src="./assets/mag1-white.png" alt={t('白色 MAG1 正面、背面与侧面','White MAG1, front, back and sides')}/><small>{t('官方产品图 · MAGNE.AI','Product render · MAGNE.AI')}</small></a>
+</article>}
 {slug==='rigs'&&<><h2 class="minor">HW-03 · {t('实测与数据','Tests and data')}</h2>{notes.map(([id,model,title])=><a class="asset" href={url(id)}><small>{id}</small><span>{title}</span><I name="arrow"/></a>)}<a class="asset" href={url('lab')+'#hardware'}>{pages.lab}<I name="arrow"/></a></>}
 {slug==='hw04'&&<><div class="fePair">{[1,2].map(n=><img src={'./assets/rtx-4090-fe-'+n+'.jpg'} alt={'NVIDIA RTX 4090 FE · '+n}/>)}</div><a class="jump" href="https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/" target="_blank" rel="noopener">{t('细节照片 · NVIDIA 官网','Detail photos courtesy of NVIDIA')} ↗</a><h2 class="minor">{t('相关硬件评测','Related reviews')}</h2>{[2,3,7].map(i=><a class="entry" href={old[i].url} target="_blank" rel="noopener"><time>{old[i].date}</time><span>{old[i].type}{en?' · ZH':''}</span><strong>{old[i].title}</strong><I name="diag"/></a>)}</>}
 </div>}

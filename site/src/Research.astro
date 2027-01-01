@@ -1,4 +1,5 @@
 ---
+import PlatformNav from './PlatformNav.astro';
 import {studies,source,control} from './studies.mjs';
 import {agenda} from './agenda.mjs';
 import I from './Icon.astro';
@@ -21,7 +22,7 @@ const software=q?['qwen','llama','vllm','unlock']:['ds','weight','maya','code'];
 const names={ds:'DeepSeek',weight:'AtomicChat · GGUF',maya:'MayaEngine 1.2.48',code:t('选路实现 · 580ba5b','Routing · 580ba5b'),qwen:'Qwen',llama:'llama.cpp',vllm:'vLLM',unlock:'nv-uefi-unlocker'};
 ---
 <div class="wrap project">
-<div class="projects"><div><a aria-current={!q?'page':undefined} href={url('index')}>DeepSeek</a><a aria-current={q?'page':undefined} href={url('qwen')}>Qwen</a><a href={url('hw05')}>MAG1</a></div><small>{t('研究记录截至','RECORDS THROUGH')} {q?'2026-12-31':'2027-01-02'}</small></div>
+<PlatformNav {en} {url} slug={slug}/>
 <section class="hero">
 <div class="lead">
  <div class="eyebrow"><i class="stripe"></i> HW-03 <span></span> {q?t('对照研究','COMPARATIVE STUDY'):t('当前研究 · 阶段 2A-2','ACTIVE STUDY · PHASE 2A-2')}</div>

@@ -1,4 +1,5 @@
 ---
+import PlatformNav from './PlatformNav.astro';
 import {readFileSync} from 'node:fs';
 const {en,url,t}=Astro.props;
 const csv='assets/files/hw05-m01.csv';
@@ -23,7 +24,7 @@ const pct=b=>(delta(b)>=0?'+':'−')+Math.abs(delta(b)).toFixed(1)+'%';
 const victories=b=>stats(255,b).values.filter((v,i)=>v>stats(240,b).values[i]).length;
 ---
 <div class="wrap mobilelab">
- <div class="projects"><div><a href={url('index')}>DeepSeek</a><a href={url('qwen')}>Qwen</a><a aria-current="page" href={url('hw05')}>MAG1</a></div><small>2027-01-02</small></div>
+<PlatformNav {en} {url} slug="hw05"/>
  <div class="mhead">
   <div>
    <div class="eyebrow"><i class="stripe"></i> HW-05 <span></span> M01 · INT8</div>
@@ -68,7 +69,7 @@ const victories=b=>stats(255,b).values.filter((v,i)=>v>stats(240,b).values[i]).l
   <div>
    <h2>{t('平台与测法','Hardware and protocol')}</h2>
    <a class="mdevice" href="https://www.magne.ai/en/media-kit.html" target="_blank" rel="noopener">
-    <img src="./assets/mag1-white.webp" width="2314" height="1724" loading="lazy" alt={t('白色 MAG1 六面视图','Six views of the white MAG1')}/>
+    <img src="./assets/mag1-white.png" width="2314" height="1724" loading="lazy" alt={t('白色 MAG1 六面视图','Six views of the white MAG1')}/>
     <span>{t('官方产品图','Official product render')} · MAGNE.AI ↗</span>
    </a>
   </div>
