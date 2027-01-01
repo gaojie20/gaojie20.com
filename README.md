@@ -16,10 +16,11 @@
 
 | 编号 | 独立文章 | 交互版 | 汇总数据 |
 |:---|:---|:---|:---|
+| 003 | [四张 RTX 2080 Ti 开核，跑 Qwen 快了多少？](LAB-NOTE-003.md) | [图文版](https://gaojie20.com/hw03-unlock/) · [PDF](LAB-NOTE-003.pdf) | [逐卡验证](hw03-unlock-cards.csv) · [52 轮对比](hw03-unlock-waves.csv) · [16 条首段记录](hw03-unlock-first.csv) |
 | 002 | [百万 token、60 分钟连续推理与本地编程实测](LAB-NOTE-002.md) | [长稳与缓存](https://gaojie20.com/#note-002) | [缓存 CSV](hw03-phase1d-cache.csv) · [长稳 CSV](hw03-phase1d-soak.csv) |
 | 001 | [四张 RTX 2080 Ti 实测 DeepSeek V4.1 Flash 1214](LAB-NOTE-001.md) | [推理基线](https://gaojie20.com/#bench) | [基线 CSV](hw03-phase1c-baseline.csv) |
 
-两篇均于 2027-01-01 在 HW-03 上完成测试，采用四张改装至 22 GB 的 RTX 2080 Ti。
+001 和 002 均于 2027-01-01 在 HW-03 上完成测试，采用四张改装至 22 GB 的 RTX 2080 Ti。
 
 - **第一次了解这套配置**，从 [001](LAB-NOTE-001.md) 开始，看看输入从 512 增至 29,000 个 token 时，等待和生成速度怎样变化。
 - **关心日常编程体验**，直接看 [002](LAB-NOTE-002.md)，比较同一份代码原样重发、追加需求和中途修改后的等待时间。
