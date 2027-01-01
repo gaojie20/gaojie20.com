@@ -1,6 +1,7 @@
 ---
 import Research from './Research.astro';
 import platformCss from './platform.css?raw';
+import overviewCss from './mobileOverview.css?raw';
 import deviceCss from './device.css?raw';
 import SplitInference from './SplitInference.astro';
 import NpuOperators from './NpuOperators.astro';
@@ -13,6 +14,7 @@ import NpuNote from './NpuNote.astro';
 import npuCss from './npu-note.css?raw';
 import Inference from './Inference.astro';
 import m02css from './inference.css?raw';
+import {phases,dest,tracks} from './mobileResearch.mjs';
 import Mobile from './Mobile.astro';
 import Brief from './Brief.astro';
 import {studies} from './studies.mjs';
@@ -42,9 +44,9 @@ const types={'存储':'Storage','工作站':'Workstations','平台与超频':'Ov
 const old=archive.map(([date,category,zh,id,eng])=>({title:t(zh,eng),extra:t(eng,zh),type:t(category,types[category]),date,url:'https://post.smzdm.com/p/'+id+'/'}));
 const lab=t('实验笔记','Lab notes'), platform=t('测试平台','Hardware');
 const stories=notes.map(([no,model,title,link])=>({title,date:'2027-01-01',type:lab,url:url(no),extra:'HW-03 2080 Ti '+model+' '+no}));
-const pages={'hw05-m02c':t('MAG1 生成文字时，NPU 在工作吗？','Does the MAG1 use its NPU while generating text?'),'hw05-uniai':t('uniai-lab 的 14 个仓库，哪些能用在 MAG1 上？','Which of the 14 uniai-lab projects could help the MAG1?'),'hw05-npu-ops':t('MAG1 的 UniLLM 里有哪三个 NPU 算子？','Three NPU operator names in the MAG1’s UniLLM library'),'hw05-npu-freq':t('MAG1 的 NPU 跑到 1.2 GHz 了吗？','Did the MAG1 NPU reach 1.2 GHz?'),'hw05-npu':t('MAG1 的 NPU，为什么一处写 8 TOPS，另一处写 10 TOPS？','Why does the MAG1 NPU have two ratings, 8 and 10 TOPS?'),'hw05-m02b':t('MAGNE.AI MAG1 · Qwen 换核、GPU 卸载与 NPU 实测','MAGNE.AI MAG1 · Qwen core switching, GPU offload and NPU tests'),'hw05-m02':t('MAGNE.AI MAG1 上跑 Qwen2.5 1.5B · CPU 与 GPU 实测','Qwen2.5 1.5B on MAGNE.AI MAG1 · CPU vs GPU'),hw05:t('MAGNE.AI MAG1 八核实测 · HW-05 M01','MAGNE.AI MAG1 eight-core CPU study · HW-05 M01'),qwen:'Qwen · '+t('多版本推理对照','Inference comparison'),...Object.fromEntries(studies.map(s=>[s.id,(en?s.english:s.zh)[0]])),notes:lab,rigs:platform,lab:t('实测数据库','Benchmark database'),about:t('关于实验室','About the lab'),archive:t('文章档案','Archive'),media:'Media Kit',methods:t('测试方法','Methodology'),hw03:t('四张 2080 Ti，每张 22 GB，晒晒我的 X299 四卡水冷工作站','Inside my X299 workstation with four water-cooled 22 GB RTX 2080 Ti cards'),hw04:t('双卡 RTX 4090 FE 工作站','Dual RTX 4090 FE workstation'),...Object.fromEntries(notes.map(n=>[n[0],n[2]]))};
+const pages={'hw05-m02c':t('MAG1 生成文字时，NPU 在工作吗？','Does the MAG1 use its NPU while generating text?'),'hw05-uniai':t('uniai-lab 的 14 个仓库，哪些能用在 MAG1 上？','Which of the 14 uniai-lab projects could help the MAG1?'),'hw05-npu-ops':t('MAG1 的 UniLLM 里有哪三个 NPU 算子？','Three NPU operator names in the MAG1’s UniLLM library'),'hw05-npu-freq':t('MAG1 的 NPU 跑到 1.2 GHz 了吗？','Did the MAG1 NPU reach 1.2 GHz?'),'hw05-npu':t('MAG1 的 NPU，为什么一处写 8 TOPS，另一处写 10 TOPS？','Why does the MAG1 NPU have two ratings, 8 and 10 TOPS?'),'hw05-m02b':t('MAGNE.AI MAG1 · Qwen 换核、GPU 卸载与 NPU 实测','MAGNE.AI MAG1 · Qwen core switching, GPU offload and NPU tests'),'hw05-m02':t('MAGNE.AI MAG1 上跑 Qwen2.5 1.5B · CPU 与 GPU 实测','Qwen2.5 1.5B on MAGNE.AI MAG1 · CPU vs GPU'),hw05:t('MAGNE.AI MAG1 移动端异构推理研究 · HW-05','MAGNE.AI MAG1 · Mobile heterogeneous inference · HW-05'),qwen:'Qwen · '+t('多版本推理对照','Inference comparison'),...Object.fromEntries(studies.map(s=>[s.id,(en?s.english:s.zh)[0]])),notes:lab,rigs:platform,lab:t('实测数据库','Benchmark database'),about:t('关于实验室','About the lab'),archive:t('文章档案','Archive'),media:'Media Kit',methods:t('测试方法','Methodology'),hw03:t('四张 2080 Ti，每张 22 GB，晒晒我的 X299 四卡水冷工作站','Inside my X299 workstation with four water-cooled 22 GB RTX 2080 Ti cards'),hw04:t('双卡 RTX 4090 FE 工作站','Dual RTX 4090 FE workstation'),...Object.fromEntries(notes.map(n=>[n[0],n[2]]))};
 const items=[...stories,...studies.map(s=>({title:pages[s.id],date:s.date.slice(0,10),type:t('阶段报告','Study reports'),url:url(s.id),extra:s.topic==='mobile'?'HW-05 MAG1 '+s.phase:'HW-03 '+s.phase+(s.topic==='q'?' Qwen':' DeepSeek')})),...['index','qwen'].map(id=>({title:id==='index'?'DeepSeek V4.1 Flash · HW-03':pages[id],date:'HW-03',type:t('研究项目','Studies'),url:url(id),extra:'2080 Ti'})),...['notes','rigs','lab','about','archive','media','methods'].map(id=>({title:pages[id],type:t('站内页面','Pages'),date:'LAB',extra:id,url:url(id)})),{title:t('晒晒我的 X299 四卡水冷工作站','Inside my water-cooled X299 workstation'),date:'HW-03',type:platform,url:url('hw03'),extra:'RTX 2080 Ti NVLink 22GB 装机'}, {title:t('双卡 RTX 4090 FE 工作站','Dual RTX 4090 FE workstation'),date:'HW-04',type:platform,url:url('hw04'),extra:'Xeon W9-3495X'},...old];
-const search=t('搜索','Search'), close=t('关闭','Close'), str=slug==='hw05-m02c'?t('内置 Qwen2.5 1.5B A16W8 的十次实测。对照文字回调和 AX3596 驱动计数。','Ten on-device requests with Qwen2.5 1.5B A16W8. Compare text callbacks with AX3596 driver activity.'):slug==='hw05-uniai'?t('核对 14 个仓库，用六项本地检查评估 MAG1 的文档问答、页码引用和离线翻译方案。','A review of 14 repositories, six local checks and a MAG1 proposal for document questions, page citations and offline translation.'):slug==='hw05-npu-ops'?t('从 T760 项目追到 MAG1 固件，核对三个 NNA 算子名和 95 个 IMG 接口。','From a T760 report to the MAG1 firmware. Checking three NNA operator names and 95 IMG interfaces.'):slug==='hw05-npu-freq'?t('936 次计算，六档频率。对照 MAG1 的内核驻留计数与定时采样，核实 1 GHz 档的工作记录。','Six operating points and 936 calls. Compare MAG1 kernel residency counters with sampled NPU frequencies.'):slug==='hw05-npu'?t('对照展锐、MAGNE.AI 和 Imagination 的规格，复算 AX3596 的理论峰值，追查 GitHub 上的 UniAI 线索。','Compare three published specifications, calculate the theoretical peak of the AX3596 and follow the UniAI trail on GitHub.'):slug==='hw05-m02b'?t('三核预填充后切到高频单核，对照 Mali-G57 分层卸载。另测 IMG AX3596 的 INT8 查询投影，核对 UniAI 1.0.48。','A three-core prefill and single-core decode vs Mali-G57 layer offload. Separate tests cover the IMG AX3596 INT8 projection and UniAI 1.0.48.'):study?.topic==='mobile'?study.review[en?'en':'zh'][4]:slug==='hw05-m02'?t('比较五组 CPU 绑核与 Mali-G57 Vulkan 的首字等待、生成速度和完整用时。','Compare first-token latency, decode speed and full response times for five CPU configurations and Mali-G57 Vulkan.'):slug==='hw05'?t('七组绑核方案，两种工作集，98 次 INT8 点积实测。','Seven CPU configurations and two working sets across 98 INT8 dot-product trials.'):t('HW-03 四卡本地推理研究、研究方案、阶段报告与原始数据。','HW-03 local inference research, protocols, reports and data.');
+const search=t('搜索','Search'), close=t('关闭','Close'), str=slug==='hw05-m02c'?t('内置 Qwen2.5 1.5B A16W8 的十次实测。对照文字回调和 AX3596 驱动计数。','Ten on-device requests with Qwen2.5 1.5B A16W8. Compare text callbacks with AX3596 driver activity.'):slug==='hw05-uniai'?t('核对 14 个仓库，用六项本地检查评估 MAG1 的文档问答、页码引用和离线翻译方案。','A review of 14 repositories, six local checks and a MAG1 proposal for document questions, page citations and offline translation.'):slug==='hw05-npu-ops'?t('从 T760 项目追到 MAG1 固件，核对三个 NNA 算子名和 95 个 IMG 接口。','From a T760 report to the MAG1 firmware. Checking three NNA operator names and 95 IMG interfaces.'):slug==='hw05-npu-freq'?t('936 次计算，六档频率。对照 MAG1 的内核驻留计数与定时采样，核实 1 GHz 档的工作记录。','Six operating points and 936 calls. Compare MAG1 kernel residency counters with sampled NPU frequencies.'):slug==='hw05-npu'?t('对照展锐、MAGNE.AI 和 Imagination 的规格，复算 AX3596 的理论峰值，追查 GitHub 上的 UniAI 线索。','Compare three published specifications, calculate the theoretical peak of the AX3596 and follow the UniAI trail on GitHub.'):slug==='hw05-m02b'?t('三核预填充后切到高频单核，对照 Mali-G57 分层卸载。另测 IMG AX3596 的 INT8 查询投影，核对 UniAI 1.0.48。','A three-core prefill and single-core decode vs Mali-G57 layer offload. Separate tests cover the IMG AX3596 INT8 projection and UniAI 1.0.48.'):study?.topic==='mobile'?study.review[en?'en':'zh'][4]:slug==='hw05-m02'?t('比较五组 CPU 绑核与 Mali-G57 Vulkan 的首字等待、生成速度和完整用时。','Compare first-token latency, decode speed and full response times for five CPU configurations and Mali-G57 Vulkan.'):slug==='hw05'?t('MAG1 实机的 CPU、GPU 与 NPU 推理研究，含阶段报告、交互图表和原始数据。','CPU, GPU and NPU inference on MAG1 with study reports, interactive charts and raw data.'):t('HW-03 四卡本地推理研究、研究方案、阶段报告与原始数据。','HW-03 local inference research, protocols, reports and data.');
 const articleTag='';
 const git="https://github.com/gaojie20/gaojie20.com";
 ---
@@ -82,12 +84,14 @@ const git="https://github.com/gaojie20/gaojie20.com";
 {(slug==='hw05-m02'||slug==='hw05-m02b')&&<style is:inline set:html={m02css}/>}
 {slug==='hw05'&&<style is:inline set:html={deviceCss}/>}
  {slug==='hw05'&&<link rel="stylesheet" href="./hw05.css" is:inline/>}
+ {slug==='hw05'&&<style is:inline set:html={overviewCss}/>}
 <style is:inline>
 #menu .hw05Shortcuts{display:none}
 @media(max-width:930px){
  #menu.open{max-height:calc(100dvh - 70px);overflow-y:auto}
- #menu .hw05Shortcuts{display:flex;align-items:center;gap:clamp(12px,4vw,24px);margin:-4px 0 6px}
- #menu .hw05Shortcuts a{height:44px;border:0;font-size:14px}
+ #menu .hw05Shortcuts{display:grid;grid-template-columns:repeat(4,1fr);gap:0 6px;margin:-4px 0 6px}
+ #menu.open{max-height:calc(100dvh - 64px);overflow:auto}
+ #menu .hw05Shortcuts a{height:44px;border:0;font:550 13px var(--mono);justify-content:start;white-space:nowrap}
  #menu .hw05Shortcuts a:first-child{font:600 12px var(--mono);color:var(--red)}
 }
 @media(max-width:360px){#menu .hw05Shortcuts a{font-size:12px}}
@@ -100,9 +104,8 @@ const git="https://github.com/gaojie20/gaojie20.com";
  <nav id="menu" aria-label={t('主导航','Primary')}> {nav.map(([id,title])=><>
   <a href={route(id)} data-id={id} aria-current={id===active?'page':undefined}>{title}</a>
   {id==='rigs'&&<div class="hw05Shortcuts" role="group" aria-label={t('HW-05 移动研究','HW-05 mobile studies')}>
-   <a href={url('hw05')+'#reports'} aria-label={t('HW-05 阶段报告','HW-05 study reports')}>HW-05</a>
-   <a href={url('hw05')+'#m01'}>M01 · CPU</a>
-   <a href={url('hw05-m02')} aria-current={slug==='hw05-m02'?'page':undefined}>M02 · Qwen2.5</a>
+   {tracks.map(([page,cn,eng],i)=><a href={url(page)}>{i===0?'HW-05':t(cn,eng).replace(' / ','/')}</a>)}
+   {phases.map(([key,,code,cn,eng])=><a href={dest(url,key)} aria-label={code+' · '+t(cn,eng)} aria-current={slug==='hw05-'+key?'page':undefined}>{code}</a>)}
   </div>}
  </>)}</nav>
  <div class="utilities">
@@ -132,7 +135,7 @@ const git="https://github.com/gaojie20/gaojie20.com";
 <div><b>{t('关于','About')}</b><a href={url('about')}>{pages.about}</a><a href={url('methods')}>{pages.methods}</a><a href={url('media')}>Media Kit</a><a href={git}>GitHub ↗</a><a href={git+'/issues'}>{t('问题反馈','Feedback')} ↗</a></div></div>
 <div class="rule"></div><div class="copy"><span>© 2027 gaojie20 Lab</span><a href="#home">{t('回到顶部','Back to top')} ↑</a></div>
 </div></footer>
-<dialog id="big"><div class="dialogbar"><b>HW-03 / 4 × RTX 2080 Ti</b><button class="symbol" data-close aria-label={close}><I name="close"/></button></div><img src={art} alt="RTX 2080 Ti × 4"/><a href={url('hw03')} class="jump">{t('查看装机实拍','See build photos')}<I name="diag"/></a></dialog>
+<dialog id="big"><div class="dialogbar"><b>{slug==='hw05'?'HW-05 / MAGNE.AI MAG1':'HW-03 / 4 × RTX 2080 Ti'}</b><button class="symbol" data-close aria-label={close}><I name="close"/></button></div><img src={slug==='hw05'?'./assets/mag1-white.png':art} alt={slug==='hw05'?'MAGNE.AI MAG1':'RTX 2080 Ti × 4'}/><a href={slug==='hw05'?'https://www.magne.ai/en/media-kit.html':url('hw03')} class="jump">{slug==='hw05'?t('官方产品图','Official render'):t('查看装机实拍','See build photos')}<I name="diag"/></a></dialog>
 <dialog id="catalog" aria-labelledby="dialogHeading"><div class="dialogbar"><h2 id="dialogHeading">{t('搜索实验室','Search the lab')}</h2><button class="symbol" data-close aria-label={close}><I name="close" size={25}/></button></div>
 <div class="tools"><label><I name="search"/><input type="search" id="query" placeholder={t('搜索标题、型号或年份','Search by title, hardware or year')} aria-label={search}/></label><select id="kind" aria-label={t('分类','Category')}><option value="">{t('全部分类','All topics')}</option><option value="old">{t('文章档案','Archive')}</option>{[...new Set(items.map(x=>x.type))].map(k=><option value={k}>{k}</option>)}</select></div>
 <div class="total" role="status"></div><div class="results"></div></dialog>

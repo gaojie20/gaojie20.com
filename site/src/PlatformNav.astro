@@ -1,8 +1,11 @@
 ---
 const {en,url,slug}=Astro.props;
 const t=(a,b)=>en?b:a;
-const mobile=slug==='hw05'||slug==='hw05-m02'||slug==='hw05-m02b'||slug==='hw05-npu'||slug==='hw05-npu-freq'||slug==='hw05-npu-ops'||slug==='hw05-uniai'||slug==='hw05-m02c',q=slug==='qwen';
-const topics=mobile?[['hw05',t('M01 · CPU 绑核','M01 · CPU affinity')],['hw05-m02','M02 · Qwen2.5'],['hw05-m02b',t('M02-B · 分段推理','M02-B · Split inference')],['hw05-m02c','M02-C · A16W8'],[slug.startsWith('hw05-npu')?slug:'hw05-npu-ops','NPU'],['hw05-uniai','UniAI']]:[['index','DeepSeek'],['qwen','Qwen']];
+import {tracks,topics,phases,dest} from './mobileResearch.mjs';
+const mobile=slug.startsWith('hw05'),q=slug==='qwen';
+const active=topics.find(([k])=>'hw05-'+k===slug)?.[1]??0;
+const tabs=mobile?tracks:[['index','DeepSeek','DeepSeek'],['qwen','Qwen','Qwen']];
+const sub=active===0?phases:topics.filter(([,g])=>g===active);
 ---
 <div class="platformChoice" role="navigation" aria-label={t('研究平台','Research platforms')}>
  <a href={url('index')} aria-current={!mobile?'true':undefined}><b>HW-03</b> <span>4 × RTX 2080 Ti <small><span class="pc-sep">· </span>{t('每卡 22 GB','22 GB each')} · Turing</small></span></a>
@@ -10,7 +13,11 @@ const topics=mobile?[['hw05',t('M01 · CPU 绑核','M01 · CPU affinity')],['hw0
 </div>
 <div class:list={["projects",{"phoneTopics":mobile}]}>
  <div role="navigation" aria-label={t('平台内研究','Research on this platform')}>
-  {topics.map(([id,title])=><a aria-current={id===slug?'page':undefined} href={url(id)+(id==='hw05'?'#m01':'')}>{(id==='hw05'||id==='hw05-m02b')?<><span class="topicFull">{title}</span><span class="topicShort">{id==='hw05'?'M01 · CPU':t('M02-B · 换核','M02-B · Split')}</span></>:title}</a>)}
+  {tabs.map(([id,cn,eng],i)=><a aria-current={mobile?(i===active?'location':undefined):(id===slug?'page':undefined)} href={url(id)}>{t(cn,eng)}</a>)}
  </div>
  <small>{t('研究记录截至','RECORDS THROUGH')} {Astro.props.through??(q?'2026-12-31':'2027-01-02')}</small>
 </div>
+{mobile&&sub.length>1&&<div class="hwTopics" role="navigation" aria-label={t('实验入口','Experiments')}>
+ {sub.map(([key,,code,cn,eng])=><a href={dest(url,key)} aria-label={code?code+' · '+t(cn,eng):undefined} aria-current={slug==='hw05-'+key?'page':undefined}>
+ {code&&<b>{code}</b>}<span class:list={{detail:code}}>{t(cn,eng)}</span></a>)}
+</div>}

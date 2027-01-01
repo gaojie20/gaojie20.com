@@ -2,8 +2,15 @@
 'use strict';
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const en=document.documentElement.lang==='en', t=(zh,eng)=>en?eng:zh;
+// Markdown notes also live on GitHub. Keep their internal links on the current site in previews.
+all('.npuNote article a[href^="https://gaojie20.com/"]').forEach(a=>{
+ const {pathname,hash}=new URL(a.href);
+ if(/^\/hw05[-a-z0-9]*$/.test(pathname))a.href='.'+pathname+'.html'+hash;
+ if(pathname.startsWith('/assets/files/hw05-'))a.href='.'+pathname;
+});
 const {items,data,lab}=JSON.parse($('#payload').textContent);
-items.unshift({title:t('MAGNE.AI MAG1 八核实测 · 小核能帮上忙吗？','MAGNE.AI MAG1 CPU test · Do the four little cores help?'),type:t('测试平台','Hardware'),date:'2027-01-02',url:en?'./hw05-en.html':'./hw05.html',extra:'HW-05 M01 UNISOC T9100 CPU INT8 A55 A76'});
+items.push({title:t('MAGNE.AI MAG1 · 移动端异构推理研究','MAGNE.AI MAG1 · Mobile heterogeneous inference'),type:lab,date:'2027-01-02',url:en?'./hw05-en.html':'./hw05.html',extra:'HW-05 CPU GPU NPU UniAI'});
+items.unshift({title:t('MAGNE.AI MAG1 八核实测 · 小核能帮上忙吗？','MAGNE.AI MAG1 CPU test · Do the four little cores help?'),type:t('测试平台','Hardware'),date:'2027-01-02',url:en?'./hw05-en.html#m01':'./hw05.html#m01',extra:'HW-05 M01 UNISOC T9100 CPU INT8 A55 A76'});
 items.splice(1,0,{title:t('MAGNE.AI MAG1 跑 Qwen2.5 1.5B，CPU 和 GPU 谁先出字？','Qwen2.5 1.5B on MAGNE.AI MAG1 · CPU or GPU for the first token?'),type:t('阶段报告','Study reports'),date:'2027-01-02',url:en?'./hw05-m02-en.html':'./hw05-m02.html',extra:'HW-05 M02 UNISOC T9100 CPU GPU Vulkan Mali-G57'});
 items.splice(2,0,{title:t('MAGNE.AI MAG1 · Qwen 换核、GPU 卸载与 NPU 实测','MAGNE.AI MAG1 · Qwen core switching, GPU offload and NPU tests'),type:t('阶段报告','Study reports'),date:'2027-01-02',url:en?'./hw05-m02b-en.html':'./hw05-m02b.html',extra:'HW-05 M02-B Qwen2.5 1.5B UniAI 1.0.48 AX3596 NNAPI Vulkan Mali-G57'});
 items.splice(3,0,{title:t('MAG1 的 NPU，为什么一处写 8 TOPS，另一处写 10 TOPS？','Why does the MAG1 NPU have two ratings, 8 and 10 TOPS?'),type:lab,date:'2027-01-02',url:en?'./hw05-npu-en.html':'./hw05-npu.html',extra:'HW-05 MAGNE.AI UNISOC T9100 T820 AX3596 UniAI GitHub devfreq 8TOPS 10TOPS 展锐 算力'});

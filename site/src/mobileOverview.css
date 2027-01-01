@@ -1,0 +1,50 @@
+.magLab .heroArt .zoom img{display:block;object-fit:contain;height:auto;width:90%;margin:0 auto}
+.magLab .heroArt figcaption{position:static;justify-content:center;margin:12px auto 0}
+.magLab .heroArt .zoom span{bottom:0;right:0}
+.magLab .lead h1 mark:lang(en){font-size:.72em;letter-spacing:-.05em}
+.magLab .actions{gap:10px;flex-wrap:wrap}
+.magLab .actions .btn{padding-inline:clamp(12px,1.3vw,21px);gap:9px}
+.magLab .metrics a:last-child strong,.magData b,.magPlot:hover strong,.magData>div>div a,.magRefs a:hover,.magPlan details[open] small{color:var(--red)}
+.magPlan{margin-top:28px;border-bottom:1px solid var(--line)}
+.magPlan .study summary{grid-template-columns:10% 1fr auto 22px;padding:16px 0;align-items:center}
+.magPlan summary small,.magData small,.magLab .noteType{font-size:14px;color:var(--gray)}
+.magLab .noteType{display:block;margin-left:max(0px,calc(94% - 860px));margin-bottom:14px}
+.magData>div{display:grid;grid-template-columns:10% 1fr minmax(30%,auto);gap:20px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line)}
+.magData b{font:600 13px var(--mono)}
+.magPlot{display:grid;gap:6px;line-height:1.5}
+.magPlot strong{font-size:17px}
+.magData>div>div{display:flex;flex-wrap:wrap;gap:0 18px;justify-content:end}
+.magData>div>div a{display:flex;align-items:center;font-size:14px;min-height:44px}
+.magData>div>div a:hover,.magRefs a:hover{text-decoration:underline}
+.magLab #m01{border-block:1px solid var(--ink)}
+.magLab #m01>summary{font-weight:600;padding:19px 0;cursor:pointer;color:var(--red)}
+.magLab #m01 .mobilelab{padding-bottom:10px}
+.magRefs{display:grid;grid-template-columns:1fr 1fr;gap:0 5%}
+.magRefs a{padding:18px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.55}
+.magRefs b{margin-right:8px}
+@media(max-width:1000px){
+ .magLab .actions .btn{font-size:14px;padding-inline:10px;gap:4px}
+ .magData>div{grid-template-columns:11% 1fr 32%}
+}
+@media(max-width:760px){
+ html[lang=en] .magLab .sectionhead h2 i{display:flex}
+ .magPlan .study summary{grid-template-columns:12% 1fr auto 16px;gap:10px}
+ .magPlan .study summary strong,.magPlan .study summary span{grid-column:auto;grid-row:auto}
+ .magPlan .study summary strong,.magPlot strong{font-size:16px}
+ .magLab .noteType{margin-left:0}
+ .magPlan summary small,.magData small{font-size:12px}
+ .magLab .heroArt{margin:12px auto 0}
+ .magLab .heroArt .zoom img{max-height:230px}
+ .magLab .magData>div{grid-template-columns:54px 1fr;gap:4px 10px;padding:13px 0 6px}
+ .magData>div>div{grid-column:2;justify-content:start;gap:0 14px}
+ .magRefs{grid-template-columns:1fr}
+ .magLab .actions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:415px}
+ .magLab .actions .btn{justify-content:center;font-size:clamp(12px,3.5vw,14px);padding:0 3px}
+ .magLab .sectionhead h2{font-size:clamp(21px,5.9vw,29px)}
+ .magLab .mhead{padding-top:20px}
+}
+@media(max-width:360px){
+ .magLab .actions svg{display:none}
+ .magPlan .study summary{grid-template-columns:35px 1fr auto 14px;gap:6px}
+ .magPlan .study summary strong{font-size:14px}
+}

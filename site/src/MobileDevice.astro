@@ -1,0 +1,38 @@
+---
+import {device,p} from './device.mjs';
+const {t}=Astro.props;
+---
+   <dl class="deviceFacts primaryFacts">
+    {[
+     [t('系统','System'),'Android '+p['ro.build.version.release']+' · API '+p['ro.build.version.sdk']],
+     [t('固件','Firmware'),p['ro.build.display.id']+' · '+p['ro.build.type']],
+     [t('型号 / 主板','Model / board'),p['ro.product.model']+' / '+p['ro.product.board']+' · '+p['ro.board.platform']],
+     ['SoC','UNISOC T9100 · '+p['ro.soc.model']],
+     ['CPU','4 × Cortex-A76 + 4 × Cortex-A55'],
+     ['RAM / UFS','12 GB LPDDR4X · UFS 3.1'],
+     ['GPU / NPU','Mali-G57 MC4 · IMG AX3596']
+    ].map(([label,value])=><div><dt>{label}</dt><dd>{value}</dd></div>)}
+   </dl>
+ <details class="adbMore">
+  <summary>{t('ADB 实机档案 · 构建版本、内核与驱动','ADB device profile · Build, kernel and drivers')}</summary>
+   <dl class="deviceFacts">
+    {[
+      [t('系统与 API','System and API'),'Android '+p['ro.build.version.release']+' · API '+p['ro.build.version.sdk']],
+      [t('固件与构建类型','Firmware and build type'),p['ro.build.display.id']+' · '+p['ro.build.type']],
+      [t('Android 构建 ID','Android build ID'),p['ro.build.id']],
+      [t('系统安全补丁','System security patch'),p['ro.build.version.security_patch']],
+      [t('Linux 内核','Linux kernel'),device['uname -r']],
+      [t('制造商 / 品牌字段','Manufacturer / brand'),p['ro.product.manufacturer']+' / '+p['ro.product.brand']],
+      [t('产品名 / 型号','Product / model'),p['ro.product.name']+' / '+p['ro.product.model']],
+      [t('主板代号 / 平台','Board / platform'),p['ro.product.board']+' / '+p['ro.board.platform']],
+      [t('芯片标识','SoC identifier'),p['ro.soc.manufacturer']+' '+p['ro.soc.model']],
+      [t('硬件修订字段','Hardware revision field'),'ro.revision = '+p['ro.revision']],
+      [t('启动内存 / 首选 ABI','Boot RAM / primary ABI'),p['ro.boot.ddr_size']+' / '+p['ro.product.cpu.abilist'].split(',')[0]],
+      [t('显示分辨率','Display resolution'),device['wm size'].split(': ')[1].replace('x',' × ')],
+      [t('GPU 与驱动','GPU and driver'),device.GLES.replace(/^ARM, /,'').replace(', ',' · ').replace(/-[a-f0-9]{6,}\..*$/, '')],
+      ['UniAI',device['uniai_testbench --version'].split(' : ')[1].replace(/\.$/,'')]
+    ].map(([label,value])=><div><dt>{label}</dt><dd>{value}</dd></div>)}
+   </dl>
+   <p class="deviceNote">{t('内存类型、UFS 版本、GPU 核数和 NPU 型号采用厂商规格。2027-01-02 在 M01 结束后通过 ADB 补采。产品名使用 MAGNE.AI MAG1，表中保留 Android 返回的制造商、品牌和型号原值。硬件修订字段为 0，启动属性 ro.boot.hardware.revision 为空，PCB 版次未确认。','RAM type, UFS version, GPU core count and NPU model follow vendor specifications. Captured via ADB after M01 on 2 Jan 2027. MAGNE.AI MAG1 is the product name. The table preserves the manufacturer, brand and model reported by Android. The revision field reads 0 and ro.boot.hardware.revision is empty. The PCB revision remains unconfirmed.')}</p>
+   <a class="jump" href="./assets/files/hw05-device.json" download>{t('下载 ADB 设备档案','Download ADB profile')} ↓ JSON</a>
+ </details>

@@ -21,7 +21,7 @@ const labels=['MAG-EA83C4','17 + 25','1 … 25','MAG-872E66','17 + 25 · A','17 
    {en?<English/>:<Chinese/>}
    <div class="studyLinks"><a href={url('hw05-npu-ops')}>← {t('三个算子','Three operators')}</a><a href={'https://github.com/gaojie20/gaojie20.com/blob/main/site/src/stories/'+slug+(en?'-en':'')+'.md'}>GitHub ↗</a></div>
   </article>
-  <aside>
+  <aside id="chart">
    <h2>{t('第二轮 · NPU 累计增量','Session 2 · NPU jobs')}</h2>
    <svg viewBox="0 0 330 173" role="img" aria-label={t('第二轮 44 秒共增加 3948，橙色为长句回调内的采样区间','3,948 jobs in 44 seconds. Orange marks the interior of the streaming interval.')}>
     <rect x={left} y="14" width={right-left} height="131" fill="var(--orange)" opacity=".22"/>

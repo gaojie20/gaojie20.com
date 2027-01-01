@@ -35,7 +35,7 @@ const paths=[
     <a href={url('hw05')}>{t('MAG1 研究','MAG1 studies')} ↗</a>
    </div>
   </article>
-  <aside aria-labelledby="routeTitle">
+  <aside id="chart" aria-labelledby="routeTitle">
    <h2 id="routeTitle">{t('这一步在哪里算？','Where does it run?')}</h2>
    <div class="uniSwitch" role="group" aria-labelledby="routeTitle">
     {paths.map((x,i)=><button type="button" aria-pressed={String(i===0)} aria-controls={'path-'+i}>{x.tab}</button>)}

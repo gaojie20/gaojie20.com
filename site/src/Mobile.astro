@@ -1,129 +1,101 @@
 ---
-import {device,p} from './device.mjs';
 import MobileReports from './MobileReports.astro';
-import {mobileReviews} from './studies.mjs';
+import MobileDevice from './MobileDevice.astro';
+import MobileCpu from './MobileCpu.astro';
 import PlatformNav from './PlatformNav.astro';
-import {readFileSync} from 'node:fs';
+import I from './Icon.astro';
+import {topics,datasets,dest,protocol} from './mobileResearch.mjs';
+import {timeline} from './mobileNotes.mjs';
+import progress from './hw05-progress.json';
 const {en,url,t}=Astro.props;
-const csv='assets/files/hw05-m01.csv';
-const lines=readFileSync('public/'+csv,'utf8').trim().split(/\r?\n/).slice(1);
-const trials=lines.map(l=>{
- const [round,slot,cores,mask,stream,blocks,ns,rate]=l.split(',');
- const actual=+blocks*8192/+ns;
- if(!Number.isFinite(actual)||Math.abs(actual-Number(rate))>0.000001)throw Error('M01 throughput');
- return {round:+round,mask:+mask,stream:+stream,rate:actual};
-});
-const groups=[[1,'0','1 × A55'],[16,'4','1 × A76'],[128,'7','1 × A76 ★'],[15,'0–3','4 × A55'],[112,'4–6','3 × A76'],[240,'4–7','4 × A76'],[255,'0–7',t('全部八核','All eight')]];
-function stats(mask,mode){
- const rows=trials.filter(s=>s.mask===mask&&s.stream===mode).sort((a,b)=>a.round-b.round);
- if(rows.length!==7||rows.some((r,i)=>r.round!==i+1))throw Error('M01 rounds');
- const values=rows.map(x=>x.rate),sorted=[...values].sort((a,b)=>a-b);
- return {values,med:sorted[3],min:sorted[0],max:sorted[6]};
-}
-const modes=[t('每核 8 KiB，反复读取','8 KiB reused per core'),t('共 64 MiB，分段扫描','64 MiB split across cores')];
-const fmt=n=>n.toFixed(2);
-const delta=b=>100*(stats(255,b).med/stats(240,b).med-1);
-const pct=b=>(delta(b)>=0?'+':'−')+Math.abs(delta(b)).toFixed(1)+'%';
-const victories=b=>stats(255,b).values.filter((v,i)=>v>stats(240,b).values[i]).length;
+const rows=timeline(en,url,t),latest=rows[0];
+const measures=[
+ ['10',t('次','runs'),t('A16W8 请求','A16W8 requests')],
+ ['822','ms',t('后九次首段延迟中位数','First text · median of last 9')],
+ ['4.52','s',t('写作任务采样窗口','Writing task window')],
+ ['1,465',t('次','jobs'),t('窗口内 NPU 完成增量','NPU jobs in window')]
+];
+const resources=[
+ ['MAGNE.AI','MAG1 · '+t('AI 架构','AI architecture'),'https://www.magne.ai/en/ai.html'],
+ ['UNISOC','T9100 · '+t('产品规格','Specifications'),'https://www.unisoc.com/cn/product/SmartPhone/T9100'],
+ ['Qwen','Qwen2.5 · GitHub','https://github.com/QwenLM/Qwen2.5'],
+ ['ggml-org','llama.cpp · GitHub','https://github.com/ggml-org/llama.cpp'],
+ ['uniai-lab',t('公开仓库 · GitHub','Repositories · GitHub'),'https://github.com/orgs/uniai-lab/repositories'],
+ ['MAGNE.AI','MAG1 · '+t('产品图来源','Product imagery'),'https://www.magne.ai/en/media-kit.html']
+];
 ---
-<div class="wrap mobilelab">
-<PlatformNav {en} {url} slug="hw05" through={mobileReviews.at(-1)?.date.slice(0,10)}/>
- <section class="deviceIntro" id="device">
-  <div class="deviceSummary">
-   <div class="eyebrow"><i class="stripe"></i> HW-05 <span></span> {t('移动异构计算','MOBILE COMPUTING')}</div>
-   <h1>MAGNE.AI MAG1</h1>
-   <dl class="deviceFacts primaryFacts">
-    {[
-     [t('系统','System'),'Android '+p['ro.build.version.release']+' · API '+p['ro.build.version.sdk']],
-     [t('固件','Firmware'),p['ro.build.display.id']+' · '+p['ro.build.type']],
-     [t('型号 / 主板','Model / board'),p['ro.product.model']+' / '+p['ro.product.board']+' · '+p['ro.board.platform']],
-     ['SoC','UNISOC T9100 · '+p['ro.soc.model']],
-     ['CPU','4 × Cortex-A76 + 4 × Cortex-A55'],
-     ['RAM / UFS','12 GB LPDDR4X · UFS 3.1'],
-     ['GPU / NPU','Mali-G57 MC4 · IMG AX3596']
-    ].map(([label,value])=><div><dt>{label}</dt><dd>{value}</dd></div>)}
-   </dl>
-   <div class="studyLinks"><a href={url('hw05-m02')}>M02 · Qwen2.5 1.5B ↗</a><a href={url('hw05-m02b')}>M02-B · {t('换核与卸载','Core switching')} ↗</a><a href={url('hw05-m02c')}>M02-C · A16W8 ↗</a><a href={url('hw05-npu-freq')}>NPU · {t('频率实测','Clock tests')} ↗</a><a href={url('hw05-npu-ops')}>NPU · {t('算子核对','Operators')} ↗</a><a href={url('hw05-uniai')}>uniai-lab · {t('14 个仓库','14 repositories')} ↗</a><a href="#m01">{t('M01 · 八核实测','M01 · CPU results')} ↓</a></div>
+<div class="wrap project magLab">
+ <PlatformNav {en} {url} slug="hw05" through={latest.date.slice(0,10)}/>
+ <section class="hero">
+  <div class="lead">
+   <div class="eyebrow"><i class="stripe"></i> HW-05 <span></span> {t('当前研究','ACTIVE STUDY')} · {latest.phase}</div>
+   <h1 id="headline">MAGNE.AI MAG1<br/><mark>{t('移动端异构推理研究','Heterogeneous inference')}</mark></h1>
+   <p>{t('比较 CPU 绑核与 GPU 卸载对首字延迟和总耗时的影响，并检验内置 Qwen2.5 1.5B A16W8 生成文本时，NPU 是否参与计算。','How do CPU affinity and GPU offload affect first-token and total latency on one MAG1? We also test whether the NPU participates when the built-in Qwen2.5 1.5B A16W8 model generates text.')}</p>
+   <div class="actions">{[['reports',t('阶段报告','Reports')],['plan',t('研究计划','Protocol')],['measurements',t('实验数据','Data')]].map(([id,label],i)=><a class:list={['btn',i===0?'hot':'line']} href={'#'+id}>{label}<I name="down" size={16}/></a>)}</div>
   </div>
-   <a class="mdevice" href="https://www.magne.ai/en/media-kit.html" target="_blank" rel="noopener">
-    <img src="./assets/mag1-white.png" width="2314" height="1724" fetchpriority="high" alt={t('白色 MAGNE.AI MAG1 六面视图','Six views of the white MAGNE.AI MAG1')}/>
-    <span>{t('官方产品图','Official product render')} · MAGNE.AI ↗</span>
-   </a>
+  <figure class="heroArt"><button class="zoom" aria-label={t('放大 MAG1 六面视图','Enlarge six views of MAG1')}><img src="./assets/mag1-white.png" width="2314" height="1724" fetchpriority="high" alt={t('白色 MAGNE.AI MAG1 六面视图','Six views of the white MAGNE.AI MAG1')}/><span><I name="expand" size={17}/></span></button>
+  <figcaption><b>FIG. 01</b><i></i> HW-05 &nbsp;/&nbsp; MAGNE.AI MAG1</figcaption></figure>
  </section>
- <details class="adbMore">
-  <summary>{t('ADB 实机档案 · 构建版本、内核与驱动','ADB device profile · Build, kernel and drivers')}</summary>
-   <dl class="deviceFacts">
-    {[
-      [t('系统与 API','System and API'),'Android '+p['ro.build.version.release']+' · API '+p['ro.build.version.sdk']],
-      [t('固件与构建类型','Firmware and build type'),p['ro.build.display.id']+' · '+p['ro.build.type']],
-      [t('Android 构建 ID','Android build ID'),p['ro.build.id']],
-      [t('系统安全补丁','System security patch'),p['ro.build.version.security_patch']],
-      [t('Linux 内核','Linux kernel'),device['uname -r']],
-      [t('制造商 / 品牌字段','Manufacturer / brand'),p['ro.product.manufacturer']+' / '+p['ro.product.brand']],
-      [t('产品名 / 型号','Product / model'),p['ro.product.name']+' / '+p['ro.product.model']],
-      [t('主板代号 / 平台','Board / platform'),p['ro.product.board']+' / '+p['ro.board.platform']],
-      [t('芯片标识','SoC identifier'),p['ro.soc.manufacturer']+' '+p['ro.soc.model']],
-      [t('硬件修订字段','Hardware revision field'),'ro.revision = '+p['ro.revision']],
-      [t('启动内存 / 首选 ABI','Boot RAM / primary ABI'),p['ro.boot.ddr_size']+' / '+p['ro.product.cpu.abilist'].split(',')[0]],
-      [t('显示分辨率','Display resolution'),device['wm size'].split(': ')[1].replace('x',' × ')],
-      [t('GPU 与驱动','GPU and driver'),device.GLES.replace(/^ARM, /,'').replace(', ',' · ').replace(/-[a-f0-9]{6,}\..*$/, '')],
-      ['UniAI',device['uniai_testbench --version'].split(' : ')[1].replace(/\.$/,'')]
-    ].map(([label,value])=><div><dt>{label}</dt><dd>{value}</dd></div>)}
-   </dl>
-   <p class="deviceNote">{t('内存类型、UFS 版本、GPU 核数和 NPU 型号采用厂商规格。2027-01-02 在 M01 结束后通过 ADB 补采。产品名使用 MAGNE.AI MAG1，表中保留 Android 返回的制造商、品牌和型号原值。硬件修订字段为 0，启动属性 ro.boot.hardware.revision 为空，PCB 版次未确认。','RAM type, UFS version, GPU core count and NPU model follow vendor specifications. Captured via ADB after M01 on 2 Jan 2027. MAGNE.AI MAG1 is the product name. The table preserves the manufacturer, brand and model reported by Android. The revision field reads 0 and ro.boot.hardware.revision is empty. The PCB revision remains unconfirmed.')}</p>
-   <a class="jump" href="./assets/files/hw05-device.json" download>{t('下载 ADB 设备档案','Download ADB profile')} ↓ JSON</a>
- </details>
- <MobileReports {en} {url}/>
- <div class="mhead" id="m01">
-  <div>
-   <div class="eyebrow"><i class="stripe"></i> HW-05 <span></span> M01 · INT8</div>
-   <h2>{t('大核已经在忙了，','Four big cores.')}<br/>{t('小核还能帮多少？','Add four more?')}</h2>
-   <p>{t('在 MAGNE.AI MAG1 上跑同一段 INT8 点积，先用四颗大核，再加四颗小核。只改变数据的读法，八核的表现就不一样了。','The MAGNE.AI MAG1 ran the same INT8 dot product on four big cores, then on all eight. The benefit of adding the little cores depended on how the data was read.')}</p>
-  </div>
-  <div class="mresults">
-   <div>{t('四大核 → 全八核 · 中位数变化','Four big → all eight · change in median')}</div>
-   {modes.map((label,b)=><div><strong>{pct(b)}</strong><span>{label}<br/>{fmt(stats(240,b).med)} → {fmt(stats(255,b).med)} GMAC/s</span></div>)}
-  </div>
+ <div class="rule"></div>
+ <div class="metrics" aria-label="M02-C">{measures.map(([v,unit,label])=><a href={url('hw05-m02c')+'#chart'}><strong>{v}<small>{unit}</small></strong><span>{label}</span></a>)}</div>
+ <div class="finding"><b>{t('阶段结论','Finding')} · {latest.phase}</b>
+  <p>{latest.review?latest.review[en?'en':'zh'][4]:(en?latest.english:latest.zh)[2]}</p>
+  <a class="jump" href={latest.href}>{t('最新报告','Latest report')} <I name="arrow"/></a>
  </div>
- <section class="mplot">
-  <div class="mlegend"><h2>{t('七组绑核，逐轮看结果','Seven core configurations')}</h2><a class="jump" href={'./'+csv} download>98 {t('条数据','trials')} ↓ CSV</a></div>
-  <p>{t('每行是七轮中位数。细线标出最小值和最大值。两幅图的横轴刻度不同，点击任意一行查看每轮数据。','Bars show seven-run medians. Lines span the observed range. The panels have different scales. Open any row for all seven trials.')}</p>
-  <div class="mcharts">{modes.map((label,b)=>{
-   const peak=Math.max(...groups.map(([m])=>stats(m,b).max));
-   const scale=Math.ceil(peak/(b?2:20))*(b?2:20);
-   return <div><h3>{label}</h3>
-    <div class="mscale"><span>CPU</span><span>0</span><span>{scale} GMAC/s</span></div>
-    {groups.map(([mask,cores,name])=>{
-     const {med,min,max,values}=stats(mask,b);
-     return <details class:list={['mrow',{marked:mask>=240}]}>
-      <summary><span>{name}<small>CPU {cores}</small></span>
-       <span class="mbar" aria-hidden="true"><i style={'width:'+100*med/scale+'%'}></i><b style={'left:'+100*min/scale+'%;width:'+100*(max-min)/scale+'%'}></b></span>
-       <strong>{fmt(med)}</strong></summary>
-      <div class="msamples">{values.map((v,i)=><span>R{i+1}<b>{fmt(v)}</b></span>)}</div>
-     </details>
-    })}
-   </div>
+ <section id="plan" class="chapter">
+  <div class="sectionhead"><h2><i>01</i>{t('研究设计与计划','Study design')}</h2><a class="jump" href="#device">{t('实机档案','Device profile')} ↓</a></div>
+  <div class="protocol">
+   <div><h3>{t('研究问题','Question')}</h3><p>{t('增加计算单元或切换后端，能否在输出质量相同的条件下缩短一次完整回答的等待时间？','Can additional cores or a different backend shorten a complete response while preserving output quality?')}</p></div>
+   <div><h3>{t('实验条件','Configuration')}</h3><p>{t('MAG1 · UNISOC T9100 · Android 15。以 INT8 点积刻画 CPU 基线，分别测量 GGUF 推理和系统内置的 A16W8 服务。','MAG1 · UNISOC T9100 · Android 15. Establish an INT8 CPU baseline, then measure GGUF inference and the built-in A16W8 service separately.')}</p></div>
+   <div><h3>{t('判定标准','Decision rule')}</h3><p>{t('按输入长度配对，分别报告首字、解码和全程耗时。回调块数不能替代 token 数，设备完成计数仅用于判断活动。','Match input lengths and report first-token, decode and total times separately. Callback chunks cannot establish token counts. Driver counters indicate device activity only.')}</p></div>
+  </div>
+  <div class="magPlan">{protocol(t).map(([title,question,method,criterion],i)=>{
+   const key='M0'+(i+1),record=rows.find(s=>s.phase===key&&s.review);
+   const status=record?record.review.status[en?1:0]:progress.plan[key]?t('计划项已勾选','Task checked'):t('计划中','Planned');
+   return <details class="study" id={'plan-'+key}><summary><b>{key}</b><strong>{title}</strong><small>{status}</small><span></span></summary>
+    <div class="brief">{[[t('目标','Aim'),question],[t('方法','Method'),method],[t('判据','Criterion'),criterion]].map(([label,body])=><section><h3>{label}</h3><p>{body}</p></section>)}
+    {record&&<a class="jump" href={'#'+record.id}>{t('查看复核','Read review')} ↓</a>}</div>
+   </details>
   })}</div>
-  <p>★ {t('CPU 7 是频率上限最高的 A76。1 GMAC/s 表示每秒完成十亿次乘加。','CPU 7 is the A76 with the highest clock ceiling. One GMAC/s means a billion multiply-accumulates per second.')}</p>
  </section>
- <section class="mread">
-  <h2>{t('多四颗核，什么时候有用？','When do the little cores help?')}</h2>
-  <div>
-   <p>{t('每核反复读取自己的 8 KiB 数据时，八核在七轮中赢了四大核 '+victories(0)+' 次。只用 CPU 4–6 三颗 A76，中位数也有 122.76 GMAC/s，与八核的 122.41 很接近。线程数翻倍，吞吐远没有翻倍。','Reusing 8 KiB per core, all eight cores beat the four big cores in '+victories(0)+' of seven rounds. Just three A76 cores (CPU 4–6) reached a median of 122.76 GMAC/s, close to 122.41 for all eight. Doubling the thread count produced a modest gain.')}</p>
-   <p>{t('把 64 MiB 数据平分给各线程，读到末尾再从头读。八核中位数低了 1.8%，但按轮对比却赢了 '+victories(1)+' 次，不能据此断言小核拖了后腿。更稳定的现象是，单独用 CPU 7 扫描，七轮都比八核快。','Splitting 64 MiB across workers and looping over each slice changed the result. The eight-core median fell 1.8% below the four-core median, yet all eight won '+victories(1)+' paired rounds. There is no clear penalty for adding the little cores. CPU 7 alone, however, beat all eight in every streaming round.')}</p>
-   <a class="jump" href={url('hw05-m02')}>{t('阅读 M02 推理实测','Read the M02 inference results')} ↗</a>
-   <p>{t('这个差异值得带到模型里复测。M02 用 Qwen2.5 1.5B 比较了 CPU 与 Mali-G57 的首字等待和生成速度。这里测的是短时点积，不能直接换算成内存带宽或每秒生成的 token 数。','M02 compares time to first token and generation speed on the CPU and Mali-G57 using Qwen2.5 1.5B. These short dot-product trials cannot establish DRAM bandwidth or predict tokens per second.')}</p>
-  </div>
+ <MobileReports {en} {url} {rows}/>
+ <section class="chapter" id="measurements">
+  <div class="sectionhead"><h2><i>03</i>{t('实验数据','Experimental data')}</h2><small>CSV · {t('原始记录','RAW RECORDS')}</small></div>
+  <div class="magData">{datasets(t).map(([key,title,description,files])=><div>
+   <b>{topics.find(([k])=>k===key)[2]||'NPU'}</b>
+   <a class="magPlot" href={dest(url,key)+(key==='m01'?'':'#chart')}><strong>{title} ↗</strong><small>{description}</small></a>
+   <div>{files.map(([id,label])=><a href={'./assets/files/hw05-'+id+'.csv'} download aria-label={title+' · '+label+' CSV'}>{label} ↓</a>)}</div>
+  </div>)}</div>
+  <details id="m01"><summary>{t('M01 · 展开七组绑核实测与逐轮图表','M01 · CPU affinity results and interactive charts')}</summary><MobileCpu {en} {url} {t}/></details>
  </section>
- <section class="mread">
-  <h2>{t('测试方法','Test protocol')}</h2>
-  <div>
-   <p>{t('Android 15 · 12 GB · Mali-G57。CPU 0–3 为四颗 A55，4–6 为三颗 A76，7 为一颗高频 A76。系统报告的频率上限依次为 2.184、2.301 和 2.704 GHz。本轮只测 CPU。','Android 15 · 12 GB · Mali-G57. CPU 0–3 are A55 cores, CPU 4–6 are A76 cores and CPU 7 is a higher-clocked A76. The three reported ceilings are 2.184, 2.301 and 2.704 GHz. M01 tests the CPU only.')}</p>
-   <p>{t('北京时间 2027-01-02，单台样机，充电、唤醒、系统自动调频。每次启动前电池温度 32.6–33.5 °C，机身温度读数 33–34 °C。七轮轮换组合顺序，每组两种读法交替先后。','2 Jan 2027 (UTC+8). One handset, awake and charging with stock frequency scaling. Pre-trial battery readings ranged from 32.6 to 33.5 °C and skin readings from 33 to 34 °C. The seven groups rotated across seven rounds. The two access patterns alternated order.')}</p>
-   <p>{t('每核一个线程，执行 Arm SDOT。每个 8 KiB 合成数据块与循环使用的 64 字节向量做点积，逐块检查结果。预热约 250 ms，共同计时 800 ms，计入末批收尾。总块数 × 8192 ÷ 实际纳秒数即 GMAC/s。308 个线程的起止核心与计算校验全部通过。','One pinned worker per core runs Arm SDOT with a repeating 64-byte vector. Every synthetic 8 KiB block is checked against a reference. A roughly 250 ms warm-up precedes an 800 ms shared window including final batch overrun. GMAC/s equals total blocks × 8192 divided by elapsed nanoseconds. All 308 worker records passed endpoint affinity and arithmetic checks.')}</p>
-   <p>{t('CSV 中 stream=0 表示每核 8 KiB，stream=1 表示合计 64 MiB。百分比取两组中位数之比，胜次按同一轮配对。未锁频、未测硬件计数器，无法单独区分调频、缓存与内存争用的影响。','In the CSV, stream=0 selects 8 KiB per core and stream=1 selects 64 MiB total. Percent changes compare medians. Wins use matched rounds. With clocks unlocked and no hardware counters, frequency changes, cache effects and memory contention cannot be isolated.')}</p>
-   <p><a class="jump" href="https://www.unisoc.com/cn/product/SmartPhone/T9100" target="_blank" rel="noopener">{t('展锐 T9100 规格','UNISOC T9100 specifications')} ↗</a>　<a class="jump" href="https://www.magne.ai/en/ai.html" target="_blank" rel="noopener">{t('MAG1 官方 AI 架构','MAG1 AI architecture')} ↗</a></p>
-   <a class="jump" href={url('rigs')}>{t('全部测试平台','All hardware')} ↗</a>
-  </div>
+ <section class="chapter" id="device">
+  <div class="sectionhead"><h2><i>04</i>{t('测试平台','Test platform')}</h2><a class="jump" href={url('rigs')}>{t('全部平台','All platforms')} ↗</a></div>
+  <MobileDevice {t}/>
+ </section>
+ <section class="chapter" id="resources">
+  <div class="sectionhead"><h2><i>05</i>{t('参考资料与工具','References and tools')}</h2></div>
+  <div class="magRefs">{resources.map(([name,desc,href])=><a href={href} target="_blank" rel="noopener"><b>{name}</b> {desc} ↗</a>)}</div>
  </section>
 </div>
+<script is:inline>
+(()=>{
+ const sort=document.getElementById('reverse'),list=document.querySelector('#reports .reports'),en=document.documentElement.lang==='en';
+ sort.onclick=()=>{
+  const asc=sort.getAttribute('aria-pressed')==='false';
+  sort.setAttribute('aria-pressed',String(asc));
+  sort.textContent=asc?(en?'Oldest first ↑':'最早在前 ↑'):(en?'Newest first ↓':'最新在前 ↓');
+  [...list.children].reverse().forEach((el,i)=>{el.open=i===0;list.append(el)});
+ };
+ function locate(){
+  const target=document.getElementById(location.hash.slice(1)),report=target?.closest('details');
+  if(report){report.open=true;target.scrollIntoView({behavior:'instant'})}
+ }
+ window.addEventListener('hashchange',locate);
+ // Reopen a collapsed target even if clicking the same fragment again.
+ document.querySelectorAll('a[href$="#m01"],.magPlan .jump').forEach(a=>a.addEventListener('click',()=>{
+  const target=document.getElementById(a.hash.slice(1));
+  if(target instanceof HTMLDetailsElement)target.open=true;
+ }));
+ locate();
+})();
+</script>

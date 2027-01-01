@@ -27,7 +27,8 @@ with sync_playwright() as pw:
    page.set_viewport_size({'width':w,'height':900})
    page.evaluate('document.fonts.ready')
    assert page.evaluate('document.documentElement.scrollWidth')<=w,(lang,w)
-   assert page.locator('.phoneTopics a[aria-current]').inner_text().startswith('M02-C')
+   assert page.locator('.phoneTopics a[aria-current]').inner_text()=='NPU'
+   assert page.locator('.hwTopics a[aria-current] b').inner_text()=='M02-C'
    page.select_option('#edgecase',index=0)
    assert page.inner_text('#msC')=='22,602 ms'
    page.select_option('#edgecase',index=7)

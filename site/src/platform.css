@@ -21,18 +21,16 @@
 .platformChoice .pc-sep{display:none}
 }
 @media(max-width:380px){.platformChoice a{font-size:13px}.platformChoice small{font-size:9px}.platformChoice+.projects small{max-width:100px}}
-
-@media(max-width:650px){.platformChoice+.phoneTopics small{display:none}.platformChoice+.phoneTopics>div{gap:18px}}
-@media(max-width:380px){.platformChoice+.phoneTopics a{font-size:12px}.platformChoice+.phoneTopics>div{gap:12px}}
-
-.platformChoice+.phoneTopics{height:auto;min-height:60px;gap:12px;flex-wrap:wrap}
-.platformChoice+.phoneTopics>div{flex-wrap:wrap;row-gap:10px;padding:12px 0}
-@media(max-width:900px){.platformChoice+.phoneTopics small{display:none}}
-.phoneTopics .topicShort{display:none}
-@media(max-width:520px){.phoneTopics .topicFull{display:none}.phoneTopics .topicShort{display:inline}.platformChoice+.phoneTopics>div{gap:8px;justify-content:space-between;width:100%}.platformChoice+.phoneTopics a{font-size:clamp(12px,3.3vw,14px);line-height:1.45;white-space:nowrap}.platformChoice+.phoneTopics a[aria-current]:before{margin-right:5px}}
-@media(max-width:410px){
- .platformChoice+.phoneTopics>div{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;gap:10px 5px}
- .platformChoice+.phoneTopics a{justify-self:start}
+.hwTopics{display:flex;align-items:stretch;gap:30px;border-bottom:1px solid var(--line)}
+.hwTopics a{display:flex;gap:8px;align-items:center;color:var(--gray);min-height:44px;font-size:14px}
+.hwTopics b{font:550 13px var(--mono)}
+.hwTopics a:is([aria-current],:hover){color:var(--red)}
+@media(max-width:760px){
+ .platformChoice+.phoneTopics small,.hwTopics .detail{display:none}
+ .platformChoice+.phoneTopics>div,.hwTopics{width:100%;justify-content:space-between;gap:4px}
+ .platformChoice+.phoneTopics a,.hwTopics a,.hwTopics b{font-size:clamp(12px,3.4vw,14px)}
+ .platformChoice+.phoneTopics a[aria-current]:before{margin-right:5px}
+ .hwTopics a{min-width:44px;justify-content:center}
+ .hwTopics a:first-child{justify-content:start}
+ .hwTopics a:last-child{justify-content:end}
 }
-
-@media(max-width:640px){.platformChoice+.phoneTopics>div{display:grid;grid-template-columns:auto auto auto;width:100%;justify-content:space-between;gap:10px 4px}.platformChoice+.phoneTopics a{justify-self:start;font-size:clamp(11px,3.1vw,14px)}}

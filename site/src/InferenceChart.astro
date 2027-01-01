@@ -3,7 +3,7 @@ const {t,en,file,title,inputs,keys,labels,unit,ranking,values,median,peak,fastes
 const name=id=>names[id][0];
 const initial=inputs[inputs.length-1];
 ---
- <section class="infChart">
+ <section class="infChart" id="chart">
   <div class="infHead"><h2>{title}</h2>
    <a class="jump" href={'./'+file} download>{t('下载 36 条记录','36 measurements')} ↓ CSV</a>
   </div>

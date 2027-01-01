@@ -28,7 +28,7 @@ const fmt=n=>n.toLocaleString('en-US');
    {en?<English/>:<Chinese/>}
    <div class="studyLinks"><a href={url('hw05-npu')}>← {t('上篇 · 8 和 10 TOPS','Part 1 · 8 and 10 TOPS')}</a><a href={url('hw05-npu-ops')}>{t('下篇 · 三个 NNA 算子','Part 3 · NNA operators')} →</a><a href={source}>{t('在 GitHub 阅读','Read on GitHub')} ↗</a></div>
   </article>
-  <aside aria-labelledby="timeHeading">
+  <aside id="chart" aria-labelledby="timeHeading">
    <h2 id="timeHeading">{t('每档停留了多久？','Time in each state')}</h2>
    <label for="freqSelect">{t('内核工作档位','Kernel state')}
     <select id="freqSelect">{states.map(s=><option value={s.hz}>{fmt(s.hz/1e6)} MHz</option>)}</select>

@@ -17,7 +17,7 @@ if(rows.length!==3 || rows.some(([i,name,hits,exports],j)=>+i!==77+j||!name.ends
    {en?<English/>:<Chinese/>}
    <div class="studyLinks"><a href={url('hw05-npu-freq')}>← {t('上篇 · 频率实测','Part 2 · Frequency tests')}</a><a href={url('hw05-uniai')}>uniai-lab · {t('14 个仓库','14 repositories')} ↗</a><a href={url('hw05-m02c')}>{t('下一篇 · 内置模型实测','Next · On-device generation')} →</a><a href={source}>{t('在 GitHub 阅读','Read on GitHub')} ↗</a></div>
   </article>
-  <aside>
+  <aside id="chart">
    <h2>{t('算子名称表','Operator names')}</h2>
    <p>libunillmai.so · MAG1WW60-1</p>
    {rows.map(([i,name])=><details><summary><span>{i}</span> {name}</summary><p>{t('只读区命中 1 次。相邻指针引用已核对。没有同名导出函数，执行情况待验证。','One match in read-only data. Adjacent pointer verified. No same-name function export. Execution unconfirmed.')}</p></details>)}

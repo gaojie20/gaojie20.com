@@ -32,9 +32,10 @@ with sync_playwright() as pw:
  for suf in ('','-en'):
   p.goto(base+'hw05'+suf+'.html')
   assert p.locator('.primaryFacts dd').count()==7
-  p.locator('.projects a').nth(2).click()
+  p.locator('.hwTopics a').nth(2).click()
   assert p.url.endswith('hw05-m02b'+suf+'.html')
-  assert p.locator('.projects a[aria-current]').inner_text().startswith('M02-B')
+  assert p.locator('.projects a[aria-current]').inner_text()=='CPU / GPU'
+  assert p.locator('.hwTopics a[aria-current] b').inner_text().startswith('M02-B')
   assert p.locator('.platformChoice a[aria-current] b').inner_text()=='HW-05'
   p.evaluate('document.fonts.ready')
   for w in (1440,1024,840,768,390,320):
