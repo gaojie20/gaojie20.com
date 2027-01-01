@@ -1,0 +1,53 @@
+---
+import {readFileSync} from 'node:fs';
+const {en,solo}=Astro.props;
+const t=(a,b)=>en?b:a;
+const file="assets/files/hw03-h234.csv";
+const [header,...lines]=readFileSync("public/"+file,"utf8").trim().split(/\r?\n/);
+const columns=header.split(',');
+const rows=lines.map(line=>Object.fromEntries(line.split(',').map((cell,i)=>[columns[i],cell])));
+if (rows.map(r=>r.arm).join()!=='H1,H2,H3,H4' || rows.some(r=>r.new!=='112'||r.route!=='flow'||r.reused!=='7693'||r.requests!=='49')) throw Error('Check 96 controls');
+const title=t('拆开两个重合的数字后，三组都答对了','All three replays were correct after the numbers were separated');
+const effects=[
+ t('均保留原值','Original values'),
+ t('只改历史答案','Earlier answer changed'),
+ t('只改当前题号','Current label changed'),
+ t('两项都改','Both changed')
+];
+---
+<div class="c96" role="region" id="controls-96" aria-labelledby="controls96title">
+ <div class="c96top">{t('单变量对照','Controlled replay')} · 2027.01.02</div>
+ <h3 id="controls96title">{title}</h3>
+ <p>{t('上一轮错答的数字既是当前题号，也曾是先前一道题的答案。我们固定 96 阈值和正确答案，分别改变这两个因素。每处只换一个 token。','The prior wrong answer matched both the current label and an earlier answer. We kept the threshold at 96 and the target answer fixed, changing one token per factor.')}</p>
+ <div class="c96grid" role="list" aria-label={t('第 49 题结果','Request 49 results')}>
+ {rows.map((r,i)=><div role="listitem" class:list={['c96cell',{'c96error':r.target_ok==='0'}]}>
+  <div class="c96line"><span>{r.arm} · {i===0?t('上轮','PRIOR'):t('本轮','NEW')}</span><strong>{r.correct_count} / {r.requests}</strong></div>
+  <div class="c96name">{effects[i]}</div>
+  <div class="c96line"><strong>{r.target_ok==='1'?t('末题正确','Correct'):t('末题错误','Wrong')}</strong><span>{t('首段','First')} {(+r.first_s).toFixed(3)} s</span></div>
+ </div>)}
+ </div>
+ <p>{t('三组各完成 49 次请求，147 次全部正确。三组末题的首个原生 token 摘要相同，H1 没有这项记录。下一步应先用相同的记录方式复测原条件，确认错答能否再次出现。','All 147 requests were correct. The first generated token matched across the three final responses. H1 lacks this measurement. The next check is to repeat the original condition with the same recording method.')}</p>
+ <p class="c96note">{t('四组末题都恢复了 7,693 个 token，新读 112 个 token，均走单段 Flow。H1 引用上轮记录，本轮三组各独立运行一次，顺序固定。不能由此估计错误率或判定缓存污染。','All four final requests restored 7,693 tokens and read 112 in one Flow pass. H1 comes from an earlier run. H2–H4 ran once each in fixed order. These results cannot establish an error rate or prove cache contamination.')}</p>
+ <div class="c96links">
+ <a href={'./'+file} download>{t('下载四组对照','Download four conditions')} ↓ CSV</a>
+ {!solo&&<a href={'./study-direct'+(en?'-en':'')+'.html#controls-96'}>{t('对照固定链接','Link to controls')} ↗</a>}
+ </div>
+</div>
+<style is:inline>
+#controls-96.c96{display:block;width:100%;margin:2.4rem 0 1.5rem;padding-top:1.1rem;border-top:2px solid var(--ink);color:var(--ink);text-align:left;scroll-margin-top:6rem}
+#controls-96 .c96top,.c96links,.c96line{font:500 12px/1.5 var(--mono);letter-spacing:.01em}
+#controls-96 .c96top{color:var(--gray);text-transform:uppercase}
+#controls-96 h3{font-size:clamp(21px,2.2vw,30px);letter-spacing:-.024em;line-height:1.26;margin:.75rem 0;text-wrap:balance}
+#controls-96 p{font-size:15px;line-height:1.7;margin:1rem 0;max-width:none}
+#controls-96 .c96grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--ink);border-left:1px solid var(--ink)}
+.c96cell{border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:clamp(12px,2vw,20px);display:flex;flex-direction:column}
+.c96line,.c96links{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+.c96line:first-child{color:var(--gray);font-size:11px}
+.c96name{font-weight:600;font-size:17px;line-height:1.3;letter-spacing:-.015em;flex:1;padding:1rem 0}
+.c96error{background:#ff52150e}
+.c96error .c96line:last-child strong{color:#a42a00}
+#controls-96 p.c96note{font-size:13px;color:var(--gray)}
+#controls-96 .c96links{justify-content:flex-start;gap:.65rem 1.5rem}
+#controls-96 a{color:inherit;text-underline-offset:4px;text-decoration:underline}
+@media(max-width:600px){#controls-96 .c96grid{grid-template-columns:1fr}.c96name{padding:.5rem 0;font-size:16px}}
+</style>
