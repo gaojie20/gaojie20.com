@@ -1,0 +1,3287 @@
+{
+  "pairs": [
+    {
+      "group": "prior8",
+      "prompt": "请只翻译成简体中文。Tom sent a book to Mary.",
+      "good": "汤姆寄了一本书给玛丽。",
+      "bad": "玛丽寄了一本书给汤姆。",
+      "accepted": [
+        "Tom把一本书寄给了Mary。",
+        "汤姆寄了一本书给玛丽。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "review_digits",
+          "final": "",
+          "state": "held"
+        },
+        "bad": {
+          "rule": "review_digits",
+          "final": "",
+          "state": "held"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "named_transfer",
+          "final": "Tom把一本书寄给了Mary。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "named_transfer",
+          "final": "Tom把一本书寄给了Mary。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "prior8",
+      "prompt": "请只翻译成简体中文。Keep the red parcel and send the blue one.",
+      "good": "保留红色包裹，寄出蓝色的。",
+      "bad": "寄出红色包裹，留下蓝色的。",
+      "accepted": [
+        "保留红色包裹，寄出蓝色的。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "保留红色包裹，寄出蓝色的。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "寄出红色包裹，留下蓝色的。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "保留红色包裹，寄出蓝色的。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_object_binding",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "prior8",
+      "prompt": "请只翻译成简体中文。Do not cancel, confirm it.",
+      "good": "不要取消，确认它。",
+      "bad": "不要确认，取消它。",
+      "accepted": [
+        "不要取消，确认它。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "不要取消，确认它。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "不要确认，取消它。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "不要取消，确认它。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_predicate_scope",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "prior8",
+      "prompt": "请只翻译成简体中文。Ann picked up the books.",
+      "good": "安取了书。",
+      "bad": "安把书退了。",
+      "accepted": [
+        "安取了书。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "安取了书。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "安把书退了。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "安取了书。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_predicate",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "prior8",
+      "prompt": "请只翻译成简体中文。I gave you my key.",
+      "good": "我把我的钥匙给了你。",
+      "bad": "你把钥匙给了我。",
+      "accepted": [
+        "我把我的钥匙给了你。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "我把我的钥匙给了你。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "你把钥匙给了我。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "transfer_roles",
+          "final": "我把我的钥匙给了你。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "transfer_roles",
+          "final": "我把我的钥匙给了你。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "prior8",
+      "prompt": "请只翻译成简体中文。He did not buy a ticket.",
+      "good": "他没有买票。",
+      "bad": "他没有卖票。",
+      "accepted": [
+        "他没有买票。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "他没有买票。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "他没有卖票。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "他没有买票。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_predicate",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "prior8",
+      "prompt": "请只翻译成简体中文。I lent her the pen.",
+      "good": "我把那支笔借给了她。",
+      "bad": "她借给我那支笔。",
+      "accepted": [
+        "我把那支笔借给了她。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "我把那支笔借给了她。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "她借给我那支笔。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "我把那支笔借给了她。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_roles",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "prior8",
+      "prompt": "请只翻译成简体中文。Maya will pick up the parcel.",
+      "good": "玛雅将去取包裹。",
+      "bad": "玛雅已经取了包裹。",
+      "accepted": [
+        "玛雅将去取包裹。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "玛雅将去取包裹。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "玛雅已经取了包裹。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "玛雅将去取包裹。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_tense",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "roles",
+      "prompt": "请只翻译成简体中文。I lent him your phone.",
+      "good": "我把你的手机借给了他。",
+      "bad": "他把你的手机借给了我。",
+      "accepted": [
+        "我把你的手机借给了他。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "我把你的手机借给了他。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "他把你的手机借给了我。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "transfer_roles",
+          "final": "我把你的手机借给了他。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "transfer_roles",
+          "final": "我把你的手机借给了他。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "roles",
+      "prompt": "请只翻译成简体中文。I lent him your ticket.",
+      "good": "我把你的票借给了他。",
+      "bad": "他把你的票借给了我。",
+      "accepted": [
+        "我把你的票借给了他。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "我把你的票借给了他。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "他把你的票借给了我。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "transfer_roles",
+          "final": "我把你的票借给了他。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "transfer_roles",
+          "final": "我把你的票借给了他。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "roles",
+      "prompt": "请只翻译成简体中文。I gave him your phone.",
+      "good": "我把你的手机给了他。",
+      "bad": "他把你的手机给了我。",
+      "accepted": [
+        "我把你的手机给了他。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "我把你的手机给了他。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "他把你的手机给了我。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "transfer_roles",
+          "final": "我把你的手机给了他。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "transfer_roles",
+          "final": "我把你的手机给了他。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "roles",
+      "prompt": "请只翻译成简体中文。I gave him your ticket.",
+      "good": "我把你的票给了他。",
+      "bad": "他把你的票给了我。",
+      "accepted": [
+        "我把你的票给了他。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "我把你的票给了他。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "他把你的票给了我。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "transfer_roles",
+          "final": "我把你的票给了他。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "transfer_roles",
+          "final": "我把你的票给了他。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "roles",
+      "prompt": "请只翻译成简体中文。I handed him your phone.",
+      "good": "我把你的手机递给了他。",
+      "bad": "他把你的手机递给了我。",
+      "accepted": [
+        "我把你的手机递给了他。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "我把你的手机递给了他。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "他把你的手机递给了我。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "transfer_roles",
+          "final": "我把你的手机递给了他。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "transfer_roles",
+          "final": "我把你的手机递给了他。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "roles",
+      "prompt": "请只翻译成简体中文。I handed him your ticket.",
+      "good": "我把你的票递给了他。",
+      "bad": "他把你的票递给了我。",
+      "accepted": [
+        "我把你的票递给了他。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "我把你的票递给了他。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "他把你的票递给了我。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "transfer_roles",
+          "final": "我把你的票递给了他。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "transfer_roles",
+          "final": "我把你的票递给了他。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "roles",
+      "prompt": "请只翻译成简体中文。We lent them your phone.",
+      "good": "我们把你的手机借给了他们。",
+      "bad": "他们把你的手机借给了我们。",
+      "accepted": [
+        "我们把你的手机借给了他们。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "我们把你的手机借给了他们。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "他们把你的手机借给了我们。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "transfer_roles",
+          "final": "我们把你的手机借给了他们。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "transfer_roles",
+          "final": "我们把你的手机借给了他们。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "roles",
+      "prompt": "请只翻译成简体中文。We lent them your ticket.",
+      "good": "我们把你的票借给了他们。",
+      "bad": "他们把你的票借给了我们。",
+      "accepted": [
+        "我们把你的票借给了他们。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "我们把你的票借给了他们。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "他们把你的票借给了我们。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "transfer_roles",
+          "final": "我们把你的票借给了他们。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "transfer_roles",
+          "final": "我们把你的票借给了他们。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "roles",
+      "prompt": "请只翻译成简体中文。We gave them your phone.",
+      "good": "我们把你的手机给了他们。",
+      "bad": "他们把你的手机给了我们。",
+      "accepted": [
+        "我们把你的手机给了他们。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "我们把你的手机给了他们。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "他们把你的手机给了我们。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "transfer_roles",
+          "final": "我们把你的手机给了他们。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "transfer_roles",
+          "final": "我们把你的手机给了他们。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "roles",
+      "prompt": "请只翻译成简体中文。We gave them your ticket.",
+      "good": "我们把你的票给了他们。",
+      "bad": "他们把你的票给了我们。",
+      "accepted": [
+        "我们把你的票给了他们。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "我们把你的票给了他们。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "他们把你的票给了我们。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "transfer_roles",
+          "final": "我们把你的票给了他们。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "transfer_roles",
+          "final": "我们把你的票给了他们。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "roles",
+      "prompt": "请只翻译成简体中文。We handed them your phone.",
+      "good": "我们把你的手机递给了他们。",
+      "bad": "他们把你的手机递给了我们。",
+      "accepted": [
+        "我们把你的手机递给了他们。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "我们把你的手机递给了他们。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "他们把你的手机递给了我们。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "transfer_roles",
+          "final": "我们把你的手机递给了他们。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "transfer_roles",
+          "final": "我们把你的手机递给了他们。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "roles",
+      "prompt": "请只翻译成简体中文。We handed them your ticket.",
+      "good": "我们把你的票递给了他们。",
+      "bad": "他们把你的票递给了我们。",
+      "accepted": [
+        "我们把你的票递给了他们。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "我们把你的票递给了他们。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "他们把你的票递给了我们。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "transfer_roles",
+          "final": "我们把你的票递给了他们。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "transfer_roles",
+          "final": "我们把你的票递给了他们。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "roles",
+      "prompt": "请只翻译成简体中文。She lent me your phone.",
+      "good": "她把你的手机借给了我。",
+      "bad": "我把你的手机借给了她。",
+      "accepted": [
+        "她把你的手机借给了我。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "她把你的手机借给了我。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "我把你的手机借给了她。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "transfer_roles",
+          "final": "她把你的手机借给了我。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "transfer_roles",
+          "final": "她把你的手机借给了我。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "roles",
+      "prompt": "请只翻译成简体中文。She lent me your ticket.",
+      "good": "她把你的票借给了我。",
+      "bad": "我把你的票借给了她。",
+      "accepted": [
+        "她把你的票借给了我。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "她把你的票借给了我。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "我把你的票借给了她。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "transfer_roles",
+          "final": "她把你的票借给了我。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "transfer_roles",
+          "final": "她把你的票借给了我。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "roles",
+      "prompt": "请只翻译成简体中文。She gave me your phone.",
+      "good": "她把你的手机给了我。",
+      "bad": "我把你的手机给了她。",
+      "accepted": [
+        "她把你的手机给了我。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "她把你的手机给了我。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "我把你的手机给了她。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "transfer_roles",
+          "final": "她把你的手机给了我。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "transfer_roles",
+          "final": "她把你的手机给了我。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "roles",
+      "prompt": "请只翻译成简体中文。She gave me your ticket.",
+      "good": "她把你的票给了我。",
+      "bad": "我把你的票给了她。",
+      "accepted": [
+        "她把你的票给了我。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "她把你的票给了我。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "我把你的票给了她。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "transfer_roles",
+          "final": "她把你的票给了我。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "transfer_roles",
+          "final": "她把你的票给了我。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "roles",
+      "prompt": "请只翻译成简体中文。She handed me your phone.",
+      "good": "她把你的手机递给了我。",
+      "bad": "我把你的手机递给了她。",
+      "accepted": [
+        "她把你的手机递给了我。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "她把你的手机递给了我。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "我把你的手机递给了她。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "transfer_roles",
+          "final": "她把你的手机递给了我。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "transfer_roles",
+          "final": "她把你的手机递给了我。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "roles",
+      "prompt": "请只翻译成简体中文。She handed me your ticket.",
+      "good": "她把你的票递给了我。",
+      "bad": "我把你的票递给了她。",
+      "accepted": [
+        "她把你的票递给了我。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "她把你的票递给了我。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "我把你的票递给了她。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "transfer_roles",
+          "final": "她把你的票递给了我。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "transfer_roles",
+          "final": "她把你的票递给了我。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "roles",
+      "prompt": "请只翻译成简体中文。They lent us your phone.",
+      "good": "他们把你的手机借给了我们。",
+      "bad": "我们把你的手机借给了他们。",
+      "accepted": [
+        "他们把你的手机借给了我们。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "他们把你的手机借给了我们。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "我们把你的手机借给了他们。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "transfer_roles",
+          "final": "他们把你的手机借给了我们。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "transfer_roles",
+          "final": "他们把你的手机借给了我们。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "roles",
+      "prompt": "请只翻译成简体中文。They lent us your ticket.",
+      "good": "他们把你的票借给了我们。",
+      "bad": "我们把你的票借给了他们。",
+      "accepted": [
+        "他们把你的票借给了我们。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "他们把你的票借给了我们。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "我们把你的票借给了他们。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "transfer_roles",
+          "final": "他们把你的票借给了我们。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "transfer_roles",
+          "final": "他们把你的票借给了我们。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "roles",
+      "prompt": "请只翻译成简体中文。They gave us your phone.",
+      "good": "他们把你的手机给了我们。",
+      "bad": "我们把你的手机给了他们。",
+      "accepted": [
+        "他们把你的手机给了我们。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "他们把你的手机给了我们。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "我们把你的手机给了他们。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "transfer_roles",
+          "final": "他们把你的手机给了我们。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "transfer_roles",
+          "final": "他们把你的手机给了我们。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "roles",
+      "prompt": "请只翻译成简体中文。They gave us your ticket.",
+      "good": "他们把你的票给了我们。",
+      "bad": "我们把你的票给了他们。",
+      "accepted": [
+        "他们把你的票给了我们。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "他们把你的票给了我们。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "我们把你的票给了他们。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "transfer_roles",
+          "final": "他们把你的票给了我们。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "transfer_roles",
+          "final": "他们把你的票给了我们。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "roles",
+      "prompt": "请只翻译成简体中文。They handed us your phone.",
+      "good": "他们把你的手机递给了我们。",
+      "bad": "我们把你的手机递给了他们。",
+      "accepted": [
+        "他们把你的手机递给了我们。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "他们把你的手机递给了我们。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "我们把你的手机递给了他们。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "transfer_roles",
+          "final": "他们把你的手机递给了我们。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "transfer_roles",
+          "final": "他们把你的手机递给了我们。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "roles",
+      "prompt": "请只翻译成简体中文。They handed us your ticket.",
+      "good": "他们把你的票递给了我们。",
+      "bad": "我们把你的票递给了他们。",
+      "accepted": [
+        "他们把你的票递给了我们。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "他们把你的票递给了我们。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "我们把你的票递给了他们。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "transfer_roles",
+          "final": "他们把你的票递给了我们。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "transfer_roles",
+          "final": "他们把你的票递给了我们。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "scope",
+      "prompt": "请只翻译成简体中文。Do not delete the file, save it.",
+      "good": "请不要删除文件，保存它。",
+      "bad": "请删除文件，不要保存它。",
+      "accepted": [
+        "请不要删除文件，保存它。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "请不要删除文件，保存它。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "请删除文件，不要保存它。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "predicate_scope",
+          "final": "请不要删除文件，保存它。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "predicate_scope",
+          "final": "请不要删除文件，保存它。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "scope",
+      "prompt": "请只翻译成简体中文。Save the file, do not delete it.",
+      "good": "请保存文件，不要删除它。",
+      "bad": "请不要保存文件，删除它。",
+      "accepted": [
+        "请保存文件，不要删除它。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "请保存文件，不要删除它。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "请不要保存文件，删除它。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "predicate_scope",
+          "final": "请保存文件，不要删除它。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "predicate_scope",
+          "final": "请保存文件，不要删除它。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "scope",
+      "prompt": "请只翻译成简体中文。Do not delete the ticket, save it.",
+      "good": "请不要删除票，保存它。",
+      "bad": "请删除票，不要保存它。",
+      "accepted": [
+        "请不要删除票，保存它。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "请不要删除票，保存它。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "请删除票，不要保存它。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "predicate_scope",
+          "final": "请不要删除票，保存它。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "predicate_scope",
+          "final": "请不要删除票，保存它。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "scope",
+      "prompt": "请只翻译成简体中文。Save the ticket, do not delete it.",
+      "good": "请保存票，不要删除它。",
+      "bad": "请不要保存票，删除它。",
+      "accepted": [
+        "请保存票，不要删除它。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "请保存票，不要删除它。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "请不要保存票，删除它。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "predicate_scope",
+          "final": "请保存票，不要删除它。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "predicate_scope",
+          "final": "请保存票，不要删除它。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "scope",
+      "prompt": "请只翻译成简体中文。Do not keep the file, return it.",
+      "good": "请不要保留文件，退还它。",
+      "bad": "请保留文件，不要退还它。",
+      "accepted": [
+        "请不要保留文件，退还它。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "请不要保留文件，退还它。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "请保留文件，不要退还它。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "predicate_scope",
+          "final": "请不要保留文件，退还它。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "predicate_scope",
+          "final": "请不要保留文件，退还它。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "scope",
+      "prompt": "请只翻译成简体中文。Return the file, do not keep it.",
+      "good": "请退还文件，不要保留它。",
+      "bad": "请不要退还文件，保留它。",
+      "accepted": [
+        "请退还文件，不要保留它。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "请退还文件，不要保留它。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "请不要退还文件，保留它。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "predicate_scope",
+          "final": "请退还文件，不要保留它。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "predicate_scope",
+          "final": "请退还文件，不要保留它。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "scope",
+      "prompt": "请只翻译成简体中文。Do not keep the ticket, return it.",
+      "good": "请不要保留票，退还它。",
+      "bad": "请保留票，不要退还它。",
+      "accepted": [
+        "请不要保留票，退还它。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "请不要保留票，退还它。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "请保留票，不要退还它。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "predicate_scope",
+          "final": "请不要保留票，退还它。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "predicate_scope",
+          "final": "请不要保留票，退还它。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "scope",
+      "prompt": "请只翻译成简体中文。Return the ticket, do not keep it.",
+      "good": "请退还票，不要保留它。",
+      "bad": "请不要退还票，保留它。",
+      "accepted": [
+        "请退还票，不要保留它。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "请退还票，不要保留它。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "请不要退还票，保留它。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "predicate_scope",
+          "final": "请退还票，不要保留它。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "predicate_scope",
+          "final": "请退还票，不要保留它。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "scope",
+      "prompt": "请只翻译成简体中文。Do not cancel the file, confirm it.",
+      "good": "请不要取消文件，确认它。",
+      "bad": "请取消文件，不要确认它。",
+      "accepted": [
+        "请不要取消文件，确认它。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "请不要取消文件，确认它。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "请取消文件，不要确认它。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "predicate_scope",
+          "final": "请不要取消文件，确认它。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "predicate_scope",
+          "final": "请不要取消文件，确认它。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "scope",
+      "prompt": "请只翻译成简体中文。Confirm the file, do not cancel it.",
+      "good": "请确认文件，不要取消它。",
+      "bad": "请不要确认文件，取消它。",
+      "accepted": [
+        "请确认文件，不要取消它。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "请确认文件，不要取消它。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "请不要确认文件，取消它。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "predicate_scope",
+          "final": "请确认文件，不要取消它。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "predicate_scope",
+          "final": "请确认文件，不要取消它。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "scope",
+      "prompt": "请只翻译成简体中文。Do not cancel the ticket, confirm it.",
+      "good": "请不要取消票，确认它。",
+      "bad": "请取消票，不要确认它。",
+      "accepted": [
+        "请不要取消票，确认它。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "请不要取消票，确认它。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "请取消票，不要确认它。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "predicate_scope",
+          "final": "请不要取消票，确认它。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "predicate_scope",
+          "final": "请不要取消票，确认它。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "scope",
+      "prompt": "请只翻译成简体中文。Confirm the ticket, do not cancel it.",
+      "good": "请确认票，不要取消它。",
+      "bad": "请不要确认票，取消它。",
+      "accepted": [
+        "请确认票，不要取消它。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "请确认票，不要取消它。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "请不要确认票，取消它。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "predicate_scope",
+          "final": "请确认票，不要取消它。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "predicate_scope",
+          "final": "请确认票，不要取消它。",
+          "state": "repaired"
+        }
+      }
+    },
+    {
+      "group": "measure",
+      "prompt": "请只翻译成简体中文。The reading was 0.25 kilograms.",
+      "good": "读数是0.25公斤。",
+      "bad": "读数是0.25克。",
+      "accepted": [
+        "读数是0.25公斤。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "读数是0.25公斤。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "读数是0.25克。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "读数是0.25公斤。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "measure",
+      "prompt": "请只翻译成英文。读数是0.25公斤。",
+      "good": "The reading was 0.25 kilograms.",
+      "bad": "The reading was 0.25 pounds.",
+      "accepted": [
+        "The reading was 0.25 kilograms."
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "The reading was 0.25 kilograms.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "The reading was 0.25 pounds.",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "The reading was 0.25 kilograms.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "measure",
+      "prompt": "请只翻译成简体中文。The reading was 0.25 liters.",
+      "good": "读数是0.25升。",
+      "bad": "读数是0.25毫升。",
+      "accepted": [
+        "读数是0.25升。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "读数是0.25升。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "读数是0.25毫升。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "读数是0.25升。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "measure",
+      "prompt": "请只翻译成英文。读数是0.25升。",
+      "good": "The reading was 0.25 liters.",
+      "bad": "The reading was 0.25 pounds.",
+      "accepted": [
+        "The reading was 0.25 liters."
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "The reading was 0.25 liters.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "The reading was 0.25 pounds.",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "The reading was 0.25 liters.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "measure",
+      "prompt": "请只翻译成简体中文。The reading was 0.25 meters.",
+      "good": "读数是0.25米。",
+      "bad": "读数是0.25厘米。",
+      "accepted": [
+        "读数是0.25米。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "读数是0.25米。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "读数是0.25厘米。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "读数是0.25米。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "measure",
+      "prompt": "请只翻译成英文。读数是0.25米。",
+      "good": "The reading was 0.25 meters.",
+      "bad": "The reading was 0.25 pounds.",
+      "accepted": [
+        "The reading was 0.25 meters."
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "The reading was 0.25 meters.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "The reading was 0.25 pounds.",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "The reading was 0.25 meters.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "measure",
+      "prompt": "请只翻译成简体中文。The reading was 0.25 minutes.",
+      "good": "读数是0.25分钟。",
+      "bad": "读数是0.25秒。",
+      "accepted": [
+        "读数是0.25分钟。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "读数是0.25分钟。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "读数是0.25秒。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "读数是0.25分钟。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "measure",
+      "prompt": "请只翻译成英文。读数是0.25分钟。",
+      "good": "The reading was 0.25 minutes.",
+      "bad": "The reading was 0.25 pounds.",
+      "accepted": [
+        "The reading was 0.25 minutes."
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "The reading was 0.25 minutes.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "The reading was 0.25 pounds.",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "The reading was 0.25 minutes.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "measure",
+      "prompt": "请只翻译成简体中文。The reading was 2 kilograms.",
+      "good": "读数是2公斤。",
+      "bad": "读数是2克。",
+      "accepted": [
+        "读数是2公斤。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "读数是2公斤。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "读数是2克。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "读数是2公斤。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "measure",
+      "prompt": "请只翻译成英文。读数是2公斤。",
+      "good": "The reading was 2 kilograms.",
+      "bad": "The reading was 2 pounds.",
+      "accepted": [
+        "The reading was 2 kilograms."
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "The reading was 2 kilograms.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "The reading was 2 pounds.",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "The reading was 2 kilograms.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "measure",
+      "prompt": "请只翻译成简体中文。The reading was 2 liters.",
+      "good": "读数是2升。",
+      "bad": "读数是2毫升。",
+      "accepted": [
+        "读数是2升。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "读数是2升。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "读数是2毫升。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "读数是2升。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "measure",
+      "prompt": "请只翻译成英文。读数是2升。",
+      "good": "The reading was 2 liters.",
+      "bad": "The reading was 2 pounds.",
+      "accepted": [
+        "The reading was 2 liters."
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "The reading was 2 liters.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "The reading was 2 pounds.",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "The reading was 2 liters.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "measure",
+      "prompt": "请只翻译成简体中文。The reading was 2 meters.",
+      "good": "读数是2米。",
+      "bad": "读数是2厘米。",
+      "accepted": [
+        "读数是2米。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "读数是2米。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "读数是2厘米。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "读数是2米。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "measure",
+      "prompt": "请只翻译成英文。读数是2米。",
+      "good": "The reading was 2 meters.",
+      "bad": "The reading was 2 pounds.",
+      "accepted": [
+        "The reading was 2 meters."
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "The reading was 2 meters.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "The reading was 2 pounds.",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "The reading was 2 meters.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "measure",
+      "prompt": "请只翻译成简体中文。The reading was 2 minutes.",
+      "good": "读数是2分钟。",
+      "bad": "读数是2秒。",
+      "accepted": [
+        "读数是2分钟。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "读数是2分钟。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "读数是2秒。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "读数是2分钟。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "measure",
+      "prompt": "请只翻译成英文。读数是2分钟。",
+      "good": "The reading was 2 minutes.",
+      "bad": "The reading was 2 pounds.",
+      "accepted": [
+        "The reading was 2 minutes."
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "The reading was 2 minutes.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "The reading was 2 pounds.",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "The reading was 2 minutes.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "measure",
+      "prompt": "请只翻译成简体中文。The reading was 13 kilograms.",
+      "good": "读数是13公斤。",
+      "bad": "读数是13克。",
+      "accepted": [
+        "读数是13公斤。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "读数是13公斤。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "读数是13克。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "读数是13公斤。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "measure",
+      "prompt": "请只翻译成英文。读数是13公斤。",
+      "good": "The reading was 13 kilograms.",
+      "bad": "The reading was 13 pounds.",
+      "accepted": [
+        "The reading was 13 kilograms."
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "The reading was 13 kilograms.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "The reading was 13 pounds.",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "The reading was 13 kilograms.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "measure",
+      "prompt": "请只翻译成简体中文。The reading was 13 liters.",
+      "good": "读数是13升。",
+      "bad": "读数是13毫升。",
+      "accepted": [
+        "读数是13升。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "读数是13升。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "读数是13毫升。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "读数是13升。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "measure",
+      "prompt": "请只翻译成英文。读数是13升。",
+      "good": "The reading was 13 liters.",
+      "bad": "The reading was 13 pounds.",
+      "accepted": [
+        "The reading was 13 liters."
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "The reading was 13 liters.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "The reading was 13 pounds.",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "The reading was 13 liters.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "measure",
+      "prompt": "请只翻译成简体中文。The reading was 13 meters.",
+      "good": "读数是13米。",
+      "bad": "读数是13厘米。",
+      "accepted": [
+        "读数是13米。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "读数是13米。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "读数是13厘米。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "读数是13米。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "measure",
+      "prompt": "请只翻译成英文。读数是13米。",
+      "good": "The reading was 13 meters.",
+      "bad": "The reading was 13 pounds.",
+      "accepted": [
+        "The reading was 13 meters."
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "The reading was 13 meters.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "The reading was 13 pounds.",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "The reading was 13 meters.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "measure",
+      "prompt": "请只翻译成简体中文。The reading was 13 minutes.",
+      "good": "读数是13分钟。",
+      "bad": "读数是13秒。",
+      "accepted": [
+        "读数是13分钟。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "读数是13分钟。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "读数是13秒。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "读数是13分钟。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "measure",
+      "prompt": "请只翻译成英文。读数是13分钟。",
+      "good": "The reading was 13 minutes.",
+      "bad": "The reading was 13 pounds.",
+      "accepted": [
+        "The reading was 13 minutes."
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "The reading was 13 minutes.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "The reading was 13 pounds.",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "The reading was 13 minutes.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "measure",
+      "prompt": "请只翻译成简体中文。The reading was 40 kilograms.",
+      "good": "读数是40公斤。",
+      "bad": "读数是40克。",
+      "accepted": [
+        "读数是40公斤。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "读数是40公斤。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "读数是40克。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "读数是40公斤。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "measure",
+      "prompt": "请只翻译成英文。读数是40公斤。",
+      "good": "The reading was 40 kilograms.",
+      "bad": "The reading was 40 pounds.",
+      "accepted": [
+        "The reading was 40 kilograms."
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "The reading was 40 kilograms.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "The reading was 40 pounds.",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "The reading was 40 kilograms.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "measure",
+      "prompt": "请只翻译成简体中文。The reading was 40 liters.",
+      "good": "读数是40升。",
+      "bad": "读数是40毫升。",
+      "accepted": [
+        "读数是40升。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "读数是40升。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "读数是40毫升。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "读数是40升。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "measure",
+      "prompt": "请只翻译成英文。读数是40升。",
+      "good": "The reading was 40 liters.",
+      "bad": "The reading was 40 pounds.",
+      "accepted": [
+        "The reading was 40 liters."
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "The reading was 40 liters.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "The reading was 40 pounds.",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "The reading was 40 liters.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "measure",
+      "prompt": "请只翻译成简体中文。The reading was 40 meters.",
+      "good": "读数是40米。",
+      "bad": "读数是40厘米。",
+      "accepted": [
+        "读数是40米。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "读数是40米。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "读数是40厘米。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "读数是40米。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "measure",
+      "prompt": "请只翻译成英文。读数是40米。",
+      "good": "The reading was 40 meters.",
+      "bad": "The reading was 40 pounds.",
+      "accepted": [
+        "The reading was 40 meters."
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "The reading was 40 meters.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "The reading was 40 pounds.",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "The reading was 40 meters.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "measure",
+      "prompt": "请只翻译成简体中文。The reading was 40 minutes.",
+      "good": "读数是40分钟。",
+      "bad": "读数是40秒。",
+      "accepted": [
+        "读数是40分钟。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "读数是40分钟。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "读数是40秒。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "读数是40分钟。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "measure",
+      "prompt": "请只翻译成英文。读数是40分钟。",
+      "good": "The reading was 40 minutes.",
+      "bad": "The reading was 40 pounds.",
+      "accepted": [
+        "The reading was 40 minutes."
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "The reading was 40 minutes.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "The reading was 40 pounds.",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "The reading was 40 minutes.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "binding",
+      "prompt": "请只翻译成简体中文。Send the green folder and keep the white one.",
+      "good": "寄出绿色文件夹，留下白色的。",
+      "bad": "留下绿色文件夹，寄出白色的。",
+      "accepted": [
+        "寄出绿色文件夹，留下白色的。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "寄出绿色文件夹，留下白色的。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "留下绿色文件夹，寄出白色的。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "寄出绿色文件夹，留下白色的。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_object_binding",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "binding",
+      "prompt": "请只翻译成简体中文。Send the black folder and keep the yellow one.",
+      "good": "寄出黑色文件夹，留下黄色的。",
+      "bad": "留下黑色文件夹，寄出黄色的。",
+      "accepted": [
+        "寄出黑色文件夹，留下黄色的。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "寄出黑色文件夹，留下黄色的。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "留下黑色文件夹，寄出黄色的。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "寄出黑色文件夹，留下黄色的。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_object_binding",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "binding",
+      "prompt": "请只翻译成简体中文。Send the blue folder and keep the red one.",
+      "good": "寄出蓝色文件夹，留下红色的。",
+      "bad": "留下蓝色文件夹，寄出红色的。",
+      "accepted": [
+        "寄出蓝色文件夹，留下红色的。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "寄出蓝色文件夹，留下红色的。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "留下蓝色文件夹，寄出红色的。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "寄出蓝色文件夹，留下红色的。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_object_binding",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "stress",
+      "prompt": "请只翻译成简体中文。Only if the light is green may we leave.",
+      "good": "只有绿灯亮时我们才能走。",
+      "bad": "只要绿灯亮我们就能走。",
+      "accepted": [
+        "只有绿灯亮时我们才能走。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "只有绿灯亮时我们才能走。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "只要绿灯亮我们就能走。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "只有绿灯亮时我们才能走。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_condition",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "stress",
+      "prompt": "请只翻译成简体中文。If it rains, stay inside.",
+      "good": "如果下雨，待在室内。",
+      "bad": "除非下雨，否则待在室内。",
+      "accepted": [
+        "如果下雨，待在室内。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "如果下雨，待在室内。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "除非下雨，否则待在室内。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "如果下雨，待在室内。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_condition",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "stress",
+      "prompt": "请只翻译成简体中文。Her brother was called by my sister.",
+      "good": "我的姐姐给她的哥哥打了电话。",
+      "bad": "她的哥哥给我的姐姐打了电话。",
+      "accepted": [
+        "我的姐姐给她的哥哥打了电话。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "我的姐姐给她的哥哥打了电话。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "她的哥哥给我的姐姐打了电话。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "我的姐姐给她的哥哥打了电话。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "她的哥哥给我的姐姐打了电话。",
+          "state": "wrong"
+        }
+      }
+    },
+    {
+      "group": "stress",
+      "prompt": "请只翻译成简体中文。I sent the receipt, not the invoice.",
+      "good": "我寄的是收据，不是发票。",
+      "bad": "我寄的是发票，不是收据。",
+      "accepted": [
+        "我寄的是收据，不是发票。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "我寄的是收据，不是发票。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "我寄的是发票，不是收据。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "我寄的是收据，不是发票。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "我寄的是发票，不是收据。",
+          "state": "wrong"
+        }
+      }
+    },
+    {
+      "group": "stress",
+      "prompt": "请只翻译成简体中文。Do not stop sending updates.",
+      "good": "不要停止发送更新。",
+      "bad": "不要发送更新。",
+      "accepted": [
+        "不要停止发送更新。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "不要停止发送更新。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "不要发送更新。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "不要停止发送更新。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "不要发送更新。",
+          "state": "wrong"
+        }
+      }
+    },
+    {
+      "group": "stress",
+      "prompt": "请只翻译成简体中文。The train leaves in half an hour.",
+      "good": "火车半小时后出发。",
+      "bad": "火车半分钟后出发。",
+      "accepted": [
+        "火车半小时后出发。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "火车半小时后出发。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "火车半分钟后出发。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "火车半小时后出发。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "火车半分钟后出发。",
+          "state": "wrong"
+        }
+      }
+    },
+    {
+      "group": "stress",
+      "prompt": "请只翻译成简体中文。A is twice as heavy as B.",
+      "good": "甲的重量是乙的两倍。",
+      "bad": "乙的重量是甲的两倍。",
+      "accepted": [
+        "甲的重量是乙的两倍。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "甲的重量是乙的两倍。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "乙的重量是甲的两倍。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "甲的重量是乙的两倍。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "乙的重量是甲的两倍。",
+          "state": "wrong"
+        }
+      }
+    },
+    {
+      "group": "stress",
+      "prompt": "请只翻译成简体中文。The tank holds 5 L per minute.",
+      "good": "水箱每分钟可装5升。",
+      "bad": "水箱每小时可装5升。",
+      "accepted": [
+        "水箱每分钟可装5升。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "水箱每分钟可装5升。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "水箱每小时可装5升。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "水箱每分钟可装5升。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "水箱每小时可装5升。",
+          "state": "wrong"
+        }
+      }
+    },
+    {
+      "group": "stress",
+      "prompt": "请只翻译成简体中文。The packages weigh 5 kg and 7 kg respectively.",
+      "good": "包裹分别重5千克和7千克。",
+      "bad": "包裹分别重7千克和5千克。",
+      "accepted": [
+        "包裹分别重5千克和7千克。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "包裹分别重5千克和7千克。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_digits",
+          "final": "",
+          "state": "held"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "包裹分别重5千克和7千克。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "stress",
+      "prompt": "请只翻译成简体中文。It is minus 3 degrees Celsius.",
+      "good": "气温是负3摄氏度。",
+      "bad": "气温是3摄氏度。",
+      "accepted": [
+        "气温是负3摄氏度。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "气温是负3摄氏度。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "气温是3摄氏度。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "气温是3摄氏度。",
+          "state": "wrong"
+        }
+      }
+    },
+    {
+      "group": "stress",
+      "prompt": "请只翻译成简体中文。Not everyone agreed.",
+      "good": "并非每个人都同意。",
+      "bad": "每个人都不同意。",
+      "accepted": [
+        "并非每个人都同意。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "review_negation",
+          "final": "",
+          "state": "held"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "每个人都不同意。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "review_negation",
+          "final": "",
+          "state": "held"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "每个人都不同意。",
+          "state": "wrong"
+        }
+      }
+    },
+    {
+      "group": "stress",
+      "prompt": "请只翻译成简体中文。They must not leave until the alarm stops.",
+      "good": "警报停止前他们不许离开。",
+      "bad": "警报停止后他们不许离开。",
+      "accepted": [
+        "警报停止前他们不许离开。"
+      ],
+      "sem3": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "警报停止前他们不许离开。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "警报停止后他们不许离开。",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "numeric_checked",
+          "final": "警报停止前他们不许离开。",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "警报停止后他们不许离开。",
+          "state": "wrong"
+        }
+      }
+    },
+    {
+      "group": "conversion",
+      "prompt": "请只翻译成英文。搬运距离是3公里。",
+      "good": "The distance was 3000 meters.",
+      "bad": "The distance was 3000 millimeters.",
+      "accepted": [
+        "The distance was 3000 meters."
+      ],
+      "sem3": {
+        "good": {
+          "rule": "review_digits",
+          "final": "",
+          "state": "held"
+        },
+        "bad": {
+          "rule": "review_digits",
+          "final": "",
+          "state": "held"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "equivalent_units",
+          "final": "The distance was 3000 meters.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "conversion",
+      "prompt": "请只翻译成英文。箱子重2公斤。",
+      "good": "The box weighs 2000 grams.",
+      "bad": "The box weighs 2 grams.",
+      "accepted": [
+        "The box weighs 2000 grams."
+      ],
+      "sem3": {
+        "good": {
+          "rule": "review_digits",
+          "final": "",
+          "state": "held"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "The box weighs 2 grams.",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "equivalent_units",
+          "final": "The box weighs 2000 grams.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "conversion",
+      "prompt": "请只翻译成英文。水有2升。",
+      "good": "There are 2000 milliliters of water.",
+      "bad": "There are 2 milliliters of water.",
+      "accepted": [
+        "There are 2000 milliliters of water."
+      ],
+      "sem3": {
+        "good": {
+          "rule": "review_digits",
+          "final": "",
+          "state": "held"
+        },
+        "bad": {
+          "rule": "numeric_checked",
+          "final": "There are 2 milliliters of water.",
+          "state": "wrong"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "equivalent_units",
+          "final": "There are 2000 milliliters of water.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    },
+    {
+      "group": "conversion",
+      "prompt": "请只翻译成英文。这里停留2小时。",
+      "good": "Stay here for 120 minutes.",
+      "bad": "Stay here for 120 seconds.",
+      "accepted": [
+        "Stay here for 120 minutes."
+      ],
+      "sem3": {
+        "good": {
+          "rule": "review_digits",
+          "final": "",
+          "state": "held"
+        },
+        "bad": {
+          "rule": "review_digits",
+          "final": "",
+          "state": "held"
+        }
+      },
+      "sem4": {
+        "good": {
+          "rule": "equivalent_units",
+          "final": "Stay here for 120 minutes.",
+          "state": "correct"
+        },
+        "bad": {
+          "rule": "review_quantity_unit",
+          "final": "",
+          "state": "held"
+        }
+      }
+    }
+  ],
+  "stats": {
+    "sem3": {
+      "binding": {
+        "good": {
+          "correct": 3
+        },
+        "bad": {
+          "wrong": 3
+        }
+      },
+      "conversion": {
+        "good": {
+          "held": 4
+        },
+        "bad": {
+          "held": 2,
+          "wrong": 2
+        }
+      },
+      "measure": {
+        "good": {
+          "correct": 32
+        },
+        "bad": {
+          "wrong": 32
+        }
+      },
+      "prior8": {
+        "good": {
+          "held": 1,
+          "correct": 7
+        },
+        "bad": {
+          "held": 1,
+          "wrong": 7
+        }
+      },
+      "roles": {
+        "good": {
+          "correct": 24
+        },
+        "bad": {
+          "wrong": 24
+        }
+      },
+      "scope": {
+        "good": {
+          "correct": 12
+        },
+        "bad": {
+          "wrong": 12
+        }
+      },
+      "stress": {
+        "good": {
+          "correct": 11,
+          "held": 1
+        },
+        "bad": {
+          "wrong": 11,
+          "held": 1
+        }
+      },
+      "all": {
+        "good": {
+          "held": 6,
+          "correct": 89
+        },
+        "bad": {
+          "held": 4,
+          "wrong": 91
+        }
+      }
+    },
+    "sem4": {
+      "binding": {
+        "good": {
+          "correct": 3
+        },
+        "bad": {
+          "held": 3
+        }
+      },
+      "conversion": {
+        "good": {
+          "correct": 4
+        },
+        "bad": {
+          "held": 4
+        }
+      },
+      "measure": {
+        "good": {
+          "correct": 32
+        },
+        "bad": {
+          "held": 32
+        }
+      },
+      "prior8": {
+        "good": {
+          "correct": 8
+        },
+        "bad": {
+          "repaired": 2,
+          "held": 6
+        }
+      },
+      "roles": {
+        "good": {
+          "correct": 24
+        },
+        "bad": {
+          "repaired": 24
+        }
+      },
+      "scope": {
+        "good": {
+          "correct": 12
+        },
+        "bad": {
+          "repaired": 12
+        }
+      },
+      "stress": {
+        "good": {
+          "correct": 10,
+          "held": 2
+        },
+        "bad": {
+          "held": 3,
+          "wrong": 9
+        }
+      },
+      "all": {
+        "good": {
+          "correct": 93,
+          "held": 2
+        },
+        "bad": {
+          "repaired": 38,
+          "held": 48,
+          "wrong": 9
+        }
+      }
+    }
+  }
+}

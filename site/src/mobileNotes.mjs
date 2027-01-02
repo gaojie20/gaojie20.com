@@ -39,7 +39,10 @@ const notes=[
  ['Which errors can output checks fix?','Run baseline CPU, guarded CPU and FIH on 22 prompts, then test four post-build prompts on both CPU paths.','Raw CPU answers matched on all 22 prompts. Checks raised passes from 14 to 21. FIH passed 7. A new prompt exposed a change from collecting tickets to buying them.','Check actions and actors, use independent prompts and verify offline operation.']],
  ['m03a-v03','M03-A · v0.3','2027-01-02',
  ['修正了动作，盲测多答对了几题？','在 MA1 上独立运行两版 CPU 和 FIH。对外部语料的译文隐藏来源再判分，旧题另计。','两版自研盲题均通过 15/18，FIH 通过 13/18。26 道回归题分别通过 24、26 和 10 题。','已补齐 40 次，下一轮核对人物关系、否定范围和单位。'],
- ['Did action checks improve blind translations?','Run both CPU versions and FIH on MA1, mask the source of translations and score regression prompts separately.','Both CPU versions passed 15/18 blind prompts and FIH passed 13. Regression passes were 24, 26 and 10 of 26, respectively.','All 40 follow-up runs are complete. Next, test roles, negation and units.']]
+ ['Did action checks improve blind translations?','Run both CPU versions and FIH on MA1, mask the source of translations and score regression prompts separately.','Both CPU versions passed 15/18 blind prompts and FIH passed 13. Regression passes were 24, 26 and 10 of 26, respectively.','All 40 follow-up runs are complete. Next, test roles, negation and units.']],
+ ['m03a-v04','M03-A · v0.4','2027-01-02',
+ ['自研引擎 v0.4 多过 4 题，盲测为何少过 1 题？','52 道题分别运行 v0.3、v0.4 与 FIH。隐藏来源评阅 32 道新盲题，另查 95 组正误样本。','v0.4 修复了三道旧错题和两道人物关系题，却误拦了“兩個小時”的正确译文。独立盲测中 v0.3 通过 28 题，v0.4 与 FIH 各通过 27 题。','换新题验证数词、否定范围与条件关系，加入第二位评阅者。'],
+ ['Why did v0.4 gain four passes but lose one on blind prompts?','Compare v0.3, v0.4 and FIH on 52 prompts. Grade 32 fresh prompts with sources hidden and test 95 paired examples separately.','Version 0.4 fixed three past errors and two ownership prompts but held a correct translation of “two hours”. On blind prompts v0.3 passed 28, v0.4 and FIH each passed 27.','Test number words, negation and conditions on new prompts with a second reviewer.']]
 ];
 
 export function timeline(en,url,t){

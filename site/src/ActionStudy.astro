@@ -191,7 +191,7 @@ const component={en,t,study,blind,ids,engines,at,img,reason};
    [t('验证动作和角色的对应','Test role binding'),t('以 B04 和 B14 为起点，成对交换发件人和收件人、说话人和听话人，加入否定范围、时态和单位变化。每对保留一个正确对照，分别统计误拦和漏拦。','Start from B04 and B14. Swap sender and recipient or speaker and listener. Vary negation, tense and units. Keep a correct control for each pair and count false holds as well as missed errors.')],
    [t('另建未见题并交叉评阅','Reserve fresh prompts for cross-review'),t('已揭盲的 18 题转入回归。由独立评阅者保管下一批改写题和反向例子，先锁定判分条件，再比较正确率、拦截率与等待时间。','Move these 18 prompts into regression testing. Have independent reviewers reserve paraphrases and reversed-role cases, agree on criteria in advance and compare accuracy, hold rates and latency.')]
   ].map(([label,copy],i)=><li><b>0{i+1}</b><div><strong>{label}</strong><p>{copy}</p></div></li>)}</ol>
-  <div class="m3refs"><a href={url('hw05-m03a-v021')}>← {t('前篇 · v0.2.1 输出校验','Previous · v0.2.1 output checks')}</a><a href={url('hw05')}>{t('返回 HW-05 研究总览','HW-05 overview')} ↗</a></div>
+  <div class="m3refs"><a href={url('hw05-m03a-v04')}>{t('后续 · v0.4 与 32 道新盲题','Next · v0.4 and 32 fresh prompts')} →</a><a href={url('hw05-m03a-v021')}>← {t('前篇 · v0.2.1 输出校验','Previous · v0.2.1 output checks')}</a><a href={url('hw05')}>{t('返回 HW-05 研究总览','HW-05 overview')} ↗</a></div>
  </section>
  <StudyViewer {t}/>
 </article>

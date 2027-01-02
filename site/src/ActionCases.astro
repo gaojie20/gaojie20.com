@@ -1,5 +1,6 @@
 ---
-const {en,t,study,blind,ids,engines,at,img,reason}=Astro.props;
+import StudyCases from './StudyCases.astro';
+const {en,t,study}=Astro.props;
 const names=[
  ['十分钟前','Departure'],['换衬衫','Exchange'],['何时离开','How soon'],['帮助谁','Help whom'],['主观判断','A sign'],['交报告','Report'],
  ['到校反问','School'],['尝试意愿','Desire'],['天气预报','Forecast'],['买花','Flowers'],['下午在家','At home'],['离校年龄','Age'],
@@ -15,50 +16,5 @@ const group=i=>i<18?'blind':i<24?'priority':'extra';
 const filters=[['all',t('全部 44','All 44')],['blind',t('盲题 18','Blind 18')],['priority',t('优先回归 6','Priority 6')],['extra',t('含补测 20','Follow-up 20')],['change',t('改写 3','Changes 3')],['miss',t('自研盲题失分 3','CPU misses 3')]];
 const cats=(c,i)=>['all',group(i),study.summary.all.changed.includes(c)&&'change',study.summary.blind.sem3.failed.includes(c)&&'miss'].filter(Boolean).join(' ');
 const label=i=>i<18?t('独立盲题','Blind prompt'):i<24?t('优先回归','Priority regression'):i<34?t('补充回归 · FIH 晚间补测','Extra · FIH in evening'):t('补充回归 · 晚间三路同题','Extra · three evening runs');
-const status=r=>r.passed==='True'?t('通过','Pass'):t('未通过','Fail');
 ---
-<div class="gc" data-quiz data-initial="U3" id="prompts">
- <div class="gfilters" role="group" aria-label={t('筛选题目','Filter prompts')}>
-  {filters.map(([key,name])=><button type="button" data-filter={key} aria-pressed={String(key==='all')}>{name}</button>)}
- </div>
- <div class="gchoices">{ids.map((c,i)=><a href={'#case-'+c} data-choice={c} data-categories={cats(c,i)}><b>{c}</b>{title(i)}</a>)}</div>
- <div class="gmove" tabindex="-1"><button data-step="-1" type="button">← {t('上一题','Previous')}</button><span data-position aria-live="polite"></span><button data-step="1" type="button">{t('下一题','Next')} →</button></div>
- {ids.map((c,i)=><div class="gcase" data-card={c} id={'case-'+c} data-group>
-  <div class="gprompt">
-   <span>{c}　/　{label(i)}</span><p>{study.bank[c]}</p>
-   {i<18&&<small>{t('参考译文','Reference')}　{blind.pairs[i].ref}<br/><a href={blind.attribution.license}>{blind.attribution.credits[c]}</a></small>}
-  </div>
-
-  <div class="gcols">
-   {engines.map(([k,name,style])=>{
-    const r=at(c,k);
-    if(!r)throw new Error(c+" "+k);
-    const session=r.batch==='live'?t('首批','First batch'):t('晚间补测','Follow-up');
-    const stamp=session+' · '+r.observed.slice(11,19);
-    const desc=stamp+' · '+c+' · '+name+' · '+status(r)+' · '+r.ui_final_set_ms+' ms · '+reason(r);
-    return <div class={'gengine '+style} data-route={k}>
-     <div class="gcap"><b>{name}</b><span class:list={{wrong:r.passed==='False'}}>{r.passed==='True'?'✓':'×'} {status(r)}</span></div>
-     <div class="runStamp" data-session={r.batch}>{stamp}</div>
-     <div class="gbody">
-      <div><div class="gms">{t('完成','Final')} <b>{r.ui_final_set_ms}</b> ms<br/>{t('首段','First chunk')} {r.model_first_ms} ms</div>
-       <pre>{r.final||t('未放行 · 需要人工复核','Held for manual review')}</pre>
-       {k!=='ref'&&<small class="grule">{r.rule} · {r.guard_us} µs</small>}
-       {r.raw!==r.final&&<details class="graw"><summary>{t('查看模型原文','Raw model output')}</summary><pre>{r.raw}</pre></details>}
-      </div>
-      <a class="m3zoom" data-photo href={img+r.screenshot} data-description={desc}><img src={img+r.screenshot} width="1080" height="2388" loading="lazy" alt={desc}/><span>{t('原图','Original')} ↗</span></a>
-     </div>
-     <p class="averdict">{reason(r)}</p>
-    </div>
-   })}
-  </div>
- </div>)}
- <a class="backChoices" href="#prompts">↑ {t('返回题号和筛选','Back to filters')}</a>
-</div>
-<details class="m3details gfull"><summary>{t('查看全部 44 题的判定和完成用时 · ms','All 44 prompts · grades and final times in ms')}</summary>
- <div class="magApptableBox" tabindex="0"><table class="m3metrics">
-  <thead><tr><th>{t('题目','Prompt')}</th>{engines.map(([,name])=><th>{name}</th>)}</tr></thead>
-  <tbody>{ids.map((c,i)=><tr><td><a href={'#case-'+c}>{c} · {title(i)}</a></td>{engines.map(([k])=>{
-    const r=at(c,k);return <td class:list={{wrong:r?.passed==='False'}}>{(r.passed==='True'?'✓ ':'× ')+r.ui_final_set_ms}</td>
-   })}</tr>)}</tbody>
- </table></div>
-</details>
+<StudyCases {...Astro.props} {...{title,filters,cats,label}} initial="U3"/>

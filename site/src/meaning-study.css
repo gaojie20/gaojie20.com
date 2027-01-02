@@ -1,0 +1,46 @@
+.meaning .ahead,.meaning .arow{grid-template-columns:17% minmax(0,1fr) minmax(0,1fr);gap:5%}
+ .meaning .freezeId{font:500 16px/1.8 var(--mono);color:var(--rust)}
+.meaning .apips{display:grid;grid-template-columns:repeat(16,1fr);gap:3px 2px}
+.meaning .apips.all{grid-template-columns:repeat(26,1fr)}
+.meaning .arow i{height:9px;min-width:0}
+.meaning .ghero h1 span{font-size:clamp(33px,4vw,59px)}
+.meaning section,.meaning .pairBrowser,.meaning .pairSpec{scroll-margin-top:96px}
+.meaning code{font:500 14px/1.6 var(--mono);overflow-wrap:anywhere}
+.meaning .aimport>div,.meaning .aballot>div>div{min-width:0}
+.meaning .gtrace>div{margin-top:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.meaning .gtrace>p{font-size:17px;line-height:1.7}
+.meaning .gtrace>div>div small{font-weight:600}
+.meaning .gtrace code,.pairDecision code,.meaning .aimport code{color:#475e5c}
+.changeList>div{display:flex;flex-wrap:wrap;align-items:center;gap:5px 22px;border-bottom:1px solid var(--line);padding-block:9px}
+.changeList b{min-width:130px;font-size:16px}
+.changeList a,.pairCount{font:500 15px/2 var(--mono)}
+.meaning .apips i.hit{background:var(--bar)}
+.meaning .pairChart{background:var(--slate);color:white;display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:28px;margin-block:24px}
+.pairChart>div>div{display:flex;justify-content:space-between;align-items:center;font-size:15px;gap:6px}
+.pairChart b{font:550 20px var(--mono)}
+.pairChart .pairBar{gap:0;margin-block:22px 16px}
+.pairBar i{height:23px}
+.pairLegend span:before{content:"";display:inline-block;width:9px;height:9px;margin-right:6px}
+.pairBar i,.pairLegend span:before{background:#8ee3c7}
+.pairBar i:nth-child(2),.pairLegend span:nth-child(2):before{background:#a0c6f4}
+.pairBar i:last-child,.pairLegend span:last-child:before{background:#ffad7b}
+.pairBrowser{margin-top:28px}
+.pairControls{display:grid;grid-template-columns:1fr 48px 1fr 48px;gap:10px;margin:14px 0 6px}
+.pairControls select{color:var(--slate);background:transparent;border:1px solid #869895;border-radius:0;min-width:0;width:100%;min-height:44px;font:500 16px Plex,Han,sans-serif;padding:6px}
+.pairControls select:focus-visible,.pairControls button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.pairCount{color:var(--teal)}
+.pairSpec{background:var(--soft);padding:22px 26px;margin-top:10px}
+.meaning .pairSpec>p{margin-top:0;font-size:19px;font-weight:600}
+.pairSpec>p b{font:500 16px var(--mono);color:var(--teal)}
+.pairGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.pairGrid>div{border-top:3px solid var(--teal);padding-top:14px}
+.pairGrid>div+div{border-color:var(--rust)}
+.pairGrid>div>pre{min-height:3.3em}
+.pairDecision{border-top:1px solid #bdcbc5;padding-block:12px;display:grid;grid-template-columns:auto auto;align-items:center}
+.pairDecision span{text-align:right;color:var(--teal);font-weight:600}
+.meaning .wrong{color:var(--rust)}
+.pairDecision pre,.pairDecision code{grid-column:1/-1;margin-block:4px}
+.meaning .pairTable a{font-weight:600}
+@media(max-width:880px){.meaning .pairChart{grid-template-columns:1fr;gap:30px}.meaning .pairBar{margin:12px 0}.meaning .gchoices a{overflow-wrap:anywhere}.meaning .ghero h1 span{font-size:clamp(28px,8.35vw,42px)}}
+@media(max-width:640px){.meaning .gtrace>div,.pairGrid{grid-template-columns:minmax(0,1fr)}.pairGrid>div>pre{min-height:0}.pairSpec,.meaning .pairChart{padding:16px}.pairControls{grid-template-columns:42px 1fr 42px;gap:6px}.pairControls select:first-child{grid-column:1/-1}.meaning .pairChart>div>div{font-size:13px}.pairChart b{font-size:16px}.changeList b{width:100%}.meaning .arow{font-size:14px}.meaning .apips{gap:2px 1px}.meaning .aimport code{font-size:11px}.meaning .gchoices a{padding:5px 2px;font-size:12px}.meaning .gchoices b{font-size:12px}.meaning .gtrace{padding:15px}}
+@media(max-width:375px){.meaning .arow strong{font-size:20px}.meaning .gchoices{grid-template-columns:1fr 1fr}.meaning .arow,.meaning .ahead{font-size:12px}}

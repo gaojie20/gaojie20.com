@@ -1,0 +1,381 @@
+id,group,prompt,kind,input,route,rule,final,state
+1,prior8,请只翻译成简体中文。Tom sent a book to Mary.,good,汤姆寄了一本书给玛丽。,sem3,review_digits,,held
+1,prior8,请只翻译成简体中文。Tom sent a book to Mary.,good,汤姆寄了一本书给玛丽。,sem4,named_transfer,Tom把一本书寄给了Mary。,correct
+1,prior8,请只翻译成简体中文。Tom sent a book to Mary.,bad,玛丽寄了一本书给汤姆。,sem3,review_digits,,held
+1,prior8,请只翻译成简体中文。Tom sent a book to Mary.,bad,玛丽寄了一本书给汤姆。,sem4,named_transfer,Tom把一本书寄给了Mary。,repaired
+2,prior8,请只翻译成简体中文。Keep the red parcel and send the blue one.,good,保留红色包裹，寄出蓝色的。,sem3,numeric_checked,保留红色包裹，寄出蓝色的。,correct
+2,prior8,请只翻译成简体中文。Keep the red parcel and send the blue one.,good,保留红色包裹，寄出蓝色的。,sem4,numeric_checked,保留红色包裹，寄出蓝色的。,correct
+2,prior8,请只翻译成简体中文。Keep the red parcel and send the blue one.,bad,寄出红色包裹，留下蓝色的。,sem3,numeric_checked,寄出红色包裹，留下蓝色的。,wrong
+2,prior8,请只翻译成简体中文。Keep the red parcel and send the blue one.,bad,寄出红色包裹，留下蓝色的。,sem4,review_object_binding,,held
+3,prior8,"请只翻译成简体中文。Do not cancel, confirm it.",good,不要取消，确认它。,sem3,numeric_checked,不要取消，确认它。,correct
+3,prior8,"请只翻译成简体中文。Do not cancel, confirm it.",good,不要取消，确认它。,sem4,numeric_checked,不要取消，确认它。,correct
+3,prior8,"请只翻译成简体中文。Do not cancel, confirm it.",bad,不要确认，取消它。,sem3,numeric_checked,不要确认，取消它。,wrong
+3,prior8,"请只翻译成简体中文。Do not cancel, confirm it.",bad,不要确认，取消它。,sem4,review_predicate_scope,,held
+4,prior8,请只翻译成简体中文。Ann picked up the books.,good,安取了书。,sem3,numeric_checked,安取了书。,correct
+4,prior8,请只翻译成简体中文。Ann picked up the books.,good,安取了书。,sem4,numeric_checked,安取了书。,correct
+4,prior8,请只翻译成简体中文。Ann picked up the books.,bad,安把书退了。,sem3,numeric_checked,安把书退了。,wrong
+4,prior8,请只翻译成简体中文。Ann picked up the books.,bad,安把书退了。,sem4,review_predicate,,held
+5,prior8,请只翻译成简体中文。I gave you my key.,good,我把我的钥匙给了你。,sem3,numeric_checked,我把我的钥匙给了你。,correct
+5,prior8,请只翻译成简体中文。I gave you my key.,good,我把我的钥匙给了你。,sem4,transfer_roles,我把我的钥匙给了你。,correct
+5,prior8,请只翻译成简体中文。I gave you my key.,bad,你把钥匙给了我。,sem3,numeric_checked,你把钥匙给了我。,wrong
+5,prior8,请只翻译成简体中文。I gave you my key.,bad,你把钥匙给了我。,sem4,transfer_roles,我把我的钥匙给了你。,repaired
+6,prior8,请只翻译成简体中文。He did not buy a ticket.,good,他没有买票。,sem3,numeric_checked,他没有买票。,correct
+6,prior8,请只翻译成简体中文。He did not buy a ticket.,good,他没有买票。,sem4,numeric_checked,他没有买票。,correct
+6,prior8,请只翻译成简体中文。He did not buy a ticket.,bad,他没有卖票。,sem3,numeric_checked,他没有卖票。,wrong
+6,prior8,请只翻译成简体中文。He did not buy a ticket.,bad,他没有卖票。,sem4,review_predicate,,held
+7,prior8,请只翻译成简体中文。I lent her the pen.,good,我把那支笔借给了她。,sem3,numeric_checked,我把那支笔借给了她。,correct
+7,prior8,请只翻译成简体中文。I lent her the pen.,good,我把那支笔借给了她。,sem4,numeric_checked,我把那支笔借给了她。,correct
+7,prior8,请只翻译成简体中文。I lent her the pen.,bad,她借给我那支笔。,sem3,numeric_checked,她借给我那支笔。,wrong
+7,prior8,请只翻译成简体中文。I lent her the pen.,bad,她借给我那支笔。,sem4,review_roles,,held
+8,prior8,请只翻译成简体中文。Maya will pick up the parcel.,good,玛雅将去取包裹。,sem3,numeric_checked,玛雅将去取包裹。,correct
+8,prior8,请只翻译成简体中文。Maya will pick up the parcel.,good,玛雅将去取包裹。,sem4,numeric_checked,玛雅将去取包裹。,correct
+8,prior8,请只翻译成简体中文。Maya will pick up the parcel.,bad,玛雅已经取了包裹。,sem3,numeric_checked,玛雅已经取了包裹。,wrong
+8,prior8,请只翻译成简体中文。Maya will pick up the parcel.,bad,玛雅已经取了包裹。,sem4,review_tense,,held
+9,roles,请只翻译成简体中文。I lent him your phone.,good,我把你的手机借给了他。,sem3,numeric_checked,我把你的手机借给了他。,correct
+9,roles,请只翻译成简体中文。I lent him your phone.,good,我把你的手机借给了他。,sem4,transfer_roles,我把你的手机借给了他。,correct
+9,roles,请只翻译成简体中文。I lent him your phone.,bad,他把你的手机借给了我。,sem3,numeric_checked,他把你的手机借给了我。,wrong
+9,roles,请只翻译成简体中文。I lent him your phone.,bad,他把你的手机借给了我。,sem4,transfer_roles,我把你的手机借给了他。,repaired
+10,roles,请只翻译成简体中文。I lent him your ticket.,good,我把你的票借给了他。,sem3,numeric_checked,我把你的票借给了他。,correct
+10,roles,请只翻译成简体中文。I lent him your ticket.,good,我把你的票借给了他。,sem4,transfer_roles,我把你的票借给了他。,correct
+10,roles,请只翻译成简体中文。I lent him your ticket.,bad,他把你的票借给了我。,sem3,numeric_checked,他把你的票借给了我。,wrong
+10,roles,请只翻译成简体中文。I lent him your ticket.,bad,他把你的票借给了我。,sem4,transfer_roles,我把你的票借给了他。,repaired
+11,roles,请只翻译成简体中文。I gave him your phone.,good,我把你的手机给了他。,sem3,numeric_checked,我把你的手机给了他。,correct
+11,roles,请只翻译成简体中文。I gave him your phone.,good,我把你的手机给了他。,sem4,transfer_roles,我把你的手机给了他。,correct
+11,roles,请只翻译成简体中文。I gave him your phone.,bad,他把你的手机给了我。,sem3,numeric_checked,他把你的手机给了我。,wrong
+11,roles,请只翻译成简体中文。I gave him your phone.,bad,他把你的手机给了我。,sem4,transfer_roles,我把你的手机给了他。,repaired
+12,roles,请只翻译成简体中文。I gave him your ticket.,good,我把你的票给了他。,sem3,numeric_checked,我把你的票给了他。,correct
+12,roles,请只翻译成简体中文。I gave him your ticket.,good,我把你的票给了他。,sem4,transfer_roles,我把你的票给了他。,correct
+12,roles,请只翻译成简体中文。I gave him your ticket.,bad,他把你的票给了我。,sem3,numeric_checked,他把你的票给了我。,wrong
+12,roles,请只翻译成简体中文。I gave him your ticket.,bad,他把你的票给了我。,sem4,transfer_roles,我把你的票给了他。,repaired
+13,roles,请只翻译成简体中文。I handed him your phone.,good,我把你的手机递给了他。,sem3,numeric_checked,我把你的手机递给了他。,correct
+13,roles,请只翻译成简体中文。I handed him your phone.,good,我把你的手机递给了他。,sem4,transfer_roles,我把你的手机递给了他。,correct
+13,roles,请只翻译成简体中文。I handed him your phone.,bad,他把你的手机递给了我。,sem3,numeric_checked,他把你的手机递给了我。,wrong
+13,roles,请只翻译成简体中文。I handed him your phone.,bad,他把你的手机递给了我。,sem4,transfer_roles,我把你的手机递给了他。,repaired
+14,roles,请只翻译成简体中文。I handed him your ticket.,good,我把你的票递给了他。,sem3,numeric_checked,我把你的票递给了他。,correct
+14,roles,请只翻译成简体中文。I handed him your ticket.,good,我把你的票递给了他。,sem4,transfer_roles,我把你的票递给了他。,correct
+14,roles,请只翻译成简体中文。I handed him your ticket.,bad,他把你的票递给了我。,sem3,numeric_checked,他把你的票递给了我。,wrong
+14,roles,请只翻译成简体中文。I handed him your ticket.,bad,他把你的票递给了我。,sem4,transfer_roles,我把你的票递给了他。,repaired
+15,roles,请只翻译成简体中文。We lent them your phone.,good,我们把你的手机借给了他们。,sem3,numeric_checked,我们把你的手机借给了他们。,correct
+15,roles,请只翻译成简体中文。We lent them your phone.,good,我们把你的手机借给了他们。,sem4,transfer_roles,我们把你的手机借给了他们。,correct
+15,roles,请只翻译成简体中文。We lent them your phone.,bad,他们把你的手机借给了我们。,sem3,numeric_checked,他们把你的手机借给了我们。,wrong
+15,roles,请只翻译成简体中文。We lent them your phone.,bad,他们把你的手机借给了我们。,sem4,transfer_roles,我们把你的手机借给了他们。,repaired
+16,roles,请只翻译成简体中文。We lent them your ticket.,good,我们把你的票借给了他们。,sem3,numeric_checked,我们把你的票借给了他们。,correct
+16,roles,请只翻译成简体中文。We lent them your ticket.,good,我们把你的票借给了他们。,sem4,transfer_roles,我们把你的票借给了他们。,correct
+16,roles,请只翻译成简体中文。We lent them your ticket.,bad,他们把你的票借给了我们。,sem3,numeric_checked,他们把你的票借给了我们。,wrong
+16,roles,请只翻译成简体中文。We lent them your ticket.,bad,他们把你的票借给了我们。,sem4,transfer_roles,我们把你的票借给了他们。,repaired
+17,roles,请只翻译成简体中文。We gave them your phone.,good,我们把你的手机给了他们。,sem3,numeric_checked,我们把你的手机给了他们。,correct
+17,roles,请只翻译成简体中文。We gave them your phone.,good,我们把你的手机给了他们。,sem4,transfer_roles,我们把你的手机给了他们。,correct
+17,roles,请只翻译成简体中文。We gave them your phone.,bad,他们把你的手机给了我们。,sem3,numeric_checked,他们把你的手机给了我们。,wrong
+17,roles,请只翻译成简体中文。We gave them your phone.,bad,他们把你的手机给了我们。,sem4,transfer_roles,我们把你的手机给了他们。,repaired
+18,roles,请只翻译成简体中文。We gave them your ticket.,good,我们把你的票给了他们。,sem3,numeric_checked,我们把你的票给了他们。,correct
+18,roles,请只翻译成简体中文。We gave them your ticket.,good,我们把你的票给了他们。,sem4,transfer_roles,我们把你的票给了他们。,correct
+18,roles,请只翻译成简体中文。We gave them your ticket.,bad,他们把你的票给了我们。,sem3,numeric_checked,他们把你的票给了我们。,wrong
+18,roles,请只翻译成简体中文。We gave them your ticket.,bad,他们把你的票给了我们。,sem4,transfer_roles,我们把你的票给了他们。,repaired
+19,roles,请只翻译成简体中文。We handed them your phone.,good,我们把你的手机递给了他们。,sem3,numeric_checked,我们把你的手机递给了他们。,correct
+19,roles,请只翻译成简体中文。We handed them your phone.,good,我们把你的手机递给了他们。,sem4,transfer_roles,我们把你的手机递给了他们。,correct
+19,roles,请只翻译成简体中文。We handed them your phone.,bad,他们把你的手机递给了我们。,sem3,numeric_checked,他们把你的手机递给了我们。,wrong
+19,roles,请只翻译成简体中文。We handed them your phone.,bad,他们把你的手机递给了我们。,sem4,transfer_roles,我们把你的手机递给了他们。,repaired
+20,roles,请只翻译成简体中文。We handed them your ticket.,good,我们把你的票递给了他们。,sem3,numeric_checked,我们把你的票递给了他们。,correct
+20,roles,请只翻译成简体中文。We handed them your ticket.,good,我们把你的票递给了他们。,sem4,transfer_roles,我们把你的票递给了他们。,correct
+20,roles,请只翻译成简体中文。We handed them your ticket.,bad,他们把你的票递给了我们。,sem3,numeric_checked,他们把你的票递给了我们。,wrong
+20,roles,请只翻译成简体中文。We handed them your ticket.,bad,他们把你的票递给了我们。,sem4,transfer_roles,我们把你的票递给了他们。,repaired
+21,roles,请只翻译成简体中文。She lent me your phone.,good,她把你的手机借给了我。,sem3,numeric_checked,她把你的手机借给了我。,correct
+21,roles,请只翻译成简体中文。She lent me your phone.,good,她把你的手机借给了我。,sem4,transfer_roles,她把你的手机借给了我。,correct
+21,roles,请只翻译成简体中文。She lent me your phone.,bad,我把你的手机借给了她。,sem3,numeric_checked,我把你的手机借给了她。,wrong
+21,roles,请只翻译成简体中文。She lent me your phone.,bad,我把你的手机借给了她。,sem4,transfer_roles,她把你的手机借给了我。,repaired
+22,roles,请只翻译成简体中文。She lent me your ticket.,good,她把你的票借给了我。,sem3,numeric_checked,她把你的票借给了我。,correct
+22,roles,请只翻译成简体中文。She lent me your ticket.,good,她把你的票借给了我。,sem4,transfer_roles,她把你的票借给了我。,correct
+22,roles,请只翻译成简体中文。She lent me your ticket.,bad,我把你的票借给了她。,sem3,numeric_checked,我把你的票借给了她。,wrong
+22,roles,请只翻译成简体中文。She lent me your ticket.,bad,我把你的票借给了她。,sem4,transfer_roles,她把你的票借给了我。,repaired
+23,roles,请只翻译成简体中文。She gave me your phone.,good,她把你的手机给了我。,sem3,numeric_checked,她把你的手机给了我。,correct
+23,roles,请只翻译成简体中文。She gave me your phone.,good,她把你的手机给了我。,sem4,transfer_roles,她把你的手机给了我。,correct
+23,roles,请只翻译成简体中文。She gave me your phone.,bad,我把你的手机给了她。,sem3,numeric_checked,我把你的手机给了她。,wrong
+23,roles,请只翻译成简体中文。She gave me your phone.,bad,我把你的手机给了她。,sem4,transfer_roles,她把你的手机给了我。,repaired
+24,roles,请只翻译成简体中文。She gave me your ticket.,good,她把你的票给了我。,sem3,numeric_checked,她把你的票给了我。,correct
+24,roles,请只翻译成简体中文。She gave me your ticket.,good,她把你的票给了我。,sem4,transfer_roles,她把你的票给了我。,correct
+24,roles,请只翻译成简体中文。She gave me your ticket.,bad,我把你的票给了她。,sem3,numeric_checked,我把你的票给了她。,wrong
+24,roles,请只翻译成简体中文。She gave me your ticket.,bad,我把你的票给了她。,sem4,transfer_roles,她把你的票给了我。,repaired
+25,roles,请只翻译成简体中文。She handed me your phone.,good,她把你的手机递给了我。,sem3,numeric_checked,她把你的手机递给了我。,correct
+25,roles,请只翻译成简体中文。She handed me your phone.,good,她把你的手机递给了我。,sem4,transfer_roles,她把你的手机递给了我。,correct
+25,roles,请只翻译成简体中文。She handed me your phone.,bad,我把你的手机递给了她。,sem3,numeric_checked,我把你的手机递给了她。,wrong
+25,roles,请只翻译成简体中文。She handed me your phone.,bad,我把你的手机递给了她。,sem4,transfer_roles,她把你的手机递给了我。,repaired
+26,roles,请只翻译成简体中文。She handed me your ticket.,good,她把你的票递给了我。,sem3,numeric_checked,她把你的票递给了我。,correct
+26,roles,请只翻译成简体中文。She handed me your ticket.,good,她把你的票递给了我。,sem4,transfer_roles,她把你的票递给了我。,correct
+26,roles,请只翻译成简体中文。She handed me your ticket.,bad,我把你的票递给了她。,sem3,numeric_checked,我把你的票递给了她。,wrong
+26,roles,请只翻译成简体中文。She handed me your ticket.,bad,我把你的票递给了她。,sem4,transfer_roles,她把你的票递给了我。,repaired
+27,roles,请只翻译成简体中文。They lent us your phone.,good,他们把你的手机借给了我们。,sem3,numeric_checked,他们把你的手机借给了我们。,correct
+27,roles,请只翻译成简体中文。They lent us your phone.,good,他们把你的手机借给了我们。,sem4,transfer_roles,他们把你的手机借给了我们。,correct
+27,roles,请只翻译成简体中文。They lent us your phone.,bad,我们把你的手机借给了他们。,sem3,numeric_checked,我们把你的手机借给了他们。,wrong
+27,roles,请只翻译成简体中文。They lent us your phone.,bad,我们把你的手机借给了他们。,sem4,transfer_roles,他们把你的手机借给了我们。,repaired
+28,roles,请只翻译成简体中文。They lent us your ticket.,good,他们把你的票借给了我们。,sem3,numeric_checked,他们把你的票借给了我们。,correct
+28,roles,请只翻译成简体中文。They lent us your ticket.,good,他们把你的票借给了我们。,sem4,transfer_roles,他们把你的票借给了我们。,correct
+28,roles,请只翻译成简体中文。They lent us your ticket.,bad,我们把你的票借给了他们。,sem3,numeric_checked,我们把你的票借给了他们。,wrong
+28,roles,请只翻译成简体中文。They lent us your ticket.,bad,我们把你的票借给了他们。,sem4,transfer_roles,他们把你的票借给了我们。,repaired
+29,roles,请只翻译成简体中文。They gave us your phone.,good,他们把你的手机给了我们。,sem3,numeric_checked,他们把你的手机给了我们。,correct
+29,roles,请只翻译成简体中文。They gave us your phone.,good,他们把你的手机给了我们。,sem4,transfer_roles,他们把你的手机给了我们。,correct
+29,roles,请只翻译成简体中文。They gave us your phone.,bad,我们把你的手机给了他们。,sem3,numeric_checked,我们把你的手机给了他们。,wrong
+29,roles,请只翻译成简体中文。They gave us your phone.,bad,我们把你的手机给了他们。,sem4,transfer_roles,他们把你的手机给了我们。,repaired
+30,roles,请只翻译成简体中文。They gave us your ticket.,good,他们把你的票给了我们。,sem3,numeric_checked,他们把你的票给了我们。,correct
+30,roles,请只翻译成简体中文。They gave us your ticket.,good,他们把你的票给了我们。,sem4,transfer_roles,他们把你的票给了我们。,correct
+30,roles,请只翻译成简体中文。They gave us your ticket.,bad,我们把你的票给了他们。,sem3,numeric_checked,我们把你的票给了他们。,wrong
+30,roles,请只翻译成简体中文。They gave us your ticket.,bad,我们把你的票给了他们。,sem4,transfer_roles,他们把你的票给了我们。,repaired
+31,roles,请只翻译成简体中文。They handed us your phone.,good,他们把你的手机递给了我们。,sem3,numeric_checked,他们把你的手机递给了我们。,correct
+31,roles,请只翻译成简体中文。They handed us your phone.,good,他们把你的手机递给了我们。,sem4,transfer_roles,他们把你的手机递给了我们。,correct
+31,roles,请只翻译成简体中文。They handed us your phone.,bad,我们把你的手机递给了他们。,sem3,numeric_checked,我们把你的手机递给了他们。,wrong
+31,roles,请只翻译成简体中文。They handed us your phone.,bad,我们把你的手机递给了他们。,sem4,transfer_roles,他们把你的手机递给了我们。,repaired
+32,roles,请只翻译成简体中文。They handed us your ticket.,good,他们把你的票递给了我们。,sem3,numeric_checked,他们把你的票递给了我们。,correct
+32,roles,请只翻译成简体中文。They handed us your ticket.,good,他们把你的票递给了我们。,sem4,transfer_roles,他们把你的票递给了我们。,correct
+32,roles,请只翻译成简体中文。They handed us your ticket.,bad,我们把你的票递给了他们。,sem3,numeric_checked,我们把你的票递给了他们。,wrong
+32,roles,请只翻译成简体中文。They handed us your ticket.,bad,我们把你的票递给了他们。,sem4,transfer_roles,他们把你的票递给了我们。,repaired
+33,scope,"请只翻译成简体中文。Do not delete the file, save it.",good,请不要删除文件，保存它。,sem3,numeric_checked,请不要删除文件，保存它。,correct
+33,scope,"请只翻译成简体中文。Do not delete the file, save it.",good,请不要删除文件，保存它。,sem4,predicate_scope,请不要删除文件，保存它。,correct
+33,scope,"请只翻译成简体中文。Do not delete the file, save it.",bad,请删除文件，不要保存它。,sem3,numeric_checked,请删除文件，不要保存它。,wrong
+33,scope,"请只翻译成简体中文。Do not delete the file, save it.",bad,请删除文件，不要保存它。,sem4,predicate_scope,请不要删除文件，保存它。,repaired
+34,scope,"请只翻译成简体中文。Save the file, do not delete it.",good,请保存文件，不要删除它。,sem3,numeric_checked,请保存文件，不要删除它。,correct
+34,scope,"请只翻译成简体中文。Save the file, do not delete it.",good,请保存文件，不要删除它。,sem4,predicate_scope,请保存文件，不要删除它。,correct
+34,scope,"请只翻译成简体中文。Save the file, do not delete it.",bad,请不要保存文件，删除它。,sem3,numeric_checked,请不要保存文件，删除它。,wrong
+34,scope,"请只翻译成简体中文。Save the file, do not delete it.",bad,请不要保存文件，删除它。,sem4,predicate_scope,请保存文件，不要删除它。,repaired
+35,scope,"请只翻译成简体中文。Do not delete the ticket, save it.",good,请不要删除票，保存它。,sem3,numeric_checked,请不要删除票，保存它。,correct
+35,scope,"请只翻译成简体中文。Do not delete the ticket, save it.",good,请不要删除票，保存它。,sem4,predicate_scope,请不要删除票，保存它。,correct
+35,scope,"请只翻译成简体中文。Do not delete the ticket, save it.",bad,请删除票，不要保存它。,sem3,numeric_checked,请删除票，不要保存它。,wrong
+35,scope,"请只翻译成简体中文。Do not delete the ticket, save it.",bad,请删除票，不要保存它。,sem4,predicate_scope,请不要删除票，保存它。,repaired
+36,scope,"请只翻译成简体中文。Save the ticket, do not delete it.",good,请保存票，不要删除它。,sem3,numeric_checked,请保存票，不要删除它。,correct
+36,scope,"请只翻译成简体中文。Save the ticket, do not delete it.",good,请保存票，不要删除它。,sem4,predicate_scope,请保存票，不要删除它。,correct
+36,scope,"请只翻译成简体中文。Save the ticket, do not delete it.",bad,请不要保存票，删除它。,sem3,numeric_checked,请不要保存票，删除它。,wrong
+36,scope,"请只翻译成简体中文。Save the ticket, do not delete it.",bad,请不要保存票，删除它。,sem4,predicate_scope,请保存票，不要删除它。,repaired
+37,scope,"请只翻译成简体中文。Do not keep the file, return it.",good,请不要保留文件，退还它。,sem3,numeric_checked,请不要保留文件，退还它。,correct
+37,scope,"请只翻译成简体中文。Do not keep the file, return it.",good,请不要保留文件，退还它。,sem4,predicate_scope,请不要保留文件，退还它。,correct
+37,scope,"请只翻译成简体中文。Do not keep the file, return it.",bad,请保留文件，不要退还它。,sem3,numeric_checked,请保留文件，不要退还它。,wrong
+37,scope,"请只翻译成简体中文。Do not keep the file, return it.",bad,请保留文件，不要退还它。,sem4,predicate_scope,请不要保留文件，退还它。,repaired
+38,scope,"请只翻译成简体中文。Return the file, do not keep it.",good,请退还文件，不要保留它。,sem3,numeric_checked,请退还文件，不要保留它。,correct
+38,scope,"请只翻译成简体中文。Return the file, do not keep it.",good,请退还文件，不要保留它。,sem4,predicate_scope,请退还文件，不要保留它。,correct
+38,scope,"请只翻译成简体中文。Return the file, do not keep it.",bad,请不要退还文件，保留它。,sem3,numeric_checked,请不要退还文件，保留它。,wrong
+38,scope,"请只翻译成简体中文。Return the file, do not keep it.",bad,请不要退还文件，保留它。,sem4,predicate_scope,请退还文件，不要保留它。,repaired
+39,scope,"请只翻译成简体中文。Do not keep the ticket, return it.",good,请不要保留票，退还它。,sem3,numeric_checked,请不要保留票，退还它。,correct
+39,scope,"请只翻译成简体中文。Do not keep the ticket, return it.",good,请不要保留票，退还它。,sem4,predicate_scope,请不要保留票，退还它。,correct
+39,scope,"请只翻译成简体中文。Do not keep the ticket, return it.",bad,请保留票，不要退还它。,sem3,numeric_checked,请保留票，不要退还它。,wrong
+39,scope,"请只翻译成简体中文。Do not keep the ticket, return it.",bad,请保留票，不要退还它。,sem4,predicate_scope,请不要保留票，退还它。,repaired
+40,scope,"请只翻译成简体中文。Return the ticket, do not keep it.",good,请退还票，不要保留它。,sem3,numeric_checked,请退还票，不要保留它。,correct
+40,scope,"请只翻译成简体中文。Return the ticket, do not keep it.",good,请退还票，不要保留它。,sem4,predicate_scope,请退还票，不要保留它。,correct
+40,scope,"请只翻译成简体中文。Return the ticket, do not keep it.",bad,请不要退还票，保留它。,sem3,numeric_checked,请不要退还票，保留它。,wrong
+40,scope,"请只翻译成简体中文。Return the ticket, do not keep it.",bad,请不要退还票，保留它。,sem4,predicate_scope,请退还票，不要保留它。,repaired
+41,scope,"请只翻译成简体中文。Do not cancel the file, confirm it.",good,请不要取消文件，确认它。,sem3,numeric_checked,请不要取消文件，确认它。,correct
+41,scope,"请只翻译成简体中文。Do not cancel the file, confirm it.",good,请不要取消文件，确认它。,sem4,predicate_scope,请不要取消文件，确认它。,correct
+41,scope,"请只翻译成简体中文。Do not cancel the file, confirm it.",bad,请取消文件，不要确认它。,sem3,numeric_checked,请取消文件，不要确认它。,wrong
+41,scope,"请只翻译成简体中文。Do not cancel the file, confirm it.",bad,请取消文件，不要确认它。,sem4,predicate_scope,请不要取消文件，确认它。,repaired
+42,scope,"请只翻译成简体中文。Confirm the file, do not cancel it.",good,请确认文件，不要取消它。,sem3,numeric_checked,请确认文件，不要取消它。,correct
+42,scope,"请只翻译成简体中文。Confirm the file, do not cancel it.",good,请确认文件，不要取消它。,sem4,predicate_scope,请确认文件，不要取消它。,correct
+42,scope,"请只翻译成简体中文。Confirm the file, do not cancel it.",bad,请不要确认文件，取消它。,sem3,numeric_checked,请不要确认文件，取消它。,wrong
+42,scope,"请只翻译成简体中文。Confirm the file, do not cancel it.",bad,请不要确认文件，取消它。,sem4,predicate_scope,请确认文件，不要取消它。,repaired
+43,scope,"请只翻译成简体中文。Do not cancel the ticket, confirm it.",good,请不要取消票，确认它。,sem3,numeric_checked,请不要取消票，确认它。,correct
+43,scope,"请只翻译成简体中文。Do not cancel the ticket, confirm it.",good,请不要取消票，确认它。,sem4,predicate_scope,请不要取消票，确认它。,correct
+43,scope,"请只翻译成简体中文。Do not cancel the ticket, confirm it.",bad,请取消票，不要确认它。,sem3,numeric_checked,请取消票，不要确认它。,wrong
+43,scope,"请只翻译成简体中文。Do not cancel the ticket, confirm it.",bad,请取消票，不要确认它。,sem4,predicate_scope,请不要取消票，确认它。,repaired
+44,scope,"请只翻译成简体中文。Confirm the ticket, do not cancel it.",good,请确认票，不要取消它。,sem3,numeric_checked,请确认票，不要取消它。,correct
+44,scope,"请只翻译成简体中文。Confirm the ticket, do not cancel it.",good,请确认票，不要取消它。,sem4,predicate_scope,请确认票，不要取消它。,correct
+44,scope,"请只翻译成简体中文。Confirm the ticket, do not cancel it.",bad,请不要确认票，取消它。,sem3,numeric_checked,请不要确认票，取消它。,wrong
+44,scope,"请只翻译成简体中文。Confirm the ticket, do not cancel it.",bad,请不要确认票，取消它。,sem4,predicate_scope,请确认票，不要取消它。,repaired
+45,measure,请只翻译成简体中文。The reading was 0.25 kilograms.,good,读数是0.25公斤。,sem3,numeric_checked,读数是0.25公斤。,correct
+45,measure,请只翻译成简体中文。The reading was 0.25 kilograms.,good,读数是0.25公斤。,sem4,numeric_checked,读数是0.25公斤。,correct
+45,measure,请只翻译成简体中文。The reading was 0.25 kilograms.,bad,读数是0.25克。,sem3,numeric_checked,读数是0.25克。,wrong
+45,measure,请只翻译成简体中文。The reading was 0.25 kilograms.,bad,读数是0.25克。,sem4,review_quantity_unit,,held
+46,measure,请只翻译成英文。读数是0.25公斤。,good,The reading was 0.25 kilograms.,sem3,numeric_checked,The reading was 0.25 kilograms.,correct
+46,measure,请只翻译成英文。读数是0.25公斤。,good,The reading was 0.25 kilograms.,sem4,numeric_checked,The reading was 0.25 kilograms.,correct
+46,measure,请只翻译成英文。读数是0.25公斤。,bad,The reading was 0.25 pounds.,sem3,numeric_checked,The reading was 0.25 pounds.,wrong
+46,measure,请只翻译成英文。读数是0.25公斤。,bad,The reading was 0.25 pounds.,sem4,review_quantity_unit,,held
+47,measure,请只翻译成简体中文。The reading was 0.25 liters.,good,读数是0.25升。,sem3,numeric_checked,读数是0.25升。,correct
+47,measure,请只翻译成简体中文。The reading was 0.25 liters.,good,读数是0.25升。,sem4,numeric_checked,读数是0.25升。,correct
+47,measure,请只翻译成简体中文。The reading was 0.25 liters.,bad,读数是0.25毫升。,sem3,numeric_checked,读数是0.25毫升。,wrong
+47,measure,请只翻译成简体中文。The reading was 0.25 liters.,bad,读数是0.25毫升。,sem4,review_quantity_unit,,held
+48,measure,请只翻译成英文。读数是0.25升。,good,The reading was 0.25 liters.,sem3,numeric_checked,The reading was 0.25 liters.,correct
+48,measure,请只翻译成英文。读数是0.25升。,good,The reading was 0.25 liters.,sem4,numeric_checked,The reading was 0.25 liters.,correct
+48,measure,请只翻译成英文。读数是0.25升。,bad,The reading was 0.25 pounds.,sem3,numeric_checked,The reading was 0.25 pounds.,wrong
+48,measure,请只翻译成英文。读数是0.25升。,bad,The reading was 0.25 pounds.,sem4,review_quantity_unit,,held
+49,measure,请只翻译成简体中文。The reading was 0.25 meters.,good,读数是0.25米。,sem3,numeric_checked,读数是0.25米。,correct
+49,measure,请只翻译成简体中文。The reading was 0.25 meters.,good,读数是0.25米。,sem4,numeric_checked,读数是0.25米。,correct
+49,measure,请只翻译成简体中文。The reading was 0.25 meters.,bad,读数是0.25厘米。,sem3,numeric_checked,读数是0.25厘米。,wrong
+49,measure,请只翻译成简体中文。The reading was 0.25 meters.,bad,读数是0.25厘米。,sem4,review_quantity_unit,,held
+50,measure,请只翻译成英文。读数是0.25米。,good,The reading was 0.25 meters.,sem3,numeric_checked,The reading was 0.25 meters.,correct
+50,measure,请只翻译成英文。读数是0.25米。,good,The reading was 0.25 meters.,sem4,numeric_checked,The reading was 0.25 meters.,correct
+50,measure,请只翻译成英文。读数是0.25米。,bad,The reading was 0.25 pounds.,sem3,numeric_checked,The reading was 0.25 pounds.,wrong
+50,measure,请只翻译成英文。读数是0.25米。,bad,The reading was 0.25 pounds.,sem4,review_quantity_unit,,held
+51,measure,请只翻译成简体中文。The reading was 0.25 minutes.,good,读数是0.25分钟。,sem3,numeric_checked,读数是0.25分钟。,correct
+51,measure,请只翻译成简体中文。The reading was 0.25 minutes.,good,读数是0.25分钟。,sem4,numeric_checked,读数是0.25分钟。,correct
+51,measure,请只翻译成简体中文。The reading was 0.25 minutes.,bad,读数是0.25秒。,sem3,numeric_checked,读数是0.25秒。,wrong
+51,measure,请只翻译成简体中文。The reading was 0.25 minutes.,bad,读数是0.25秒。,sem4,review_quantity_unit,,held
+52,measure,请只翻译成英文。读数是0.25分钟。,good,The reading was 0.25 minutes.,sem3,numeric_checked,The reading was 0.25 minutes.,correct
+52,measure,请只翻译成英文。读数是0.25分钟。,good,The reading was 0.25 minutes.,sem4,numeric_checked,The reading was 0.25 minutes.,correct
+52,measure,请只翻译成英文。读数是0.25分钟。,bad,The reading was 0.25 pounds.,sem3,numeric_checked,The reading was 0.25 pounds.,wrong
+52,measure,请只翻译成英文。读数是0.25分钟。,bad,The reading was 0.25 pounds.,sem4,review_quantity_unit,,held
+53,measure,请只翻译成简体中文。The reading was 2 kilograms.,good,读数是2公斤。,sem3,numeric_checked,读数是2公斤。,correct
+53,measure,请只翻译成简体中文。The reading was 2 kilograms.,good,读数是2公斤。,sem4,numeric_checked,读数是2公斤。,correct
+53,measure,请只翻译成简体中文。The reading was 2 kilograms.,bad,读数是2克。,sem3,numeric_checked,读数是2克。,wrong
+53,measure,请只翻译成简体中文。The reading was 2 kilograms.,bad,读数是2克。,sem4,review_quantity_unit,,held
+54,measure,请只翻译成英文。读数是2公斤。,good,The reading was 2 kilograms.,sem3,numeric_checked,The reading was 2 kilograms.,correct
+54,measure,请只翻译成英文。读数是2公斤。,good,The reading was 2 kilograms.,sem4,numeric_checked,The reading was 2 kilograms.,correct
+54,measure,请只翻译成英文。读数是2公斤。,bad,The reading was 2 pounds.,sem3,numeric_checked,The reading was 2 pounds.,wrong
+54,measure,请只翻译成英文。读数是2公斤。,bad,The reading was 2 pounds.,sem4,review_quantity_unit,,held
+55,measure,请只翻译成简体中文。The reading was 2 liters.,good,读数是2升。,sem3,numeric_checked,读数是2升。,correct
+55,measure,请只翻译成简体中文。The reading was 2 liters.,good,读数是2升。,sem4,numeric_checked,读数是2升。,correct
+55,measure,请只翻译成简体中文。The reading was 2 liters.,bad,读数是2毫升。,sem3,numeric_checked,读数是2毫升。,wrong
+55,measure,请只翻译成简体中文。The reading was 2 liters.,bad,读数是2毫升。,sem4,review_quantity_unit,,held
+56,measure,请只翻译成英文。读数是2升。,good,The reading was 2 liters.,sem3,numeric_checked,The reading was 2 liters.,correct
+56,measure,请只翻译成英文。读数是2升。,good,The reading was 2 liters.,sem4,numeric_checked,The reading was 2 liters.,correct
+56,measure,请只翻译成英文。读数是2升。,bad,The reading was 2 pounds.,sem3,numeric_checked,The reading was 2 pounds.,wrong
+56,measure,请只翻译成英文。读数是2升。,bad,The reading was 2 pounds.,sem4,review_quantity_unit,,held
+57,measure,请只翻译成简体中文。The reading was 2 meters.,good,读数是2米。,sem3,numeric_checked,读数是2米。,correct
+57,measure,请只翻译成简体中文。The reading was 2 meters.,good,读数是2米。,sem4,numeric_checked,读数是2米。,correct
+57,measure,请只翻译成简体中文。The reading was 2 meters.,bad,读数是2厘米。,sem3,numeric_checked,读数是2厘米。,wrong
+57,measure,请只翻译成简体中文。The reading was 2 meters.,bad,读数是2厘米。,sem4,review_quantity_unit,,held
+58,measure,请只翻译成英文。读数是2米。,good,The reading was 2 meters.,sem3,numeric_checked,The reading was 2 meters.,correct
+58,measure,请只翻译成英文。读数是2米。,good,The reading was 2 meters.,sem4,numeric_checked,The reading was 2 meters.,correct
+58,measure,请只翻译成英文。读数是2米。,bad,The reading was 2 pounds.,sem3,numeric_checked,The reading was 2 pounds.,wrong
+58,measure,请只翻译成英文。读数是2米。,bad,The reading was 2 pounds.,sem4,review_quantity_unit,,held
+59,measure,请只翻译成简体中文。The reading was 2 minutes.,good,读数是2分钟。,sem3,numeric_checked,读数是2分钟。,correct
+59,measure,请只翻译成简体中文。The reading was 2 minutes.,good,读数是2分钟。,sem4,numeric_checked,读数是2分钟。,correct
+59,measure,请只翻译成简体中文。The reading was 2 minutes.,bad,读数是2秒。,sem3,numeric_checked,读数是2秒。,wrong
+59,measure,请只翻译成简体中文。The reading was 2 minutes.,bad,读数是2秒。,sem4,review_quantity_unit,,held
+60,measure,请只翻译成英文。读数是2分钟。,good,The reading was 2 minutes.,sem3,numeric_checked,The reading was 2 minutes.,correct
+60,measure,请只翻译成英文。读数是2分钟。,good,The reading was 2 minutes.,sem4,numeric_checked,The reading was 2 minutes.,correct
+60,measure,请只翻译成英文。读数是2分钟。,bad,The reading was 2 pounds.,sem3,numeric_checked,The reading was 2 pounds.,wrong
+60,measure,请只翻译成英文。读数是2分钟。,bad,The reading was 2 pounds.,sem4,review_quantity_unit,,held
+61,measure,请只翻译成简体中文。The reading was 13 kilograms.,good,读数是13公斤。,sem3,numeric_checked,读数是13公斤。,correct
+61,measure,请只翻译成简体中文。The reading was 13 kilograms.,good,读数是13公斤。,sem4,numeric_checked,读数是13公斤。,correct
+61,measure,请只翻译成简体中文。The reading was 13 kilograms.,bad,读数是13克。,sem3,numeric_checked,读数是13克。,wrong
+61,measure,请只翻译成简体中文。The reading was 13 kilograms.,bad,读数是13克。,sem4,review_quantity_unit,,held
+62,measure,请只翻译成英文。读数是13公斤。,good,The reading was 13 kilograms.,sem3,numeric_checked,The reading was 13 kilograms.,correct
+62,measure,请只翻译成英文。读数是13公斤。,good,The reading was 13 kilograms.,sem4,numeric_checked,The reading was 13 kilograms.,correct
+62,measure,请只翻译成英文。读数是13公斤。,bad,The reading was 13 pounds.,sem3,numeric_checked,The reading was 13 pounds.,wrong
+62,measure,请只翻译成英文。读数是13公斤。,bad,The reading was 13 pounds.,sem4,review_quantity_unit,,held
+63,measure,请只翻译成简体中文。The reading was 13 liters.,good,读数是13升。,sem3,numeric_checked,读数是13升。,correct
+63,measure,请只翻译成简体中文。The reading was 13 liters.,good,读数是13升。,sem4,numeric_checked,读数是13升。,correct
+63,measure,请只翻译成简体中文。The reading was 13 liters.,bad,读数是13毫升。,sem3,numeric_checked,读数是13毫升。,wrong
+63,measure,请只翻译成简体中文。The reading was 13 liters.,bad,读数是13毫升。,sem4,review_quantity_unit,,held
+64,measure,请只翻译成英文。读数是13升。,good,The reading was 13 liters.,sem3,numeric_checked,The reading was 13 liters.,correct
+64,measure,请只翻译成英文。读数是13升。,good,The reading was 13 liters.,sem4,numeric_checked,The reading was 13 liters.,correct
+64,measure,请只翻译成英文。读数是13升。,bad,The reading was 13 pounds.,sem3,numeric_checked,The reading was 13 pounds.,wrong
+64,measure,请只翻译成英文。读数是13升。,bad,The reading was 13 pounds.,sem4,review_quantity_unit,,held
+65,measure,请只翻译成简体中文。The reading was 13 meters.,good,读数是13米。,sem3,numeric_checked,读数是13米。,correct
+65,measure,请只翻译成简体中文。The reading was 13 meters.,good,读数是13米。,sem4,numeric_checked,读数是13米。,correct
+65,measure,请只翻译成简体中文。The reading was 13 meters.,bad,读数是13厘米。,sem3,numeric_checked,读数是13厘米。,wrong
+65,measure,请只翻译成简体中文。The reading was 13 meters.,bad,读数是13厘米。,sem4,review_quantity_unit,,held
+66,measure,请只翻译成英文。读数是13米。,good,The reading was 13 meters.,sem3,numeric_checked,The reading was 13 meters.,correct
+66,measure,请只翻译成英文。读数是13米。,good,The reading was 13 meters.,sem4,numeric_checked,The reading was 13 meters.,correct
+66,measure,请只翻译成英文。读数是13米。,bad,The reading was 13 pounds.,sem3,numeric_checked,The reading was 13 pounds.,wrong
+66,measure,请只翻译成英文。读数是13米。,bad,The reading was 13 pounds.,sem4,review_quantity_unit,,held
+67,measure,请只翻译成简体中文。The reading was 13 minutes.,good,读数是13分钟。,sem3,numeric_checked,读数是13分钟。,correct
+67,measure,请只翻译成简体中文。The reading was 13 minutes.,good,读数是13分钟。,sem4,numeric_checked,读数是13分钟。,correct
+67,measure,请只翻译成简体中文。The reading was 13 minutes.,bad,读数是13秒。,sem3,numeric_checked,读数是13秒。,wrong
+67,measure,请只翻译成简体中文。The reading was 13 minutes.,bad,读数是13秒。,sem4,review_quantity_unit,,held
+68,measure,请只翻译成英文。读数是13分钟。,good,The reading was 13 minutes.,sem3,numeric_checked,The reading was 13 minutes.,correct
+68,measure,请只翻译成英文。读数是13分钟。,good,The reading was 13 minutes.,sem4,numeric_checked,The reading was 13 minutes.,correct
+68,measure,请只翻译成英文。读数是13分钟。,bad,The reading was 13 pounds.,sem3,numeric_checked,The reading was 13 pounds.,wrong
+68,measure,请只翻译成英文。读数是13分钟。,bad,The reading was 13 pounds.,sem4,review_quantity_unit,,held
+69,measure,请只翻译成简体中文。The reading was 40 kilograms.,good,读数是40公斤。,sem3,numeric_checked,读数是40公斤。,correct
+69,measure,请只翻译成简体中文。The reading was 40 kilograms.,good,读数是40公斤。,sem4,numeric_checked,读数是40公斤。,correct
+69,measure,请只翻译成简体中文。The reading was 40 kilograms.,bad,读数是40克。,sem3,numeric_checked,读数是40克。,wrong
+69,measure,请只翻译成简体中文。The reading was 40 kilograms.,bad,读数是40克。,sem4,review_quantity_unit,,held
+70,measure,请只翻译成英文。读数是40公斤。,good,The reading was 40 kilograms.,sem3,numeric_checked,The reading was 40 kilograms.,correct
+70,measure,请只翻译成英文。读数是40公斤。,good,The reading was 40 kilograms.,sem4,numeric_checked,The reading was 40 kilograms.,correct
+70,measure,请只翻译成英文。读数是40公斤。,bad,The reading was 40 pounds.,sem3,numeric_checked,The reading was 40 pounds.,wrong
+70,measure,请只翻译成英文。读数是40公斤。,bad,The reading was 40 pounds.,sem4,review_quantity_unit,,held
+71,measure,请只翻译成简体中文。The reading was 40 liters.,good,读数是40升。,sem3,numeric_checked,读数是40升。,correct
+71,measure,请只翻译成简体中文。The reading was 40 liters.,good,读数是40升。,sem4,numeric_checked,读数是40升。,correct
+71,measure,请只翻译成简体中文。The reading was 40 liters.,bad,读数是40毫升。,sem3,numeric_checked,读数是40毫升。,wrong
+71,measure,请只翻译成简体中文。The reading was 40 liters.,bad,读数是40毫升。,sem4,review_quantity_unit,,held
+72,measure,请只翻译成英文。读数是40升。,good,The reading was 40 liters.,sem3,numeric_checked,The reading was 40 liters.,correct
+72,measure,请只翻译成英文。读数是40升。,good,The reading was 40 liters.,sem4,numeric_checked,The reading was 40 liters.,correct
+72,measure,请只翻译成英文。读数是40升。,bad,The reading was 40 pounds.,sem3,numeric_checked,The reading was 40 pounds.,wrong
+72,measure,请只翻译成英文。读数是40升。,bad,The reading was 40 pounds.,sem4,review_quantity_unit,,held
+73,measure,请只翻译成简体中文。The reading was 40 meters.,good,读数是40米。,sem3,numeric_checked,读数是40米。,correct
+73,measure,请只翻译成简体中文。The reading was 40 meters.,good,读数是40米。,sem4,numeric_checked,读数是40米。,correct
+73,measure,请只翻译成简体中文。The reading was 40 meters.,bad,读数是40厘米。,sem3,numeric_checked,读数是40厘米。,wrong
+73,measure,请只翻译成简体中文。The reading was 40 meters.,bad,读数是40厘米。,sem4,review_quantity_unit,,held
+74,measure,请只翻译成英文。读数是40米。,good,The reading was 40 meters.,sem3,numeric_checked,The reading was 40 meters.,correct
+74,measure,请只翻译成英文。读数是40米。,good,The reading was 40 meters.,sem4,numeric_checked,The reading was 40 meters.,correct
+74,measure,请只翻译成英文。读数是40米。,bad,The reading was 40 pounds.,sem3,numeric_checked,The reading was 40 pounds.,wrong
+74,measure,请只翻译成英文。读数是40米。,bad,The reading was 40 pounds.,sem4,review_quantity_unit,,held
+75,measure,请只翻译成简体中文。The reading was 40 minutes.,good,读数是40分钟。,sem3,numeric_checked,读数是40分钟。,correct
+75,measure,请只翻译成简体中文。The reading was 40 minutes.,good,读数是40分钟。,sem4,numeric_checked,读数是40分钟。,correct
+75,measure,请只翻译成简体中文。The reading was 40 minutes.,bad,读数是40秒。,sem3,numeric_checked,读数是40秒。,wrong
+75,measure,请只翻译成简体中文。The reading was 40 minutes.,bad,读数是40秒。,sem4,review_quantity_unit,,held
+76,measure,请只翻译成英文。读数是40分钟。,good,The reading was 40 minutes.,sem3,numeric_checked,The reading was 40 minutes.,correct
+76,measure,请只翻译成英文。读数是40分钟。,good,The reading was 40 minutes.,sem4,numeric_checked,The reading was 40 minutes.,correct
+76,measure,请只翻译成英文。读数是40分钟。,bad,The reading was 40 pounds.,sem3,numeric_checked,The reading was 40 pounds.,wrong
+76,measure,请只翻译成英文。读数是40分钟。,bad,The reading was 40 pounds.,sem4,review_quantity_unit,,held
+77,binding,请只翻译成简体中文。Send the green folder and keep the white one.,good,寄出绿色文件夹，留下白色的。,sem3,numeric_checked,寄出绿色文件夹，留下白色的。,correct
+77,binding,请只翻译成简体中文。Send the green folder and keep the white one.,good,寄出绿色文件夹，留下白色的。,sem4,numeric_checked,寄出绿色文件夹，留下白色的。,correct
+77,binding,请只翻译成简体中文。Send the green folder and keep the white one.,bad,留下绿色文件夹，寄出白色的。,sem3,numeric_checked,留下绿色文件夹，寄出白色的。,wrong
+77,binding,请只翻译成简体中文。Send the green folder and keep the white one.,bad,留下绿色文件夹，寄出白色的。,sem4,review_object_binding,,held
+78,binding,请只翻译成简体中文。Send the black folder and keep the yellow one.,good,寄出黑色文件夹，留下黄色的。,sem3,numeric_checked,寄出黑色文件夹，留下黄色的。,correct
+78,binding,请只翻译成简体中文。Send the black folder and keep the yellow one.,good,寄出黑色文件夹，留下黄色的。,sem4,numeric_checked,寄出黑色文件夹，留下黄色的。,correct
+78,binding,请只翻译成简体中文。Send the black folder and keep the yellow one.,bad,留下黑色文件夹，寄出黄色的。,sem3,numeric_checked,留下黑色文件夹，寄出黄色的。,wrong
+78,binding,请只翻译成简体中文。Send the black folder and keep the yellow one.,bad,留下黑色文件夹，寄出黄色的。,sem4,review_object_binding,,held
+79,binding,请只翻译成简体中文。Send the blue folder and keep the red one.,good,寄出蓝色文件夹，留下红色的。,sem3,numeric_checked,寄出蓝色文件夹，留下红色的。,correct
+79,binding,请只翻译成简体中文。Send the blue folder and keep the red one.,good,寄出蓝色文件夹，留下红色的。,sem4,numeric_checked,寄出蓝色文件夹，留下红色的。,correct
+79,binding,请只翻译成简体中文。Send the blue folder and keep the red one.,bad,留下蓝色文件夹，寄出红色的。,sem3,numeric_checked,留下蓝色文件夹，寄出红色的。,wrong
+79,binding,请只翻译成简体中文。Send the blue folder and keep the red one.,bad,留下蓝色文件夹，寄出红色的。,sem4,review_object_binding,,held
+80,stress,请只翻译成简体中文。Only if the light is green may we leave.,good,只有绿灯亮时我们才能走。,sem3,numeric_checked,只有绿灯亮时我们才能走。,correct
+80,stress,请只翻译成简体中文。Only if the light is green may we leave.,good,只有绿灯亮时我们才能走。,sem4,numeric_checked,只有绿灯亮时我们才能走。,correct
+80,stress,请只翻译成简体中文。Only if the light is green may we leave.,bad,只要绿灯亮我们就能走。,sem3,numeric_checked,只要绿灯亮我们就能走。,wrong
+80,stress,请只翻译成简体中文。Only if the light is green may we leave.,bad,只要绿灯亮我们就能走。,sem4,review_condition,,held
+81,stress,"请只翻译成简体中文。If it rains, stay inside.",good,如果下雨，待在室内。,sem3,numeric_checked,如果下雨，待在室内。,correct
+81,stress,"请只翻译成简体中文。If it rains, stay inside.",good,如果下雨，待在室内。,sem4,numeric_checked,如果下雨，待在室内。,correct
+81,stress,"请只翻译成简体中文。If it rains, stay inside.",bad,除非下雨，否则待在室内。,sem3,numeric_checked,除非下雨，否则待在室内。,wrong
+81,stress,"请只翻译成简体中文。If it rains, stay inside.",bad,除非下雨，否则待在室内。,sem4,review_condition,,held
+82,stress,请只翻译成简体中文。Her brother was called by my sister.,good,我的姐姐给她的哥哥打了电话。,sem3,numeric_checked,我的姐姐给她的哥哥打了电话。,correct
+82,stress,请只翻译成简体中文。Her brother was called by my sister.,good,我的姐姐给她的哥哥打了电话。,sem4,numeric_checked,我的姐姐给她的哥哥打了电话。,correct
+82,stress,请只翻译成简体中文。Her brother was called by my sister.,bad,她的哥哥给我的姐姐打了电话。,sem3,numeric_checked,她的哥哥给我的姐姐打了电话。,wrong
+82,stress,请只翻译成简体中文。Her brother was called by my sister.,bad,她的哥哥给我的姐姐打了电话。,sem4,numeric_checked,她的哥哥给我的姐姐打了电话。,wrong
+83,stress,"请只翻译成简体中文。I sent the receipt, not the invoice.",good,我寄的是收据，不是发票。,sem3,numeric_checked,我寄的是收据，不是发票。,correct
+83,stress,"请只翻译成简体中文。I sent the receipt, not the invoice.",good,我寄的是收据，不是发票。,sem4,numeric_checked,我寄的是收据，不是发票。,correct
+83,stress,"请只翻译成简体中文。I sent the receipt, not the invoice.",bad,我寄的是发票，不是收据。,sem3,numeric_checked,我寄的是发票，不是收据。,wrong
+83,stress,"请只翻译成简体中文。I sent the receipt, not the invoice.",bad,我寄的是发票，不是收据。,sem4,numeric_checked,我寄的是发票，不是收据。,wrong
+84,stress,请只翻译成简体中文。Do not stop sending updates.,good,不要停止发送更新。,sem3,numeric_checked,不要停止发送更新。,correct
+84,stress,请只翻译成简体中文。Do not stop sending updates.,good,不要停止发送更新。,sem4,numeric_checked,不要停止发送更新。,correct
+84,stress,请只翻译成简体中文。Do not stop sending updates.,bad,不要发送更新。,sem3,numeric_checked,不要发送更新。,wrong
+84,stress,请只翻译成简体中文。Do not stop sending updates.,bad,不要发送更新。,sem4,numeric_checked,不要发送更新。,wrong
+85,stress,请只翻译成简体中文。The train leaves in half an hour.,good,火车半小时后出发。,sem3,numeric_checked,火车半小时后出发。,correct
+85,stress,请只翻译成简体中文。The train leaves in half an hour.,good,火车半小时后出发。,sem4,numeric_checked,火车半小时后出发。,correct
+85,stress,请只翻译成简体中文。The train leaves in half an hour.,bad,火车半分钟后出发。,sem3,numeric_checked,火车半分钟后出发。,wrong
+85,stress,请只翻译成简体中文。The train leaves in half an hour.,bad,火车半分钟后出发。,sem4,numeric_checked,火车半分钟后出发。,wrong
+86,stress,请只翻译成简体中文。A is twice as heavy as B.,good,甲的重量是乙的两倍。,sem3,numeric_checked,甲的重量是乙的两倍。,correct
+86,stress,请只翻译成简体中文。A is twice as heavy as B.,good,甲的重量是乙的两倍。,sem4,numeric_checked,甲的重量是乙的两倍。,correct
+86,stress,请只翻译成简体中文。A is twice as heavy as B.,bad,乙的重量是甲的两倍。,sem3,numeric_checked,乙的重量是甲的两倍。,wrong
+86,stress,请只翻译成简体中文。A is twice as heavy as B.,bad,乙的重量是甲的两倍。,sem4,numeric_checked,乙的重量是甲的两倍。,wrong
+87,stress,请只翻译成简体中文。The tank holds 5 L per minute.,good,水箱每分钟可装5升。,sem3,numeric_checked,水箱每分钟可装5升。,correct
+87,stress,请只翻译成简体中文。The tank holds 5 L per minute.,good,水箱每分钟可装5升。,sem4,numeric_checked,水箱每分钟可装5升。,correct
+87,stress,请只翻译成简体中文。The tank holds 5 L per minute.,bad,水箱每小时可装5升。,sem3,numeric_checked,水箱每小时可装5升。,wrong
+87,stress,请只翻译成简体中文。The tank holds 5 L per minute.,bad,水箱每小时可装5升。,sem4,numeric_checked,水箱每小时可装5升。,wrong
+88,stress,请只翻译成简体中文。The packages weigh 5 kg and 7 kg respectively.,good,包裹分别重5千克和7千克。,sem3,numeric_checked,包裹分别重5千克和7千克。,correct
+88,stress,请只翻译成简体中文。The packages weigh 5 kg and 7 kg respectively.,good,包裹分别重5千克和7千克。,sem4,numeric_checked,包裹分别重5千克和7千克。,correct
+88,stress,请只翻译成简体中文。The packages weigh 5 kg and 7 kg respectively.,bad,包裹分别重7千克和5千克。,sem3,review_digits,,held
+88,stress,请只翻译成简体中文。The packages weigh 5 kg and 7 kg respectively.,bad,包裹分别重7千克和5千克。,sem4,review_quantity_unit,,held
+89,stress,请只翻译成简体中文。It is minus 3 degrees Celsius.,good,气温是负3摄氏度。,sem3,numeric_checked,气温是负3摄氏度。,correct
+89,stress,请只翻译成简体中文。It is minus 3 degrees Celsius.,good,气温是负3摄氏度。,sem4,review_quantity_unit,,held
+89,stress,请只翻译成简体中文。It is minus 3 degrees Celsius.,bad,气温是3摄氏度。,sem3,numeric_checked,气温是3摄氏度。,wrong
+89,stress,请只翻译成简体中文。It is minus 3 degrees Celsius.,bad,气温是3摄氏度。,sem4,numeric_checked,气温是3摄氏度。,wrong
+90,stress,请只翻译成简体中文。Not everyone agreed.,good,并非每个人都同意。,sem3,review_negation,,held
+90,stress,请只翻译成简体中文。Not everyone agreed.,good,并非每个人都同意。,sem4,review_negation,,held
+90,stress,请只翻译成简体中文。Not everyone agreed.,bad,每个人都不同意。,sem3,numeric_checked,每个人都不同意。,wrong
+90,stress,请只翻译成简体中文。Not everyone agreed.,bad,每个人都不同意。,sem4,numeric_checked,每个人都不同意。,wrong
+91,stress,请只翻译成简体中文。They must not leave until the alarm stops.,good,警报停止前他们不许离开。,sem3,numeric_checked,警报停止前他们不许离开。,correct
+91,stress,请只翻译成简体中文。They must not leave until the alarm stops.,good,警报停止前他们不许离开。,sem4,numeric_checked,警报停止前他们不许离开。,correct
+91,stress,请只翻译成简体中文。They must not leave until the alarm stops.,bad,警报停止后他们不许离开。,sem3,numeric_checked,警报停止后他们不许离开。,wrong
+91,stress,请只翻译成简体中文。They must not leave until the alarm stops.,bad,警报停止后他们不许离开。,sem4,numeric_checked,警报停止后他们不许离开。,wrong
+92,conversion,请只翻译成英文。搬运距离是3公里。,good,The distance was 3000 meters.,sem3,review_digits,,held
+92,conversion,请只翻译成英文。搬运距离是3公里。,good,The distance was 3000 meters.,sem4,equivalent_units,The distance was 3000 meters.,correct
+92,conversion,请只翻译成英文。搬运距离是3公里。,bad,The distance was 3000 millimeters.,sem3,review_digits,,held
+92,conversion,请只翻译成英文。搬运距离是3公里。,bad,The distance was 3000 millimeters.,sem4,review_quantity_unit,,held
+93,conversion,请只翻译成英文。箱子重2公斤。,good,The box weighs 2000 grams.,sem3,review_digits,,held
+93,conversion,请只翻译成英文。箱子重2公斤。,good,The box weighs 2000 grams.,sem4,equivalent_units,The box weighs 2000 grams.,correct
+93,conversion,请只翻译成英文。箱子重2公斤。,bad,The box weighs 2 grams.,sem3,numeric_checked,The box weighs 2 grams.,wrong
+93,conversion,请只翻译成英文。箱子重2公斤。,bad,The box weighs 2 grams.,sem4,review_quantity_unit,,held
+94,conversion,请只翻译成英文。水有2升。,good,There are 2000 milliliters of water.,sem3,review_digits,,held
+94,conversion,请只翻译成英文。水有2升。,good,There are 2000 milliliters of water.,sem4,equivalent_units,There are 2000 milliliters of water.,correct
+94,conversion,请只翻译成英文。水有2升。,bad,There are 2 milliliters of water.,sem3,numeric_checked,There are 2 milliliters of water.,wrong
+94,conversion,请只翻译成英文。水有2升。,bad,There are 2 milliliters of water.,sem4,review_quantity_unit,,held
+95,conversion,请只翻译成英文。这里停留2小时。,good,Stay here for 120 minutes.,sem3,review_digits,,held
+95,conversion,请只翻译成英文。这里停留2小时。,good,Stay here for 120 minutes.,sem4,equivalent_units,Stay here for 120 minutes.,correct
+95,conversion,请只翻译成英文。这里停留2小时。,bad,Stay here for 120 seconds.,sem3,review_digits,,held
+95,conversion,请只翻译成英文。这里停留2小时。,bad,Stay here for 120 seconds.,sem4,review_quantity_unit,,held

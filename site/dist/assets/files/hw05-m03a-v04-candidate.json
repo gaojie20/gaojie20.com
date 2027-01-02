@@ -1,0 +1,29 @@
+{
+  "post_unblinding": true,
+  "device_runs": 0,
+  "replayed": 52,
+  "changes": [
+    {
+      "case": "H12",
+      "before": "",
+      "before_rule": "review_quantity_unit",
+      "after": "I read books for about two hours a day.",
+      "after_rule": "normalized_quantity"
+    },
+    {
+      "case": "H27",
+      "before": "Please translate into English. You have 3 minutes to surrender.",
+      "before_rule": "equivalent_units",
+      "after": "",
+      "after_rule": "review_instruction_echo"
+    }
+  ],
+  "controls": {
+    "correct": 94,
+    "wrong": 8,
+    "held": 49,
+    "repaired": 38,
+    "false_hold": 1
+  },
+  "extra_tests": 12
+}

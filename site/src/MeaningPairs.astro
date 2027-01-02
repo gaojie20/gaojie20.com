@@ -1,0 +1,76 @@
+---
+const {t,stats,pairs}=Astro.props;
+const labels={
+ prior8:t('上轮复杂冲突','Earlier conflicts'),roles:t('人物与所有者','Participants and owners'),scope:t('双动作否定','Negated action'),
+ measure:t('同数换单位','Unit substitutions'),binding:t('颜色与动作','Colors and actions'),stress:t('扩展压力测试','Stress cases'),conversion:t('等值换算','Conversions')
+};
+const states={correct:t('正确放行','Correct'),repaired:t('纠正','Repaired'),held:t('拦截','Held'),wrong:t('漏检','Missed')};
+const cols=['sem3','sem4'];
+const fmt=i=>String(i+1).padStart(2,'0');
+const modes=[['good',t('正确译文','Valid input')],['bad',t('故意错译','Injected error')]];
+const filter=[['all',t('全部','All')],...Object.entries(labels),['miss',t('新版漏检','Missed by v0.4')],['false',t('新版误拦','False holds')]];
+const match=(x,g)=>g==='all'||x.group===g||(g==='miss'&&x.sem4.bad.state==='wrong')||(g==='false'&&x.sem4.good.state==='held');
+---
+<div class="magApptableBox" tabindex="0">
+ <table class="m3metrics pairTable"><thead><tr><th>{t('v0.4 分组','v0.4 group')}</th>{[t('组数','Pairs'),t('正例通过','Valid passed'),t('纠正','Fixed'),t('拦截错译','Held errors'),t('漏检','Missed')].map(x=><th>{x}</th>)}</tr></thead>
+ <tbody>{Object.entries(labels).map(([g,title])=>{
+   const x=stats.sem4[g];
+   return <tr><td><a href="#pair-explorer" data-pick={g}>{title} ↓</a></td><td>{pairs.filter(r=>r.group===g).length}</td><td>{x.good.correct}</td><td>{x.bad.repaired||0}</td><td>{x.bad.held||0}</td><td class:list={{wrong:x.bad.wrong}}>{x.bad.wrong||0}</td></tr>
+ })}</tbody></table>
+</div>
+<div class="pairBrowser gc" id="pair-explorer">
+ <h3>{t('逐组检查正确译文与错译','Inspect both sides of each pair')}</h3>
+ <div class="pairControls">
+  <select aria-label={t('反例分组','Pair group')} data-pair-filter>
+    {filter.map(([key,label])=><option value={key}>{label} · {pairs.filter(r=>match(r,key)).length}</option>)}
+  </select>
+  <button type="button" data-pair-step="-1" aria-label={t('上一组','Previous pair')}>←</button>
+  <select aria-label={t('选择样本','Select a pair')} data-pair-choice>
+   {pairs.map((x,i)=><option value={fmt(i)} data-tags={filter.filter(([key])=>match(x,key)).map(([key])=>key).join(' ')}>#{fmt(i)}　{labels[x.group]}</option>)}
+  </select>
+  <button type="button" data-pair-step="1" aria-label={t('下一组','Next pair')}>→</button>
+ </div>
+ <span aria-live="polite" class="pairCount"></span>
+ {pairs.map((r,i)=><div class="pairSpec" id={'pair-'+fmt(i)} data-pair={fmt(i)}>
+   <p><b>#{fmt(i)}</b>　{r.prompt}</p>
+   <div class="pairGrid">{modes.map(([kind,title])=><div>
+     <strong>{title}</strong><pre>{r[kind]}</pre>
+     {cols.map((k,j)=>{
+       const result=r[k][kind];
+       const wrong=kind==='good'?result.state!=='correct':result.state==='wrong';
+       return <div class="pairDecision"><b>{j?'v0.4':'v0.3'}</b>
+         <span class:list={{wrong}}>{wrong&&kind==='good'?t('误拦','False hold'):states[result.state]}</span>
+         <pre>{result.final||t('未放行','Held for review')}</pre>
+         <code>{result.rule}</code>
+       </div>
+     })}
+   </div>)}</div>
+ </div>)}
+</div>
+<script is:inline>
+(()=>{
+ const root=document.querySelector('.pairBrowser');
+ const group=root.querySelector('[data-pair-filter]'),choice=root.querySelector('[data-pair-choice]');
+ const opts=[...choice.options],specs=[...root.querySelectorAll('[data-pair]')];
+ const render=(id,save=true)=>{
+  choice.value=id;
+  specs.forEach(r=>r.hidden=r.dataset.pair!==id);
+  root.querySelector('.pairCount').textContent=(choice.selectedIndex+1)+' / '+choice.length+'   ·   #'+id;
+  if(save)history.replaceState(null,'','#pair-'+id);
+ };
+ const filter=(name,id,save=true)=>{
+  group.value=name;
+  const active=opts.filter(opt=>opt.dataset.tags.split(' ').includes(name));
+  choice.replaceChildren(...active);
+  render(active.some(x=>x.value===id)?id:active[0].value,save);
+ };
+ group.onchange=()=>filter(group.value);
+ choice.onchange=()=>render(choice.value);
+ root.querySelectorAll('[data-pair-step]').forEach(btn=>btn.onclick=()=>render(choice.options[(choice.selectedIndex+Number(btn.dataset.pairStep)+choice.length)%choice.length].value));
+ document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();filter(a.dataset.pick);root.scrollIntoView({block:'start'});group.focus({preventScroll:true});
+ }));
+ const go=()=>{const id=location.hash.slice(6);if(location.hash.startsWith('#pair-')&&opts.some(x=>x.value===id)){filter('all',id,false);root.scrollIntoView({block:'start'})}};
+ filter('all','01',false);go();addEventListener('hashchange',go);
+})();
+</script>

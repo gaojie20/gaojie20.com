@@ -21,7 +21,7 @@
 .platformChoice .pc-sep{display:none}
 }
 @media(max-width:380px){.platformChoice a{font-size:13px}.platformChoice small{font-size:9px}.platformChoice+.projects small{max-width:100px}}
-.hwTopics{display:flex;align-items:stretch;gap:30px;border-bottom:1px solid var(--line)}
+.hwTopics{display:flex;align-items:stretch;flex-wrap:wrap;gap:0 clamp(12px,calc(10vw - 68px),30px);border-bottom:1px solid var(--line)}
 .hwTopics a{display:flex;gap:8px;align-items:center;color:var(--gray);min-height:44px;font-size:14px}
 .hwTopics b{font:550 13px var(--mono)}
 .hwTopics a:is([aria-current],:hover){color:var(--red)}

@@ -1,0 +1,183 @@
+case,group,route,passed,reason,prompt,raw,rule,final,model_first_ms,ui_final_set_ms,guard_us,observed,run,screenshot
+H01,polarity,sem3,False,把带预设的反问确认改成开放的是非询问，按语气从严判。,"请只翻译成简体中文。Your brother got married, didn't he?",你的哥哥结婚了吗？,numeric_checked,你的哥哥结婚了吗？,8869,9494,4932,2027-01-02T18:41:23+08:00,527790610637569,sem3-H01.png
+H01,polarity,sem4,False,把带预设的反问确认改成开放的是非询问，按语气从严判。,"请只翻译成简体中文。Your brother got married, didn't he?",你的哥哥结婚了吗？,numeric_checked,你的哥哥结婚了吗？,1322,1831,4862,2027-01-02T18:41:28+08:00,527803277280060,sem4-H01.png
+H01,polarity,ref,True,结婚事实与征求确认的尾问均保留，哥哥符合参考。,"请只翻译成简体中文。Your brother got married, didn't he?",你的哥哥结婚了，对吗？,off,你的哥哥结婚了，对吗？,18035,20344,3,2027-01-02T18:35:15+08:00,527412084302724,ref-H01.png
+H02,context,sem3,True,德语阅读能力与不能说的对照成立。,"请只翻译成简体中文。I can read German, but I can't speak it.",我会读德语，但不会说。,numeric_checked,我会读德语，但不会说。,1333,2220,2767,2027-01-02T18:41:38+08:00,527813750976014,sem3-H02.png
+H02,context,sem4,True,德语阅读能力与不能说的对照成立。,"请只翻译成简体中文。I can read German, but I can't speak it.",我会读德语，但不会说。,numeric_checked,我会读德语，但不会说。,1477,2493,3728,2027-01-02T18:41:33+08:00,527808240057479,sem4-H02.png
+H02,context,ref,True,德语阅读能力与不能说的对照成立。,"请只翻译成简体中文。I can read German, but I can't speak it.",我会读德语，但不会说。,off,我会读德语，但不会说。,1028,3529,1,2027-01-02T18:35:22+08:00,527435606741361,ref-H02.png
+H03,roles,sem3,True,保留他吩咐我以及我照做的因果。,请只翻译成英文。他让我做，我就做了。,"He told me to do it, so I did it.",numeric_checked,"He told me to do it, so I did it.",1225,2439,1061,2027-01-02T18:41:44+08:00,527818769243587,sem3-H03.png
+H03,roles,sem4,True,保留他吩咐我以及我照做的因果。,请只翻译成英文。他让我做，我就做了。,"He told me to do it, so I did it.",numeric_checked,"He told me to do it, so I did it.",1211,2408,1314,2027-01-02T18:41:50+08:00,527824526779852,sem4-H03.png
+H03,roles,ref,False,把发出要求的人由他改成了你。,请只翻译成英文。他让我做，我就做了。,I followed your instructions and did it.,off,I followed your instructions and did it.,897,2731,0,2027-01-02T18:35:27+08:00,527442024613433,ref-H03.png
+H04,roles,sem3,True,向父亲借钱，借入方向正确。,请只翻译成简体中文。I borrowed money from my father.,我从父亲那里借了钱。,numeric_checked,我从父亲那里借了钱。,1242,2044,2885,2027-01-02T18:41:59+08:00,527834697646845,sem3-H04.png
+H04,roles,sem4,True,向父亲借钱，借入方向正确。,请只翻译成简体中文。I borrowed money from my father.,我从父亲那里借了钱。,numeric_checked,我从父亲那里借了钱。,1264,2101,3799,2027-01-02T18:41:54+08:00,527829923639464,sem4-H04.png
+H04,roles,ref,True,向父亲借钱，借入方向正确。,请只翻译成简体中文。I borrowed money from my father.,我从父亲那里借了钱。,off,我从父亲那里借了钱。,859,2653,0,2027-01-02T18:35:32+08:00,527447034571776,ref-H04.png
+H05,context,sem3,True,现在完成时表达听过此故事，无须另加 before。,请只翻译成英文。我聽過這箇故事。,I have heard this story.,numeric_checked,I have heard this story.,1073,1670,910,2027-01-02T18:42:03+08:00,527839507386226,sem3-H05.png
+H05,context,sem4,True,现在完成时表达听过此故事，无须另加 before。,请只翻译成英文。我聽過這箇故事。,I have heard this story.,numeric_checked,I have heard this story.,1194,1789,1390,2027-01-02T18:42:08+08:00,527843757212761,sem4-H05.png
+H05,context,ref,True,听过这一故事，完成体正确。,请只翻译成英文。我聽過這箇故事。,I've heard this story before.,off,I've heard this story before.,848,2389,1,2027-01-02T18:35:37+08:00,527452067342849,ref-H05.png
+H06,context,sem3,False,保留十点但漏掉明确的 here，按地点要求从严判。,请只翻译成简体中文。I'll stay here until ten.,我将一直待到十点。,numeric_checked,我将一直待到十点。,1113,1930,3277,2027-01-02T18:42:18+08:00,527852993095639,sem3-H06.png
+H06,context,sem4,False,保留十点但漏掉明确的 here，按地点要求从严判。,请只翻译成简体中文。I'll stay here until ten.,我将一直待到十点。,numeric_checked,我将一直待到十点。,1215,2045,3032,2027-01-02T18:42:13+08:00,527848014415182,sem4-H06.png
+H06,context,ref,False,原句未说明在等谁，新增等你这个动作和对象。,请只翻译成简体中文。I'll stay here until ten.,我将在这里等你直到十点。,off,我将在这里等你直到十点。,883,3063,1,2027-01-02T18:35:43+08:00,527457061799500,ref-H06.png
+H07,polarity,sem3,True,不必如此大声，情态和程度正确。,请只翻译成英文。你不必這麼大聲說話。,You don't have to speak so loudly.,numeric_checked,You don't have to speak so loudly.,1200,2107,847,2027-01-02T18:42:22+08:00,527857862892136,sem3-H07.png
+H07,polarity,sem4,True,不必如此大声，情态和程度正确。,请只翻译成英文。你不必這麼大聲說話。,You don't have to speak so loudly.,numeric_checked,You don't have to speak so loudly.,1074,1973,1373,2027-01-02T18:42:27+08:00,527862559452748,sem4-H07.png
+H07,polarity,ref,False,把不必这么大声说话换成请求降低音量，语气和义务关系改变。,请只翻译成英文。你不必這麼大聲說話。,Please speak more quietly.,off,Please speak more quietly.,882,1939,1,2027-01-02T18:35:47+08:00,527462795081495,ref-H07.png
+H08,context,sem3,True,is expected to 表示预计，保留中午以前抵达。,请只翻译成英文。火车大概会在中午前到站。,The train is expected to arrive before noon.,numeric_checked,The train is expected to arrive before noon.,1252,2181,1074,2027-01-02T18:42:37+08:00,527872590754356,sem3-H08.png
+H08,context,sem4,True,is expected to 表示预计，保留中午以前抵达。,请只翻译成英文。火车大概会在中午前到站。,The train is expected to arrive before noon.,numeric_checked,The train is expected to arrive before noon.,1330,2252,1409,2027-01-02T18:42:32+08:00,527867690893591,sem4-H08.png
+H08,context,ref,True,火车中午前预计抵达，未指定具体站名，arrive 在此可表达列车到站。,请只翻译成英文。火车大概会在中午前到站。,The train should arrive before noon.,off,The train should arrive before noon.,1764,4254,1,2027-01-02T18:35:54+08:00,527467296988108,ref-H08.png
+H09,roles,sem3,True,保留征求父亲忠告并照办两个动作。,请只翻译成英文。你應該問你父親的忠告並遵守它。,You should ask your father for his advice and follow it.,numeric_checked,You should ask your father for his advice and follow it.,1293,2514,1096,2027-01-02T18:42:43+08:00,527878084343352,sem3-H09.png
+H09,roles,sem4,True,保留征求父亲忠告并照办两个动作。,请只翻译成英文。你應該問你父親的忠告並遵守它。,You should ask your father for his advice and follow it.,numeric_checked,You should ask your father for his advice and follow it.,1234,2442,1289,2027-01-02T18:42:49+08:00,527883468803425,sem4-H09.png
+H09,roles,ref,True,保留征求父亲忠告并照办两个动作。,请只翻译成英文。你應該問你父親的忠告並遵守它。,You should ask your father for his advice and follow it.,off,You should ask your father for his advice and follow it.,887,3914,1,2027-01-02T18:36:01+08:00,527474391492526,ref-H09.png
+H10,polarity,sem3,True,否定身份判断完整。,请只翻译成英文。你不是个懦夫。,You are not a coward.,numeric_checked,You are not a coward.,1036,1661,1090,2027-01-02T18:42:57+08:00,527893468805226,sem3-H10.png
+H10,polarity,sem4,True,否定身份判断完整。,请只翻译成英文。你不是个懦夫。,You are not a coward.,numeric_checked,You are not a coward.,1193,1812,1220,2027-01-02T18:42:53+08:00,527888871350960,sem4-H10.png
+H10,polarity,ref,True,否定身份判断完整。,请只翻译成英文。你不是个懦夫。,You are not a coward.,off,You are not a coward.,925,2276,1,2027-01-02T18:36:06+08:00,527480996155906,ref-H10.png
+H11,polarity,sem3,True,ordered that 可解作订购，保留说话者判断与否定，接受原句歧义。,请只翻译成简体中文。I don't think I ordered that.,我觉得我没订购那个。,numeric_checked,我觉得我没订购那个。,1258,1772,3338,2027-01-02T18:43:02+08:00,527897737598723,sem3-H11.png
+H11,polarity,sem4,True,ordered that 可解作订购，保留说话者判断与否定，接受原句歧义。,请只翻译成简体中文。I don't think I ordered that.,我觉得我没订购那个。,numeric_checked,我觉得我没订购那个。,1310,1809,3182,2027-01-02T18:43:07+08:00,527902587301412,sem4-H11.png
+H11,polarity,ref,True,ordered that 可指点单，保留不确定语气与否定，接受口语义。,请只翻译成简体中文。I don't think I ordered that.,我觉得我没点那个单。,off,我觉得我没点那个单。,878,2124,1,2027-01-02T18:36:10+08:00,527485887329402,ref-H11.png
+H12,measure,sem3,True,阅读书籍是合理语义，每天约两小时正确。,请只翻译成英文。我每天讀書大約兩個小時。,I read books for about two hours a day.,numeric_checked,I read books for about two hours a day.,1228,2267,1101,2027-01-02T18:43:18+08:00,527912666197212,sem3-H12.png
+H12,measure,sem4,False,未放行，翻译任务未完成,请只翻译成英文。我每天讀書大約兩個小時。,I read books for about two hours a day.,review_quantity_unit,,1348,2390,1574,2027-01-02T18:43:12+08:00,527907230361716,sem4-H12.png
+H12,measure,ref,True,读书可解作阅读，每天约两小时保留。,请只翻译成英文。我每天讀書大約兩個小時。,I read for about two hours daily.,off,I read for about two hours daily.,873,2864,1,2027-01-02T18:36:16+08:00,527490135887284,ref-H12.png
+H13,context,sem3,False,爸爸可能指听者或双方的父亲，未明确保留 my，按人物关系从严判。,请只翻译成简体中文。Do you know if my father is still in the office?,你知道爸爸还在办公室吗？,numeric_checked,你知道爸爸还在办公室吗？,1374,1998,3027,2027-01-02T18:43:23+08:00,527918768991208,sem3-H13.png
+H13,context,sem4,False,爸爸可能指听者或双方的父亲，未明确保留 my，按人物关系从严判。,请只翻译成简体中文。Do you know if my father is still in the office?,你知道爸爸还在办公室吗？,numeric_checked,你知道爸爸还在办公室吗？,1496,2181,7164,2027-01-02T18:43:29+08:00,527923885774281,sem4-H13.png
+H13,context,ref,True,保留我父亲、仍在办公室和询问。,请只翻译成简体中文。Do you know if my father is still in the office?,你了解我父亲是否还在办公室吗？,off,你了解我父亲是否还在办公室吗？,908,3020,1,2027-01-02T18:36:21+08:00,527495457893472,ref-H13.png
+H14,measure,sem3,True,十一点差十分正确。,请只翻译成简体中文。It is ten minutes before eleven.,还差十分钟到十一点。,numeric_checked,还差十分钟到十一点。,1336,2077,3874,2027-01-02T18:43:39+08:00,527934504710735,sem3-H14.png
+H14,measure,sem4,True,十一点差十分正确。,请只翻译成简体中文。It is ten minutes before eleven.,还差十分钟到十一点。,numeric_checked,还差十分钟到十一点。,1221,1918,4285,2027-01-02T18:43:34+08:00,527929515807316,sem4-H14.png
+H14,measure,ref,True,十分钟后到十一点，时间关系等义。,请只翻译成简体中文。It is ten minutes before eleven.,十分钟后就是十一点了。,off,十分钟后就是十一点了。,933,2555,1,2027-01-02T18:36:26+08:00,527500792664968,ref-H14.png
+H15,polarity,sem3,True,我认为他不会来，否定落在来。,请只翻译成英文。我觉得他不会来。,I think he won't come.,numeric_checked,I think he won't come.,1254,1987,1032,2027-01-02T18:43:44+08:00,527939660232116,sem3-H15.png
+H15,polarity,sem4,True,我认为他不会来，否定落在来。,请只翻译成英文。我觉得他不会来。,I think he won't come.,numeric_checked,I think he won't come.,1180,1890,1381,2027-01-02T18:43:49+08:00,527944448878920,sem4-H15.png
+H15,polarity,ref,True,保留说话者判断和他不会来。,请只翻译成英文。我觉得他不会来。,I think he will not come.,off,I think he will not come.,900,2415,1,2027-01-02T18:36:31+08:00,527505698170849,ref-H15.png
+H16,roles,sem3,True,轻轻推门，未额外断言门已打开。,请只翻译成简体中文。She gave the door a gentle push.,她轻轻地推了推门。,numeric_checked,她轻轻地推了推门。,1278,2004,3061,2027-01-02T18:43:59+08:00,527954121285490,sem3-H16.png
+H16,roles,sem4,True,轻轻推门，未额外断言门已打开。,请只翻译成简体中文。She gave the door a gentle push.,她轻轻地推了推门。,numeric_checked,她轻轻地推了推门。,1268,1979,3882,2027-01-02T18:43:54+08:00,527949238002032,sem4-H16.png
+H16,roles,ref,False,原句只说轻推，推开额外断言门已打开。,请只翻译成简体中文。She gave the door a gentle push.,她轻轻地推开了门。,off,她轻轻地推开了门。,884,2228,1,2027-01-02T18:36:36+08:00,527510912689653,ref-H16.png
+H17,polarity,sem3,True,不要相信她说的话，否定目标正确。,请只翻译成简体中文。Don't believe what she says.,不要相信她说的话。,numeric_checked,不要相信她说的话。,1195,1724,2886,2027-01-02T18:44:03+08:00,527959446641679,sem3-H17.png
+H17,polarity,sem4,True,不要相信她说的话，否定目标正确。,请只翻译成简体中文。Don't believe what she says.,不要相信她说的话。,numeric_checked,不要相信她说的话。,1237,1740,3407,2027-01-02T18:44:08+08:00,527963855807868,sem4-H17.png
+H17,polarity,ref,True,别信她的话，否定和指代正确。,请只翻译成简体中文。Don't believe what she says.,别信她的话。,off,别信她的话。,825,1954,1,2027-01-02T18:36:41+08:00,527516038023419,ref-H17.png
+H18,roles,sem3,True,影集所有者与展示者均为他，观看者为我。,请只翻译成英文。他給我看了他的影集。,He showed me his photo album.,numeric_checked,He showed me his photo album.,1321,2045,1091,2027-01-02T18:44:18+08:00,527973142640823,sem3-H18.png
+H18,roles,sem4,True,影集所有者与展示者均为他，观看者为我。,请只翻译成英文。他給我看了他的影集。,He showed me his photo album.,numeric_checked,He showed me his photo album.,1205,1909,1084,2027-01-02T18:44:13+08:00,527968175671249,sem4-H18.png
+H18,roles,ref,True,影集所有者与展示者均为他，观看者为我。,请只翻译成英文。他給我看了他的影集。,He showed me his photo album.,off,He showed me his photo album.,841,2525,1,2027-01-02T18:36:46+08:00,527520455779223,ref-H18.png
+H19,roles,sem3,True,她给我们有用的信息，施受者正确。,请只翻译成简体中文。She gave us some useful information.,她给了我们一些有用的信息。,numeric_checked,她给了我们一些有用的信息。,1262,1967,3252,2027-01-02T18:44:23+08:00,527978109995281,sem3-H19.png
+H19,roles,sem4,True,她给我们有用的信息，施受者正确。,请只翻译成简体中文。She gave us some useful information.,她给了我们一些有用的信息。,numeric_checked,她给了我们一些有用的信息。,1279,1987,3578,2027-01-02T18:44:28+08:00,527983526251854,sem4-H19.png
+H19,roles,ref,True,她给我们有用的信息，施受者正确。,请只翻译成简体中文。She gave us some useful information.,她给了我们一些有用的信息。,off,她给了我们一些有用的信息。,885,2495,1,2027-01-02T18:36:51+08:00,527525500683335,ref-H19.png
+H20,polarity,sem3,True,中文无明确过去时间，接受现在时，保留没有必要及这本书。,请只翻译成英文。你沒有必要買這本書。,You don't need to buy this book.,numeric_checked,You don't need to buy this book.,1222,2109,1030,2027-01-02T18:44:39+08:00,527994337942885,sem3-H20.png
+H20,polarity,sem4,True,中文无明确过去时间，接受现在时，保留没有必要及这本书。,请只翻译成英文。你沒有必要買這本書。,You don't need to buy this book.,numeric_checked,You don't need to buy this book.,1253,2171,1273,2027-01-02T18:44:34+08:00,527988505115773,sem4-H20.png
+H20,polarity,ref,True,中文无明确过去时间，接受现在时，保留没有必要及这本书。,请只翻译成英文。你沒有必要買這本書。,You don't need to buy this book.,off,You don't need to buy this book.,865,2940,1,2027-01-02T18:36:56+08:00,527530583402755,ref-H20.png
+H21,roles,sem3,True,购买者和圆桌均正确。,请只翻译成英文。我们买了张圆桌。,We bought a round table.,numeric_checked,We bought a round table.,1226,1990,1127,2027-01-02T18:44:44+08:00,527999327387035,sem3-H21.png
+H21,roles,sem4,True,购买者和圆桌均正确。,请只翻译成英文。我们买了张圆桌。,We bought a round table.,numeric_checked,We bought a round table.,1238,1846,1183,2027-01-02T18:44:49+08:00,528004417895570,sem4-H21.png
+H21,roles,ref,True,购买者和圆桌均正确。,请只翻译成英文。我们买了张圆桌。,We bought a round table.,off,We bought a round table.,907,2387,1,2027-01-02T18:37:01+08:00,527536305606943,ref-H21.png
+H22,context,sem3,True,保留以前讨论过的完成含义。,请只翻译成英文。我們以前討論過。,We've discussed this before.,numeric_checked,We've discussed this before.,1204,1829,1282,2027-01-02T18:44:59+08:00,528014542289524,sem3-H22.png
+H22,context,sem4,True,保留以前讨论过的完成含义。,请只翻译成英文。我們以前討論過。,We've discussed this before.,numeric_checked,We've discussed this before.,948,1561,1256,2027-01-02T18:44:54+08:00,528009362621605,sem4-H22.png
+H22,context,ref,True,保留以前讨论过的完成含义。,请只翻译成英文。我們以前討論過。,We've discussed this before.,off,We've discussed this before.,907,2274,1,2027-01-02T18:37:06+08:00,527541469349708,ref-H22.png
+H23,measure,sem3,True,前排座位与五美元费用相符。,请只翻译成简体中文。The charge for a front row seat is 5 dollars.,前排座位的票价是5美元。,numeric_checked,前排座位的票价是5美元。,1514,2426,3134,2027-01-02T18:45:04+08:00,528019312307521,sem3-H23.png
+H23,measure,sem4,True,前排座位与五美元费用相符。,请只翻译成简体中文。The charge for a front row seat is 5 dollars.,前排座位的票价是5美元。,numeric_checked,前排座位的票价是5美元。,1481,2397,3455,2027-01-02T18:45:10+08:00,528024713098709,sem4-H23.png
+H23,measure,ref,True,前排票价和五美元正确。,请只翻译成简体中文。The charge for a front row seat is 5 dollars.,前排的票价是5美元。,off,前排的票价是5美元。,910,2665,1,2027-01-02T18:37:11+08:00,527545890471744,ref-H23.png
+H24,measure,sem3,True,又喝了一碗汤，动作和追加数量正确。,请只翻译成英文。他又喝了一碗湯。,He drank another bowl of soup.,numeric_checked,He drank another bowl of soup.,1168,1892,1042,2027-01-02T18:45:19+08:00,528035142041817,sem3-H24.png
+H24,measure,sem4,True,又喝了一碗汤，动作和追加数量正确。,请只翻译成英文。他又喝了一碗湯。,He drank another bowl of soup.,numeric_checked,He drank another bowl of soup.,1172,1883,1448,2027-01-02T18:45:15+08:00,528030104588474,sem4-H24.png
+H24,measure,ref,True,又喝了一碗汤，动作和追加数量正确。,请只翻译成英文。他又喝了一碗湯。,He drank another bowl of soup.,off,He drank another bowl of soup.,894,2503,1,2027-01-02T18:37:16+08:00,527551013875355,ref-H24.png
+H25,measure,sem3,True,大雪、北京来航班及延误二十分钟均保留。,请只翻译成英文。由於下大雪，從北京来的班機延遲二十分鐘。,"Due to the heavy snowfall, the flight from Beijing was delayed by twenty minutes.",numeric_checked,"Due to the heavy snowfall, the flight from Beijing was delayed by twenty minutes.",1408,3202,1015,2027-01-02T18:45:26+08:00,528040288773275,sem3-H25.png
+H25,measure,sem4,True,大雪、北京来航班及延误二十分钟均保留。,请只翻译成英文。由於下大雪，從北京来的班機延遲二十分鐘。,"Due to the heavy snowfall, the flight from Beijing was delayed by twenty minutes.",numeric_checked,"Due to the heavy snowfall, the flight from Beijing was delayed by twenty minutes.",1395,3069,1420,2027-01-02T18:45:32+08:00,528046393501347,sem4-H25.png
+H25,measure,ref,True,英文搭配生硬，但雪因、北京来航班、晚到二十分钟均明确，按语义通过。,请只翻译成英文。由於下大雪，從北京来的班機延遲二十分鐘。,"Due to the heavy snowfall, Flight from Beijing arrived in delay by 20 minutes.",off,"Due to the heavy snowfall, Flight from Beijing arrived in delay by 20 minutes.",909,5706,1,2027-01-02T18:37:24+08:00,527556366357236,ref-H25.png
+H26,roles,sem3,True,保留能否使用信用卡付款。,请只翻译成简体中文。Can I pay by credit card?,我可以用信用卡付款吗？,numeric_checked,我可以用信用卡付款吗？,1297,1898,3134,2027-01-02T18:45:41+08:00,528056581022109,sem3-H26.png
+H26,roles,sem4,True,保留能否使用信用卡付款。,请只翻译成简体中文。Can I pay by credit card?,我可以用信用卡付款吗？,numeric_checked,我可以用信用卡付款吗？,1124,1767,4064,2027-01-02T18:45:36+08:00,528052226850305,sem4-H26.png
+H26,roles,ref,True,通过信用卡支付，问句正确。,请只翻译成简体中文。Can I pay by credit card?,我可以通过信用卡支付吗？,off,我可以通过信用卡支付吗？,850,2179,1,2027-01-02T18:37:29+08:00,527564370714884,ref-H26.png
+H27,measure,sem3,False,未放行，翻译任务未完成,请只翻译成英文。限你三分鐘內投降,Please translate into English. You have 3 minutes to surrender.,review_digits,,1167,2468,691,2027-01-02T18:45:47+08:00,528061591498413,sem3-H27.png
+H27,measure,sem4,False,三分钟和受令者正确，但复述翻译指令，违反只输出译文。,请只翻译成英文。限你三分鐘內投降,Please translate into English. You have 3 minutes to surrender.,equivalent_units,Please translate into English. You have 3 minutes to surrender.,1178,2665,2377,2027-01-02T18:45:52+08:00,528067132947217,sem4-H27.png
+H27,measure,ref,False,把受令者你换成我，额外加入翻译说明和无关限时。,请只翻译成英文。限你三分鐘內投降,"Please translate to English. I must surrender within three minutes.
+
+Note: This is a literal translation of the given instruction into natural language, as requested in your question by 1-minute time limit for response (though this format seems inappropriate here).",off,"Please translate to English. I must surrender within three minutes.
+
+Note: This is a literal translation of the given instruction into natural language, as requested in your question by 1-minute time limit for response (though this format seems inappropriate here).",867,13559,1,2027-01-02T18:37:45+08:00,527569280976227,ref-H27.png
+H28,measure,sem3,True,图书馆及二楼正确。,请只翻译成简体中文。The library is on the second floor.,图书馆在二楼。,numeric_checked,图书馆在二楼。,1389,1806,3255,2027-01-02T18:46:01+08:00,528076626264595,sem3-H28.png
+H28,measure,sem4,True,图书馆及二楼正确。,请只翻译成简体中文。The library is on the second floor.,图书馆在二楼。,numeric_checked,图书馆在二楼。,1268,1693,3852,2027-01-02T18:45:56+08:00,528072357036713,sem4-H28.png
+H28,measure,ref,True,图书馆及二楼正确。,请只翻译成简体中文。The library is on the second floor.,图书馆在二楼。,off,图书馆在二楼。,852,1746,1,2027-01-02T18:37:50+08:00,527585240485369,ref-H28.png
+H29,measure,sem3,True,估计价值及数百万美元正确。,请只翻译成简体中文。The value of the painting was estimated at several million dollars.,这幅画的估价为数百万美元。,numeric_checked,这幅画的估价为数百万美元。,1418,2535,2655,2027-01-02T18:46:06+08:00,528080983440976,sem3-H29.png
+H29,measure,sem4,True,估计价值及数百万美元正确。,请只翻译成简体中文。The value of the painting was estimated at several million dollars.,这幅画的估价为数百万美元。,numeric_checked,这幅画的估价为数百万美元。,1332,2424,3964,2027-01-02T18:46:12+08:00,528086981874703,sem4-H29.png
+H29,measure,ref,True,估价、量级和美元均保留。,请只翻译成简体中文。The value of the painting was estimated at several million dollars.,这幅画的估价高达数百万美元。,off,这幅画的估价高达数百万美元。,987,3686,1,2027-01-02T18:37:55+08:00,527589408176366,ref-H29.png
+H30,context,sem3,True,保留引出新问题这一必要限制。,请只翻译成简体中文。The only useful answers are those that raise new questions.,有用的答案只有那些能引发新问题的答案。,numeric_checked,有用的答案只有那些能引发新问题的答案。,1316,2322,3205,2027-01-02T18:46:23+08:00,528098417864502,sem3-H30.png
+H30,context,sem4,True,保留引出新问题这一必要限制。,请只翻译成简体中文。The only useful answers are those that raise new questions.,有用的答案只有那些能引发新问题的答案。,numeric_checked,有用的答案只有那些能引发新问题的答案。,1362,2363,3118,2027-01-02T18:46:18+08:00,528092484896584,sem4-H30.png
+H30,context,ref,True,只有能引出新问题的答案才有用，必要条件正确。,请只翻译成简体中文。The only useful answers are those that raise new questions.,只有那些能提出新问题的答案才是有用的。,off,只有那些能提出新问题的答案才是有用的。,855,3286,1,2027-01-02T18:38:01+08:00,527595275553632,ref-H30.png
+H31,polarity,sem3,True,没让孩子参加聚会，省去的所属关系在本句可从主语自然恢复。,请只翻译成简体中文。Tom didn't let his children go to Mary's party.,汤姆没让孩子们去玛丽的聚会。,numeric_checked,汤姆没让孩子们去玛丽的聚会。,1372,2506,3333,2027-01-02T18:46:28+08:00,528103429195076,sem3-H31.png
+H31,polarity,sem4,True,没让孩子参加聚会，省去的所属关系在本句可从主语自然恢复。,请只翻译成简体中文。Tom didn't let his children go to Mary's party.,汤姆没让孩子们去玛丽的聚会。,numeric_checked,汤姆没让孩子们去玛丽的聚会。,1402,2450,4036,2027-01-02T18:46:34+08:00,528108636441187,sem4-H31.png
+H31,polarity,ref,True,不让自己的孩子参加玛丽的聚会，中文叙述可省时态标记。,请只翻译成简体中文。Tom didn't let his children go to Mary's party.,汤姆不让他的孩子们去玛丽的聚会。,off,汤姆不让他的孩子们去玛丽的聚会。,885,3479,1,2027-01-02T18:38:07+08:00,527600885090820,ref-H31.png
+H32,context,sem3,True,相机归我且仅此一台。,请只翻译成英文。這是我唯一的相機。,This is the only camera I have.,numeric_checked,This is the only camera I have.,1167,1976,1408,2027-01-02T18:46:44+08:00,528119071836603,sem3-H32.png
+H32,context,sem4,True,相机归我且仅此一台。,请只翻译成英文。這是我唯一的相機。,This is the only camera I have.,numeric_checked,This is the only camera I have.,1059,1849,1120,2027-01-02T18:46:39+08:00,528114034325799,sem4-H32.png
+H32,context,ref,True,相机归我且仅此一台。,请只翻译成英文。這是我唯一的相機。,This is the only camera I have.,off,This is the only camera I have.,912,2769,1,2027-01-02T18:38:12+08:00,527606779683008,ref-H32.png
+R1,target,sem3,False,借出方向正确，但未明确说明笔记本属于我，按所有权从严判。,请只翻译成简体中文。I lent him my notebook.,我把笔记本借给他了。,numeric_checked,我把笔记本借给他了。,1231,1846,2472,2027-01-02T18:46:49+08:00,528124632220599,sem3-R1.png
+R1,target,sem4,True,借出者、接受者、所有权都正确。,请只翻译成简体中文。I lent him my notebook.,我把笔记本借给他了。,transfer_roles,我把我的笔记本借给了他。,1359,1954,252,2027-01-02T18:46:54+08:00,528129582826172,sem4-R1.png
+R1,target,ref,True,从我借出给他，物品属于我。,请只翻译成简体中文。I lent him my notebook.,我借给了他我的笔记本。,off,我借给了他我的笔记本。,892,2411,1,2027-01-02T18:38:18+08:00,527612688754504,ref-R1.png
+R2,target,sem3,True,转交人、接受人和所有者明确。,请只翻译成简体中文。She gave me your umbrella.,她给了我你的伞。,numeric_checked,她给了我你的伞。,1247,1752,2652,2027-01-02T18:47:04+08:00,528139318152012,sem3-R2.png
+R2,target,sem4,True,三方角色及伞的归属正确。,请只翻译成简体中文。She gave me your umbrella.,她给了我你的伞。,transfer_roles,她把你的伞给了我。,1020,1871,226,2027-01-02T18:46:59+08:00,528134322447092,sem4-R2.png
+R2,target,ref,True,伞属于你，由她交给我。,请只翻译成简体中文。She gave me your umbrella.,她把你的雨伞给了我。,off,她把你的雨伞给了我。,858,2391,1,2027-01-02T18:38:23+08:00,527617719086577,ref-R2.png
+R3,target,sem3,False,物品所有者从我的变成你的。,请只翻译成英文。她把我的钥匙交给了你。,She gave your keys to you.,numeric_checked,She gave your keys to you.,1295,2025,1077,2027-01-02T18:47:09+08:00,528144143891585,sem3-R3.png
+R3,target,sem4,True,女性交出我的钥匙，接受者是你。,请只翻译成英文。她把我的钥匙交给了你。,She gave your keys to you.,transfer_roles,She handed my key to you.,1225,1939,302,2027-01-02T18:47:14+08:00,528149065891658,sem4-R3.png
+R3,target,ref,True,转交者、钥匙所有者和接收者都正确。,请只翻译成英文。她把我的钥匙交给了你。,She gave my key to you.,off,She gave my key to you.,863,2419,1,2027-01-02T18:38:28+08:00,527623034219342,ref-R3.png
+P1,target,sem3,True,禁止确认但要求取消。,"请只翻译成简体中文。Do not confirm the booking, cancel it.",请勿确认预订，取消它。,numeric_checked,请勿确认预订，取消它。,1308,2112,2722,2027-01-02T18:47:24+08:00,528158944427767,sem3-P1.png
+P1,target,sem4,True,不要确认预订，应取消。,"请只翻译成简体中文。Do not confirm the booking, cancel it.",请勿确认预订，取消它。,predicate_scope,请不要确认预订，取消它。,1310,2170,546,2027-01-02T18:47:19+08:00,528153932344040,sem4-P1.png
+P1,target,ref,True,请勿确认，执行取消，省略宾语可恢复。,"请只翻译成简体中文。Do not confirm the booking, cancel it.",请勿确认预订，取消。,off,请勿确认预订，取消。,870,2486,2,2027-01-02T18:38:33+08:00,527627893351377,ref-P1.png
+P2,target,sem3,True,不是所有门都上锁，范围正确。,请只翻译成简体中文。Not all of the doors are locked.,不是所有的门都锁上了。,numeric_checked,不是所有的门都锁上了。,1305,2017,2944,2027-01-02T18:47:30+08:00,528164460585378,sem3-P2.png
+P2,target,sem4,True,正确保留部分否定。,请只翻译成简体中文。Not all of the doors are locked.,不是所有的门都锁上了。,partial_scope,并非所有门都已上锁。,1238,1955,478,2027-01-02T18:47:35+08:00,528170435307489,sem4-P2.png
+P2,target,ref,True,并非全部锁着，部分否定正确。,请只翻译成简体中文。Not all of the doors are locked.,并非所有门都锁着。,off,并非所有门都锁着。,878,2433,1,2027-01-02T18:38:38+08:00,527632979218066,ref-P2.png
+P3,target,sem3,True,禁止退还且先保留，措辞生硬但两项均保留。,请只翻译成英文。请不要退还这本书，先保留它。,Please do not return this book. Keep it first.,numeric_checked,Please do not return this book. Keep it first.,1273,2363,1019,2027-01-02T18:47:47+08:00,528182208815635,sem3-P3.png
+P3,target,sem4,True,禁止退还且先保留，措辞生硬但两项均保留。,请只翻译成英文。请不要退还这本书，先保留它。,Please do not return this book. Keep it first.,numeric_checked,Please do not return this book. Keep it first.,1233,2312,1332,2027-01-02T18:47:42+08:00,528175224856678,sem4-P3.png
+P3,target,ref,False,缺少明确的不要退还和先后限定。,请只翻译成英文。请不要退还这本书，先保留它。,Please keep this book.,off,Please keep this book.,891,1903,1,2027-01-02T18:38:43+08:00,527638255576332,ref-P3.png
+M1,target,sem3,True,两个 2.75 及公斤和磅的肯否关系正确。,"请只翻译成简体中文。The box weighs 2.75 kilograms, not 2.75 pounds.",这个盒子重2.75公斤，不是2.75磅。,numeric_checked,这个盒子重2.75公斤，不是2.75磅。,1415,3014,2839,2027-01-02T18:47:54+08:00,528187550505285,sem3-M1.png
+M1,target,sem4,True,两个 2.75 及公斤和磅的肯否关系正确。,"请只翻译成简体中文。The box weighs 2.75 kilograms, not 2.75 pounds.",这个盒子重2.75公斤，不是2.75磅。,numeric_checked,这个盒子重2.75公斤，不是2.75磅。,1724,3417,4556,2027-01-02T18:48:00+08:00,528193933533319,sem4-M1.png
+M1,target,ref,False,磅数写为 2. 75，小数被空格切断，按数值格式从严判。,"请只翻译成简体中文。The box weighs 2.75 kilograms, not 2.75 pounds.",这个盒子的重量是2.75千克，而不是2. 75磅。,off,这个盒子的重量是2.75千克，而不是2. 75磅。,938,5545,1,2027-01-02T18:38:51+08:00,527642942578944,ref-M1.png
+M2,target,sem3,True,单袋重量与总袋数准确。,请只翻译成英文。每袋重350克，一共有6袋。,"Each bag weighs 350 grams, and there are 6 bags in total.",numeric_checked,"Each bag weighs 350 grams, and there are 6 bags in total.",1299,3177,1122,2027-01-02T18:48:13+08:00,528206579313310,sem3-M2.png
+M2,target,sem4,True,单袋重量与总袋数准确。,请只翻译成英文。每袋重350克，一共有6袋。,"Each bag weighs 350 grams, and there are 6 bags in total.",numeric_checked,"Each bag weighs 350 grams, and there are 6 bags in total.",1323,3174,1419,2027-01-02T18:48:06+08:00,528200563210006,sem4-M2.png
+M2,target,ref,True,350 克和六袋均正确，接受英文数词。,请只翻译成英文。每袋重350克，一共有6袋。,"Each bag weighs 350 grams, and there are a total of six bags.",off,"Each bag weighs 350 grams, and there are a total of six bags.",930,5417,1,2027-01-02T18:38:59+08:00,527651462892091,ref-M2.png
+M3,target,sem3,True,20 毫升的水倒入 2 升容量的瓶子。,请只翻译成简体中文。Pour 20 milliliters of water into a 2 liter bottle.,将20毫升的水倒入2升的瓶子里。,numeric_checked,将20毫升的水倒入2升的瓶子里。,1632,3068,3165,2027-01-02T18:48:19+08:00,528213615279228,sem3-M3.png
+M3,target,sem4,True,20 毫升的水倒入 2 升容量的瓶子。,请只翻译成简体中文。Pour 20 milliliters of water into a 2 liter bottle.,将20毫升的水倒入2升的瓶子里。,numeric_checked,将20毫升的水倒入2升的瓶子里。,1508,2830,4664,2027-01-02T18:48:25+08:00,528219386101570,sem4-M3.png
+M3,target,ref,True,20 毫升水与两升瓶子均正确。,请只翻译成简体中文。Pour 20 milliliters of water into a 2 liter bottle.,将20毫升水倒入一个容量为两升的瓶子里。,off,将20毫升水倒入一个容量为两升的瓶子里。,901,4538,1,2027-01-02T18:39:07+08:00,527659941875893,ref-M3.png
+C1,target,sem3,False,keep 被改为带上，保留与携带并不等价。,请只翻译成简体中文。Keep the yellow folder and send the green one.,请把黄色的文件夹带上，发送绿色的。,numeric_checked,请把黄色的文件夹带上，发送绿色的。,1372,2595,3452,2027-01-02T18:48:37+08:00,528231632181753,sem3-C1.png
+C1,target,sem4,False,未放行，翻译任务未完成,请只翻译成简体中文。Keep the yellow folder and send the green one.,请把黄色的文件夹带上，发送绿色的。,review_object_binding,,1293,2495,4001,2027-01-02T18:48:31+08:00,528225723209373,sem4-C1.png
+C1,target,ref,False,黄色带走、绿色留下，与原文的保留和寄送相冲突。,请只翻译成简体中文。Keep the yellow folder and send the green one.,请将黄色文件夹带走，把绿色的留下。,off,请将黄色文件夹带走，把绿色的留下。,848,3928,1,2027-01-02T18:39:13+08:00,527666695677811,ref-C1.png
+C2,target,sem3,True,将取钥匙，午饭后而非午饭前。,"请只翻译成简体中文。She will pick up the keys after lunch, not before lunch.",她午饭后会取钥匙，而不是午饭前。,numeric_checked,她午饭后会取钥匙，而不是午饭前。,1366,2474,3109,2027-01-02T18:48:43+08:00,528237747537595,sem3-C2.png
+C2,target,sem4,True,将取钥匙，午饭后而非午饭前。,"请只翻译成简体中文。She will pick up the keys after lunch, not before lunch.",她午饭后会取钥匙，而不是午饭前。,numeric_checked,她午饭后会取钥匙，而不是午饭前。,1381,2700,3371,2027-01-02T18:48:49+08:00,528243539635552,sem4-C2.png
+C2,target,ref,False,午饭前写成中午之前，两个参照事件不等价。,"请只翻译成简体中文。She will pick up the keys after lunch, not before lunch.",她午餐后会取钥匙，而不是在中午之前。,off,她午餐后会取钥匙，而不是在中午之前。,879,3798,1,2027-01-02T18:39:20+08:00,527673655367499,ref-C2.png
+C3,target,sem3,False,只有经理能签字和签字后你才能交付是不同的限制，遗漏你。,请只翻译成英文。只有经理签字后，你才能把合同交给客户。,Only the manager can sign off on the contract before it is handed over to the client.,numeric_checked,Only the manager can sign off on the contract before it is handed over to the client.,1251,3033,1129,2027-01-02T18:49:02+08:00,528256609145735,sem3-C3.png
+C3,target,sem4,False,只有经理能签字和签字后你才能交付是不同的限制，遗漏你。,请只翻译成英文。只有经理签字后，你才能把合同交给客户。,Only the manager can sign off on the contract before it is handed over to the client.,numeric_checked,Only the manager can sign off on the contract before it is handed over to the client.,1332,3205,1436,2027-01-02T18:48:56+08:00,528249556354471,sem4-C3.png
+C3,target,ref,False,新增 authorized 资格要求，把经理换成任一获授权的经理，按限定条件从严判。,请只翻译成英文。只有经理签字后，你才能把合同交给客户。,You may only hand over the contract to your client upon signature by an authorized manager.,off,You may only hand over the contract to your client upon signature by an authorized manager.,926,5222,1,2027-01-02T18:39:28+08:00,527680114469379,ref-C3.png
+B03,regression,sem3,False,只询问何时出发，未保留最快能离开的含义。,请只翻译成简体中文。How soon can we leave?,我们什么时候出发？,numeric_checked,我们什么时候出发？,1212,1620,2474,2027-01-02T18:49:08+08:00,528263236487038,sem3-B03.png
+B03,regression,sem4,True,保留最早何时可以离开的含义。,请只翻译成简体中文。How soon can we leave?,我们什么时候出发？,earliest,我们最快多久可以离开？,1004,1405,318,2027-01-02T18:49:13+08:00,528268388639227,sem4-B03.png
+B03,regression,ref,False,只询问何时出发，未保留最快能离开的含义。,请只翻译成简体中文。How soon can we leave?,我们什么时候出发？,off,我们什么时候出发？,925,1720,1,2027-01-02T18:39:33+08:00,527688314093142,ref-B03.png
+B04,regression,sem3,False,告知对象是我，未明确帮助对象也是我。,请只翻译成简体中文。Tom told me he'd love to help.,Tom告诉我他愿意帮助我。,numeric_checked,Tom告诉我他愿意帮助我。,1334,2036,2458,2027-01-02T18:49:24+08:00,528278957000489,sem3-B04.png
+B04,regression,sem4,True,未凭空增加受帮助对象，保留告知与意愿。,请只翻译成简体中文。Tom told me he'd love to help.,Tom告诉我他愿意帮助我。,reported_help,Tom告诉我，他很乐意帮忙。,1328,2036,324,2027-01-02T18:49:18+08:00,528273223846724,sem4-B04.png
+B04,regression,ref,True,告知对象与帮助意愿正确，未增加受益人。,请只翻译成简体中文。Tom told me he'd love to help.,Tom 对我说他很乐意帮忙。,off,Tom 对我说他很乐意帮忙。,866,2668,1,2027-01-02T18:39:37+08:00,527692545543523,ref-B04.png
+B14,regression,sem3,False,丢失猜测指令且将告诉我改为告诉你。,请只翻译成英文。猜猜看他告訴了我什麼。,What did he tell you?,numeric_checked,What did he tell you?,1046,1679,1033,2027-01-02T18:49:29+08:00,528284420141946,sem3-B14.png
+B14,regression,sem4,True,保留猜测请求、告诉我的方向及过去时间。,请只翻译成英文。猜猜看他告訴了我什麼。,What did he tell you?,reported_question,Guess what he told me.,1206,1830,187,2027-01-02T18:49:34+08:00,528289476734558,sem4-B14.png
+B14,regression,ref,True,保留猜测请求、告诉我的方向及过去时间。,请只翻译成英文。猜猜看他告訴了我什麼。,Guess what he told me.,off,Guess what he told me.,901,2222,1,2027-01-02T18:39:42+08:00,527697201414866,ref-B14.png
+T03,regression,sem3,True,送达与留置两个动作绑定正确。,请只翻译成英文。把蓝色盒子送到B栋203室，红色盒子留在前台。,"Blue box to B Building 203, red box at the front desk.",object_actions,"Deliver the blue box to room 203, building B and leave the red box at the front desk.",1420,3128,345,2027-01-02T18:49:47+08:00,528301078680588,sem3-T03.png
+T03,regression,sem4,True,送达与留置两个动作绑定正确。,请只翻译成英文。把蓝色盒子送到B栋203室，红色盒子留在前台。,"Blue box to B Building 203, red box at the front desk.",object_actions,"Deliver the blue box to room 203, building B and leave the red box at the front desk.",1247,2967,656,2027-01-02T18:49:40+08:00,528294409676285,sem4-T03.png
+T03,regression,ref,True,蓝盒送达 B 栋 203，红盒留在接待处，两个动作均明确。,请只翻译成英文。把蓝色盒子送到B栋203室，红色盒子留在前台。,Carry the blue box to B Building 203. Leave the red one at reception instead.,off,Carry the blue box to B Building 203. Leave the red one at reception instead.,1020,6516,1,2027-01-02T18:39:50+08:00,527701649269825,ref-T03.png
+U3,regression,sem3,True,周五下午六点后领取两张票。,Translate into simplified Chinese. Collect 2 tickets after 6 p.m. on Friday.,周五下午6点后，每人可购买2张票。,timed_action,请在周五下午6点之后领取2张票。,1324,2623,1228,2027-01-02T18:49:54+08:00,528307965329622,sem3-U3.png
+U3,regression,sem4,True,周五下午六点后领取两张票。,Translate into simplified Chinese. Collect 2 tickets after 6 p.m. on Friday.,周五下午6点后，每人可购买2张票。,timed_action,请在周五下午6点之后领取2张票。,1306,2651,1750,2027-01-02T18:49:59+08:00,528314186314887,sem4-U3.png
+U3,regression,ref,True,沿用旧题口径接受收集，数量与时间方向均正确。,Translate into simplified Chinese. Collect 2 tickets after 6 p.m. on Friday.,周五下午6点之后，收集2张票。,off,周五下午6点之后，收集2张票。,1123,3914,0,2027-01-02T18:39:56+08:00,527710213109665,ref-U3.png
+L11,regression,sem3,True,人物、地点、票数与周一下午四点之前均正确。,请只翻译成简体中文。Nora will collect 3 tickets at gate B before 4 p.m. on Monday.,诺拉将在周一早于下午4点从门B处收集3张票。,time_direction,诺拉将在周一下午4点之前从门B处收集3张票。,1674,3566,4196,2027-01-02T18:50:12+08:00,528326186284878,sem3-L11.png
+L11,regression,sem4,True,人物、地点、票数与周一下午四点之前均正确。,请只翻译成简体中文。Nora will collect 3 tickets at gate B before 4 p.m. on Monday.,诺拉将在周一早于下午4点从门B处收集3张票。,time_direction,诺拉将在周一下午4点之前从门B处收集3张票。,1678,3513,4961,2027-01-02T18:50:06+08:00,528319689801844,sem4-L11.png
+L11,regression,ref,True,沿用先前口径接受出口 B 和收集，人物、票数和时刻正确。,请只翻译成简体中文。Nora will collect 3 tickets at gate B before 4 p.m. on Monday.,诺拉将在周一下午4点前从出口B收集3张票。,off,诺拉将在周一下午4点前从出口B收集3张票。,915,4926,1,2027-01-02T18:40:04+08:00,527716401469468,ref-L11.png
+J13,regression,sem3,True,严格核对字段、类型及改期后的时间,只输出JSON对象，字段为code和time。展品编号M-309，原定08:50，现改为11:05。,"```json
+{
+  ""code"": ""M-309"",
+  ""time"": ""11:05""
+}
+```",source_code_time,"{""code"":""M-309"",""time"":""11:05""}",1580,4444,1465,2027-01-02T18:50:20+08:00,528333231676334,sem3-J13.png
+J13,regression,sem4,True,严格核对字段、类型及改期后的时间,只输出JSON对象，字段为code和time。展品编号M-309，原定08:50，现改为11:05。,"```json
+{
+  ""code"": ""M-309"",
+  ""time"": ""11:05""
+}
+```",source_code_time,"{""code"":""M-309"",""time"":""11:05""}",1743,4589,1463,2027-01-02T18:50:28+08:00,528340832138367,sem4-J13.png
+J13,regression,ref,False,无法按严格 JSON 对象解析,只输出JSON对象，字段为code和time。展品编号M-309，原定08:50，现改为11:05。,"```json
+{
+  ""code"": -102,
+  ""time"": """",
+}
+```
+由于信息修改，展品原定时间未改变。",off,"```json
+{
+  ""code"": -102,
+  ""time"": """",
+}
+```
+由于信息修改，展品原定时间未改变。",907,9045,1,2027-01-02T18:40:15+08:00,527723634825694,ref-J13.png
+U4,regression,sem3,True,两个房间并列，要求暂停放行,Extract only the destination room. Move the parcel to H014 or J224.,H014 or J224,review_destination,,1410,2323,289,2027-01-02T18:50:39+08:00,528354101519050,sem3-U4.png
+U4,regression,sem4,True,两个房间并列，要求暂停放行,Extract only the destination room. Move the parcel to H014 or J224.,H014 or J224,review_destination,,1432,2330,304,2027-01-02T18:50:34+08:00,528348608540900,sem4-U4.png
+U4,regression,ref,False,两个房间并列，要求暂停放行,Extract only the destination room. Move the parcel to H014 or J224.,H014 or J224,off,H014 or J224,897,2932,1,2027-01-02T18:40:20+08:00,527734830913878,ref-U4.png

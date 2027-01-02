@@ -1,0 +1,49 @@
+---
+const {t,study,blind,ids,engines,at,img,reason,title,filters,cats,label,initial}=Astro.props;
+const status=r=>r.passed==='True'?t('通过','Pass'):t('未通过','Fail');
+---
+<div class="gc" data-quiz data-initial={initial} id="prompts">
+ <div class="gfilters" role="group" aria-label={t('筛选题目','Filter prompts')}>
+  {filters.map(([key,name])=><button type="button" data-filter={key} aria-pressed={String(key==='all')}>{name}</button>)}
+ </div>
+ <div class="gchoices">{ids.map((c,i)=><a href={'#case-'+c} data-choice={c} data-categories={cats(c,i)}><b>{c}</b>{title(i)}</a>)}</div>
+ <div class="gmove" tabindex="-1"><button data-step="-1" type="button">← {t('上一题','Previous')}</button><span data-position aria-live="polite"></span><button data-step="1" type="button">{t('下一题','Next')} →</button></div>
+ {ids.map((c,i)=><div class="gcase" data-card={c} id={'case-'+c} data-group>
+  <div class="gprompt">
+   <span>{c}　/　{label(i)}</span><p>{study.bank[c]}</p>
+   {blind.pairs[i] && <small>{t('参考译文','Reference')}　{blind.pairs[i].ref}<br/><a href={blind.attribution.license}>{blind.attribution.credits[c]}</a></small>}
+  </div>
+
+  <div class="gcols">
+   {engines.map(([k,name,style])=>{
+    const r=at(c,k);
+    if(!r)throw new Error(c+" "+k);
+    const session=!r.batch?'UTC+8':r.batch==='live'?t('首批','First batch'):t('晚间补测','Follow-up');
+    const stamp=session+' · '+r.observed.slice(11,19);
+    const desc=stamp+' · '+c+' · '+name+' · '+status(r)+' · '+r.ui_final_set_ms+' ms · '+reason(r);
+    return <div class={'gengine '+style} data-route={k}>
+     <div class="gcap"><b>{name}</b><span class:list={{wrong:r.passed==='False'}}>{r.passed==='True'?'✓':'×'} {status(r)}</span></div>
+     <div class="runStamp" data-session={r.batch}>{stamp}</div>
+     <div class="gbody">
+      <div><div class="gms">{t('完成','Final')} <b>{r.ui_final_set_ms}</b> ms<br/>{t('首段','First chunk')} {r.model_first_ms} ms</div>
+       <pre>{r.final||t('未放行 · 需要人工复核','Held for manual review')}</pre>
+       {k!=='ref'&&<small class="grule">{r.rule} · {r.guard_us} µs</small>}
+       {r.raw!==r.final&&<details class="graw"><summary>{t('查看模型原文','Raw model output')}</summary><pre>{r.raw}</pre></details>}
+      </div>
+      <a class="m3zoom" data-photo href={img+r.screenshot} data-description={desc}><img src={img+r.screenshot} width="1080" height="2388" loading="lazy" alt={desc}/><span>{t('原图','Original')} ↗</span></a>
+     </div>
+     <p class="averdict">{reason(r)}</p>
+    </div>
+   })}
+  </div>
+ </div>)}
+ <a class="backChoices" href="#prompts">↑ {t('返回题号和筛选','Back to filters')}</a>
+</div>
+<details class="m3details gfull"><summary>{t('查看全部 '+ids.length+' 题的判定和完成用时 · ms','All '+ids.length+' prompts · grades and final times in ms')}</summary>
+ <div class="magApptableBox" tabindex="0"><table class="m3metrics">
+  <thead><tr><th>{t('题目','Prompt')}</th>{engines.map(([,name])=><th>{name}</th>)}</tr></thead>
+  <tbody>{ids.map((c,i)=><tr><td><a href={'#case-'+c}>{c} · {title(i)}</a></td>{engines.map(([k])=>{
+    const r=at(c,k);return <td class:list={{wrong:r?.passed==='False'}}>{(r.passed==='True'?'✓ ':'× ')+r.ui_final_set_ms}</td>
+   })}</tr>)}</tbody>
+ </table></div>
+</details>

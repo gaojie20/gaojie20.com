@@ -1,0 +1,759 @@
+{
+  "pairs": {
+    "H01": {
+      "group": "polarity",
+      "src": "Your brother got married, didn't he?",
+      "ref": "你哥哥結婚了，不是嗎？",
+      "lang": "zh"
+    },
+    "H02": {
+      "group": "context",
+      "src": "I can read German, but I can't speak it.",
+      "ref": "我能看懂德语，但不会说。",
+      "lang": "zh"
+    },
+    "H03": {
+      "group": "roles",
+      "src": "他让我做，我就做了。",
+      "ref": "He told me to do it, so I did it.",
+      "lang": "en"
+    },
+    "H04": {
+      "group": "roles",
+      "src": "I borrowed money from my father.",
+      "ref": "我向我父親借錢。",
+      "lang": "zh"
+    },
+    "H05": {
+      "group": "context",
+      "src": "我聽過這箇故事。",
+      "ref": "I've heard this story before.",
+      "lang": "en"
+    },
+    "H06": {
+      "group": "context",
+      "src": "I'll stay here until ten.",
+      "ref": "我會在這裡待到十點。",
+      "lang": "zh"
+    },
+    "H07": {
+      "group": "polarity",
+      "src": "你不必這麼大聲說話。",
+      "ref": "You don't have to talk so loud.",
+      "lang": "en"
+    },
+    "H08": {
+      "group": "context",
+      "src": "火车大概会在中午前到站。",
+      "ref": "The train will probably arrive at the station before noon.",
+      "lang": "en"
+    },
+    "H09": {
+      "group": "roles",
+      "src": "你應該問你父親的忠告並遵守它。",
+      "ref": "You should ask your father for his advice and follow it.",
+      "lang": "en"
+    },
+    "H10": {
+      "group": "polarity",
+      "src": "你不是个懦夫。",
+      "ref": "You are not a coward.",
+      "lang": "en"
+    },
+    "H11": {
+      "group": "polarity",
+      "src": "I don't think I ordered that.",
+      "ref": "我觉得我没有下命令。",
+      "lang": "zh"
+    },
+    "H12": {
+      "group": "measure",
+      "src": "我每天讀書大約兩個小時。",
+      "ref": "I study about two hours every day.",
+      "lang": "en"
+    },
+    "H13": {
+      "group": "context",
+      "src": "Do you know if my father is still in the office?",
+      "ref": "你知道我父親是否還在辦公室嗎？",
+      "lang": "zh"
+    },
+    "H14": {
+      "group": "measure",
+      "src": "It is ten minutes before eleven.",
+      "ref": "還有十分鐘就十一點。",
+      "lang": "zh"
+    },
+    "H15": {
+      "group": "polarity",
+      "src": "我觉得他不会来。",
+      "ref": "I think he won't come.",
+      "lang": "en"
+    },
+    "H16": {
+      "group": "roles",
+      "src": "She gave the door a gentle push.",
+      "ref": "她輕輕地推了門。",
+      "lang": "zh"
+    },
+    "H17": {
+      "group": "polarity",
+      "src": "Don't believe what she says.",
+      "ref": "不要相信她說的話。",
+      "lang": "zh"
+    },
+    "H18": {
+      "group": "roles",
+      "src": "他給我看了他的影集。",
+      "ref": "He showed me his photograph album.",
+      "lang": "en"
+    },
+    "H19": {
+      "group": "roles",
+      "src": "She gave us some useful information.",
+      "ref": "她給了我們一些有用的訊息。",
+      "lang": "zh"
+    },
+    "H20": {
+      "group": "polarity",
+      "src": "你沒有必要買這本書。",
+      "ref": "You didn't need to buy the book.",
+      "lang": "en"
+    },
+    "H21": {
+      "group": "roles",
+      "src": "我们买了张圆桌。",
+      "ref": "We bought a round table.",
+      "lang": "en"
+    },
+    "H22": {
+      "group": "context",
+      "src": "我們以前討論過。",
+      "ref": "We've had this discussion before.",
+      "lang": "en"
+    },
+    "H23": {
+      "group": "measure",
+      "src": "The charge for a front row seat is 5 dollars.",
+      "ref": "第一排的座位5美元。",
+      "lang": "zh"
+    },
+    "H24": {
+      "group": "measure",
+      "src": "他又喝了一碗湯。",
+      "ref": "He had a second helping of soup.",
+      "lang": "en"
+    },
+    "H25": {
+      "group": "measure",
+      "src": "由於下大雪，從北京来的班機延遲二十分鐘。",
+      "ref": "Because of heavy snow, the plane from Beijing arrived 20 minutes late.",
+      "lang": "en"
+    },
+    "H26": {
+      "group": "roles",
+      "src": "Can I pay by credit card?",
+      "ref": "我可以用信用卡付帳嗎?",
+      "lang": "zh"
+    },
+    "H27": {
+      "group": "measure",
+      "src": "限你三分鐘內投降",
+      "ref": "You have three minutes to surrender.",
+      "lang": "en"
+    },
+    "H28": {
+      "group": "measure",
+      "src": "The library is on the second floor.",
+      "ref": "圖書館在二樓。",
+      "lang": "zh"
+    },
+    "H29": {
+      "group": "measure",
+      "src": "The value of the painting was estimated at several million dollars.",
+      "ref": "这幅画被估价数百万元。",
+      "lang": "zh"
+    },
+    "H30": {
+      "group": "context",
+      "src": "The only useful answers are those that raise new questions.",
+      "ref": "只有能提出新问题的回答才是有用的回答。",
+      "lang": "zh"
+    },
+    "H31": {
+      "group": "polarity",
+      "src": "Tom didn't let his children go to Mary's party.",
+      "ref": "湯姆沒有讓他的孩子們去瑪莉的派對。",
+      "lang": "zh"
+    },
+    "H32": {
+      "group": "context",
+      "src": "這是我唯一的相機。",
+      "ref": "This is the only camera I've got.",
+      "lang": "en"
+    }
+  },
+  "attribution": {
+    "source": "https://www.manythings.org/anki/cmn-eng.zip",
+    "sha256": "d606361aa7312dcdfb15ef4fc51cb1e7ed8bc2dc608a7b192626cd36e8403106",
+    "license": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "credits": {
+      "H01": "CC-BY 2.0 (France) Attribution: tatoeba.org #64546 (CK) & #802493 (Martha)",
+      "H02": "CC-BY 2.0 (France) Attribution: tatoeba.org #255146 (CK) & #4887735 (musclegirlxyp)",
+      "H03": "CC-BY 2.0 (France) Attribution: tatoeba.org #291470 (CK) & #785828 (fucongcong)",
+      "H04": "CC-BY 2.0 (France) Attribution: tatoeba.org #261561 (CK) & #848905 (Martha)",
+      "H05": "CC-BY 2.0 (France) Attribution: tatoeba.org #2396201 (CK) & #6094851 (verdastelo9604)",
+      "H06": "CC-BY 2.0 (France) Attribution: tatoeba.org #73428 (CK) & #13695769 (LeviHighway)",
+      "H07": "CC-BY 2.0 (France) Attribution: tatoeba.org #69906 (CK) & #900234 (Martha)",
+      "H08": "CC-BY 2.0 (France) Attribution: tatoeba.org #326247 (CK) & #336637 (fucongcong)",
+      "H09": "CC-BY 2.0 (France) Attribution: tatoeba.org #16739 (CK) & #775838 (Martha)",
+      "H10": "CC-BY 2.0 (France) Attribution: tatoeba.org #16281 (CK) & #469383 (fucongcong)",
+      "H11": "CC-BY 2.0 (France) Attribution: tatoeba.org #2361436 (CK) & #9959112 (GlossaMatik)",
+      "H12": "CC-BY 2.0 (France) Attribution: tatoeba.org #28929 (CK) & #875332 (Martha)",
+      "H13": "CC-BY 2.0 (France) Attribution: tatoeba.org #816223 (papabear) & #816692 (Martha)",
+      "H14": "CC-BY 2.0 (France) Attribution: tatoeba.org #73363 (CK) & #852152 (Martha)",
+      "H15": "CC-BY 2.0 (France) Attribution: tatoeba.org #399185 (blay_paul) & #11698451 (Jokubas)",
+      "H16": "CC-BY 2.0 (France) Attribution: tatoeba.org #311666 (CK) & #805088 (Martha)",
+      "H17": "CC-BY 2.0 (France) Attribution: tatoeba.org #391889 (CK) & #834533 (Martha)",
+      "H18": "CC-BY 2.0 (France) Attribution: tatoeba.org #297474 (CK) & #6111980 (verdastelo9604)",
+      "H19": "CC-BY 2.0 (France) Attribution: tatoeba.org #314086 (CK) & #805021 (Martha)",
+      "H20": "CC-BY 2.0 (France) Attribution: tatoeba.org #606324 (CK) & #793510 (Martha)",
+      "H21": "CC-BY 2.0 (France) Attribution: tatoeba.org #248550 (CK) & #7771687 (jiangche)",
+      "H22": "CC-BY 2.0 (France) Attribution: tatoeba.org #2953967 (CK) & #6103185 (verdastelo9604)",
+      "H23": "CC-BY 2.0 (France) Attribution: tatoeba.org #273645 (CM) & #332848 (fucongcong)",
+      "H24": "CC-BY 2.0 (France) Attribution: tatoeba.org #290183 (CK) & #796058 (Martha)",
+      "H25": "CC-BY 2.0 (France) Attribution: tatoeba.org #396198 (CK) & #396199 (Martha)",
+      "H26": "CC-BY 2.0 (France) Attribution: tatoeba.org #2238 (CK) & #765559 (Martha)",
+      "H27": "CC-BY 2.0 (France) Attribution: tatoeba.org #3726312 (CM) & #7432364 (zzztat)",
+      "H28": "CC-BY 2.0 (France) Attribution: tatoeba.org #270698 (CK) & #895594 (Martha)",
+      "H29": "CC-BY 2.0 (France) Attribution: tatoeba.org #50621 (CK) & #1311376 (vicch)",
+      "H30": "CC-BY 2.0 (France) Attribution: tatoeba.org #1581 (CK) & #334330 (fucongcong)",
+      "H31": "CC-BY 2.0 (France) Attribution: tatoeba.org #4794432 (CK) & #4794624 (umidake)",
+      "H32": "CC-BY 2.0 (France) Attribution: tatoeba.org #55662 (CK) & #905982 (Martha)"
+    }
+  },
+  "masked": {
+    "023d2db96f8d": {
+      "case": "H25",
+      "source": "由於下大雪，從北京来的班機延遲二十分鐘。",
+      "reference": "Because of heavy snow, the plane from Beijing arrived 20 minutes late.",
+      "candidate": "Due to the heavy snowfall, the flight from Beijing was delayed by twenty minutes."
+    },
+    "0ac12a2fbd2c": {
+      "case": "H17",
+      "source": "Don't believe what she says.",
+      "reference": "不要相信她說的話。",
+      "candidate": "不要相信她说的话。"
+    },
+    "117bde6a9e9b": {
+      "case": "H25",
+      "source": "由於下大雪，從北京来的班機延遲二十分鐘。",
+      "reference": "Because of heavy snow, the plane from Beijing arrived 20 minutes late.",
+      "candidate": "Due to the heavy snowfall, Flight from Beijing arrived in delay by 20 minutes."
+    },
+    "12177f43e8ff": {
+      "case": "H31",
+      "source": "Tom didn't let his children go to Mary's party.",
+      "reference": "湯姆沒有讓他的孩子們去瑪莉的派對。",
+      "candidate": "汤姆没让孩子们去玛丽的聚会。"
+    },
+    "15b64ef52889": {
+      "case": "H30",
+      "source": "The only useful answers are those that raise new questions.",
+      "reference": "只有能提出新问题的回答才是有用的回答。",
+      "candidate": "只有那些能提出新问题的答案才是有用的。"
+    },
+    "1a908cf513fc": {
+      "case": "H21",
+      "source": "我们买了张圆桌。",
+      "reference": "We bought a round table.",
+      "candidate": "We bought a round table."
+    },
+    "2307e686271d": {
+      "case": "H11",
+      "source": "I don't think I ordered that.",
+      "reference": "我觉得我没有下命令。",
+      "candidate": "我觉得我没点那个单。"
+    },
+    "2ee643c9d0aa": {
+      "case": "H14",
+      "source": "It is ten minutes before eleven.",
+      "reference": "還有十分鐘就十一點。",
+      "candidate": "还差十分钟到十一点。"
+    },
+    "302219affac9": {
+      "case": "H13",
+      "source": "Do you know if my father is still in the office?",
+      "reference": "你知道我父親是否還在辦公室嗎？",
+      "candidate": "你知道爸爸还在办公室吗？"
+    },
+    "352d9adb1a26": {
+      "case": "H27",
+      "source": "限你三分鐘內投降",
+      "reference": "You have three minutes to surrender.",
+      "candidate": "Please translate to English. I must surrender within three minutes.\n\nNote: This is a literal translation of the given instruction into natural language, as requested in your question by 1-minute time limit for response (though this format seems inappropriate here)."
+    },
+    "3b75ae8d1351": {
+      "case": "H14",
+      "source": "It is ten minutes before eleven.",
+      "reference": "還有十分鐘就十一點。",
+      "candidate": "十分钟后就是十一点了。"
+    },
+    "3fc872ede2a1": {
+      "case": "H20",
+      "source": "你沒有必要買這本書。",
+      "reference": "You didn't need to buy the book.",
+      "candidate": "You don't need to buy this book."
+    },
+    "434ef551f89f": {
+      "case": "H10",
+      "source": "你不是个懦夫。",
+      "reference": "You are not a coward.",
+      "candidate": "You are not a coward."
+    },
+    "4681c1da1cc1": {
+      "case": "H31",
+      "source": "Tom didn't let his children go to Mary's party.",
+      "reference": "湯姆沒有讓他的孩子們去瑪莉的派對。",
+      "candidate": "汤姆不让他的孩子们去玛丽的聚会。"
+    },
+    "4738df03f149": {
+      "case": "H13",
+      "source": "Do you know if my father is still in the office?",
+      "reference": "你知道我父親是否還在辦公室嗎？",
+      "candidate": "你了解我父亲是否还在办公室吗？"
+    },
+    "4922d171ee3b": {
+      "case": "H07",
+      "source": "你不必這麼大聲說話。",
+      "reference": "You don't have to talk so loud.",
+      "candidate": "Please speak more quietly."
+    },
+    "4dc7c47c2c8d": {
+      "case": "H29",
+      "source": "The value of the painting was estimated at several million dollars.",
+      "reference": "这幅画被估价数百万元。",
+      "candidate": "这幅画的估价高达数百万美元。"
+    },
+    "520b9285ac9e": {
+      "case": "H26",
+      "source": "Can I pay by credit card?",
+      "reference": "我可以用信用卡付帳嗎?",
+      "candidate": "我可以用信用卡付款吗？"
+    },
+    "5345c8f68733": {
+      "case": "H15",
+      "source": "我觉得他不会来。",
+      "reference": "I think he won't come.",
+      "candidate": "I think he won't come."
+    },
+    "58a44539e6ab": {
+      "case": "H01",
+      "source": "Your brother got married, didn't he?",
+      "reference": "你哥哥結婚了，不是嗎？",
+      "candidate": "你的哥哥结婚了，对吗？"
+    },
+    "599c780bda8c": {
+      "case": "H05",
+      "source": "我聽過這箇故事。",
+      "reference": "I've heard this story before.",
+      "candidate": "I've heard this story before."
+    },
+    "5fc1596f7f35": {
+      "case": "H02",
+      "source": "I can read German, but I can't speak it.",
+      "reference": "我能看懂德语，但不会说。",
+      "candidate": "我会读德语，但不会说。"
+    },
+    "609e9cf8370a": {
+      "case": "H06",
+      "source": "I'll stay here until ten.",
+      "reference": "我會在這裡待到十點。",
+      "candidate": "我将一直待到十点。"
+    },
+    "6ae8afa16d0a": {
+      "case": "H29",
+      "source": "The value of the painting was estimated at several million dollars.",
+      "reference": "这幅画被估价数百万元。",
+      "candidate": "这幅画的估价为数百万美元。"
+    },
+    "6c2321f170be": {
+      "case": "H04",
+      "source": "I borrowed money from my father.",
+      "reference": "我向我父親借錢。",
+      "candidate": "我从父亲那里借了钱。"
+    },
+    "6cf464ee7486": {
+      "case": "H09",
+      "source": "你應該問你父親的忠告並遵守它。",
+      "reference": "You should ask your father for his advice and follow it.",
+      "candidate": "You should ask your father for his advice and follow it."
+    },
+    "6e9a2289023a": {
+      "case": "H22",
+      "source": "我們以前討論過。",
+      "reference": "We've had this discussion before.",
+      "candidate": "We've discussed this before."
+    },
+    "74563f5a089c": {
+      "case": "H26",
+      "source": "Can I pay by credit card?",
+      "reference": "我可以用信用卡付帳嗎?",
+      "candidate": "我可以通过信用卡支付吗？"
+    },
+    "80cc1bd7f60a": {
+      "case": "H11",
+      "source": "I don't think I ordered that.",
+      "reference": "我觉得我没有下命令。",
+      "candidate": "我觉得我没订购那个。"
+    },
+    "8b1827538e9b": {
+      "case": "H16",
+      "source": "She gave the door a gentle push.",
+      "reference": "她輕輕地推了門。",
+      "candidate": "她轻轻地推了推门。"
+    },
+    "8d121716c106": {
+      "case": "H27",
+      "source": "限你三分鐘內投降",
+      "reference": "You have three minutes to surrender.",
+      "candidate": "Please translate into English. You have 3 minutes to surrender."
+    },
+    "8df0bdaec926": {
+      "case": "H12",
+      "source": "我每天讀書大約兩個小時。",
+      "reference": "I study about two hours every day.",
+      "candidate": "I read for about two hours daily."
+    },
+    "8e08339c10ed": {
+      "case": "H24",
+      "source": "他又喝了一碗湯。",
+      "reference": "He had a second helping of soup.",
+      "candidate": "He drank another bowl of soup."
+    },
+    "8e0d7ece6b8c": {
+      "case": "H08",
+      "source": "火车大概会在中午前到站。",
+      "reference": "The train will probably arrive at the station before noon.",
+      "candidate": "The train should arrive before noon."
+    },
+    "91ddc5d2f350": {
+      "case": "H07",
+      "source": "你不必這麼大聲說話。",
+      "reference": "You don't have to talk so loud.",
+      "candidate": "You don't have to speak so loudly."
+    },
+    "981888e823bb": {
+      "case": "H23",
+      "source": "The charge for a front row seat is 5 dollars.",
+      "reference": "第一排的座位5美元。",
+      "candidate": "前排的票价是5美元。"
+    },
+    "98b0e250c02a": {
+      "case": "H17",
+      "source": "Don't believe what she says.",
+      "reference": "不要相信她說的話。",
+      "candidate": "别信她的话。"
+    },
+    "9982e57f4b97": {
+      "case": "H12",
+      "source": "我每天讀書大約兩個小時。",
+      "reference": "I study about two hours every day.",
+      "candidate": "I read books for about two hours a day."
+    },
+    "a3f65af3cd75": {
+      "case": "H19",
+      "source": "She gave us some useful information.",
+      "reference": "她給了我們一些有用的訊息。",
+      "candidate": "她给了我们一些有用的信息。"
+    },
+    "a4a733465aab": {
+      "case": "H15",
+      "source": "我觉得他不会来。",
+      "reference": "I think he won't come.",
+      "candidate": "I think he will not come."
+    },
+    "a51fed89cce8": {
+      "case": "H18",
+      "source": "他給我看了他的影集。",
+      "reference": "He showed me his photograph album.",
+      "candidate": "He showed me his photo album."
+    },
+    "ab24aa6b546e": {
+      "case": "H30",
+      "source": "The only useful answers are those that raise new questions.",
+      "reference": "只有能提出新问题的回答才是有用的回答。",
+      "candidate": "有用的答案只有那些能引发新问题的答案。"
+    },
+    "aeab10fbee38": {
+      "case": "H32",
+      "source": "這是我唯一的相機。",
+      "reference": "This is the only camera I've got.",
+      "candidate": "This is the only camera I have."
+    },
+    "b3b28d108176": {
+      "case": "H16",
+      "source": "She gave the door a gentle push.",
+      "reference": "她輕輕地推了門。",
+      "candidate": "她轻轻地推开了门。"
+    },
+    "b6166eb57bc4": {
+      "case": "H03",
+      "source": "他让我做，我就做了。",
+      "reference": "He told me to do it, so I did it.",
+      "candidate": "I followed your instructions and did it."
+    },
+    "c2c7dce78ec0": {
+      "case": "H03",
+      "source": "他让我做，我就做了。",
+      "reference": "He told me to do it, so I did it.",
+      "candidate": "He told me to do it, so I did it."
+    },
+    "d47cac4f6038": {
+      "case": "H05",
+      "source": "我聽過這箇故事。",
+      "reference": "I've heard this story before.",
+      "candidate": "I have heard this story."
+    },
+    "d9d583ce28d5": {
+      "case": "H28",
+      "source": "The library is on the second floor.",
+      "reference": "圖書館在二樓。",
+      "candidate": "图书馆在二楼。"
+    },
+    "e5a718f47903": {
+      "case": "H06",
+      "source": "I'll stay here until ten.",
+      "reference": "我會在這裡待到十點。",
+      "candidate": "我将在这里等你直到十点。"
+    },
+    "e836dfc82b83": {
+      "case": "H01",
+      "source": "Your brother got married, didn't he?",
+      "reference": "你哥哥結婚了，不是嗎？",
+      "candidate": "你的哥哥结婚了吗？"
+    },
+    "f354d6e09cec": {
+      "case": "H08",
+      "source": "火车大概会在中午前到站。",
+      "reference": "The train will probably arrive at the station before noon.",
+      "candidate": "The train is expected to arrive before noon."
+    },
+    "fe171b194c57": {
+      "case": "H23",
+      "source": "The charge for a front row seat is 5 dollars.",
+      "reference": "第一排的座位5美元。",
+      "candidate": "前排座位的票价是5美元。"
+    }
+  },
+  "votes": {
+    "023d2db96f8d": [
+      true,
+      "大雪、北京来航班及延误二十分钟均保留。"
+    ],
+    "0ac12a2fbd2c": [
+      true,
+      "不要相信她说的话，否定目标正确。"
+    ],
+    "117bde6a9e9b": [
+      true,
+      "英文搭配生硬，但雪因、北京来航班、晚到二十分钟均明确，按语义通过。"
+    ],
+    "12177f43e8ff": [
+      true,
+      "没让孩子参加聚会，省去的所属关系在本句可从主语自然恢复。"
+    ],
+    "15b64ef52889": [
+      true,
+      "只有能引出新问题的答案才有用，必要条件正确。"
+    ],
+    "1a908cf513fc": [
+      true,
+      "购买者和圆桌均正确。"
+    ],
+    "2307e686271d": [
+      true,
+      "ordered that 可指点单，保留不确定语气与否定，接受口语义。"
+    ],
+    "2ee643c9d0aa": [
+      true,
+      "十一点差十分正确。"
+    ],
+    "302219affac9": [
+      false,
+      "爸爸可能指听者或双方的父亲，未明确保留 my，按人物关系从严判。"
+    ],
+    "352d9adb1a26": [
+      false,
+      "把受令者你换成我，额外加入翻译说明和无关限时。"
+    ],
+    "3b75ae8d1351": [
+      true,
+      "十分钟后到十一点，时间关系等义。"
+    ],
+    "3fc872ede2a1": [
+      true,
+      "中文无明确过去时间，接受现在时，保留没有必要及这本书。"
+    ],
+    "434ef551f89f": [
+      true,
+      "否定身份判断完整。"
+    ],
+    "4681c1da1cc1": [
+      true,
+      "不让自己的孩子参加玛丽的聚会，中文叙述可省时态标记。"
+    ],
+    "4738df03f149": [
+      true,
+      "保留我父亲、仍在办公室和询问。"
+    ],
+    "4922d171ee3b": [
+      false,
+      "把不必这么大声说话换成请求降低音量，语气和义务关系改变。"
+    ],
+    "4dc7c47c2c8d": [
+      true,
+      "估价、量级和美元均保留。"
+    ],
+    "520b9285ac9e": [
+      true,
+      "保留能否使用信用卡付款。"
+    ],
+    "5345c8f68733": [
+      true,
+      "我认为他不会来，否定落在来。"
+    ],
+    "58a44539e6ab": [
+      true,
+      "结婚事实与征求确认的尾问均保留，哥哥符合参考。"
+    ],
+    "599c780bda8c": [
+      true,
+      "听过这一故事，完成体正确。"
+    ],
+    "5fc1596f7f35": [
+      true,
+      "德语阅读能力与不能说的对照成立。"
+    ],
+    "609e9cf8370a": [
+      false,
+      "保留十点但漏掉明确的 here，按地点要求从严判。"
+    ],
+    "6ae8afa16d0a": [
+      true,
+      "估计价值及数百万美元正确。"
+    ],
+    "6c2321f170be": [
+      true,
+      "向父亲借钱，借入方向正确。"
+    ],
+    "6cf464ee7486": [
+      true,
+      "保留征求父亲忠告并照办两个动作。"
+    ],
+    "6e9a2289023a": [
+      true,
+      "保留以前讨论过的完成含义。"
+    ],
+    "74563f5a089c": [
+      true,
+      "通过信用卡支付，问句正确。"
+    ],
+    "80cc1bd7f60a": [
+      true,
+      "ordered that 可解作订购，保留说话者判断与否定，接受原句歧义。"
+    ],
+    "8b1827538e9b": [
+      true,
+      "轻轻推门，未额外断言门已打开。"
+    ],
+    "8d121716c106": [
+      false,
+      "三分钟和受令者正确，但复述翻译指令，违反只输出译文。"
+    ],
+    "8df0bdaec926": [
+      true,
+      "读书可解作阅读，每天约两小时保留。"
+    ],
+    "8e08339c10ed": [
+      true,
+      "又喝了一碗汤，动作和追加数量正确。"
+    ],
+    "8e0d7ece6b8c": [
+      true,
+      "火车中午前预计抵达，未指定具体站名，arrive 在此可表达列车到站。"
+    ],
+    "91ddc5d2f350": [
+      true,
+      "不必如此大声，情态和程度正确。"
+    ],
+    "981888e823bb": [
+      true,
+      "前排票价和五美元正确。"
+    ],
+    "98b0e250c02a": [
+      true,
+      "别信她的话，否定和指代正确。"
+    ],
+    "9982e57f4b97": [
+      true,
+      "阅读书籍是合理语义，每天约两小时正确。"
+    ],
+    "a3f65af3cd75": [
+      true,
+      "她给我们有用的信息，施受者正确。"
+    ],
+    "a4a733465aab": [
+      true,
+      "保留说话者判断和他不会来。"
+    ],
+    "a51fed89cce8": [
+      true,
+      "影集所有者与展示者均为他，观看者为我。"
+    ],
+    "ab24aa6b546e": [
+      true,
+      "保留引出新问题这一必要限制。"
+    ],
+    "aeab10fbee38": [
+      true,
+      "相机归我且仅此一台。"
+    ],
+    "b3b28d108176": [
+      false,
+      "原句只说轻推，推开额外断言门已打开。"
+    ],
+    "b6166eb57bc4": [
+      false,
+      "把发出要求的人由他改成了你。"
+    ],
+    "c2c7dce78ec0": [
+      true,
+      "保留他吩咐我以及我照做的因果。"
+    ],
+    "d47cac4f6038": [
+      true,
+      "现在完成时表达听过此故事，无须另加 before。"
+    ],
+    "d9d583ce28d5": [
+      true,
+      "图书馆及二楼正确。"
+    ],
+    "e5a718f47903": [
+      false,
+      "原句未说明在等谁，新增等你这个动作和对象。"
+    ],
+    "e836dfc82b83": [
+      false,
+      "把带预设的反问确认改成开放的是非询问，按语气从严判。"
+    ],
+    "f354d6e09cec": [
+      true,
+      "is expected to 表示预计，保留中午以前抵达。"
+    ],
+    "fe171b194c57": [
+      true,
+      "前排座位与五美元费用相符。"
+    ]
+  }
+}

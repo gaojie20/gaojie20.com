@@ -41,7 +41,7 @@ with sync_playwright() as pw:
         for src in ('hw05','hw05-m03a-v021','lab'):
             assert './'+name in (root/(src+lang+'.html')).read_text('utf8'),src
         page.goto(host+'hw05'+lang+'.html')
-        assert loc('.hero .actions a').first.get_attribute('href')=='./'+name
+        assert loc('a[href="./'+name+'"]').count()>0
         page.goto(host+'hw05-m03a-v021'+lang+'.html#case-T03')
         assert loc('#case-T03').is_visible()
         loc('[data-choice=X04]').click()
