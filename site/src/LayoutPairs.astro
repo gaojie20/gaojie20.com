@@ -1,0 +1,54 @@
+---
+import {readFileSync} from 'node:fs';
+const {en,solo}=Astro.props;
+const t=(cn,eng)=>en?eng:cn;
+const file='assets/files/hw03-layout-pairs.csv';
+const [heading,...lines]=readFileSync('public/'+file,'utf8').trim().split(/\r?\n/);
+const headers=heading.split(',');
+const runs=lines.map(line=>Object.fromEntries(line.split(',').map((value,i)=>[headers[i],value])));
+const [a,b]=runs;
+const fmt=(v)=>Number(v).toFixed(2);
+const gap=fmt(+b.extra_required_mib- +b.extra_gpu3_mib);
+if (runs.length!==2 || a.status!=='completed' || a.requests!=='49' || b.status!=='budget_stop' || b.target_ok || b.requests!=='0' || +gap<=0) throw Error('Invalid layout outcomes');
+---
+<div id="layout-pairs" role="region" aria-labelledby="lp-title">
+ <div class="hqmeta">H2 · {t('专家布局配对','Paired expert layouts')} · 2027.01.02</div>
+ <h3 id="lp-title">{t('9,233 组还差 '+gap+' MiB，配对暂停','Layout B fell '+gap+' MiB short of the safety threshold')}</h3>
+ <p>{t('同一版诊断程序先后尝试两种初始布局。A 组跑完 49 次请求。B 组在分配专家显存前停下，没有发出推理请求。四对计划均未形成完整配对，无法判断哪种布局更好。','The same diagnostic build attempted both layouts. A completed 49 requests. B stopped before expert allocation and sent no requests. None of the four planned pairs was complete, so the layouts cannot be ranked.')}</p>
+ <table>
+  <caption>{t('GPU 3 的规划余量（每卡预留 600 MiB，另需 270 MiB）','GPU 3 needed 270 MiB of extra headroom beyond the 600 MiB reserve')}</caption>
+  <thead><tr><th>{t('布局','Plan')}</th><th>{t('目标专家数','GPU target')}</th><th>{t('额外预算','Extra budget')}<br/>MiB</th><th>{t('执行情况','Outcome')}</th></tr></thead>
+  <tbody>{runs.map(r=><tr class="lprow"><th scope="row">{r.layout}</th><td>{Number(r.gpu).toLocaleString('en-US')}</td><td class:list={{hqbad:r===b}}><strong>{fmt(r.extra_gpu3_mib)}</strong></td><td>{r===a?t('完成 49 次','49 requests'):t('预算不足','Budget stop')}</td></tr>)}</tbody>
+ </table>
+ <p class="hqfine">{t('额外预算是规划时可用的专家预算减去布局所需容量。A 组运行中每秒采样，四卡最低空闲显存为 '+a.min_free_mib+' MiB。B 组没有运行期测量。','Extra budget is the available expert budget minus the layout requirement. During A, the lowest free memory sampled across the four GPUs was '+a.min_free_mib+' MiB. B has no inference measurements.')}</p>
+ <p>{t('A 组前 48 次全对，末题回答了题号。生成首个 token 前，题号得分比正确答案高 '+(-Number(a.gold_minus_label)).toFixed(4)+'。这只是一次观测。','A answered the first 48 requests correctly, then returned the question label. Before the first token, the label led the correct answer by '+(-Number(a.gold_minus_label)).toFixed(4)+' raw score units. This is a single observation.')}</p>
+ <p class="hqfine">{t('首次尝试在第 3 次请求误答后停止。当时 642 个 token 整段处理，历史记录分为 130 + 512。复验时固定历史分段，该题答对。两次均自动恢复 Qwen 并通过独立复验。默认选路未变。','An earlier attempt stopped on an error at request 3. All 642 tokens ran together instead of the previous 130 + 512 split. With the split restored, that request passed. Qwen recovered automatically and passed independent checks after both attempts. Default routing is unchanged.')}</p>
+ <div class="hqlinks"><a href={'./'+file} download>{t('下载预算与实测数据','Download budgets and results')} ↓ CSV</a>{!solo&&<a href={'./study-direct'+(en?'-en':'')+'.html#layout-pairs'}>{t('本节固定链接','Link to this section')} ↗</a>}</div>
+</div>
+<style is:inline>
+#layout-pairs{display:block;width:100%;margin:2.5rem 0 1.5rem;padding-top:1.1rem;scroll-margin-top:5rem;text-align:left;color:var(--ink);border-top:2px solid var(--ink);overflow-wrap:anywhere}
+#layout-pairs .hqmeta,#layout-pairs .hqorder,#layout-pairs .hqlinks{font:500 12px/1.65 var(--mono);color:var(--gray)}
+#layout-pairs h3{margin:.65rem 0 1rem;font-size:clamp(21px,2.2vw,30px);line-height:1.24;letter-spacing:-.025em;text-wrap:balance}
+#layout-pairs p{font-size:15px;line-height:1.7;margin:1rem 0;max-width:none}
+#layout-pairs .hqcount{display:grid;grid-template-columns:auto 1fr auto 1fr;align-items:center;gap:4px 12px;padding:16px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+#layout-pairs .hqcount strong{font:600 clamp(18px,2vw,25px)/1.3 var(--mono);letter-spacing:-.04em}
+#layout-pairs .hqcount span{font-size:13px;color:var(--gray)}
+#layout-pairs table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:14px;line-height:1.35}
+#layout-pairs caption{font-size:14px;font-weight:600;text-align:left;padding:1rem 0 .55rem}
+#layout-pairs th,#layout-pairs td{padding:9px 6px;text-align:center;border-bottom:1px solid #15181942;white-space:normal}
+#layout-pairs thead th{font-weight:500;color:var(--gray);font-size:12px;border-top:1px solid #15181942}
+#layout-pairs th:first-child{text-align:left;width:12%;padding-left:0}
+#layout-pairs td span,#layout-pairs tbody th span{display:block;margin:2px 0;font:500 12px/1.4 var(--mono);color:var(--gray)}
+#layout-pairs td.hqbad{background:#ff521510}
+#layout-pairs .hqbad strong{color:#a42a00}
+#layout-pairs .hqorder{margin-top:9px;font-size:11px}
+#layout-pairs p.hqfine{color:var(--gray);font-size:13px}
+#layout-pairs .hqlinks{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;color:var(--ink)}
+#layout-pairs .hqlinks a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:620px){#layout-pairs .hqcount{grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:auto auto;align-items:start}#layout-pairs .hqcount span,#layout-pairs table{font-size:12px}#layout-pairs th,#layout-pairs td{padding:8px 3px}#layout-pairs td span{font-size:10px}#layout-pairs thead th{font-size:11px}}
+
+#layout-pairs table th:first-child{width:14%}
+#layout-pairs .lprow td:nth-child(2),#layout-pairs .lprow td:nth-child(3){font-family:var(--mono)}
+#layout-pairs .lprow td:last-child{font-size:13px}
+@media(max-width:460px){#layout-pairs .lprow td:last-child{font-size:11px}}
+</style>

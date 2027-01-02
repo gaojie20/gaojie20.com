@@ -4,6 +4,7 @@ import Controls96 from './Controls96.astro';
 import Replays96 from './Replays96.astro';
 import H2Detail from './H2Detail.astro';
 import H2Entry from './H2Entry.astro';
+import LayoutPairs from './LayoutPairs.astro';
 import {readFileSync} from 'node:fs';
 const {en,solo}=Astro.props;
 const t=(a,b)=>en?b:a;
@@ -86,3 +87,4 @@ const grid=pairs.filter(r=>r.round==='1').sort((a,b)=>+a.new- +b.new).map(r=>{
 <Replays96 {en} {solo} />
 <H2Detail {en} {solo} />
 <H2Entry {en} {solo} />
+<LayoutPairs {en} {solo} />
