@@ -1,0 +1,33 @@
+name: Notify Bing via IndexNow
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/dist/**'
+      - '.github/workflows/indexnow.yml'
+      - 'tools/indexnow.py'
+  workflow_dispatch:
+    inputs:
+      before:
+        description: Previous published commit SHA to compare with main
+        required: true
+        type: string
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    if: github.repository == 'gaojie20/gaojie20.com' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Test change detection
+        run: python3 -m unittest discover -s tools -p 'test_indexnow.py'
+      - name: Wait for production and notify Bing
+        env:
+          BEFORE: ${{ github.event.before || inputs.before }}
+        run: python3 tools/indexnow.py "$BEFORE" --send

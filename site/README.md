@@ -52,3 +52,11 @@ HW-05 M02-E · Attribution.astro 读取 hw05-m02e-vote.csv，按区间内出现�
 运行 `npm run build` 时，`sitemap.mjs` 在 Astro 构建结束后从实际生成的页面读取规范网址和语言链接，输出 `dist/sitemap.xml`。中英文页面互相引用，默认版本为简体中文。只收录可索引的页面，跳过静态验证文件和错误页。添加页面时需同时提供两种语言，更新路由和页面头部即可。缺少对应页、规范网址不一致或重复时，构建会报错。
 
 站点地图与网页一起提交。构建时保留 Git 中已有的修改日期，新增或修改的页面使用本次构建的 UTC 日期。缺少 Git 历史时可省略日期。可在构建后运行 `py -3.11 verify_sitemap.py` 核对 XML、页面和 robots.txt。线上入口为 [sitemap.xml](https://gaojie20.com/sitemap.xml)，由 [robots.txt](https://gaojie20.com/robots.txt) 声明。Google 在首次成功读取后会定期重读，发布流程不依赖个人电脑或 Google 登录凭据。
+
+## Bing 与 IndexNow
+
+网站根目录长期保留 BingSiteAuth.xml 和 indexnow-key.txt。前者用于 Bing Webmaster Tools 站点验证，后者是 IndexNow 的公开验证文件，提交时用 keyLocation 明确指定地址。两个文件同时保存在 public 和 dist。Bing 使用与 Google 相同的 [站点地图](https://gaojie20.com/sitemap.xml)。
+
+只有官网主分支正式更新才会触发 IndexNow。任务比较推送前后的站点地图及 HTML 变动，等待线上验证文件、站点地图和变更页抽样检查通过后，向 Bing 提交新增、修改和删除的规范网址。首次启用时加上刚更新的中英文首页、关于实验室和 Media Kit。无页面变更则跳过。任务仅需仓库读取权限，运行结果见 GitHub Actions 的 Notify Bing via IndexNow。HTTP 200 表示请求已获接受，202 表示收到请求、等待验证。收录由搜索引擎决定。
+
+在仓库根目录执行 `python tools/indexnow.py <推送前完整提交号>` 可预览变更，不发送请求。部署失败时先检查线上地址，恢复后可重跑失败任务，或用手动工作流在 main 上指定上次成功版本的提交号补发。
