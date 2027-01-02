@@ -13,12 +13,12 @@ assets = root / 'assets' / slug
 files = root / 'assets/files'
 data = json.loads((files / (slug+'.json')).read_text('utf8'))
 hashes = data['png_sha256']
-assert len(hashes) == 93
+assert len(hashes) == 133
 assert {f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in assets.glob('*.png')} == hashes
 assert data['records']==[json.loads(s) for s in (files/(slug+'.jsonl')).read_text('utf8').splitlines()]
 with (files/(slug+'.csv')).open(encoding='utf8',newline='') as f:
     rows=list(csv.DictReader(f))
-assert len(rows)==92
+assert len(rows)==132
 assert [sum(r['passed']=='True' for r in rows if r['case'].startswith('B') and r['route']==k) for k in ('v021','sem3','ref')]==[15,15,13]
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args):
@@ -52,20 +52,25 @@ with sync_playwright() as pw:
         page.goto(host+name+'#case-T06')
         assert loc('.gcase:visible').get_attribute('data-card')=='T06'
         assert loc('.gfull tbody tr').count()==44
-        assert loc('.averdict').count()==92
+        assert loc('.averdict').count()==132
         assert loc('.gprompt small a').count()==18
         assert loc('.aprobe').count()==8
+        assert loc('.runStamp:not([data-session=live])').count()==40
+        assert loc('#followup tbody tr').count()==3
+        assert loc('#case-U4 .graw').count()==2
+        assert all(score in loc('#results').inner_text() for score in ['39 / 44','41 / 44','23 / 44'])
+        assert all(r.strip() for r in loc('.averdict').all_text_contents())
         loc('.aballot summary').click()
         assert loc('.aballot details[open] p').count()==2
         loc('.aballot .gquick').click()
         assert loc('#case-B14').is_visible()
         photos = loc('[data-photo] img').evaluate_all('els=>els.map(e=>e.getAttribute("src").split("/").pop())')
-        assert len(photos)==98 and set(photos)==set(hashes)|{'routes'+lang+'.svg'}
+        assert len(photos)==138 and set(photos)==set(hashes)|{'routes'+lang+'.svg'}
         loc('[data-photo] img').evaluate_all("""imgs=>Promise.all(imgs.map(el=>{
             el.loading='eager';
             return el.decode().then(()=>{if(!el.naturalWidth)throw new Error(el.src)});
         }))""")
-        assert loc('.gdownloads [download]').count()==6
+        assert loc('.gdownloads [download]').count()==7
         for href in loc('.gdownloads a').evaluate_all('els=>els.map(e=>e.href)'):
             assert page.request.get(href).body()==(files/href.rsplit('/',1)[1]).read_bytes()
         for width,height in [(1360,920),(390,844),(320,760),(768,960)]:
@@ -77,12 +82,15 @@ with sync_playwright() as pw:
                 page.evaluate('window.scrollTo(0,0)')
                 page.evaluate('document.fonts.ready')
                 page.screenshot(path=out/f'hero{lang}{width}.png')
+                loc('#followup').evaluate("e=>e.scrollIntoView({block:'start'})")
+                page.screenshot(path=out/f'follow{lang}{width}.png')
+                loc('[data-choice=U4]').evaluate('el=>el.click()')
                 loc('.gcase:visible').evaluate("e=>e.scrollIntoView({block:'start'})")
                 page.screenshot(path=out/f'case{lang}{width}.png')
                 loc('.aballot').screenshot(path=out/f'blind{lang}{width}.png')
                 if width==1360:
                     loc('.magAppschematic').screenshot(path=out/f'arch{lang}.png')
-            for key,n in [('blind',18),('priority',6),('pair',10),('pending',10),('change',3),('miss',3),('all',44)]:
+            for key,n in [('blind',18),('priority',6),('extra',20),('change',3),('miss',3),('all',44)]:
                 loc(f'[data-filter={key}]').click()
                 assert loc('[data-choice]:visible').count()==n
                 assert loc('[data-card]:visible').count()==1
@@ -105,9 +113,9 @@ with sync_playwright() as pw:
                     e.querySelector('.graw pre')?.textContent||null,e.querySelector('img').src.split('/').pop(),
                     !e.querySelector('.wrong'),document.documentElement.scrollWidth<=innerWidth]);
                 })""")
-                expected = [[r['case'],r['route'],r['final'],r['raw'] if r['raw']!=r['final'] else None,
+                expected = [[r['case'],r['route'],r['final'] or ('Held for manual review' if lang else '未放行 · 需要人工复核'),r['raw'] if r['raw']!=r['final'] else None,
                              r['screenshot'],r['passed']=='True',True] for r in rows]
-                assert len(actual)==92 and sorted(actual)==sorted(expected),[x for x in actual if x not in expected][:2]
+                assert len(actual)==132 and sorted(actual)==sorted(expected),[x for x in actual if x not in expected][:2]
             print(lang or 'zh',width,'OK',flush=True)
         for key in ('#shots','.aimport','#architecture'):
             loc(key+' [data-photo]').first.click()
@@ -115,4 +123,4 @@ with sync_playwright() as pw:
     browser.close()
 server.shutdown()
 assert not errors,errors
-print('Verified 92 trials, 93 PNGs, six downloads and both languages.')
+print('Verified 132 trials, 133 PNGs, seven downloads and both languages.')

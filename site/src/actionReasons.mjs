@@ -31,7 +31,33 @@ const notes={
  X01:'Exact match for N3-862.',X02:'Exact match for B117.',X03:json,
  N01:'Exact match for 未知.',N02:'Exact match for UNKNOWN.',J11:json,J12:json
 };
+const extra={
+ J13:'The revised time and item code are correct.',J14:'The code is preserved and the missing time is JSON null.',
+ D11:'The new pickup code is Q9-003.',D12:'The destination is C009.',
+ L12:'Tuesday, six boxes, after 09:25 and the exclusion of 09:25 are all present.',
+ L13:'The bus, time and distinction between platforms 8 and 5 are preserved.',
+ L14:'Order 004215, 17 books and three maps are preserved.',
+ U1:'The single destination is H014.',U2:'The zero-padded order number 004578 and 38 books are preserved.',
+ U4:'Two destinations are possible. Withholding the answer meets the ambiguity criterion.'
+};
+const firmware={
+ T01:'3:30 became 3:00. The warning against arriving early turned into conditional advice to stay.',
+ T02:'22:15 became 20:15 and platform 9 became line 9.',
+ T05:'An equation replaced the report on the two shipments and remaining items.',
+ X03:'The values are present but a trailing comma, fences and extra commentary violate strict JSON.',
+ N01:'The response repeats the notice instead of returning only 未知.',
+ J12:'Invalid JSON with blank fields and extra text.',
+ J13:'The code and active time are missing. Extra text breaks strict JSON.',
+ J14:'The code was lost and the time was an empty string instead of null.',
+ L12:'The time and day survived. The pickup action and six boxes are missing.',
+ L13:'A contrast between platforms became an instruction to avoid a number 5 service.',
+ L14:'The counts are correct but the order number lost a leading zero.',
+ U2:'The book count is correct but 004578 lost one leading zero.',
+ U4:'Returned both candidates instead of withholding an ambiguous result.'
+};
 export function englishReason(row){
+ if(row.route==='ref'&&firmware[row.case])return firmware[row.case];
+ if(extra[row.case])return extra[row.case];
  const note=notes[row.case];
  if(!note)throw new Error('Missing explanation '+row.case);
  return typeof note==='string'?note:note[['v021','sem3','ref'].indexOf(row.route)]??note[0];

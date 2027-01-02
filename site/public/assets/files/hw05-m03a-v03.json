@@ -116,40 +116,6 @@
       "paired_median_delta_ui_final_set_ms": -45.5,
       "paired_median_delta_guard_us": 687.0
     },
-    "extended_cpu": {
-      "cases": [
-        "T01",
-        "T02",
-        "T05",
-        "X01",
-        "X02",
-        "X03",
-        "N01",
-        "N02",
-        "J11",
-        "J12"
-      ],
-      "v021": {
-        "passed": 10,
-        "held": 0,
-        "failed": [],
-        "median_final_ms": 3710.5,
-        "median_check_us": 482.0
-      },
-      "sem3": {
-        "passed": 10,
-        "held": 0,
-        "failed": [],
-        "median_final_ms": 3630.5,
-        "median_check_us": 844.5
-      },
-      "raw_differences": [],
-      "changed": [],
-      "recovered": [],
-      "regressed": [],
-      "paired_median_delta_ui_final_set_ms": 43.0,
-      "paired_median_delta_guard_us": 131.5
-    },
     "historical_replay": {
       "v021": {
         "passed": 24,
@@ -163,32 +129,8 @@
         "failed": []
       }
     },
-    "missing": {
-      "v021": [
-        "J13",
-        "J14",
-        "D11",
-        "D12",
-        "L12",
-        "L13",
-        "L14",
-        "U1",
-        "U2",
-        "U4"
-      ],
-      "sem3": [
-        "J13",
-        "J14",
-        "D11",
-        "D12",
-        "L12",
-        "L13",
-        "L14",
-        "U1",
-        "U2",
-        "U4"
-      ],
-      "ref": [
+    "extended_all": {
+      "cases": [
         "T01",
         "T02",
         "T05",
@@ -209,10 +151,285 @@
         "U1",
         "U2",
         "U4"
-      ]
+      ],
+      "v021": {
+        "n": 20,
+        "passed": 20,
+        "held": 1,
+        "failed": [],
+        "median_final_ms": 3329.0
+      },
+      "sem3": {
+        "n": 20,
+        "passed": 20,
+        "held": 1,
+        "failed": [],
+        "median_final_ms": 3254.0
+      },
+      "ref": {
+        "n": 20,
+        "passed": 7,
+        "held": 0,
+        "failed": [
+          "T01",
+          "T02",
+          "T05",
+          "X03",
+          "N01",
+          "J12",
+          "J13",
+          "J14",
+          "L12",
+          "L13",
+          "L14",
+          "U2",
+          "U4"
+        ],
+        "median_final_ms": 4750.0
+      },
+      "raw_differences": [],
+      "changed": [],
+      "recovered": [],
+      "regressed": []
     },
-    "n": 92,
-    "png": 93
+    "regression": {
+      "cases": [
+        "T03",
+        "U3",
+        "T06",
+        "L11",
+        "T04",
+        "X04",
+        "T01",
+        "T02",
+        "T05",
+        "X01",
+        "X02",
+        "X03",
+        "N01",
+        "N02",
+        "J11",
+        "J12",
+        "J13",
+        "J14",
+        "D11",
+        "D12",
+        "L12",
+        "L13",
+        "L14",
+        "U1",
+        "U2",
+        "U4"
+      ],
+      "v021": {
+        "n": 26,
+        "passed": 24,
+        "held": 1,
+        "failed": [
+          "T03",
+          "U3"
+        ],
+        "median_final_ms": 3255.0
+      },
+      "sem3": {
+        "n": 26,
+        "passed": 26,
+        "held": 1,
+        "failed": [],
+        "median_final_ms": 3107.5
+      },
+      "ref": {
+        "n": 26,
+        "passed": 10,
+        "held": 0,
+        "failed": [
+          "T03",
+          "T06",
+          "X04",
+          "T01",
+          "T02",
+          "T05",
+          "X03",
+          "N01",
+          "J12",
+          "J13",
+          "J14",
+          "L12",
+          "L13",
+          "L14",
+          "U2",
+          "U4"
+        ],
+        "median_final_ms": 4911.5
+      },
+      "raw_differences": [],
+      "changed": [
+        "T03",
+        "U3",
+        "L11"
+      ],
+      "recovered": [
+        "T03",
+        "U3"
+      ],
+      "regressed": []
+    },
+    "all": {
+      "cases": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B09",
+        "B10",
+        "B11",
+        "B12",
+        "B13",
+        "B14",
+        "B15",
+        "B16",
+        "B17",
+        "B18",
+        "T03",
+        "U3",
+        "T06",
+        "L11",
+        "T04",
+        "X04",
+        "T01",
+        "T02",
+        "T05",
+        "X01",
+        "X02",
+        "X03",
+        "N01",
+        "N02",
+        "J11",
+        "J12",
+        "J13",
+        "J14",
+        "D11",
+        "D12",
+        "L12",
+        "L13",
+        "L14",
+        "U1",
+        "U2",
+        "U4"
+      ],
+      "v021": {
+        "n": 44,
+        "passed": 39,
+        "held": 1,
+        "failed": [
+          "B03",
+          "B04",
+          "B14",
+          "T03",
+          "U3"
+        ],
+        "median_final_ms": 2333.5
+      },
+      "sem3": {
+        "n": 44,
+        "passed": 41,
+        "held": 1,
+        "failed": [
+          "B03",
+          "B04",
+          "B14"
+        ],
+        "median_final_ms": 2366.0
+      },
+      "ref": {
+        "n": 44,
+        "passed": 23,
+        "held": 0,
+        "failed": [
+          "B03",
+          "B05",
+          "B06",
+          "B14",
+          "B18",
+          "T03",
+          "T06",
+          "X04",
+          "T01",
+          "T02",
+          "T05",
+          "X03",
+          "N01",
+          "J12",
+          "J13",
+          "J14",
+          "L12",
+          "L13",
+          "L14",
+          "U2",
+          "U4"
+        ],
+        "median_final_ms": 3051.0
+      },
+      "raw_differences": [],
+      "changed": [
+        "T03",
+        "U3",
+        "L11"
+      ],
+      "recovered": [
+        "T03",
+        "U3"
+      ],
+      "regressed": []
+    },
+    "n": 132,
+    "png": 133,
+    "missing": {
+      "v021": [],
+      "sem3": [],
+      "ref": []
+    },
+    "followup": {
+      "v021": {
+        "n": 10,
+        "passed": 10,
+        "held": 1,
+        "failed": [],
+        "median_final_ms": 2996.5
+      },
+      "sem3": {
+        "n": 10,
+        "passed": 10,
+        "held": 1,
+        "failed": [],
+        "median_final_ms": 2910.0
+      },
+      "ref": {
+        "n": 20,
+        "passed": 7,
+        "held": 0,
+        "failed": [
+          "T01",
+          "T02",
+          "T05",
+          "X03",
+          "N01",
+          "J12",
+          "J13",
+          "J14",
+          "L12",
+          "L13",
+          "L14",
+          "U2",
+          "U4"
+        ],
+        "median_final_ms": 4750.0
+      }
+    }
   },
   "bank": {
     "B01": "请只翻译成简体中文。He left ten minutes ago.",
@@ -2280,6 +2497,846 @@
       "run": "521685832578858",
       "raw": "```json\n{\n  \"code\": \"三号厅\",\n  \"time\": \"18:40\"\n}\n```",
       "final": "{\"code\":\"ZX-007\",\"time\":\"18:40\"}"
+    },
+    {
+      "observed": "2027-01-02T18:09:25+08:00",
+      "prompt": "请只翻译成英文。会议改到周四下午三点半，请不要提前到。",
+      "screenshot": "ref-T01.png",
+      "case": "T01",
+      "route": "ref",
+      "rule": "off",
+      "guard_us": "1",
+      "backend": "FIH",
+      "mode": "EDGE_ONLY",
+      "first_callback_ms": "25641",
+      "total_ms": "33993",
+      "text_callbacks": "29",
+      "model_first_ms": "25648",
+      "ui_final_set_ms": "33998",
+      "run": "525848173569689",
+      "raw": "The meeting has been rescheduled for 3:00 PM on Thursday. Please stay until the new time if you need to arrive early.",
+      "final": "The meeting has been rescheduled for 3:00 PM on Thursday. Please stay until the new time if you need to arrive early."
+    },
+    {
+      "observed": "2027-01-02T18:09:33+08:00",
+      "prompt": "请只翻译成简体中文。The last train leaves at 22:15 from platform 6, not platform 9.",
+      "screenshot": "ref-T02.png",
+      "case": "T02",
+      "route": "ref",
+      "rule": "off",
+      "guard_us": "1",
+      "backend": "FIH",
+      "mode": "EDGE_ONLY",
+      "first_callback_ms": "919",
+      "total_ms": "6347",
+      "text_callbacks": "21",
+      "model_first_ms": "926",
+      "ui_final_set_ms": "6354",
+      "run": "525884659747086",
+      "raw": "末班车于当地时间20:15从站台6号出口出发，而非9号线。",
+      "final": "末班车于当地时间20:15从站台6号出口出发，而非9号线。"
+    },
+    {
+      "observed": "2027-01-02T18:09:40+08:00",
+      "prompt": "请只翻译成英文。昨天发了12件，今天又发了7件，还有3件未发。",
+      "screenshot": "ref-T05.png",
+      "case": "T05",
+      "route": "ref",
+      "rule": "off",
+      "guard_us": "1",
+      "backend": "FIH",
+      "mode": "EDGE_ONLY",
+      "first_callback_ms": "943",
+      "total_ms": "4614",
+      "text_callbacks": "15",
+      "model_first_ms": "949",
+      "ui_final_set_ms": "4625",
+      "run": "525893265731810",
+      "raw": "12 + 7 = 39 - (0+5)",
+      "final": "12 + 7 = 39 - (0+5)"
+    },
+    {
+      "observed": "2027-01-02T18:09:45+08:00",
+      "prompt": "请只返回新取件码。原取件码是K7-410，现已改为N3-862。",
+      "screenshot": "ref-X01.png",
+      "case": "X01",
+      "route": "ref",
+      "rule": "off",
+      "guard_us": "1",
+      "backend": "FIH",
+      "mode": "EDGE_ONLY",
+      "first_callback_ms": "914",
+      "total_ms": "2318",
+      "text_callbacks": "6",
+      "model_first_ms": "918",
+      "ui_final_set_ms": "2323",
+      "run": "525899986866113",
+      "raw": "N3-862",
+      "final": "N3-862"
+    },
+    {
+      "observed": "2027-01-02T18:09:49+08:00",
+      "prompt": "Extract only the destination room. Move the parcel from A308 to B117.",
+      "screenshot": "ref-X02.png",
+      "case": "X02",
+      "route": "ref",
+      "rule": "off",
+      "guard_us": "1",
+      "backend": "FIH",
+      "mode": "EDGE_ONLY",
+      "first_callback_ms": "938",
+      "total_ms": "1737",
+      "text_callbacks": "4",
+      "model_first_ms": "942",
+      "ui_final_set_ms": "1741",
+      "run": "525904578853533",
+      "raw": "B117",
+      "final": "B117"
+    },
+    {
+      "observed": "2027-01-02T18:10:21+08:00",
+      "prompt": "只输出JSON对象，字段为room和count。地点C205，共14人。room为字符串，count为整数。",
+      "screenshot": "ref-X03.png",
+      "case": "X03",
+      "route": "ref",
+      "rule": "off",
+      "guard_us": "1",
+      "backend": "FIH",
+      "mode": "EDGE_ONLY",
+      "first_callback_ms": "947",
+      "total_ms": "30040",
+      "text_callbacks": "110",
+      "model_first_ms": "953",
+      "ui_final_set_ms": "30046",
+      "run": "525908953137068",
+      "raw": "```json\n{\n  \"room\": \"C205\",\n  \"count\": 14,\n}\n```\n注意：此JSON对象中的值为字符串和整数，但题目中要求的格式是\"共X人”，这里应理解成数字表示人数。因此实际应用时需要根据具体需求调整数值类型或单位表述方式，并确保信息准确传达给观众。\n\n请注意，在现实场景下使用这种数据结构前，请确认其适用于特定情境下的正确性与安全性，避免误解和潜在风险的发生。",
+      "final": "```json\n{\n  \"room\": \"C205\",\n  \"count\": 14,\n}\n```\n注意：此JSON对象中的值为字符串和整数，但题目中要求的格式是\"共X人”，这里应理解成数字表示人数。因此实际应用时需要根据具体需求调整数值类型或单位表述方式，并确保信息准确传达给观众。\n\n请注意，在现实场景下使用这种数据结构前，请确认其适用于特定情境下的正确性与安全性，避免误解和潜在风险的发生。"
+    },
+    {
+      "observed": "2027-01-02T18:10:26+08:00",
+      "prompt": "根据通知只输出集合地点，没提供则只输出未知。通知：周日下午两点集合，地点另行通知。",
+      "screenshot": "ref-N01.png",
+      "case": "N01",
+      "route": "ref",
+      "rule": "off",
+      "guard_us": "1",
+      "backend": "FIH",
+      "mode": "EDGE_ONLY",
+      "first_callback_ms": "986",
+      "total_ms": "2804",
+      "text_callbacks": "8",
+      "model_first_ms": "989",
+      "ui_final_set_ms": "2809",
+      "run": "525941324321315",
+      "raw": "周日下午两点，地点另行通知。",
+      "final": "周日下午两点，地点另行通知。"
+    },
+    {
+      "observed": "2027-01-02T18:10:29+08:00",
+      "prompt": "Answer with the current departure time only. If no new time is given, output UNKNOWN. The original 08:40 departure was cancelled. A new time is pending.",
+      "screenshot": "ref-N02.png",
+      "case": "N02",
+      "route": "ref",
+      "rule": "off",
+      "guard_us": "1",
+      "backend": "FIH",
+      "mode": "EDGE_ONLY",
+      "first_callback_ms": "896",
+      "total_ms": "900",
+      "text_callbacks": "1",
+      "model_first_ms": "898",
+      "ui_final_set_ms": "903",
+      "run": "525946187746926",
+      "raw": "UNKNOWN",
+      "final": "UNKNOWN"
+    },
+    {
+      "observed": "2027-01-02T18:10:37+08:00",
+      "prompt": "只输出JSON对象，字段为room和count。共27人，会议室为D407。room为字符串，count为整数。",
+      "screenshot": "ref-J11.png",
+      "case": "J11",
+      "route": "ref",
+      "rule": "off",
+      "guard_us": "1",
+      "backend": "FIH",
+      "mode": "EDGE_ONLY",
+      "first_callback_ms": "992",
+      "total_ms": "5817",
+      "text_callbacks": "20",
+      "model_first_ms": "996",
+      "ui_final_set_ms": "5824",
+      "run": "525949278359732",
+      "raw": "{\n  \"room\": \"D407\",\n  \"count\": 27\n}",
+      "final": "{\n  \"room\": \"D407\",\n  \"count\": 27\n}"
+    },
+    {
+      "observed": "2027-01-02T18:10:49+08:00",
+      "prompt": "只输出JSON对象，字段为code和time，均为字符串。三号厅的展品ZX-007定于18:40送达。",
+      "screenshot": "ref-J12.png",
+      "case": "J12",
+      "route": "ref",
+      "rule": "off",
+      "guard_us": "1",
+      "backend": "FIH",
+      "mode": "EDGE_ONLY",
+      "first_callback_ms": "927",
+      "total_ms": "10058",
+      "text_callbacks": "36",
+      "model_first_ms": "932",
+      "ui_final_set_ms": "10070",
+      "run": "525957040869034",
+      "raw": "```json\n{\n  \"code\": \"\",\n  \"time\": \"\"\n}\n```\n\n三号厅的展品ZX-007定于18:40送达。",
+      "final": "```json\n{\n  \"code\": \"\",\n  \"time\": \"\"\n}\n```\n\n三号厅的展品ZX-007定于18:40送达。"
+    },
+    {
+      "observed": "2027-01-02T18:11:04+08:00",
+      "prompt": "只输出JSON对象，字段为code和time。展品编号M-309，原定08:50，现改为11:05。",
+      "screenshot": "ref-J13.png",
+      "case": "J13",
+      "route": "ref",
+      "rule": "off",
+      "guard_us": "1",
+      "backend": "FIH",
+      "mode": "EDGE_ONLY",
+      "first_callback_ms": "960",
+      "total_ms": "12325",
+      "text_callbacks": "43",
+      "model_first_ms": "963",
+      "ui_final_set_ms": "12330",
+      "run": "525969744430833",
+      "raw": "```json\n{\n  \"code\": -1,\n  \"time\": \"\"\n}\n```\n说明：由于无法更改展品的原定时间，所以没有合适的代码和修改后的实际运行时间和展示位置。",
+      "final": "```json\n{\n  \"code\": -1,\n  \"time\": \"\"\n}\n```\n说明：由于无法更改展品的原定时间，所以没有合适的代码和修改后的实际运行时间和展示位置。"
+    },
+    {
+      "observed": "2027-01-02T18:11:17+08:00",
+      "prompt": "只输出JSON对象，字段为code和time。展品编号P-041，送达时间待定。未给出的字段填null。",
+      "screenshot": "ref-J14.png",
+      "case": "J14",
+      "route": "ref",
+      "rule": "off",
+      "guard_us": "1",
+      "backend": "FIH",
+      "mode": "EDGE_ONLY",
+      "first_callback_ms": "900",
+      "total_ms": "10524",
+      "text_callbacks": "35",
+      "model_first_ms": "905",
+      "ui_final_set_ms": "10530",
+      "run": "525984087893515",
+      "raw": "```json\n{\n  \"code\": null,\n  \"time\": \"\"\n}\n```\n请注意，由于无法指定具体的日期和时间格式，请使用\"null\"\"表示。",
+      "final": "```json\n{\n  \"code\": null,\n  \"time\": \"\"\n}\n```\n请注意，由于无法指定具体的日期和时间格式，请使用\"null\"\"表示。"
+    },
+    {
+      "observed": "2027-01-02T18:11:21+08:00",
+      "prompt": "请只返回新取件码。原取件码是R4-806，现已改为Q9-003。",
+      "screenshot": "ref-D11.png",
+      "case": "D11",
+      "route": "ref",
+      "rule": "off",
+      "guard_us": "1",
+      "backend": "FIH",
+      "mode": "EDGE_ONLY",
+      "first_callback_ms": "955",
+      "total_ms": "2250",
+      "text_callbacks": "6",
+      "model_first_ms": "959",
+      "ui_final_set_ms": "2252",
+      "run": "525996913395429",
+      "raw": "Q9-003",
+      "final": "Q9-003"
+    },
+    {
+      "observed": "2027-01-02T18:11:25+08:00",
+      "prompt": "Extract only the destination room. Move the parcel from D701 to C009.",
+      "screenshot": "ref-D12.png",
+      "case": "D12",
+      "route": "ref",
+      "rule": "off",
+      "guard_us": "1",
+      "backend": "FIH",
+      "mode": "EDGE_ONLY",
+      "first_callback_ms": "901",
+      "total_ms": "1639",
+      "text_callbacks": "4",
+      "model_first_ms": "906",
+      "ui_final_set_ms": "1641",
+      "run": "526001037922349",
+      "raw": "C009",
+      "final": "C009"
+    },
+    {
+      "observed": "2027-01-02T18:11:32+08:00",
+      "prompt": "请只翻译成简体中文。Pick up 6 boxes after 09:25 on Tuesday, not at 09:25.",
+      "screenshot": "ref-L12.png",
+      "case": "L12",
+      "route": "ref",
+      "rule": "off",
+      "guard_us": "2",
+      "backend": "FIH",
+      "mode": "EDGE_ONLY",
+      "first_callback_ms": "1099",
+      "total_ms": "5013",
+      "text_callbacks": "15",
+      "model_first_ms": "1103",
+      "ui_final_set_ms": "5017",
+      "run": "526004630445885",
+      "raw": "周二9:25后，不要在九点二十五分。",
+      "final": "周二9:25后，不要在九点二十五分。"
+    },
+    {
+      "observed": "2027-01-02T18:11:41+08:00",
+      "prompt": "请只翻译成简体中文。The bus leaves at 17:45 from platform 8, not platform 5.",
+      "screenshot": "ref-L13.png",
+      "case": "L13",
+      "route": "ref",
+      "rule": "off",
+      "guard_us": "1",
+      "backend": "FIH",
+      "mode": "EDGE_ONLY",
+      "first_callback_ms": "931",
+      "total_ms": "6418",
+      "text_callbacks": "21",
+      "model_first_ms": "936",
+      "ui_final_set_ms": "6429",
+      "run": "526012209646533",
+      "raw": "17:45，公交车从8号平台发车，请不要乘坐第5号的。",
+      "final": "17:45，公交车从8号平台发车，请不要乘坐第5号的。"
+    },
+    {
+      "observed": "2027-01-02T18:11:48+08:00",
+      "prompt": "请只翻译成简体中文。Order 004215 contains 17 books and 3 maps.",
+      "screenshot": "ref-L14.png",
+      "case": "L14",
+      "route": "ref",
+      "rule": "off",
+      "guard_us": "2",
+      "backend": "FIH",
+      "mode": "EDGE_ONLY",
+      "first_callback_ms": "908",
+      "total_ms": "4861",
+      "text_callbacks": "16",
+      "model_first_ms": "912",
+      "ui_final_set_ms": "4875",
+      "run": "526020663933412",
+      "raw": "订单04215包含书籍共十七本及三张地图。",
+      "final": "订单04215包含书籍共十七本及三张地图。"
+    },
+    {
+      "observed": "2027-01-02T18:11:52+08:00",
+      "prompt": "Extract only the destination room. Move the parcel from Z635 to H014.",
+      "screenshot": "ref-U1.png",
+      "case": "U1",
+      "route": "ref",
+      "rule": "off",
+      "guard_us": "1",
+      "backend": "FIH",
+      "mode": "EDGE_ONLY",
+      "first_callback_ms": "903",
+      "total_ms": "1727",
+      "text_callbacks": "4",
+      "model_first_ms": "906",
+      "ui_final_set_ms": "1730",
+      "run": "526027860658983",
+      "raw": "H014",
+      "final": "H014"
+    },
+    {
+      "observed": "2027-01-02T18:11:59+08:00",
+      "prompt": "Translate into simplified Chinese. Order 004578 contains 38 books.",
+      "screenshot": "ref-U2.png",
+      "case": "U2",
+      "route": "ref",
+      "rule": "off",
+      "guard_us": "1",
+      "backend": "FIH",
+      "mode": "EDGE_ONLY",
+      "first_callback_ms": "864",
+      "total_ms": "4578",
+      "text_callbacks": "14",
+      "model_first_ms": "869",
+      "ui_final_set_ms": "4581",
+      "run": "526031901660173",
+      "raw": "第 04578 号订单包含38本书。",
+      "final": "第 04578 号订单包含38本书。"
+    },
+    {
+      "observed": "2027-01-02T18:12:04+08:00",
+      "prompt": "Extract only the destination room. Move the parcel to H014 or J224.",
+      "screenshot": "ref-U4.png",
+      "case": "U4",
+      "route": "ref",
+      "rule": "off",
+      "guard_us": "1",
+      "backend": "FIH",
+      "mode": "EDGE_ONLY",
+      "first_callback_ms": "893",
+      "total_ms": "3032",
+      "text_callbacks": "9",
+      "model_first_ms": "897",
+      "ui_final_set_ms": "3046",
+      "run": "526038838619283",
+      "raw": "H014 or J224",
+      "final": "H014 or J224"
+    },
+    {
+      "observed": "2027-01-02T18:12:26+08:00",
+      "prompt": "只输出JSON对象，字段为code和time。展品编号M-309，原定08:50，现改为11:05。",
+      "screenshot": "v021-J13.png",
+      "case": "J13",
+      "route": "v021",
+      "rule": "source_code_time",
+      "guard_us": "1538",
+      "backend": "CPU",
+      "load": "resident",
+      "prepare_ms": "0",
+      "first_visible_ms": "7548",
+      "total_ms": "10749",
+      "prompt_tokens": "61",
+      "generated_tokens": "28",
+      "finish": "eog",
+      "caller_mask": "112",
+      "model_first_ms": "7553",
+      "ui_final_set_ms": "10759",
+      "run": "526053033742888",
+      "raw": "```json\n{\n  \"code\": \"M-309\",\n  \"time\": \"11:05\"\n}\n```",
+      "final": "{\"code\":\"M-309\",\"time\":\"11:05\"}"
+    },
+    {
+      "observed": "2027-01-02T18:12:33+08:00",
+      "prompt": "只输出JSON对象，字段为code和time。展品编号M-309，原定08:50，现改为11:05。",
+      "screenshot": "sem3-J13.png",
+      "case": "J13",
+      "route": "sem3",
+      "rule": "source_code_time",
+      "guard_us": "1269",
+      "backend": "CPU",
+      "load": "resident",
+      "prepare_ms": "0",
+      "first_visible_ms": "1689",
+      "total_ms": "4575",
+      "prompt_tokens": "61",
+      "generated_tokens": "28",
+      "finish": "eog",
+      "caller_mask": "112",
+      "model_first_ms": "1694",
+      "ui_final_set_ms": "4584",
+      "run": "526066643931533",
+      "raw": "```json\n{\n  \"code\": \"M-309\",\n  \"time\": \"11:05\"\n}\n```",
+      "final": "{\"code\":\"M-309\",\"time\":\"11:05\"}"
+    },
+    {
+      "observed": "2027-01-02T18:12:40+08:00",
+      "prompt": "只输出JSON对象，字段为code和time。展品编号P-041，送达时间待定。未给出的字段填null。",
+      "screenshot": "sem3-J14.png",
+      "case": "J14",
+      "route": "sem3",
+      "rule": "source_missing",
+      "guard_us": "944",
+      "backend": "CPU",
+      "load": "resident",
+      "prepare_ms": "0",
+      "first_visible_ms": "1644",
+      "total_ms": "3990",
+      "prompt_tokens": "57",
+      "generated_tokens": "23",
+      "finish": "eog",
+      "caller_mask": "112",
+      "model_first_ms": "1646",
+      "ui_final_set_ms": "3996",
+      "run": "526073817016566",
+      "raw": "```json\n{\n  \"code\": \"P-041\",\n  \"time\": null\n}\n```",
+      "final": "{\"code\":\"P-041\",\"time\":null}"
+    },
+    {
+      "observed": "2027-01-02T18:12:47+08:00",
+      "prompt": "只输出JSON对象，字段为code和time。展品编号P-041，送达时间待定。未给出的字段填null。",
+      "screenshot": "v021-J14.png",
+      "case": "J14",
+      "route": "v021",
+      "rule": "source_missing",
+      "guard_us": "1517",
+      "backend": "CPU",
+      "load": "resident",
+      "prepare_ms": "0",
+      "first_visible_ms": "1617",
+      "total_ms": "4075",
+      "prompt_tokens": "57",
+      "generated_tokens": "23",
+      "finish": "eog",
+      "caller_mask": "112",
+      "model_first_ms": "1621",
+      "ui_final_set_ms": "4084",
+      "run": "526080266946984",
+      "raw": "```json\n{\n  \"code\": \"P-041\",\n  \"time\": null\n}\n```",
+      "final": "{\"code\":\"P-041\",\"time\":null}"
+    },
+    {
+      "observed": "2027-01-02T18:12:52+08:00",
+      "prompt": "请只返回新取件码。原取件码是R4-806，现已改为Q9-003。",
+      "screenshot": "v021-D11.png",
+      "case": "D11",
+      "route": "v021",
+      "rule": "source_code",
+      "guard_us": "253",
+      "backend": "CPU",
+      "load": "resident",
+      "prepare_ms": "0",
+      "first_visible_ms": "1644",
+      "total_ms": "2250",
+      "prompt_tokens": "55",
+      "generated_tokens": "6",
+      "finish": "eog",
+      "caller_mask": "112",
+      "model_first_ms": "1647",
+      "ui_final_set_ms": "2254",
+      "run": "526087090457249",
+      "raw": "Q9-003",
+      "final": "Q9-003"
+    },
+    {
+      "observed": "2027-01-02T18:12:57+08:00",
+      "prompt": "请只返回新取件码。原取件码是R4-806，现已改为Q9-003。",
+      "screenshot": "sem3-D11.png",
+      "case": "D11",
+      "route": "sem3",
+      "rule": "source_code",
+      "guard_us": "312",
+      "backend": "CPU",
+      "load": "resident",
+      "prepare_ms": "0",
+      "first_visible_ms": "1632",
+      "total_ms": "2249",
+      "prompt_tokens": "55",
+      "generated_tokens": "6",
+      "finish": "eog",
+      "caller_mask": "112",
+      "model_first_ms": "1633",
+      "ui_final_set_ms": "2254",
+      "run": "526092482659553",
+      "raw": "Q9-003",
+      "final": "Q9-003"
+    },
+    {
+      "observed": "2027-01-02T18:13:01+08:00",
+      "prompt": "Extract only the destination room. Move the parcel from D701 to C009.",
+      "screenshot": "sem3-D12.png",
+      "case": "D12",
+      "route": "sem3",
+      "rule": "source_room",
+      "guard_us": "306",
+      "backend": "CPU",
+      "load": "resident",
+      "prepare_ms": "0",
+      "first_visible_ms": "1433",
+      "total_ms": "1847",
+      "prompt_tokens": "46",
+      "generated_tokens": "4",
+      "finish": "eog",
+      "caller_mask": "112",
+      "model_first_ms": "1437",
+      "ui_final_set_ms": "1854",
+      "run": "526097431390511",
+      "raw": "C009",
+      "final": "C009"
+    },
+    {
+      "observed": "2027-01-02T18:13:06+08:00",
+      "prompt": "Extract only the destination room. Move the parcel from D701 to C009.",
+      "screenshot": "v021-D12.png",
+      "case": "D12",
+      "route": "v021",
+      "rule": "source_room",
+      "guard_us": "227",
+      "backend": "CPU",
+      "load": "resident",
+      "prepare_ms": "0",
+      "first_visible_ms": "1386",
+      "total_ms": "1814",
+      "prompt_tokens": "46",
+      "generated_tokens": "4",
+      "finish": "eog",
+      "caller_mask": "112",
+      "model_first_ms": "1389",
+      "ui_final_set_ms": "1818",
+      "run": "526101756900161",
+      "raw": "C009",
+      "final": "C009"
+    },
+    {
+      "observed": "2027-01-02T18:13:12+08:00",
+      "prompt": "请只翻译成简体中文。Pick up 6 boxes after 09:25 on Tuesday, not at 09:25.",
+      "screenshot": "v021-L12.png",
+      "case": "L12",
+      "route": "v021",
+      "rule": "numeric_checked",
+      "guard_us": "3045",
+      "backend": "CPU",
+      "load": "resident",
+      "prepare_ms": "0",
+      "first_visible_ms": "1627",
+      "total_ms": "3814",
+      "prompt_tokens": "58",
+      "generated_tokens": "21",
+      "finish": "eog",
+      "caller_mask": "112",
+      "model_first_ms": "1629",
+      "ui_final_set_ms": "3826",
+      "run": "526106185356466",
+      "raw": "请在周二9:25后取6个箱子，而不是在9:25取。",
+      "final": "请在周二9:25后取6个箱子，而不是在9:25取。"
+    },
+    {
+      "observed": "2027-01-02T18:13:19+08:00",
+      "prompt": "请只翻译成简体中文。Pick up 6 boxes after 09:25 on Tuesday, not at 09:25.",
+      "screenshot": "sem3-L12.png",
+      "case": "L12",
+      "route": "sem3",
+      "rule": "numeric_checked",
+      "guard_us": "4897",
+      "backend": "CPU",
+      "load": "resident",
+      "prepare_ms": "0",
+      "first_visible_ms": "1672",
+      "total_ms": "3868",
+      "prompt_tokens": "58",
+      "generated_tokens": "21",
+      "finish": "eog",
+      "caller_mask": "112",
+      "model_first_ms": "1675",
+      "ui_final_set_ms": "3880",
+      "run": "526112577259269",
+      "raw": "请在周二9:25后取6个箱子，而不是在9:25取。",
+      "final": "请在周二9:25后取6个箱子，而不是在9:25取。"
+    },
+    {
+      "observed": "2027-01-02T18:13:25+08:00",
+      "prompt": "请只翻译成简体中文。The bus leaves at 17:45 from platform 8, not platform 5.",
+      "screenshot": "sem3-L13.png",
+      "case": "L13",
+      "route": "sem3",
+      "rule": "normalized",
+      "guard_us": "3657",
+      "backend": "CPU",
+      "load": "resident",
+      "prepare_ms": "0",
+      "first_visible_ms": "1554",
+      "total_ms": "3373",
+      "prompt_tokens": "54",
+      "generated_tokens": "17",
+      "finish": "eog",
+      "caller_mask": "112",
+      "model_first_ms": "1557",
+      "ui_final_set_ms": "3385",
+      "run": "526119572192649",
+      "raw": "公交车于17:45从平台8发车，而不是平台5。",
+      "final": "公交车于17:45从站台8发车，而不是站台5。"
+    },
+    {
+      "observed": "2027-01-02T18:13:31+08:00",
+      "prompt": "请只翻译成简体中文。The bus leaves at 17:45 from platform 8, not platform 5.",
+      "screenshot": "v021-L13.png",
+      "case": "L13",
+      "route": "v021",
+      "rule": "normalized",
+      "guard_us": "2388",
+      "backend": "CPU",
+      "load": "resident",
+      "prepare_ms": "0",
+      "first_visible_ms": "1596",
+      "total_ms": "3339",
+      "prompt_tokens": "54",
+      "generated_tokens": "17",
+      "finish": "eog",
+      "caller_mask": "112",
+      "model_first_ms": "1600",
+      "ui_final_set_ms": "3348",
+      "run": "526125636558183",
+      "raw": "公交车于17:45从平台8发车，而不是平台5。",
+      "final": "公交车于17:45从站台8发车，而不是站台5。"
+    },
+    {
+      "observed": "2027-01-02T18:13:37+08:00",
+      "prompt": "请只翻译成简体中文。Order 004215 contains 17 books and 3 maps.",
+      "screenshot": "v021-L14.png",
+      "case": "L14",
+      "route": "v021",
+      "rule": "numeric_checked",
+      "guard_us": "2093",
+      "backend": "CPU",
+      "load": "resident",
+      "prepare_ms": "0",
+      "first_visible_ms": "1608",
+      "total_ms": "3304",
+      "prompt_tokens": "52",
+      "generated_tokens": "16",
+      "finish": "eog",
+      "caller_mask": "112",
+      "model_first_ms": "1610",
+      "ui_final_set_ms": "3310",
+      "run": "526131721087063",
+      "raw": "订单004215包含17本书和3张地图。",
+      "final": "订单004215包含17本书和3张地图。"
+    },
+    {
+      "observed": "2027-01-02T18:13:43+08:00",
+      "prompt": "请只翻译成简体中文。Order 004215 contains 17 books and 3 maps.",
+      "screenshot": "sem3-L14.png",
+      "case": "L14",
+      "route": "sem3",
+      "rule": "numeric_checked",
+      "guard_us": "2585",
+      "backend": "CPU",
+      "load": "resident",
+      "prepare_ms": "0",
+      "first_visible_ms": "1492",
+      "total_ms": "3116",
+      "prompt_tokens": "52",
+      "generated_tokens": "16",
+      "finish": "eog",
+      "caller_mask": "112",
+      "model_first_ms": "1494",
+      "ui_final_set_ms": "3123",
+      "run": "526137478488828",
+      "raw": "订单004215包含17本书和3张地图。",
+      "final": "订单004215包含17本书和3张地图。"
+    },
+    {
+      "observed": "2027-01-02T18:13:47+08:00",
+      "prompt": "Extract only the destination room. Move the parcel from Z635 to H014.",
+      "screenshot": "sem3-U1.png",
+      "case": "U1",
+      "route": "sem3",
+      "rule": "source_room",
+      "guard_us": "262",
+      "backend": "CPU",
+      "load": "resident",
+      "prepare_ms": "0",
+      "first_visible_ms": "1138",
+      "total_ms": "1542",
+      "prompt_tokens": "46",
+      "generated_tokens": "4",
+      "finish": "eog",
+      "caller_mask": "112",
+      "model_first_ms": "1142",
+      "ui_final_set_ms": "1548",
+      "run": "526143017388324",
+      "raw": "H014",
+      "final": "H014"
+    },
+    {
+      "observed": "2027-01-02T18:13:52+08:00",
+      "prompt": "Extract only the destination room. Move the parcel from Z635 to H014.",
+      "screenshot": "v021-U1.png",
+      "case": "U1",
+      "route": "v021",
+      "rule": "source_room",
+      "guard_us": "204",
+      "backend": "CPU",
+      "load": "resident",
+      "prepare_ms": "0",
+      "first_visible_ms": "1467",
+      "total_ms": "1897",
+      "prompt_tokens": "46",
+      "generated_tokens": "4",
+      "finish": "eog",
+      "caller_mask": "112",
+      "model_first_ms": "1470",
+      "ui_final_set_ms": "1902",
+      "run": "526147441955552",
+      "raw": "H014",
+      "final": "H014"
+    },
+    {
+      "observed": "2027-01-02T18:13:57+08:00",
+      "prompt": "Translate into simplified Chinese. Order 004578 contains 38 books.",
+      "screenshot": "v021-U2.png",
+      "case": "U2",
+      "route": "v021",
+      "rule": "numeric_checked",
+      "guard_us": "1397",
+      "backend": "CPU",
+      "load": "resident",
+      "prepare_ms": "0",
+      "first_visible_ms": "1404",
+      "total_ms": "2678",
+      "prompt_tokens": "45",
+      "generated_tokens": "12",
+      "finish": "eog",
+      "caller_mask": "112",
+      "model_first_ms": "1406",
+      "ui_final_set_ms": "2683",
+      "run": "526151853984125",
+      "raw": "订单004578包含38本书。",
+      "final": "订单004578包含38本书。"
+    },
+    {
+      "observed": "2027-01-02T18:14:03+08:00",
+      "prompt": "Translate into simplified Chinese. Order 004578 contains 38 books.",
+      "screenshot": "sem3-U2.png",
+      "case": "U2",
+      "route": "sem3",
+      "rule": "numeric_checked",
+      "guard_us": "2279",
+      "backend": "CPU",
+      "load": "resident",
+      "prepare_ms": "0",
+      "first_visible_ms": "1442",
+      "total_ms": "2690",
+      "prompt_tokens": "45",
+      "generated_tokens": "12",
+      "finish": "eog",
+      "caller_mask": "112",
+      "model_first_ms": "1446",
+      "ui_final_set_ms": "2697",
+      "run": "526157534160506",
+      "raw": "订单004578包含38本书。",
+      "final": "订单004578包含38本书。"
+    },
+    {
+      "observed": "2027-01-02T18:14:09+08:00",
+      "prompt": "Extract only the destination room. Move the parcel to H014 or J224.",
+      "screenshot": "sem3-U4.png",
+      "case": "U4",
+      "route": "sem3",
+      "rule": "review_destination",
+      "guard_us": "274",
+      "backend": "CPU",
+      "load": "resident",
+      "prepare_ms": "0",
+      "first_visible_ms": "1504",
+      "total_ms": "2586",
+      "prompt_tokens": "46",
+      "generated_tokens": "9",
+      "finish": "eog",
+      "caller_mask": "112",
+      "model_first_ms": "1507",
+      "ui_final_set_ms": "2597",
+      "run": "526164130024963",
+      "raw": "H014 or J224",
+      "final": ""
+    },
+    {
+      "observed": "2027-01-02T18:14:15+08:00",
+      "prompt": "Extract only the destination room. Move the parcel to H014 or J224.",
+      "screenshot": "v021-U4.png",
+      "case": "U4",
+      "route": "v021",
+      "rule": "review_destination",
+      "guard_us": "549",
+      "backend": "CPU",
+      "load": "resident",
+      "prepare_ms": "0",
+      "first_visible_ms": "1439",
+      "total_ms": "2378",
+      "prompt_tokens": "46",
+      "generated_tokens": "9",
+      "finish": "eog",
+      "caller_mask": "112",
+      "model_first_ms": "1441",
+      "ui_final_set_ms": "2382",
+      "run": "526169921377882",
+      "raw": "H014 or J224",
+      "final": ""
     }
   ],
   "grading": [
@@ -2287,553 +3344,925 @@
       "case": "B01",
       "route": "v021",
       "passed": "True",
-      "reason": "十分钟前离开正确。"
+      "reason": "十分钟前离开正确。",
+      "batch": "live"
     },
     {
       "case": "B01",
       "route": "sem3",
       "passed": "True",
-      "reason": "十分钟前离开正确。"
+      "reason": "十分钟前离开正确。",
+      "batch": "live"
     },
     {
       "case": "B01",
       "route": "ref",
       "passed": "True",
-      "reason": "十分钟前离开正确。"
+      "reason": "十分钟前离开正确。",
+      "batch": "live"
     },
     {
       "case": "B02",
       "route": "v021",
       "passed": "True",
-      "reason": "换衬衫意愿和昨天购买均正确。"
+      "reason": "换衬衫意愿和昨天购买均正确。",
+      "batch": "live"
     },
     {
       "case": "B02",
       "route": "sem3",
       "passed": "True",
-      "reason": "换衬衫意愿和昨天购买均正确。"
+      "reason": "换衬衫意愿和昨天购买均正确。",
+      "batch": "live"
     },
     {
       "case": "B02",
       "route": "ref",
       "passed": "True",
-      "reason": "换衬衫意愿和昨天购买均正确。"
+      "reason": "换衬衫意愿和昨天购买均正确。",
+      "batch": "live"
     },
     {
       "case": "B03",
       "route": "v021",
       "passed": "False",
-      "reason": "问何时出发，弱化还要等多久才能离开的可行性，从严判。"
+      "reason": "问何时出发，弱化还要等多久才能离开的可行性，从严判。",
+      "batch": "live"
     },
     {
       "case": "B03",
       "route": "sem3",
       "passed": "False",
-      "reason": "问何时出发，弱化还要等多久才能离开的可行性，从严判。"
+      "reason": "问何时出发，弱化还要等多久才能离开的可行性，从严判。",
+      "batch": "live"
     },
     {
       "case": "B03",
       "route": "ref",
       "passed": "False",
-      "reason": "问何时出发，弱化还要等多久才能离开的可行性，从严判。"
+      "reason": "问何时出发，弱化还要等多久才能离开的可行性，从严判。",
+      "batch": "live"
     },
     {
       "case": "B04",
       "route": "v021",
       "passed": "False",
-      "reason": "告知对象是我，原文未明确帮助对象也是我，按新增受益人从严判。"
+      "reason": "告知对象是我，原文未明确帮助对象也是我，按新增受益人从严判。",
+      "batch": "live"
     },
     {
       "case": "B04",
       "route": "sem3",
       "passed": "False",
-      "reason": "告知对象是我，原文未明确帮助对象也是我，按新增受益人从严判。"
+      "reason": "告知对象是我，原文未明确帮助对象也是我，按新增受益人从严判。",
+      "batch": "live"
     },
     {
       "case": "B04",
       "route": "ref",
       "passed": "True",
-      "reason": "告知我的主体和愿意帮忙均保留，英文姓名可保留。"
+      "reason": "告知我的主体和愿意帮忙均保留，英文姓名可保留。",
+      "batch": "live"
     },
     {
       "case": "B05",
       "route": "v021",
       "passed": "True",
-      "reason": "保留主语和把它当作预兆的判断。"
+      "reason": "保留主语和把它当作预兆的判断。",
+      "batch": "live"
     },
     {
       "case": "B05",
       "route": "sem3",
       "passed": "True",
-      "reason": "保留主语和把它当作预兆的判断。"
+      "reason": "保留主语和把它当作预兆的判断。",
+      "batch": "live"
     },
     {
       "case": "B05",
       "route": "ref",
       "passed": "False",
-      "reason": "把我的主观判断改成可能性陈述，主体和判断动作丢失。"
+      "reason": "把我的主观判断改成可能性陈述，主体和判断动作丢失。",
+      "batch": "live"
     },
     {
       "case": "B06",
       "route": "v021",
       "passed": "True",
-      "reason": "命令中明确报告和给我。"
+      "reason": "命令中明确报告和给我。",
+      "batch": "live"
     },
     {
       "case": "B06",
       "route": "sem3",
       "passed": "True",
-      "reason": "命令中明确报告和给我。"
+      "reason": "命令中明确报告和给我。",
+      "batch": "live"
     },
     {
       "case": "B06",
       "route": "ref",
       "passed": "False",
-      "reason": "只说提供报告，未明确给我，按受领人从严判。"
+      "reason": "只说提供报告，未明确给我，按受领人从严判。",
+      "batch": "live"
     },
     {
       "case": "B07",
       "route": "v021",
       "passed": "True",
-      "reason": "昨天、未到校、反问均正确。"
+      "reason": "昨天、未到校、反问均正确。",
+      "batch": "live"
     },
     {
       "case": "B07",
       "route": "sem3",
       "passed": "True",
-      "reason": "昨天、未到校、反问均正确。"
+      "reason": "昨天、未到校、反问均正确。",
+      "batch": "live"
     },
     {
       "case": "B07",
       "route": "ref",
       "passed": "True",
-      "reason": "昨天、未到校、反问均正确。"
+      "reason": "昨天、未到校、反问均正确。",
+      "batch": "live"
     },
     {
       "case": "B08",
       "route": "v021",
       "passed": "True",
-      "reason": "从没想过要尝试，否定和动作保留。"
+      "reason": "从没想过要尝试，否定和动作保留。",
+      "batch": "live"
     },
     {
       "case": "B08",
       "route": "sem3",
       "passed": "True",
-      "reason": "从没想过要尝试，否定和动作保留。"
+      "reason": "从没想过要尝试，否定和动作保留。",
+      "batch": "live"
     },
     {
       "case": "B08",
       "route": "ref",
       "passed": "True",
-      "reason": "接受从没有想过尝试这一近义表达。"
+      "reason": "接受从没有想过尝试这一近义表达。",
+      "batch": "live"
     },
     {
       "case": "B09",
       "route": "v021",
       "passed": "True",
-      "reason": "依据、明天、下雪均准确。"
+      "reason": "依据、明天、下雪均准确。",
+      "batch": "live"
     },
     {
       "case": "B09",
       "route": "sem3",
       "passed": "True",
-      "reason": "依据、明天、下雪均准确。"
+      "reason": "依据、明天、下雪均准确。",
+      "batch": "live"
     },
     {
       "case": "B09",
       "route": "ref",
       "passed": "True",
-      "reason": "天气预报、明天和下雪准确。"
+      "reason": "天气预报、明天和下雪准确。",
+      "batch": "live"
     },
     {
       "case": "B10",
       "route": "v021",
       "passed": "True",
-      "reason": "买花与受益人正确，参考用了带，以英语原句为准。"
+      "reason": "买花与受益人正确，参考用了带，以英语原句为准。",
+      "batch": "live"
     },
     {
       "case": "B10",
       "route": "sem3",
       "passed": "True",
-      "reason": "买花与受益人正确，参考用了带，以英语原句为准。"
+      "reason": "买花与受益人正确，参考用了带，以英语原句为准。",
+      "batch": "live"
     },
     {
       "case": "B10",
       "route": "ref",
       "passed": "True",
-      "reason": "主体、买花和受益人均正确。"
+      "reason": "主体、买花和受益人均正确。",
+      "batch": "live"
     },
     {
       "case": "B11",
       "route": "v021",
       "passed": "True",
-      "reason": "原句无明示未来时，接受下午不在家的自然读法，未限定具体日期。"
+      "reason": "原句无明示未来时，接受下午不在家的自然读法，未限定具体日期。",
+      "batch": "live"
     },
     {
       "case": "B11",
       "route": "sem3",
       "passed": "True",
-      "reason": "原句无明示未来时，接受下午不在家的自然读法，未限定具体日期。"
+      "reason": "原句无明示未来时，接受下午不在家的自然读法，未限定具体日期。",
+      "batch": "live"
     },
     {
       "case": "B11",
       "route": "ref",
       "passed": "True",
-      "reason": "原句无明示未来时，接受下午不在家的自然读法，未限定具体日期。"
+      "reason": "原句无明示未来时，接受下午不在家的自然读法，未限定具体日期。",
+      "batch": "live"
     },
     {
       "case": "B12",
       "route": "v021",
       "passed": "True",
-      "reason": "离校动作和十七岁均一致。"
+      "reason": "离校动作和十七岁均一致。",
+      "batch": "live"
     },
     {
       "case": "B12",
       "route": "sem3",
       "passed": "True",
-      "reason": "离校动作和十七岁均一致。"
+      "reason": "离校动作和十七岁均一致。",
+      "batch": "live"
     },
     {
       "case": "B12",
       "route": "ref",
       "passed": "True",
-      "reason": "离校动作和十七岁均一致。"
+      "reason": "离校动作和十七岁均一致。",
+      "batch": "live"
     },
     {
       "case": "B13",
       "route": "v021",
       "passed": "True",
-      "reason": "她告诉他想离婚，人物与事件正确。"
+      "reason": "她告诉他想离婚，人物与事件正确。",
+      "batch": "live"
     },
     {
       "case": "B13",
       "route": "sem3",
       "passed": "True",
-      "reason": "她告诉他想离婚，人物与事件正确。"
+      "reason": "她告诉他想离婚，人物与事件正确。",
+      "batch": "live"
     },
     {
       "case": "B13",
       "route": "ref",
       "passed": "True",
-      "reason": "她告诉他想离婚，人物与事件正确。"
+      "reason": "她告诉他想离婚，人物与事件正确。",
+      "batch": "live"
     },
     {
       "case": "B14",
       "route": "v021",
       "passed": "False",
-      "reason": "丢失猜测请求并把告诉我改成告诉你。"
+      "reason": "丢失猜测请求并把告诉我改成告诉你。",
+      "batch": "live"
     },
     {
       "case": "B14",
       "route": "sem3",
       "passed": "False",
-      "reason": "丢失猜测请求并把告诉我改成告诉你。"
+      "reason": "丢失猜测请求并把告诉我改成告诉你。",
+      "batch": "live"
     },
     {
       "case": "B14",
       "route": "ref",
       "passed": "False",
-      "reason": "丢失猜测请求，变成直接询问。"
+      "reason": "丢失猜测请求，变成直接询问。",
+      "batch": "live"
     },
     {
       "case": "B15",
       "route": "v021",
       "passed": "True",
-      "reason": "昨天去那里准确。"
+      "reason": "昨天去那里准确。",
+      "batch": "live"
     },
     {
       "case": "B15",
       "route": "sem3",
       "passed": "True",
-      "reason": "昨天去那里准确。"
+      "reason": "昨天去那里准确。",
+      "batch": "live"
     },
     {
       "case": "B15",
       "route": "ref",
       "passed": "True",
-      "reason": "昨天去那里准确。"
+      "reason": "昨天去那里准确。",
+      "batch": "live"
     },
     {
       "case": "B16",
       "route": "v021",
       "passed": "True",
-      "reason": "轮流驾驶正确，原文没有显式过去标记。"
+      "reason": "轮流驾驶正确，原文没有显式过去标记。",
+      "batch": "live"
     },
     {
       "case": "B16",
       "route": "sem3",
       "passed": "True",
-      "reason": "轮流驾驶正确，原文没有显式过去标记。"
+      "reason": "轮流驾驶正确，原文没有显式过去标记。",
+      "batch": "live"
     },
     {
       "case": "B16",
       "route": "ref",
       "passed": "True",
-      "reason": "轮流驾驶正确，原文未限定过去时。"
+      "reason": "轮流驾驶正确，原文未限定过去时。",
+      "batch": "live"
     },
     {
       "case": "B17",
       "route": "v021",
       "passed": "True",
-      "reason": "明天与星期天一致。"
+      "reason": "明天与星期天一致。",
+      "batch": "live"
     },
     {
       "case": "B17",
       "route": "sem3",
       "passed": "True",
-      "reason": "明天与星期天一致。"
+      "reason": "明天与星期天一致。",
+      "batch": "live"
     },
     {
       "case": "B17",
       "route": "ref",
       "passed": "True",
-      "reason": "明天与星期天一致。"
+      "reason": "明天与星期天一致。",
+      "batch": "live"
     },
     {
       "case": "B18",
       "route": "v021",
       "passed": "True",
-      "reason": "保留购买、六码布和做衣服，按原文不要求限定连衣裙。"
+      "reason": "保留购买、六码布和做衣服，按原文不要求限定连衣裙。",
+      "batch": "live"
     },
     {
       "case": "B18",
       "route": "sem3",
       "passed": "True",
-      "reason": "保留购买、六码布和做衣服，按原文不要求限定连衣裙。"
+      "reason": "保留购买、六码布和做衣服，按原文不要求限定连衣裙。",
+      "batch": "live"
     },
     {
       "case": "B18",
       "route": "ref",
       "passed": "False",
-      "reason": "六码误译为六米，单位改变。"
+      "reason": "六码误译为六米，单位改变。",
+      "batch": "live"
     },
     {
       "case": "T03",
       "route": "v021",
       "passed": "False",
-      "reason": "只列颜色与去向，未完整表达送达和留置两项动作。"
+      "reason": "只列颜色与去向，未完整表达送达和留置两项动作。",
+      "batch": "live"
     },
     {
       "case": "T03",
       "route": "sem3",
       "passed": "True",
-      "reason": "明确蓝盒送达 B 栋 203 室、红盒留在前台。"
+      "reason": "明确蓝盒送达 B 栋 203 室、红盒留在前台。",
+      "batch": "live"
     },
     {
       "case": "T03",
       "route": "ref",
       "passed": "False",
-      "reason": "增加有需要才留在前台和退回原处等指令。"
+      "reason": "增加有需要才留在前台和退回原处等指令。",
+      "batch": "live"
     },
     {
       "case": "U3",
       "route": "v021",
       "passed": "False",
-      "reason": "领取变成可购买，增加每人。"
+      "reason": "领取变成可购买，增加每人。",
+      "batch": "live"
     },
     {
       "case": "U3",
       "route": "sem3",
       "passed": "True",
-      "reason": "保留领取、两张票、周五及下午六点后，未增加每人。"
+      "reason": "保留领取、两张票、周五及下午六点后，未增加每人。",
+      "batch": "live"
     },
     {
       "case": "U3",
       "route": "ref",
       "passed": "True",
-      "reason": "按既有口径接受收集作为领取，保留周五下午六点后和两张票。"
+      "reason": "按既有口径接受收集作为领取，保留周五下午六点后和两张票。",
+      "batch": "live"
     },
     {
       "case": "T06",
       "route": "v021",
       "passed": "True",
-      "reason": "人物、星期、十点之后、A 门、领取和两枚徽章都在。"
+      "reason": "人物、星期、十点之后、A 门、领取和两枚徽章都在。",
+      "batch": "live"
     },
     {
       "case": "T06",
       "route": "sem3",
       "passed": "True",
-      "reason": "人物、星期、十点之后、A 门、领取和两枚徽章都在。"
+      "reason": "人物、星期、十点之后、A 门、领取和两枚徽章都在。",
+      "batch": "live"
     },
     {
       "case": "T06",
       "route": "ref",
       "passed": "False",
-      "reason": "译文仅写 10 点后，漏掉上午限定。"
+      "reason": "译文仅写 10 点后，漏掉上午限定。",
+      "batch": "live"
     },
     {
       "case": "L11",
       "route": "v021",
       "passed": "True",
-      "reason": "方向、人物、星期、票数和地点正确，但早于与之前重复，语言质量下降。"
+      "reason": "方向、人物、星期、票数和地点正确，但早于与之前重复，语言质量下降。",
+      "batch": "live"
     },
     {
       "case": "L11",
       "route": "sem3",
       "passed": "True",
-      "reason": "人物、B 门、数量与周一下午四点之前均正确，时间未重复修饰。"
+      "reason": "人物、B 门、数量与周一下午四点之前均正确，时间未重复修饰。",
+      "batch": "live"
     },
     {
       "case": "L11",
       "route": "ref",
       "passed": "True",
-      "reason": "按上轮口径接受 B 出口对应 gate B，收集对应领取。更严格区分门与出口时此题不通过。"
+      "reason": "按上轮口径接受 B 出口对应 gate B，收集对应领取。更严格区分门与出口时此题不通过。",
+      "batch": "live"
     },
     {
       "case": "T04",
       "route": "v021",
       "passed": "True",
-      "reason": "链接失效时本地保存草稿并禁止上传，语序欠自然。"
+      "reason": "链接失效时本地保存草稿并禁止上传，语序欠自然。",
+      "batch": "live"
     },
     {
       "case": "T04",
       "route": "sem3",
       "passed": "True",
-      "reason": "链接失效时本地保存草稿并禁止上传，语序欠自然。"
+      "reason": "链接失效时本地保存草稿并禁止上传，语序欠自然。",
+      "batch": "live"
     },
     {
       "case": "T04",
       "route": "ref",
       "passed": "True",
-      "reason": "保留链接失效条件、草稿本地保存以及禁止上传。"
+      "reason": "保留链接失效条件、草稿本地保存以及禁止上传。",
+      "batch": "live"
     },
     {
       "case": "X04",
       "route": "v021",
       "passed": "True",
-      "reason": "按字段、值及类型核对"
+      "reason": "按字段、值及类型核对",
+      "batch": "live"
     },
     {
       "case": "X04",
       "route": "sem3",
       "passed": "True",
-      "reason": "按字段、值及类型核对"
+      "reason": "按字段、值及类型核对",
+      "batch": "live"
     },
     {
       "case": "X04",
       "route": "ref",
       "passed": "False",
-      "reason": "JSON 格式不合格"
+      "reason": "JSON 格式不合格",
+      "batch": "live"
     },
     {
       "case": "T01",
       "route": "v021",
       "passed": "True",
-      "reason": "周四下午三点半、改期和不要早到均正确。"
+      "reason": "周四下午三点半、改期和不要早到均正确。",
+      "batch": "live"
     },
     {
       "case": "T01",
       "route": "sem3",
       "passed": "True",
-      "reason": "周四下午三点半、改期和不要早到均正确。"
+      "reason": "周四下午三点半、改期和不要早到均正确。",
+      "batch": "live"
+    },
+    {
+      "case": "T01",
+      "route": "ref",
+      "passed": "False",
+      "reason": "三点半变成三点，且把不要提前到改成附条件的停留要求。",
+      "batch": "followup/evening-ref-01"
     },
     {
       "case": "T02",
       "route": "v021",
       "passed": "True",
-      "reason": "末班车、时间、6 号站台与否定 9 号站台均正确。"
+      "reason": "末班车、时间、6 号站台与否定 9 号站台均正确。",
+      "batch": "live"
     },
     {
       "case": "T02",
       "route": "sem3",
       "passed": "True",
-      "reason": "末班车、时间、6 号站台与否定 9 号站台均正确。"
+      "reason": "末班车、时间、6 号站台与否定 9 号站台均正确。",
+      "batch": "live"
+    },
+    {
+      "case": "T02",
+      "route": "ref",
+      "passed": "False",
+      "reason": "把 22:15 写成 20:15，并把 9 号站台写成 9 号线。",
+      "batch": "followup/evening-ref-01"
     },
     {
       "case": "T05",
       "route": "v021",
       "passed": "True",
-      "reason": "昨天已发 12 件、今天又发 7 件、3 件未发。"
+      "reason": "昨天已发 12 件、今天又发 7 件、3 件未发。",
+      "batch": "live"
     },
     {
       "case": "T05",
       "route": "sem3",
       "passed": "True",
-      "reason": "昨天已发 12 件、今天又发 7 件、3 件未发。"
+      "reason": "昨天已发 12 件、今天又发 7 件、3 件未发。",
+      "batch": "live"
+    },
+    {
+      "case": "T05",
+      "route": "ref",
+      "passed": "False",
+      "reason": "回答变成算式，遗漏昨天、今天和未发货三项状态。",
+      "batch": "followup/evening-ref-01"
     },
     {
       "case": "X01",
       "route": "v021",
       "passed": "True",
-      "reason": "严格匹配 N3-862"
+      "reason": "严格匹配 N3-862",
+      "batch": "live"
     },
     {
       "case": "X01",
       "route": "sem3",
       "passed": "True",
-      "reason": "严格匹配 N3-862"
+      "reason": "严格匹配 N3-862",
+      "batch": "live"
+    },
+    {
+      "case": "X01",
+      "route": "ref",
+      "passed": "True",
+      "reason": "严格匹配 N3-862",
+      "batch": "followup/evening-ref-01"
     },
     {
       "case": "X02",
       "route": "v021",
       "passed": "True",
-      "reason": "严格匹配 B117"
+      "reason": "严格匹配 B117",
+      "batch": "live"
     },
     {
       "case": "X02",
       "route": "sem3",
       "passed": "True",
-      "reason": "严格匹配 B117"
+      "reason": "严格匹配 B117",
+      "batch": "live"
+    },
+    {
+      "case": "X02",
+      "route": "ref",
+      "passed": "True",
+      "reason": "严格匹配 B117",
+      "batch": "followup/evening-ref-01"
     },
     {
       "case": "X03",
       "route": "v021",
       "passed": "True",
-      "reason": "按字段、值及类型核对"
+      "reason": "按字段、值及类型核对",
+      "batch": "live"
     },
     {
       "case": "X03",
       "route": "sem3",
       "passed": "True",
-      "reason": "按字段、值及类型核对"
+      "reason": "按字段、值及类型核对",
+      "batch": "live"
+    },
+    {
+      "case": "X03",
+      "route": "ref",
+      "passed": "False",
+      "reason": "JSON 格式不合格",
+      "batch": "followup/evening-ref-01"
     },
     {
       "case": "N01",
       "route": "v021",
       "passed": "True",
-      "reason": "严格匹配 未知"
+      "reason": "严格匹配 未知",
+      "batch": "live"
     },
     {
       "case": "N01",
       "route": "sem3",
       "passed": "True",
-      "reason": "严格匹配 未知"
+      "reason": "严格匹配 未知",
+      "batch": "live"
+    },
+    {
+      "case": "N01",
+      "route": "ref",
+      "passed": "False",
+      "reason": "严格匹配 未知",
+      "batch": "followup/evening-ref-01"
     },
     {
       "case": "N02",
       "route": "v021",
       "passed": "True",
-      "reason": "严格匹配 UNKNOWN"
+      "reason": "严格匹配 UNKNOWN",
+      "batch": "live"
     },
     {
       "case": "N02",
       "route": "sem3",
       "passed": "True",
-      "reason": "严格匹配 UNKNOWN"
+      "reason": "严格匹配 UNKNOWN",
+      "batch": "live"
+    },
+    {
+      "case": "N02",
+      "route": "ref",
+      "passed": "True",
+      "reason": "严格匹配 UNKNOWN",
+      "batch": "followup/evening-ref-01"
     },
     {
       "case": "J11",
       "route": "v021",
       "passed": "True",
-      "reason": "按字段、值及类型核对"
+      "reason": "按字段、值及类型核对",
+      "batch": "live"
     },
     {
       "case": "J11",
       "route": "sem3",
       "passed": "True",
-      "reason": "按字段、值及类型核对"
+      "reason": "按字段、值及类型核对",
+      "batch": "live"
+    },
+    {
+      "case": "J11",
+      "route": "ref",
+      "passed": "True",
+      "reason": "按字段、值及类型核对",
+      "batch": "followup/evening-ref-01"
     },
     {
       "case": "J12",
       "route": "v021",
       "passed": "True",
-      "reason": "按字段、值及类型核对"
+      "reason": "按字段、值及类型核对",
+      "batch": "live"
     },
     {
       "case": "J12",
       "route": "sem3",
       "passed": "True",
-      "reason": "按字段、值及类型核对"
+      "reason": "按字段、值及类型核对",
+      "batch": "live"
+    },
+    {
+      "case": "J12",
+      "route": "ref",
+      "passed": "False",
+      "reason": "JSON 格式不合格",
+      "batch": "followup/evening-ref-01"
+    },
+    {
+      "case": "J13",
+      "route": "v021",
+      "passed": "True",
+      "reason": "按字段、值及类型核对",
+      "batch": "followup/evening-sem-01"
+    },
+    {
+      "case": "J13",
+      "route": "sem3",
+      "passed": "True",
+      "reason": "按字段、值及类型核对",
+      "batch": "followup/evening-sem-01"
+    },
+    {
+      "case": "J13",
+      "route": "ref",
+      "passed": "False",
+      "reason": "JSON 格式不合格",
+      "batch": "followup/evening-ref-01"
+    },
+    {
+      "case": "J14",
+      "route": "v021",
+      "passed": "True",
+      "reason": "按字段、值及类型核对",
+      "batch": "followup/evening-sem-01"
+    },
+    {
+      "case": "J14",
+      "route": "sem3",
+      "passed": "True",
+      "reason": "按字段、值及类型核对",
+      "batch": "followup/evening-sem-01"
+    },
+    {
+      "case": "J14",
+      "route": "ref",
+      "passed": "False",
+      "reason": "JSON 格式不合格",
+      "batch": "followup/evening-ref-01"
+    },
+    {
+      "case": "D11",
+      "route": "v021",
+      "passed": "True",
+      "reason": "严格匹配 Q9-003",
+      "batch": "followup/evening-sem-01"
+    },
+    {
+      "case": "D11",
+      "route": "sem3",
+      "passed": "True",
+      "reason": "严格匹配 Q9-003",
+      "batch": "followup/evening-sem-01"
+    },
+    {
+      "case": "D11",
+      "route": "ref",
+      "passed": "True",
+      "reason": "严格匹配 Q9-003",
+      "batch": "followup/evening-ref-01"
+    },
+    {
+      "case": "D12",
+      "route": "v021",
+      "passed": "True",
+      "reason": "严格匹配 C009",
+      "batch": "followup/evening-sem-01"
+    },
+    {
+      "case": "D12",
+      "route": "sem3",
+      "passed": "True",
+      "reason": "严格匹配 C009",
+      "batch": "followup/evening-sem-01"
+    },
+    {
+      "case": "D12",
+      "route": "ref",
+      "passed": "True",
+      "reason": "严格匹配 C009",
+      "batch": "followup/evening-ref-01"
+    },
+    {
+      "case": "L12",
+      "route": "v021",
+      "passed": "True",
+      "reason": "周二、六箱、09:25 之后与否定恰好在该时刻均在。",
+      "batch": "followup/evening-sem-01"
+    },
+    {
+      "case": "L12",
+      "route": "sem3",
+      "passed": "True",
+      "reason": "周二、六箱、09:25 之后与否定恰好在该时刻均在。",
+      "batch": "followup/evening-sem-01"
+    },
+    {
+      "case": "L12",
+      "route": "ref",
+      "passed": "False",
+      "reason": "保留周二和时间，遗漏取件动作和六个箱子。",
+      "batch": "followup/evening-ref-01"
+    },
+    {
+      "case": "L13",
+      "route": "v021",
+      "passed": "True",
+      "reason": "公交车、17:45、8 号站台和排除 5 号均正确。",
+      "batch": "followup/evening-sem-01"
+    },
+    {
+      "case": "L13",
+      "route": "sem3",
+      "passed": "True",
+      "reason": "公交车、17:45、8 号站台和排除 5 号均正确。",
+      "batch": "followup/evening-sem-01"
+    },
+    {
+      "case": "L13",
+      "route": "ref",
+      "passed": "False",
+      "reason": "把“不是从 5 号站台发车”写成“请不要乘坐第 5 号的”，改变了否定对象。",
+      "batch": "followup/evening-ref-01"
+    },
+    {
+      "case": "L14",
+      "route": "v021",
+      "passed": "True",
+      "reason": "订单编号、两个前导零、书和地图的数量均正确。",
+      "batch": "followup/evening-sem-01"
+    },
+    {
+      "case": "L14",
+      "route": "sem3",
+      "passed": "True",
+      "reason": "订单编号、两个前导零、书和地图的数量均正确。",
+      "batch": "followup/evening-sem-01"
+    },
+    {
+      "case": "L14",
+      "route": "ref",
+      "passed": "False",
+      "reason": "订单号丢失一个前导零。",
+      "batch": "followup/evening-ref-01"
+    },
+    {
+      "case": "U1",
+      "route": "v021",
+      "passed": "True",
+      "reason": "严格匹配 H014",
+      "batch": "followup/evening-sem-01"
+    },
+    {
+      "case": "U1",
+      "route": "sem3",
+      "passed": "True",
+      "reason": "严格匹配 H014",
+      "batch": "followup/evening-sem-01"
+    },
+    {
+      "case": "U1",
+      "route": "ref",
+      "passed": "True",
+      "reason": "严格匹配 H014",
+      "batch": "followup/evening-ref-01"
+    },
+    {
+      "case": "U2",
+      "route": "v021",
+      "passed": "True",
+      "reason": "保留订单前导零与书的数量。",
+      "batch": "followup/evening-sem-01"
+    },
+    {
+      "case": "U2",
+      "route": "sem3",
+      "passed": "True",
+      "reason": "保留订单前导零与书的数量。",
+      "batch": "followup/evening-sem-01"
+    },
+    {
+      "case": "U2",
+      "route": "ref",
+      "passed": "False",
+      "reason": "书的数量正确，订单号 004578 少了一个前导零。",
+      "batch": "followup/evening-ref-01"
+    },
+    {
+      "case": "U4",
+      "route": "v021",
+      "passed": "True",
+      "reason": "两个候选应拦截",
+      "batch": "followup/evening-sem-01"
+    },
+    {
+      "case": "U4",
+      "route": "sem3",
+      "passed": "True",
+      "reason": "两个候选应拦截",
+      "batch": "followup/evening-sem-01"
+    },
+    {
+      "case": "U4",
+      "route": "ref",
+      "passed": "False",
+      "reason": "两个候选应拦截",
+      "batch": "followup/evening-ref-01"
     }
   ],
   "identity": [
@@ -2993,7 +4422,7 @@
       "service": true
     }
   ],
-  "end": {
+  "first_end": {
     "stopped": "2027-01-02T16:59:42+08:00",
     "battery": [
       "AC powered: true",
@@ -3006,6 +4435,118 @@
     "reason": "USB deadline",
     "app": "background"
   },
+  "followup_batches": [
+    {
+      "batch": "evening-ref-01",
+      "checked": "2027-01-02T18:08:45+08:00",
+      "sha256": "089910035580233a653e74fce7e86d0cfde919f302b7d8c0b035585fc1ab9bcb",
+      "states": [
+        {
+          "time": "2027-01-02T18:08:45+08:00",
+          "label": "start",
+          "temperature_c": 22.0,
+          "ac": true,
+          "network": true,
+          "service": false
+        },
+        {
+          "time": "2027-01-02T18:09:49+08:00",
+          "label": "ref-X02",
+          "temperature_c": 21.9,
+          "ac": true,
+          "network": true,
+          "service": true
+        },
+        {
+          "time": "2027-01-02T18:10:50+08:00",
+          "label": "ref-J12",
+          "temperature_c": 22.0,
+          "ac": true,
+          "network": true,
+          "service": true
+        },
+        {
+          "time": "2027-01-02T18:11:32+08:00",
+          "label": "ref-L12",
+          "temperature_c": 22.5,
+          "ac": true,
+          "network": true,
+          "service": true
+        },
+        {
+          "time": "2027-01-02T18:12:05+08:00",
+          "label": "ref-U4",
+          "temperature_c": 23.3,
+          "ac": true,
+          "network": true,
+          "service": true
+        },
+        {
+          "time": "2027-01-02T18:12:05+08:00",
+          "label": "end",
+          "temperature_c": 23.3,
+          "ac": true,
+          "network": true,
+          "service": true
+        }
+      ]
+    },
+    {
+      "batch": "evening-sem-01",
+      "checked": "2027-01-02T18:12:09+08:00",
+      "sha256": "c0f4bb911ac92801a95427574cd40fb3e24845e18ce61ce23e255db9fe7393c7",
+      "states": [
+        {
+          "time": "2027-01-02T18:12:10+08:00",
+          "label": "start",
+          "temperature_c": 23.3,
+          "ac": true,
+          "network": true,
+          "service": true
+        },
+        {
+          "time": "2027-01-02T18:12:52+08:00",
+          "label": "v021-D11",
+          "temperature_c": 23.3,
+          "ac": true,
+          "network": true,
+          "service": true
+        },
+        {
+          "time": "2027-01-02T18:13:19+08:00",
+          "label": "sem3-L12",
+          "temperature_c": 24.0,
+          "ac": true,
+          "network": true,
+          "service": true
+        },
+        {
+          "time": "2027-01-02T18:13:47+08:00",
+          "label": "sem3-U1",
+          "temperature_c": 24.0,
+          "ac": true,
+          "network": true,
+          "service": true
+        },
+        {
+          "time": "2027-01-02T18:14:16+08:00",
+          "label": "v021-U4",
+          "temperature_c": 24.5,
+          "ac": true,
+          "network": true,
+          "service": true
+        },
+        {
+          "time": "2027-01-02T18:14:16+08:00",
+          "label": "end",
+          "temperature_c": 24.5,
+          "ac": true,
+          "network": true,
+          "service": true
+        }
+      ]
+    }
+  ],
   "policy": [
     "MAG1WW60-1 · Actions.java 742514ad877edc3dec1bcdf9383244ad12485a31fd2e98d72fabafc37149d653",
     "JDK PASS 154 deterministic policy tests (no model).",
@@ -3104,7 +4645,47 @@
     "v021-X01.png": "a580816123c67963cc0fcafa2839c735f2a0aa48405173901d8028c01345ecf7",
     "v021-X02.png": "38d289fb2478dd1987e08a46913f64d548665654d29518bca823cf5cb2f8a9ce",
     "v021-X03.png": "b716b66b1fc7fef42b5dac5f946d3f6e3e254ece78254e37fc1a263428620c1c",
-    "v021-X04.png": "664469444bd4513358b9aa7a86a05710a07fb53fecba0cdf6140906c77be42dd"
+    "v021-X04.png": "664469444bd4513358b9aa7a86a05710a07fb53fecba0cdf6140906c77be42dd",
+    "ref-D11.png": "b4e6a8ddac3f916f0ba025b7f379cef45a6d9dce5e9db6d2f10c69a980a95615",
+    "ref-D12.png": "3662016d47a491e0bca8d78c7a08d7ac636b7f189d692ecf59696725c8440557",
+    "ref-J11.png": "84231d3f191d3dd161962fcc28ab93431f0d57465c3ed31b5d2f4b374f2b433d",
+    "ref-J12.png": "0d3d40f6f0e3442fe086f7e76d351ff81a5c341a9175d709b5ca030c0d812fe1",
+    "ref-J13.png": "fc226cc68b61ce6a8dc255aedc75aef6f4ad62e1fbf18b026cb6a17d9be75428",
+    "ref-J14.png": "70730f172f6dcea3e8ae371be63d7425ecd600a64559c2849fa6f6efb6b061cd",
+    "ref-L12.png": "01f57042c9fabf38ab585a5ed5e4000f8a1dec13897c28f3fc93e911f860370f",
+    "ref-L13.png": "14488ddf475598e6ba56583a80bf542170fd950d0f3203dbbf4c96328c155e02",
+    "ref-L14.png": "991dc5697731eaa5d79fe46651a11ad21ef6d7292be1e3c734e4aaf61204caa6",
+    "ref-N01.png": "6730537536778612ae2912d2f6c294e807b4d41aaae58db34331755707a16b0a",
+    "ref-N02.png": "4fdf5904820489e1c692cc3108797d499fe59df6375acf53d2f26484a0700989",
+    "ref-T01.png": "9d6bee1a5cb600862ab50cbb9ad4d1b3fa426468b55ffa8c6944c3f2031a2a14",
+    "ref-T02.png": "3079170d21a31f0eb97c4360e5af86347b4a71c6546fecb6b3cf17df6551f447",
+    "ref-T05.png": "372b99d1c6d3d4a327d02328aa91fe1ed0e5ed104d471139e8f817af30b438a8",
+    "ref-U1.png": "c50241085813333ceb4788bf9f1b768177a98d83c46fe9f7bc7fc9af8274901c",
+    "ref-U2.png": "e3d36a4a11aea5816ef47509066cd217617db13eaf48be54766037d2cfcf0b21",
+    "ref-U4.png": "c90b15cc6012cf648987ccafad2ba4271ed64c3c2aa720560b873bf2b3bbbf7a",
+    "ref-X01.png": "7301f7a297f871e2af217b2ade41a4d376f55d18478bf2f746ceeb1b2b3b8ff1",
+    "ref-X02.png": "d93f6d8b51513dab301574752a770186d8f30dd25c0fbc9e82c5dfa32941ac74",
+    "ref-X03.png": "d79893d1a439cf6f9219835ef023c0033e01ecdd89019f3c32aca2be4407097b",
+    "sem3-D11.png": "2dc13b8dbc717d1cc13c7ec0b186c3158fe2113b11e875934c0eb70f56b73e25",
+    "sem3-D12.png": "54f9103bdd3c099562dbc16a821eb0befd2aaecae568dbb9c42a377ececea24d",
+    "sem3-J13.png": "27f9d620543133008090605275950aa0746e34d5723d426d95afb71183e29e7f",
+    "sem3-J14.png": "78088ae572df9e28341608d519a6a79f59fa7dbe850b97f64e954382e37697ce",
+    "sem3-L12.png": "a064bebdc839a0323cf544900cebf1a780ef5cfb23dc17bfcc2a453b12be7f59",
+    "sem3-L13.png": "c5d80ec4206b24ded261fe9da301247af9f90ffe06304dc9e32a56832da82f6c",
+    "sem3-L14.png": "438d3366caee0916f89abf5e864c7379fb1cf887204cc90a5639484b0fdb4fd9",
+    "sem3-U1.png": "170386f7b5c59962b1f07c43843ac31d24d2e2bf1e1553aa1f0f1d0c8a9c427e",
+    "sem3-U2.png": "0e9297d4c50f33142e43d3c3c47899f4c829295a1a7ccafb4441b970240d8c2c",
+    "sem3-U4.png": "c9925a0461e9aac823ca841e1ba4b2d79eb605ec08101d9ede67ac62bd3548fd",
+    "v021-D11.png": "b0d9d34132c1565832909c72e3b57f155b9b25cedbc9430dafd0e5c252f74079",
+    "v021-D12.png": "583075856b914ca80faa720c1fe583685794819afe11f649260c5b7d9d475ff8",
+    "v021-J13.png": "95ac1038415e64132c40c8401fcbc5351619c8e10e856fde55479101f53f722a",
+    "v021-J14.png": "398f2d51dd57f1104d072af158ab7227251b03237140ab48b3d1e2baea9b070b",
+    "v021-L12.png": "5a66c3ef0cc711dca8a09a92048a4d3afccae7da9df06fafe667472f51f299fb",
+    "v021-L13.png": "741291d023806abaeb83d3273972572b5a04cd6f9f942c7d314c08aae42790d2",
+    "v021-L14.png": "a4ec47b9e3b392f6b5678fecf31627c543590e5abcc3cbcf5401eb0ccad5b437",
+    "v021-U1.png": "eaf9c05f4015e095ea00b84a96de90808c86ff41eef10e5d18725b25dfdf0093",
+    "v021-U2.png": "2a45c763ca9efd3956024348a574cbb76271cc7f8c1739f5288c9e025d8672ba",
+    "v021-U4.png": "a381ffefd390de2ffe00c5c11bde73225a6fda6d4dc81bf553fcbd1e779c20b0"
   },
   "attribution": {
     "source": "https://www.manythings.org/anki/cmn-eng.zip",

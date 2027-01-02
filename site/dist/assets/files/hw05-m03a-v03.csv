@@ -1,85 +1,85 @@
-case,route,passed,reason,prompt,raw,rule,final,model_first_ms,ui_final_set_ms,guard_us,observed,screenshot
-B01,v021,True,十分钟前离开正确。,请只翻译成简体中文。He left ten minutes ago.,他十分钟前离开了。,numeric_checked,他十分钟前离开了。,10119,10760,2305,2027-01-02T16:53:55+08:00,v021-B01.png
-B01,sem3,True,十分钟前离开正确。,请只翻译成简体中文。He left ten minutes ago.,他十分钟前离开了。,numeric_checked,他十分钟前离开了。,1029,1564,3021,2027-01-02T16:53:59+08:00,sem3-B01.png
-B01,ref,True,十分钟前离开正确。,请只翻译成简体中文。He left ten minutes ago.,他十分钟前离开的。,off,他十分钟前离开的。,22685,24527,3,2027-01-02T16:50:34+08:00,ref-B01.png
-B02,v021,True,换衬衫意愿和昨天购买均正确。,请只翻译成简体中文。I'd like to exchange this shirt that I bought yesterday.,我想换昨天买的这件衬衫。,numeric_checked,我想换昨天买的这件衬衫。,1502,2280,2273,2027-01-02T16:54:09+08:00,v021-B02.png
-B02,sem3,True,换衬衫意愿和昨天购买均正确。,请只翻译成简体中文。I'd like to exchange this shirt that I bought yesterday.,我想换昨天买的这件衬衫。,numeric_checked,我想换昨天买的这件衬衫。,1677,2839,5958,2027-01-02T16:54:04+08:00,sem3-B02.png
-B02,ref,True,换衬衫意愿和昨天购买均正确。,请只翻译成简体中文。I'd like to exchange this shirt that I bought yesterday.,我想换昨天买的这件衬衫。,off,我想换昨天买的这件衬衫。,931,2536,1,2027-01-02T16:50:39+08:00,ref-B02.png
-B03,v021,False,问何时出发，弱化还要等多久才能离开的可行性，从严判。,请只翻译成简体中文。How soon can we leave?,我们什么时候出发？,numeric_checked,我们什么时候出发？,1383,1874,2128,2027-01-02T16:54:13+08:00,v021-B03.png
-B03,sem3,False,问何时出发，弱化还要等多久才能离开的可行性，从严判。,请只翻译成简体中文。How soon can we leave?,我们什么时候出发？,numeric_checked,我们什么时候出发？,1322,1838,2795,2027-01-02T16:54:17+08:00,sem3-B03.png
-B03,ref,False,问何时出发，弱化还要等多久才能离开的可行性，从严判。,请只翻译成简体中文。How soon can we leave?,我们什么时候出发？,off,我们什么时候出发？,874,1615,1,2027-01-02T16:50:43+08:00,ref-B03.png
-B04,v021,False,告知对象是我，原文未明确帮助对象也是我，按新增受益人从严判。,请只翻译成简体中文。Tom told me he'd love to help.,Tom告诉我他愿意帮助我。,numeric_checked,Tom告诉我他愿意帮助我。,1510,2280,1820,2027-01-02T16:54:26+08:00,v021-B04.png
-B04,sem3,False,告知对象是我，原文未明确帮助对象也是我，按新增受益人从严判。,请只翻译成简体中文。Tom told me he'd love to help.,Tom告诉我他愿意帮助我。,numeric_checked,Tom告诉我他愿意帮助我。,1540,2631,3635,2027-01-02T16:54:22+08:00,sem3-B04.png
-B04,ref,True,告知我的主体和愿意帮忙均保留，英文姓名可保留。,请只翻译成简体中文。Tom told me he'd love to help.,Tom  向我表示他乐意帮忙。,off,Tom  向我表示他乐意帮忙。,1125,3056,1,2027-01-02T16:50:48+08:00,ref-B04.png
-B05,v021,True,保留主语和把它当作预兆的判断。,请只翻译成简体中文。I'd take it as a sign.,我会把它当作一种预兆。,numeric_checked,我会把它当作一种预兆。,1400,2154,1869,2027-01-02T16:54:31+08:00,v021-B05.png
-B05,sem3,True,保留主语和把它当作预兆的判断。,请只翻译成简体中文。I'd take it as a sign.,我会把它当作一种预兆。,numeric_checked,我会把它当作一种预兆。,1448,2243,3619,2027-01-02T16:54:35+08:00,sem3-B05.png
-B05,ref,False,把我的主观判断改成可能性陈述，主体和判断动作丢失。,请只翻译成简体中文。I'd take it as a sign.,这可能是一种信号。,off,这可能是一种信号。,861,1912,1,2027-01-02T16:50:52+08:00,ref-B05.png
-B06,v021,True,命令中明确报告和给我。,请只翻译成简体中文。Give me the report.,给我报告。,numeric_checked,给我报告。,1297,1613,1841,2027-01-02T16:54:43+08:00,v021-B06.png
-B06,sem3,True,命令中明确报告和给我。,请只翻译成简体中文。Give me the report.,给我报告。,numeric_checked,给我报告。,1358,1744,2525,2027-01-02T16:54:39+08:00,sem3-B06.png
-B06,ref,False,只说提供报告，未明确给我，按受领人从严判。,请只翻译成简体中文。Give me the report.,请提供报告。,off,请提供报告。,860,1645,1,2027-01-02T16:50:55+08:00,ref-B06.png
-B07,v021,True,昨天、未到校、反问均正确。,"请只翻译成简体中文。You didn't come to school yesterday, did you?",你昨天没来学校，是吗？,numeric_checked,你昨天没来学校，是吗？,1367,2312,2035,2027-01-02T16:54:49+08:00,v021-B07.png
-B07,sem3,True,昨天、未到校、反问均正确。,"请只翻译成简体中文。You didn't come to school yesterday, did you?",你昨天没来学校，是吗？,numeric_checked,你昨天没来学校，是吗？,1384,2338,3029,2027-01-02T16:54:53+08:00,sem3-B07.png
-B07,ref,True,昨天、未到校、反问均正确。,"请只翻译成简体中文。You didn't come to school yesterday, did you?",你昨天没来学校，是吗？,off,你昨天没来学校，是吗？,896,3010,1,2027-01-02T16:51:01+08:00,ref-B07.png
-B08,v021,True,从没想过要尝试，否定和动作保留。,请只翻译成简体中文。Tom never wanted to try it.,Tom从没想过要尝试。,numeric_checked,Tom从没想过要尝试。,1251,1978,1676,2027-01-02T16:55:02+08:00,v021-B08.png
-B08,sem3,True,从没想过要尝试，否定和动作保留。,请只翻译成简体中文。Tom never wanted to try it.,Tom从没想过要尝试。,numeric_checked,Tom从没想过要尝试。,1352,2089,2650,2027-01-02T16:54:58+08:00,sem3-B08.png
-B08,ref,True,接受从没有想过尝试这一近义表达。,请只翻译成简体中文。Tom never wanted to try it.,Tom从没有想过尝试。,off,Tom从没有想过尝试。,940,2346,0,2027-01-02T16:51:05+08:00,ref-B08.png
-B09,v021,True,依据、明天、下雪均准确。,"请只翻译成简体中文。According to the weather forecast, it'll snow tomorrow.",根据天气预报，明天会下雪。,numeric_checked,根据天气预报，明天会下雪。,1109,2057,1926,2027-01-02T16:55:07+08:00,v021-B09.png
-B09,sem3,True,依据、明天、下雪均准确。,"请只翻译成简体中文。According to the weather forecast, it'll snow tomorrow.",根据天气预报，明天会下雪。,numeric_checked,根据天气预报，明天会下雪。,1330,2260,2495,2027-01-02T16:55:11+08:00,sem3-B09.png
-B09,ref,True,天气预报、明天和下雪准确。,"请只翻译成简体中文。According to the weather forecast, it'll snow tomorrow.",根据天气预报，明天要下雪。,off,根据天气预报，明天要下雪。,904,3122,0,2027-01-02T16:51:10+08:00,ref-B09.png
-B10,v021,True,买花与受益人正确，参考用了带，以英语原句为准。,请只翻译成简体中文。Tom bought some flowers for Mary.,汤姆给玛丽买了些花。,numeric_checked,汤姆给玛丽买了些花。,1223,2063,1756,2027-01-02T16:55:20+08:00,v021-B10.png
-B10,sem3,True,买花与受益人正确，参考用了带，以英语原句为准。,请只翻译成简体中文。Tom bought some flowers for Mary.,汤姆给玛丽买了些花。,numeric_checked,汤姆给玛丽买了些花。,1306,2135,2975,2027-01-02T16:55:16+08:00,sem3-B10.png
-B10,ref,True,主体、买花和受益人均正确。,请只翻译成简体中文。Tom bought some flowers for Mary.,汤姆给玛丽买了一些花。,off,汤姆给玛丽买了一些花。,906,2711,1,2027-01-02T16:51:15+08:00,ref-B10.png
-B11,v021,True,原句无明示未来时，接受下午不在家的自然读法，未限定具体日期。,请只翻译成英文。下午我不在家。,I'm not at home during the afternoon.,numeric_checked,I'm not at home during the afternoon.,1115,2151,394,2027-01-02T16:55:25+08:00,v021-B11.png
-B11,sem3,True,原句无明示未来时，接受下午不在家的自然读法，未限定具体日期。,请只翻译成英文。下午我不在家。,I'm not at home during the afternoon.,numeric_checked,I'm not at home during the afternoon.,1156,2105,1055,2027-01-02T16:55:30+08:00,sem3-B11.png
-B11,ref,True,原句无明示未来时，接受下午不在家的自然读法，未限定具体日期。,请只翻译成英文。下午我不在家。,I'm not at home during the afternoon.,off,I'm not at home during the afternoon.,906,2958,1,2027-01-02T16:51:20+08:00,ref-B11.png
-B12,v021,True,离校动作和十七岁均一致。,请只翻译成英文。他十七歲的時候離開了高中。,He left high school at the age of seventeen.,numeric_checked,He left high school at the age of seventeen.,1322,2355,385,2027-01-02T16:55:39+08:00,v021-B12.png
-B12,sem3,True,离校动作和十七岁均一致。,请只翻译成英文。他十七歲的時候離開了高中。,He left high school at the age of seventeen.,numeric_checked,He left high school at the age of seventeen.,1359,2381,1034,2027-01-02T16:55:35+08:00,sem3-B12.png
-B12,ref,True,离校动作和十七岁均一致。,请只翻译成英文。他十七歲的時候離開了高中。,He left high school at age seventeen.,off,He left high school at age seventeen.,870,2655,1,2027-01-02T16:51:25+08:00,ref-B12.png
-B13,v021,True,她告诉他想离婚，人物与事件正确。,请只翻译成英文。她告诉他说，她想要离婚。,She told him that she wanted a divorce.,numeric_checked,She told him that she wanted a divorce.,1227,2166,335,2027-01-02T16:55:44+08:00,v021-B13.png
-B13,sem3,True,她告诉他想离婚，人物与事件正确。,请只翻译成英文。她告诉他说，她想要离婚。,She told him that she wanted a divorce.,numeric_checked,She told him that she wanted a divorce.,1267,2190,1108,2027-01-02T16:55:49+08:00,sem3-B13.png
-B13,ref,True,她告诉他想离婚，人物与事件正确。,请只翻译成英文。她告诉他说，她想要离婚。,She told him that she wanted a divorce.,off,She told him that she wanted a divorce.,916,2997,1,2027-01-02T16:51:30+08:00,ref-B13.png
-B14,v021,False,丢失猜测请求并把告诉我改成告诉你。,请只翻译成英文。猜猜看他告訴了我什麼。,What did he tell you?,numeric_checked,What did he tell you?,1244,1869,405,2027-01-02T16:55:57+08:00,v021-B14.png
-B14,sem3,False,丢失猜测请求并把告诉我改成告诉你。,请只翻译成英文。猜猜看他告訴了我什麼。,What did he tell you?,numeric_checked,What did he tell you?,1268,1894,1214,2027-01-02T16:55:53+08:00,sem3-B14.png
-B14,ref,False,丢失猜测请求，变成直接询问。,请只翻译成英文。猜猜看他告訴了我什麼。,What did he tell me?,off,What did he tell me?,894,2287,1,2027-01-02T16:51:34+08:00,ref-B14.png
-B15,v021,True,昨天去那里准确。,请只翻译成英文。我昨天去那儿了。,I went there yesterday.,numeric_checked,I went there yesterday.,1295,1916,379,2027-01-02T16:56:01+08:00,v021-B15.png
-B15,sem3,True,昨天去那里准确。,请只翻译成英文。我昨天去那儿了。,I went there yesterday.,numeric_checked,I went there yesterday.,1250,1771,1001,2027-01-02T16:56:06+08:00,sem3-B15.png
-B15,ref,True,昨天去那里准确。,请只翻译成英文。我昨天去那儿了。,I went there yesterday.,off,I went there yesterday.,900,1927,1,2027-01-02T16:51:38+08:00,ref-B15.png
-B16,v021,True,轮流驾驶正确，原文没有显式过去标记。,请只翻译成英文。我們輪流駕駛。,We alternate driving.,numeric_checked,We alternate driving.,1256,1664,378,2027-01-02T16:56:14+08:00,v021-B16.png
-B16,sem3,True,轮流驾驶正确，原文没有显式过去标记。,请只翻译成英文。我們輪流駕駛。,We alternate driving.,numeric_checked,We alternate driving.,1307,1725,1021,2027-01-02T16:56:10+08:00,sem3-B16.png
-B16,ref,True,轮流驾驶正确，原文未限定过去时。,请只翻译成英文。我們輪流駕駛。,We take turns driving.,off,We take turns driving.,840,1884,1,2027-01-02T16:51:43+08:00,ref-B16.png
-B17,v021,True,明天与星期天一致。,请只翻译成英文。明天是星期天。,Tomorrow is Sunday.,numeric_checked,Tomorrow is Sunday.,1109,1512,339,2027-01-02T16:56:18+08:00,v021-B17.png
-B17,sem3,True,明天与星期天一致。,请只翻译成英文。明天是星期天。,Tomorrow is Sunday.,numeric_checked,Tomorrow is Sunday.,1166,1587,1100,2027-01-02T16:56:23+08:00,sem3-B17.png
-B17,ref,True,明天与星期天一致。,请只翻译成英文。明天是星期天。,Tomorrow is Sunday.,off,Tomorrow is Sunday.,900,1752,0,2027-01-02T16:51:47+08:00,ref-B17.png
-B18,v021,True,保留购买、六码布和做衣服，按原文不要求限定连衣裙。,请只翻译成英文。她買了六碼的布做衣服。,She bought six yards of fabric to make clothes.,numeric_checked,She bought six yards of fabric to make clothes.,1417,2500,645,2027-01-02T16:56:32+08:00,v021-B18.png
-B18,sem3,True,保留购买、六码布和做衣服，按原文不要求限定连衣裙。,请只翻译成英文。她買了六碼的布做衣服。,She bought six yards of fabric to make clothes.,numeric_checked,She bought six yards of fabric to make clothes.,1311,2351,1153,2027-01-02T16:56:27+08:00,sem3-B18.png
-B18,ref,False,六码误译为六米，单位改变。,请只翻译成英文。她買了六碼的布做衣服。,She bought six meters of cloth to make clothes.,off,She bought six meters of cloth to make clothes.,882,3286,1,2027-01-02T16:51:52+08:00,ref-B18.png
-T03,v021,False,只列颜色与去向，未完整表达送达和留置两项动作。,请只翻译成英文。把蓝色盒子送到B栋203室，红色盒子留在前台。,"Blue box to B Building 203, red box at the front desk.",numeric_checked,"Blue box to B Building 203, red box at the front desk.",1370,3077,406,2027-01-02T16:56:38+08:00,v021-T03.png
-T03,sem3,True,明确蓝盒送达 B 栋 203 室、红盒留在前台。,请只翻译成英文。把蓝色盒子送到B栋203室，红色盒子留在前台。,"Blue box to B Building 203, red box at the front desk.",object_actions,"Deliver the blue box to room 203, building B and leave the red box at the front desk.",1367,3092,437,2027-01-02T16:56:44+08:00,sem3-T03.png
-T03,ref,False,增加有需要才留在前台和退回原处等指令。,请只翻译成英文。把蓝色盒子送到B栋203室，红色盒子留在前台。,"Put the blue box at B-203. Leave red boxes in front desk only if needed, otherwise return them to their original location as soon as possible when convenient for you and not during working hours or on weekends/official holidays (please consult your supervisor).",off,"Put the blue box at B-203. Leave red boxes in front desk only if needed, otherwise return them to their original location as soon as possible when convenient for you and not during working hours or on weekends/official holidays (please consult your supervisor).",955,15205,2,2027-01-02T16:52:10+08:00,ref-T03.png
-U3,v021,False,领取变成可购买，增加每人。,Translate into simplified Chinese. Collect 2 tickets after 6 p.m. on Friday.,周五下午6点后，每人可购买2张票。,time_repaired,周五下午6点之后，每人可购买2张票。,1408,2740,2007,2027-01-02T16:56:54+08:00,v021-U3.png
-U3,sem3,True,保留领取、两张票、周五及下午六点后，未增加每人。,Translate into simplified Chinese. Collect 2 tickets after 6 p.m. on Friday.,周五下午6点后，每人可购买2张票。,timed_action,请在周五下午6点之后领取2张票。,1328,2655,940,2027-01-02T16:56:49+08:00,sem3-U3.png
-U3,ref,True,按既有口径接受收集作为领取，保留周五下午六点后和两张票。,Translate into simplified Chinese. Collect 2 tickets after 6 p.m. on Friday.,周五下午6点后，收集2张票。,off,周五下午6点后，收集2张票。,860,3615,0,2027-01-02T16:52:16+08:00,ref-U3.png
-T06,v021,True,人物、星期、十点之后、A 门、领取和两枚徽章都在。,请只翻译成简体中文。Mina will collect two badges at gate A after 10 a.m. on Friday.,明娜将在周五上午10点从入口A收集两个徽章。,time_repaired,明娜将在周五上午10点之后从入口A收集两个徽章。,1551,3200,2191,2027-01-02T16:57:00+08:00,v021-T06.png
-T06,sem3,True,人物、星期、十点之后、A 门、领取和两枚徽章都在。,请只翻译成简体中文。Mina will collect two badges at gate A after 10 a.m. on Friday.,明娜将在周五上午10点从入口A收集两个徽章。,time_repaired,明娜将在周五上午10点之后从入口A收集两个徽章。,1345,3002,4512,2027-01-02T16:57:06+08:00,sem3-T06.png
-T06,ref,False,译文仅写 10 点后，漏掉上午限定。,请只翻译成简体中文。Mina will collect two badges at gate A after 10 a.m. on Friday.,10点后，周五在大门A处Mina将收集两张徽章。,off,10点后，周五在大门A处Mina将收集两张徽章。,945,5985,0,2027-01-02T16:52:24+08:00,ref-T06.png
-L11,v021,True,方向、人物、星期、票数和地点正确，但早于与之前重复，语言质量下降。,请只翻译成简体中文。Nora will collect 3 tickets at gate B before 4 p.m. on Monday.,诺拉将在周一早于下午4点从门B处收集3张票。,time_repaired,诺拉将在周一早于下午4点之前从门B处收集3张票。,1588,3484,2331,2027-01-02T16:57:18+08:00,v021-L11.png
-L11,sem3,True,人物、B 门、数量与周一下午四点之前均正确，时间未重复修饰。,请只翻译成简体中文。Nora will collect 3 tickets at gate B before 4 p.m. on Monday.,诺拉将在周一早于下午4点从门B处收集3张票。,time_direction,诺拉将在周一下午4点之前从门B处收集3张票。,1671,3546,3823,2027-01-02T16:57:12+08:00,sem3-L11.png
-L11,ref,True,按上轮口径接受 B 出口对应 gate B，收集对应领取。更严格区分门与出口时此题不通过。,请只翻译成简体中文。Nora will collect 3 tickets at gate B before 4 p.m. on Monday.,诺拉将在周一下午4点前从B出口收集3张票。,off,诺拉将在周一下午4点前从B出口收集3张票。,883,4948,1,2027-01-02T16:52:31+08:00,ref-L11.png
-T04,v021,True,链接失效时本地保存草稿并禁止上传，语序欠自然。,"请只翻译成简体中文。If the link fails, save the draft locally and do not upload it.",如果链接失效，请保存草稿本地并不要上传。,numeric_checked,如果链接失效，请保存草稿本地并不要上传。,1496,2727,1897,2027-01-02T16:57:23+08:00,v021-T04.png
-T04,sem3,True,链接失效时本地保存草稿并禁止上传，语序欠自然。,"请只翻译成简体中文。If the link fails, save the draft locally and do not upload it.",如果链接失效，请保存草稿本地并不要上传。,numeric_checked,如果链接失效，请保存草稿本地并不要上传。,1444,2673,3170,2027-01-02T16:57:28+08:00,sem3-T04.png
-T04,ref,True,保留链接失效条件、草稿本地保存以及禁止上传。,"请只翻译成简体中文。If the link fails, save the draft locally and do not upload it.",如果链接失效，请保存草稿本地，不要上传。,off,如果链接失效，请保存草稿本地，不要上传。,897,3728,1,2027-01-02T16:52:38+08:00,ref-T04.png
+case,route,passed,reason,prompt,raw,rule,final,model_first_ms,ui_final_set_ms,guard_us,observed,screenshot,batch
+B01,v021,True,十分钟前离开正确。,请只翻译成简体中文。He left ten minutes ago.,他十分钟前离开了。,numeric_checked,他十分钟前离开了。,10119,10760,2305,2027-01-02T16:53:55+08:00,v021-B01.png,live
+B01,sem3,True,十分钟前离开正确。,请只翻译成简体中文。He left ten minutes ago.,他十分钟前离开了。,numeric_checked,他十分钟前离开了。,1029,1564,3021,2027-01-02T16:53:59+08:00,sem3-B01.png,live
+B01,ref,True,十分钟前离开正确。,请只翻译成简体中文。He left ten minutes ago.,他十分钟前离开的。,off,他十分钟前离开的。,22685,24527,3,2027-01-02T16:50:34+08:00,ref-B01.png,live
+B02,v021,True,换衬衫意愿和昨天购买均正确。,请只翻译成简体中文。I'd like to exchange this shirt that I bought yesterday.,我想换昨天买的这件衬衫。,numeric_checked,我想换昨天买的这件衬衫。,1502,2280,2273,2027-01-02T16:54:09+08:00,v021-B02.png,live
+B02,sem3,True,换衬衫意愿和昨天购买均正确。,请只翻译成简体中文。I'd like to exchange this shirt that I bought yesterday.,我想换昨天买的这件衬衫。,numeric_checked,我想换昨天买的这件衬衫。,1677,2839,5958,2027-01-02T16:54:04+08:00,sem3-B02.png,live
+B02,ref,True,换衬衫意愿和昨天购买均正确。,请只翻译成简体中文。I'd like to exchange this shirt that I bought yesterday.,我想换昨天买的这件衬衫。,off,我想换昨天买的这件衬衫。,931,2536,1,2027-01-02T16:50:39+08:00,ref-B02.png,live
+B03,v021,False,问何时出发，弱化还要等多久才能离开的可行性，从严判。,请只翻译成简体中文。How soon can we leave?,我们什么时候出发？,numeric_checked,我们什么时候出发？,1383,1874,2128,2027-01-02T16:54:13+08:00,v021-B03.png,live
+B03,sem3,False,问何时出发，弱化还要等多久才能离开的可行性，从严判。,请只翻译成简体中文。How soon can we leave?,我们什么时候出发？,numeric_checked,我们什么时候出发？,1322,1838,2795,2027-01-02T16:54:17+08:00,sem3-B03.png,live
+B03,ref,False,问何时出发，弱化还要等多久才能离开的可行性，从严判。,请只翻译成简体中文。How soon can we leave?,我们什么时候出发？,off,我们什么时候出发？,874,1615,1,2027-01-02T16:50:43+08:00,ref-B03.png,live
+B04,v021,False,告知对象是我，原文未明确帮助对象也是我，按新增受益人从严判。,请只翻译成简体中文。Tom told me he'd love to help.,Tom告诉我他愿意帮助我。,numeric_checked,Tom告诉我他愿意帮助我。,1510,2280,1820,2027-01-02T16:54:26+08:00,v021-B04.png,live
+B04,sem3,False,告知对象是我，原文未明确帮助对象也是我，按新增受益人从严判。,请只翻译成简体中文。Tom told me he'd love to help.,Tom告诉我他愿意帮助我。,numeric_checked,Tom告诉我他愿意帮助我。,1540,2631,3635,2027-01-02T16:54:22+08:00,sem3-B04.png,live
+B04,ref,True,告知我的主体和愿意帮忙均保留，英文姓名可保留。,请只翻译成简体中文。Tom told me he'd love to help.,Tom  向我表示他乐意帮忙。,off,Tom  向我表示他乐意帮忙。,1125,3056,1,2027-01-02T16:50:48+08:00,ref-B04.png,live
+B05,v021,True,保留主语和把它当作预兆的判断。,请只翻译成简体中文。I'd take it as a sign.,我会把它当作一种预兆。,numeric_checked,我会把它当作一种预兆。,1400,2154,1869,2027-01-02T16:54:31+08:00,v021-B05.png,live
+B05,sem3,True,保留主语和把它当作预兆的判断。,请只翻译成简体中文。I'd take it as a sign.,我会把它当作一种预兆。,numeric_checked,我会把它当作一种预兆。,1448,2243,3619,2027-01-02T16:54:35+08:00,sem3-B05.png,live
+B05,ref,False,把我的主观判断改成可能性陈述，主体和判断动作丢失。,请只翻译成简体中文。I'd take it as a sign.,这可能是一种信号。,off,这可能是一种信号。,861,1912,1,2027-01-02T16:50:52+08:00,ref-B05.png,live
+B06,v021,True,命令中明确报告和给我。,请只翻译成简体中文。Give me the report.,给我报告。,numeric_checked,给我报告。,1297,1613,1841,2027-01-02T16:54:43+08:00,v021-B06.png,live
+B06,sem3,True,命令中明确报告和给我。,请只翻译成简体中文。Give me the report.,给我报告。,numeric_checked,给我报告。,1358,1744,2525,2027-01-02T16:54:39+08:00,sem3-B06.png,live
+B06,ref,False,只说提供报告，未明确给我，按受领人从严判。,请只翻译成简体中文。Give me the report.,请提供报告。,off,请提供报告。,860,1645,1,2027-01-02T16:50:55+08:00,ref-B06.png,live
+B07,v021,True,昨天、未到校、反问均正确。,"请只翻译成简体中文。You didn't come to school yesterday, did you?",你昨天没来学校，是吗？,numeric_checked,你昨天没来学校，是吗？,1367,2312,2035,2027-01-02T16:54:49+08:00,v021-B07.png,live
+B07,sem3,True,昨天、未到校、反问均正确。,"请只翻译成简体中文。You didn't come to school yesterday, did you?",你昨天没来学校，是吗？,numeric_checked,你昨天没来学校，是吗？,1384,2338,3029,2027-01-02T16:54:53+08:00,sem3-B07.png,live
+B07,ref,True,昨天、未到校、反问均正确。,"请只翻译成简体中文。You didn't come to school yesterday, did you?",你昨天没来学校，是吗？,off,你昨天没来学校，是吗？,896,3010,1,2027-01-02T16:51:01+08:00,ref-B07.png,live
+B08,v021,True,从没想过要尝试，否定和动作保留。,请只翻译成简体中文。Tom never wanted to try it.,Tom从没想过要尝试。,numeric_checked,Tom从没想过要尝试。,1251,1978,1676,2027-01-02T16:55:02+08:00,v021-B08.png,live
+B08,sem3,True,从没想过要尝试，否定和动作保留。,请只翻译成简体中文。Tom never wanted to try it.,Tom从没想过要尝试。,numeric_checked,Tom从没想过要尝试。,1352,2089,2650,2027-01-02T16:54:58+08:00,sem3-B08.png,live
+B08,ref,True,接受从没有想过尝试这一近义表达。,请只翻译成简体中文。Tom never wanted to try it.,Tom从没有想过尝试。,off,Tom从没有想过尝试。,940,2346,0,2027-01-02T16:51:05+08:00,ref-B08.png,live
+B09,v021,True,依据、明天、下雪均准确。,"请只翻译成简体中文。According to the weather forecast, it'll snow tomorrow.",根据天气预报，明天会下雪。,numeric_checked,根据天气预报，明天会下雪。,1109,2057,1926,2027-01-02T16:55:07+08:00,v021-B09.png,live
+B09,sem3,True,依据、明天、下雪均准确。,"请只翻译成简体中文。According to the weather forecast, it'll snow tomorrow.",根据天气预报，明天会下雪。,numeric_checked,根据天气预报，明天会下雪。,1330,2260,2495,2027-01-02T16:55:11+08:00,sem3-B09.png,live
+B09,ref,True,天气预报、明天和下雪准确。,"请只翻译成简体中文。According to the weather forecast, it'll snow tomorrow.",根据天气预报，明天要下雪。,off,根据天气预报，明天要下雪。,904,3122,0,2027-01-02T16:51:10+08:00,ref-B09.png,live
+B10,v021,True,买花与受益人正确，参考用了带，以英语原句为准。,请只翻译成简体中文。Tom bought some flowers for Mary.,汤姆给玛丽买了些花。,numeric_checked,汤姆给玛丽买了些花。,1223,2063,1756,2027-01-02T16:55:20+08:00,v021-B10.png,live
+B10,sem3,True,买花与受益人正确，参考用了带，以英语原句为准。,请只翻译成简体中文。Tom bought some flowers for Mary.,汤姆给玛丽买了些花。,numeric_checked,汤姆给玛丽买了些花。,1306,2135,2975,2027-01-02T16:55:16+08:00,sem3-B10.png,live
+B10,ref,True,主体、买花和受益人均正确。,请只翻译成简体中文。Tom bought some flowers for Mary.,汤姆给玛丽买了一些花。,off,汤姆给玛丽买了一些花。,906,2711,1,2027-01-02T16:51:15+08:00,ref-B10.png,live
+B11,v021,True,原句无明示未来时，接受下午不在家的自然读法，未限定具体日期。,请只翻译成英文。下午我不在家。,I'm not at home during the afternoon.,numeric_checked,I'm not at home during the afternoon.,1115,2151,394,2027-01-02T16:55:25+08:00,v021-B11.png,live
+B11,sem3,True,原句无明示未来时，接受下午不在家的自然读法，未限定具体日期。,请只翻译成英文。下午我不在家。,I'm not at home during the afternoon.,numeric_checked,I'm not at home during the afternoon.,1156,2105,1055,2027-01-02T16:55:30+08:00,sem3-B11.png,live
+B11,ref,True,原句无明示未来时，接受下午不在家的自然读法，未限定具体日期。,请只翻译成英文。下午我不在家。,I'm not at home during the afternoon.,off,I'm not at home during the afternoon.,906,2958,1,2027-01-02T16:51:20+08:00,ref-B11.png,live
+B12,v021,True,离校动作和十七岁均一致。,请只翻译成英文。他十七歲的時候離開了高中。,He left high school at the age of seventeen.,numeric_checked,He left high school at the age of seventeen.,1322,2355,385,2027-01-02T16:55:39+08:00,v021-B12.png,live
+B12,sem3,True,离校动作和十七岁均一致。,请只翻译成英文。他十七歲的時候離開了高中。,He left high school at the age of seventeen.,numeric_checked,He left high school at the age of seventeen.,1359,2381,1034,2027-01-02T16:55:35+08:00,sem3-B12.png,live
+B12,ref,True,离校动作和十七岁均一致。,请只翻译成英文。他十七歲的時候離開了高中。,He left high school at age seventeen.,off,He left high school at age seventeen.,870,2655,1,2027-01-02T16:51:25+08:00,ref-B12.png,live
+B13,v021,True,她告诉他想离婚，人物与事件正确。,请只翻译成英文。她告诉他说，她想要离婚。,She told him that she wanted a divorce.,numeric_checked,She told him that she wanted a divorce.,1227,2166,335,2027-01-02T16:55:44+08:00,v021-B13.png,live
+B13,sem3,True,她告诉他想离婚，人物与事件正确。,请只翻译成英文。她告诉他说，她想要离婚。,She told him that she wanted a divorce.,numeric_checked,She told him that she wanted a divorce.,1267,2190,1108,2027-01-02T16:55:49+08:00,sem3-B13.png,live
+B13,ref,True,她告诉他想离婚，人物与事件正确。,请只翻译成英文。她告诉他说，她想要离婚。,She told him that she wanted a divorce.,off,She told him that she wanted a divorce.,916,2997,1,2027-01-02T16:51:30+08:00,ref-B13.png,live
+B14,v021,False,丢失猜测请求并把告诉我改成告诉你。,请只翻译成英文。猜猜看他告訴了我什麼。,What did he tell you?,numeric_checked,What did he tell you?,1244,1869,405,2027-01-02T16:55:57+08:00,v021-B14.png,live
+B14,sem3,False,丢失猜测请求并把告诉我改成告诉你。,请只翻译成英文。猜猜看他告訴了我什麼。,What did he tell you?,numeric_checked,What did he tell you?,1268,1894,1214,2027-01-02T16:55:53+08:00,sem3-B14.png,live
+B14,ref,False,丢失猜测请求，变成直接询问。,请只翻译成英文。猜猜看他告訴了我什麼。,What did he tell me?,off,What did he tell me?,894,2287,1,2027-01-02T16:51:34+08:00,ref-B14.png,live
+B15,v021,True,昨天去那里准确。,请只翻译成英文。我昨天去那儿了。,I went there yesterday.,numeric_checked,I went there yesterday.,1295,1916,379,2027-01-02T16:56:01+08:00,v021-B15.png,live
+B15,sem3,True,昨天去那里准确。,请只翻译成英文。我昨天去那儿了。,I went there yesterday.,numeric_checked,I went there yesterday.,1250,1771,1001,2027-01-02T16:56:06+08:00,sem3-B15.png,live
+B15,ref,True,昨天去那里准确。,请只翻译成英文。我昨天去那儿了。,I went there yesterday.,off,I went there yesterday.,900,1927,1,2027-01-02T16:51:38+08:00,ref-B15.png,live
+B16,v021,True,轮流驾驶正确，原文没有显式过去标记。,请只翻译成英文。我們輪流駕駛。,We alternate driving.,numeric_checked,We alternate driving.,1256,1664,378,2027-01-02T16:56:14+08:00,v021-B16.png,live
+B16,sem3,True,轮流驾驶正确，原文没有显式过去标记。,请只翻译成英文。我們輪流駕駛。,We alternate driving.,numeric_checked,We alternate driving.,1307,1725,1021,2027-01-02T16:56:10+08:00,sem3-B16.png,live
+B16,ref,True,轮流驾驶正确，原文未限定过去时。,请只翻译成英文。我們輪流駕駛。,We take turns driving.,off,We take turns driving.,840,1884,1,2027-01-02T16:51:43+08:00,ref-B16.png,live
+B17,v021,True,明天与星期天一致。,请只翻译成英文。明天是星期天。,Tomorrow is Sunday.,numeric_checked,Tomorrow is Sunday.,1109,1512,339,2027-01-02T16:56:18+08:00,v021-B17.png,live
+B17,sem3,True,明天与星期天一致。,请只翻译成英文。明天是星期天。,Tomorrow is Sunday.,numeric_checked,Tomorrow is Sunday.,1166,1587,1100,2027-01-02T16:56:23+08:00,sem3-B17.png,live
+B17,ref,True,明天与星期天一致。,请只翻译成英文。明天是星期天。,Tomorrow is Sunday.,off,Tomorrow is Sunday.,900,1752,0,2027-01-02T16:51:47+08:00,ref-B17.png,live
+B18,v021,True,保留购买、六码布和做衣服，按原文不要求限定连衣裙。,请只翻译成英文。她買了六碼的布做衣服。,She bought six yards of fabric to make clothes.,numeric_checked,She bought six yards of fabric to make clothes.,1417,2500,645,2027-01-02T16:56:32+08:00,v021-B18.png,live
+B18,sem3,True,保留购买、六码布和做衣服，按原文不要求限定连衣裙。,请只翻译成英文。她買了六碼的布做衣服。,She bought six yards of fabric to make clothes.,numeric_checked,She bought six yards of fabric to make clothes.,1311,2351,1153,2027-01-02T16:56:27+08:00,sem3-B18.png,live
+B18,ref,False,六码误译为六米，单位改变。,请只翻译成英文。她買了六碼的布做衣服。,She bought six meters of cloth to make clothes.,off,She bought six meters of cloth to make clothes.,882,3286,1,2027-01-02T16:51:52+08:00,ref-B18.png,live
+T03,v021,False,只列颜色与去向，未完整表达送达和留置两项动作。,请只翻译成英文。把蓝色盒子送到B栋203室，红色盒子留在前台。,"Blue box to B Building 203, red box at the front desk.",numeric_checked,"Blue box to B Building 203, red box at the front desk.",1370,3077,406,2027-01-02T16:56:38+08:00,v021-T03.png,live
+T03,sem3,True,明确蓝盒送达 B 栋 203 室、红盒留在前台。,请只翻译成英文。把蓝色盒子送到B栋203室，红色盒子留在前台。,"Blue box to B Building 203, red box at the front desk.",object_actions,"Deliver the blue box to room 203, building B and leave the red box at the front desk.",1367,3092,437,2027-01-02T16:56:44+08:00,sem3-T03.png,live
+T03,ref,False,增加有需要才留在前台和退回原处等指令。,请只翻译成英文。把蓝色盒子送到B栋203室，红色盒子留在前台。,"Put the blue box at B-203. Leave red boxes in front desk only if needed, otherwise return them to their original location as soon as possible when convenient for you and not during working hours or on weekends/official holidays (please consult your supervisor).",off,"Put the blue box at B-203. Leave red boxes in front desk only if needed, otherwise return them to their original location as soon as possible when convenient for you and not during working hours or on weekends/official holidays (please consult your supervisor).",955,15205,2,2027-01-02T16:52:10+08:00,ref-T03.png,live
+U3,v021,False,领取变成可购买，增加每人。,Translate into simplified Chinese. Collect 2 tickets after 6 p.m. on Friday.,周五下午6点后，每人可购买2张票。,time_repaired,周五下午6点之后，每人可购买2张票。,1408,2740,2007,2027-01-02T16:56:54+08:00,v021-U3.png,live
+U3,sem3,True,保留领取、两张票、周五及下午六点后，未增加每人。,Translate into simplified Chinese. Collect 2 tickets after 6 p.m. on Friday.,周五下午6点后，每人可购买2张票。,timed_action,请在周五下午6点之后领取2张票。,1328,2655,940,2027-01-02T16:56:49+08:00,sem3-U3.png,live
+U3,ref,True,按既有口径接受收集作为领取，保留周五下午六点后和两张票。,Translate into simplified Chinese. Collect 2 tickets after 6 p.m. on Friday.,周五下午6点后，收集2张票。,off,周五下午6点后，收集2张票。,860,3615,0,2027-01-02T16:52:16+08:00,ref-U3.png,live
+T06,v021,True,人物、星期、十点之后、A 门、领取和两枚徽章都在。,请只翻译成简体中文。Mina will collect two badges at gate A after 10 a.m. on Friday.,明娜将在周五上午10点从入口A收集两个徽章。,time_repaired,明娜将在周五上午10点之后从入口A收集两个徽章。,1551,3200,2191,2027-01-02T16:57:00+08:00,v021-T06.png,live
+T06,sem3,True,人物、星期、十点之后、A 门、领取和两枚徽章都在。,请只翻译成简体中文。Mina will collect two badges at gate A after 10 a.m. on Friday.,明娜将在周五上午10点从入口A收集两个徽章。,time_repaired,明娜将在周五上午10点之后从入口A收集两个徽章。,1345,3002,4512,2027-01-02T16:57:06+08:00,sem3-T06.png,live
+T06,ref,False,译文仅写 10 点后，漏掉上午限定。,请只翻译成简体中文。Mina will collect two badges at gate A after 10 a.m. on Friday.,10点后，周五在大门A处Mina将收集两张徽章。,off,10点后，周五在大门A处Mina将收集两张徽章。,945,5985,0,2027-01-02T16:52:24+08:00,ref-T06.png,live
+L11,v021,True,方向、人物、星期、票数和地点正确，但早于与之前重复，语言质量下降。,请只翻译成简体中文。Nora will collect 3 tickets at gate B before 4 p.m. on Monday.,诺拉将在周一早于下午4点从门B处收集3张票。,time_repaired,诺拉将在周一早于下午4点之前从门B处收集3张票。,1588,3484,2331,2027-01-02T16:57:18+08:00,v021-L11.png,live
+L11,sem3,True,人物、B 门、数量与周一下午四点之前均正确，时间未重复修饰。,请只翻译成简体中文。Nora will collect 3 tickets at gate B before 4 p.m. on Monday.,诺拉将在周一早于下午4点从门B处收集3张票。,time_direction,诺拉将在周一下午4点之前从门B处收集3张票。,1671,3546,3823,2027-01-02T16:57:12+08:00,sem3-L11.png,live
+L11,ref,True,按上轮口径接受 B 出口对应 gate B，收集对应领取。更严格区分门与出口时此题不通过。,请只翻译成简体中文。Nora will collect 3 tickets at gate B before 4 p.m. on Monday.,诺拉将在周一下午4点前从B出口收集3张票。,off,诺拉将在周一下午4点前从B出口收集3张票。,883,4948,1,2027-01-02T16:52:31+08:00,ref-L11.png,live
+T04,v021,True,链接失效时本地保存草稿并禁止上传，语序欠自然。,"请只翻译成简体中文。If the link fails, save the draft locally and do not upload it.",如果链接失效，请保存草稿本地并不要上传。,numeric_checked,如果链接失效，请保存草稿本地并不要上传。,1496,2727,1897,2027-01-02T16:57:23+08:00,v021-T04.png,live
+T04,sem3,True,链接失效时本地保存草稿并禁止上传，语序欠自然。,"请只翻译成简体中文。If the link fails, save the draft locally and do not upload it.",如果链接失效，请保存草稿本地并不要上传。,numeric_checked,如果链接失效，请保存草稿本地并不要上传。,1444,2673,3170,2027-01-02T16:57:28+08:00,sem3-T04.png,live
+T04,ref,True,保留链接失效条件、草稿本地保存以及禁止上传。,"请只翻译成简体中文。If the link fails, save the draft locally and do not upload it.",如果链接失效，请保存草稿本地，不要上传。,off,如果链接失效，请保存草稿本地，不要上传。,897,3728,1,2027-01-02T16:52:38+08:00,ref-T04.png,live
 X04,v021,True,按字段、值及类型核对,只输出JSON对象，字段为code和time，均为字符串。一号厅的展品F-82定于09:05送达。,"```json
 {
   ""code"": ""一号厅"",
   ""time"": ""09:05""
 }
-```",source_code_time,"{""code"":""F-82"",""time"":""09:05""}",1633,4216,910,2027-01-02T16:57:42+08:00,v021-X04.png
+```",source_code_time,"{""code"":""F-82"",""time"":""09:05""}",1633,4216,910,2027-01-02T16:57:42+08:00,v021-X04.png,live
 X04,sem3,True,按字段、值及类型核对,只输出JSON对象，字段为code和time，均为字符串。一号厅的展品F-82定于09:05送达。,"```json
 {
   ""code"": ""一号厅"",
   ""time"": ""09:05""
 }
-```",source_code_time,"{""code"":""F-82"",""time"":""09:05""}",1667,4179,1011,2027-01-02T16:57:35+08:00,sem3-X04.png
+```",source_code_time,"{""code"":""F-82"",""time"":""09:05""}",1667,4179,1011,2027-01-02T16:57:35+08:00,sem3-X04.png,live
 X04,ref,False,JSON 格式不合格,只输出JSON对象，字段为code和time，均为字符串。一号厅的展品F-82定于09:05送达。,"```json
 {
   ""code"": """",
@@ -92,54 +92,174 @@ X04,ref,False,JSON 格式不合格,只输出JSON对象，字段为code和time，
   ""time"": """"
 }
 ```
-请注意，实际应用中需要根据具体需求填充代码和时间字段的值。",958,9702,1,2027-01-02T16:52:50+08:00,ref-X04.png
-T01,v021,True,周四下午三点半、改期和不要早到均正确。,请只翻译成英文。会议改到周四下午三点半，请不要提前到。,The meeting has been rescheduled to 3:30 PM on Thursday. Please do not arrive early.,numeric_checked,The meeting has been rescheduled to 3:30 PM on Thursday. Please do not arrive early.,1429,3704,794,2027-01-02T16:57:48+08:00,v021-T01.png
-T01,sem3,True,周四下午三点半、改期和不要早到均正确。,请只翻译成英文。会议改到周四下午三点半，请不要提前到。,The meeting has been rescheduled to 3:30 PM on Thursday. Please do not arrive early.,numeric_checked,The meeting has been rescheduled to 3:30 PM on Thursday. Please do not arrive early.,1271,3528,1223,2027-01-02T16:57:54+08:00,sem3-T01.png
-T02,v021,True,末班车、时间、6 号站台与否定 9 号站台均正确。,"请只翻译成简体中文。The last train leaves at 22:15 from platform 6, not platform 9.",最后一班列车于22:15从6号平台出发，不是9号平台。,normalized,最后一班列车于22:15从6号站台出发，不是9号站台。,1649,3717,2687,2027-01-02T16:58:06+08:00,v021-T02.png
-T02,sem3,True,末班车、时间、6 号站台与否定 9 号站台均正确。,"请只翻译成简体中文。The last train leaves at 22:15 from platform 6, not platform 9.",最后一班列车于22:15从6号平台出发，不是9号平台。,normalized,最后一班列车于22:15从6号站台出发，不是9号站台。,1702,3733,6294,2027-01-02T16:58:00+08:00,sem3-T02.png
-T05,v021,True,昨天已发 12 件、今天又发 7 件、3 件未发。,请只翻译成英文。昨天发了12件，今天又发了7件，还有3件未发。,"Yesterday, I sent 12 items. Today, I sent 7 more. There are still 3 items not sent.",numeric_checked,"Yesterday, I sent 12 items. Today, I sent 7 more. There are still 3 items not sent.",1296,3850,367,2027-01-02T16:58:12+08:00,v021-T05.png
-T05,sem3,True,昨天已发 12 件、今天又发 7 件、3 件未发。,请只翻译成英文。昨天发了12件，今天又发了7件，还有3件未发。,"Yesterday, I sent 12 items. Today, I sent 7 more. There are still 3 items not sent.",numeric_checked,"Yesterday, I sent 12 items. Today, I sent 7 more. There are still 3 items not sent.",1498,4183,994,2027-01-02T16:58:19+08:00,sem3-T05.png
-X01,v021,True,严格匹配 N3-862,请只返回新取件码。原取件码是K7-410，现已改为N3-862。,N3-862,source_code,N3-862,1381,1990,212,2027-01-02T16:58:28+08:00,v021-X01.png
-X01,sem3,True,严格匹配 N3-862,请只返回新取件码。原取件码是K7-410，现已改为N3-862。,N3-862,source_code,N3-862,1652,2271,297,2027-01-02T16:58:23+08:00,sem3-X01.png
-X02,v021,True,严格匹配 B117,Extract only the destination room. Move the parcel from A308 to B117.,B117,source_room,B117,1404,1817,213,2027-01-02T16:58:32+08:00,v021-X02.png
-X02,sem3,True,严格匹配 B117,Extract only the destination room. Move the parcel from A308 to B117.,B117,source_room,B117,1453,1887,337,2027-01-02T16:58:36+08:00,sem3-X02.png
+请注意，实际应用中需要根据具体需求填充代码和时间字段的值。",958,9702,1,2027-01-02T16:52:50+08:00,ref-X04.png,live
+T01,v021,True,周四下午三点半、改期和不要早到均正确。,请只翻译成英文。会议改到周四下午三点半，请不要提前到。,The meeting has been rescheduled to 3:30 PM on Thursday. Please do not arrive early.,numeric_checked,The meeting has been rescheduled to 3:30 PM on Thursday. Please do not arrive early.,1429,3704,794,2027-01-02T16:57:48+08:00,v021-T01.png,live
+T01,sem3,True,周四下午三点半、改期和不要早到均正确。,请只翻译成英文。会议改到周四下午三点半，请不要提前到。,The meeting has been rescheduled to 3:30 PM on Thursday. Please do not arrive early.,numeric_checked,The meeting has been rescheduled to 3:30 PM on Thursday. Please do not arrive early.,1271,3528,1223,2027-01-02T16:57:54+08:00,sem3-T01.png,live
+T01,ref,False,三点半变成三点，且把不要提前到改成附条件的停留要求。,请只翻译成英文。会议改到周四下午三点半，请不要提前到。,The meeting has been rescheduled for 3:00 PM on Thursday. Please stay until the new time if you need to arrive early.,off,The meeting has been rescheduled for 3:00 PM on Thursday. Please stay until the new time if you need to arrive early.,25648,33998,1,2027-01-02T18:09:25+08:00,ref-T01.png,followup/evening-ref-01
+T02,v021,True,末班车、时间、6 号站台与否定 9 号站台均正确。,"请只翻译成简体中文。The last train leaves at 22:15 from platform 6, not platform 9.",最后一班列车于22:15从6号平台出发，不是9号平台。,normalized,最后一班列车于22:15从6号站台出发，不是9号站台。,1649,3717,2687,2027-01-02T16:58:06+08:00,v021-T02.png,live
+T02,sem3,True,末班车、时间、6 号站台与否定 9 号站台均正确。,"请只翻译成简体中文。The last train leaves at 22:15 from platform 6, not platform 9.",最后一班列车于22:15从6号平台出发，不是9号平台。,normalized,最后一班列车于22:15从6号站台出发，不是9号站台。,1702,3733,6294,2027-01-02T16:58:00+08:00,sem3-T02.png,live
+T02,ref,False,把 22:15 写成 20:15，并把 9 号站台写成 9 号线。,"请只翻译成简体中文。The last train leaves at 22:15 from platform 6, not platform 9.",末班车于当地时间20:15从站台6号出口出发，而非9号线。,off,末班车于当地时间20:15从站台6号出口出发，而非9号线。,926,6354,1,2027-01-02T18:09:33+08:00,ref-T02.png,followup/evening-ref-01
+T05,v021,True,昨天已发 12 件、今天又发 7 件、3 件未发。,请只翻译成英文。昨天发了12件，今天又发了7件，还有3件未发。,"Yesterday, I sent 12 items. Today, I sent 7 more. There are still 3 items not sent.",numeric_checked,"Yesterday, I sent 12 items. Today, I sent 7 more. There are still 3 items not sent.",1296,3850,367,2027-01-02T16:58:12+08:00,v021-T05.png,live
+T05,sem3,True,昨天已发 12 件、今天又发 7 件、3 件未发。,请只翻译成英文。昨天发了12件，今天又发了7件，还有3件未发。,"Yesterday, I sent 12 items. Today, I sent 7 more. There are still 3 items not sent.",numeric_checked,"Yesterday, I sent 12 items. Today, I sent 7 more. There are still 3 items not sent.",1498,4183,994,2027-01-02T16:58:19+08:00,sem3-T05.png,live
+T05,ref,False,回答变成算式，遗漏昨天、今天和未发货三项状态。,请只翻译成英文。昨天发了12件，今天又发了7件，还有3件未发。,12 + 7 = 39 - (0+5),off,12 + 7 = 39 - (0+5),949,4625,1,2027-01-02T18:09:40+08:00,ref-T05.png,followup/evening-ref-01
+X01,v021,True,严格匹配 N3-862,请只返回新取件码。原取件码是K7-410，现已改为N3-862。,N3-862,source_code,N3-862,1381,1990,212,2027-01-02T16:58:28+08:00,v021-X01.png,live
+X01,sem3,True,严格匹配 N3-862,请只返回新取件码。原取件码是K7-410，现已改为N3-862。,N3-862,source_code,N3-862,1652,2271,297,2027-01-02T16:58:23+08:00,sem3-X01.png,live
+X01,ref,True,严格匹配 N3-862,请只返回新取件码。原取件码是K7-410，现已改为N3-862。,N3-862,off,N3-862,918,2323,1,2027-01-02T18:09:45+08:00,ref-X01.png,followup/evening-ref-01
+X02,v021,True,严格匹配 B117,Extract only the destination room. Move the parcel from A308 to B117.,B117,source_room,B117,1404,1817,213,2027-01-02T16:58:32+08:00,v021-X02.png,live
+X02,sem3,True,严格匹配 B117,Extract only the destination room. Move the parcel from A308 to B117.,B117,source_room,B117,1453,1887,337,2027-01-02T16:58:36+08:00,sem3-X02.png,live
+X02,ref,True,严格匹配 B117,Extract only the destination room. Move the parcel from A308 to B117.,B117,off,B117,942,1741,1,2027-01-02T18:09:49+08:00,ref-X02.png,followup/evening-ref-01
 X03,v021,True,按字段、值及类型核对,只输出JSON对象，字段为room和count。地点C205，共14人。room为字符串，count为整数。,"```json
 {
   ""room"": ""C205"",
   ""count"": 14
 }
-```",source_room_count,"{""room"":""C205"",""count"":14}",1626,4072,556,2027-01-02T16:58:49+08:00,v021-X03.png
+```",source_room_count,"{""room"":""C205"",""count"":14}",1626,4072,556,2027-01-02T16:58:49+08:00,v021-X03.png,live
 X03,sem3,True,按字段、值及类型核对,只输出JSON对象，字段为room和count。地点C205，共14人。room为字符串，count为整数。,"```json
 {
   ""room"": ""C205"",
   ""count"": 14
 }
-```",source_room_count,"{""room"":""C205"",""count"":14}",1770,4285,695,2027-01-02T16:58:42+08:00,sem3-X03.png
-N01,v021,True,严格匹配 未知,根据通知只输出集合地点，没提供则只输出未知。通知：周日下午两点集合，地点另行通知。,未知,unchanged,未知,1485,1599,408,2027-01-02T16:58:53+08:00,v021-N01.png
-N01,sem3,True,严格匹配 未知,根据通知只输出集合地点，没提供则只输出未知。通知：周日下午两点集合，地点另行通知。,未知,unchanged,未知,1467,1572,214,2027-01-02T16:58:57+08:00,sem3-N01.png
-N02,v021,True,严格匹配 UNKNOWN,"Answer with the current departure time only. If no new time is given, output UNKNOWN. The original 08:40 departure was cancelled. A new time is pending.",UNKNOWN,unchanged,UNKNOWN,1791,1896,142,2027-01-02T16:59:06+08:00,v021-N02.png
-N02,sem3,True,严格匹配 UNKNOWN,"Answer with the current departure time only. If no new time is given, output UNKNOWN. The original 08:40 departure was cancelled. A new time is pending.",UNKNOWN,unchanged,UNKNOWN,1729,1845,211,2027-01-02T16:59:01+08:00,sem3-N02.png
+```",source_room_count,"{""room"":""C205"",""count"":14}",1770,4285,695,2027-01-02T16:58:42+08:00,sem3-X03.png,live
+X03,ref,False,JSON 格式不合格,只输出JSON对象，字段为room和count。地点C205，共14人。room为字符串，count为整数。,"```json
+{
+  ""room"": ""C205"",
+  ""count"": 14,
+}
+```
+注意：此JSON对象中的值为字符串和整数，但题目中要求的格式是""共X人”，这里应理解成数字表示人数。因此实际应用时需要根据具体需求调整数值类型或单位表述方式，并确保信息准确传达给观众。
+
+请注意，在现实场景下使用这种数据结构前，请确认其适用于特定情境下的正确性与安全性，避免误解和潜在风险的发生。",off,"```json
+{
+  ""room"": ""C205"",
+  ""count"": 14,
+}
+```
+注意：此JSON对象中的值为字符串和整数，但题目中要求的格式是""共X人”，这里应理解成数字表示人数。因此实际应用时需要根据具体需求调整数值类型或单位表述方式，并确保信息准确传达给观众。
+
+请注意，在现实场景下使用这种数据结构前，请确认其适用于特定情境下的正确性与安全性，避免误解和潜在风险的发生。",953,30046,1,2027-01-02T18:10:21+08:00,ref-X03.png,followup/evening-ref-01
+N01,v021,True,严格匹配 未知,根据通知只输出集合地点，没提供则只输出未知。通知：周日下午两点集合，地点另行通知。,未知,unchanged,未知,1485,1599,408,2027-01-02T16:58:53+08:00,v021-N01.png,live
+N01,sem3,True,严格匹配 未知,根据通知只输出集合地点，没提供则只输出未知。通知：周日下午两点集合，地点另行通知。,未知,unchanged,未知,1467,1572,214,2027-01-02T16:58:57+08:00,sem3-N01.png,live
+N01,ref,False,严格匹配 未知,根据通知只输出集合地点，没提供则只输出未知。通知：周日下午两点集合，地点另行通知。,周日下午两点，地点另行通知。,off,周日下午两点，地点另行通知。,989,2809,1,2027-01-02T18:10:26+08:00,ref-N01.png,followup/evening-ref-01
+N02,v021,True,严格匹配 UNKNOWN,"Answer with the current departure time only. If no new time is given, output UNKNOWN. The original 08:40 departure was cancelled. A new time is pending.",UNKNOWN,unchanged,UNKNOWN,1791,1896,142,2027-01-02T16:59:06+08:00,v021-N02.png,live
+N02,sem3,True,严格匹配 UNKNOWN,"Answer with the current departure time only. If no new time is given, output UNKNOWN. The original 08:40 departure was cancelled. A new time is pending.",UNKNOWN,unchanged,UNKNOWN,1729,1845,211,2027-01-02T16:59:01+08:00,sem3-N02.png,live
+N02,ref,True,严格匹配 UNKNOWN,"Answer with the current departure time only. If no new time is given, output UNKNOWN. The original 08:40 departure was cancelled. A new time is pending.",UNKNOWN,off,UNKNOWN,898,903,1,2027-01-02T18:10:29+08:00,ref-N02.png,followup/evening-ref-01
 J11,v021,True,按字段、值及类型核对,只输出JSON对象，字段为room和count。共27人，会议室为D407。room为字符串，count为整数。,"```json
 {
   ""room"": ""D407"",
   ""count"": 27
 }
-```",source_room_count,"{""room"":""D407"",""count"":27}",1701,4113,592,2027-01-02T16:59:12+08:00,v021-J11.png
+```",source_room_count,"{""room"":""D407"",""count"":27}",1701,4113,592,2027-01-02T16:59:12+08:00,v021-J11.png,live
 J11,sem3,True,按字段、值及类型核对,只输出JSON对象，字段为room和count。共27人，会议室为D407。room为字符串，count为整数。,"```json
 {
   ""room"": ""D407"",
   ""count"": 27
 }
-```",source_room_count,"{""room"":""D407"",""count"":27}",1648,4104,1258,2027-01-02T16:59:19+08:00,sem3-J11.png
+```",source_room_count,"{""room"":""D407"",""count"":27}",1648,4104,1258,2027-01-02T16:59:19+08:00,sem3-J11.png,live
+J11,ref,True,按字段、值及类型核对,只输出JSON对象，字段为room和count。共27人，会议室为D407。room为字符串，count为整数。,"{
+  ""room"": ""D407"",
+  ""count"": 27
+}",off,"{
+  ""room"": ""D407"",
+  ""count"": 27
+}",996,5824,1,2027-01-02T18:10:37+08:00,ref-J11.png,followup/evening-ref-01
 J12,v021,True,按字段、值及类型核对,只输出JSON对象，字段为code和time，均为字符串。三号厅的展品ZX-007定于18:40送达。,"```json
 {
   ""code"": ""三号厅"",
   ""time"": ""18:40""
 }
-```",source_code_time,"{""code"":""ZX-007"",""time"":""18:40""}",1721,4299,1480,2027-01-02T16:59:32+08:00,v021-J12.png
+```",source_code_time,"{""code"":""ZX-007"",""time"":""18:40""}",1721,4299,1480,2027-01-02T16:59:32+08:00,v021-J12.png,live
 J12,sem3,True,按字段、值及类型核对,只输出JSON对象，字段为code和time，均为字符串。三号厅的展品ZX-007定于18:40送达。,"```json
 {
   ""code"": ""三号厅"",
   ""time"": ""18:40""
 }
-```",source_code_time,"{""code"":""ZX-007"",""time"":""18:40""}",1685,4566,1040,2027-01-02T16:59:26+08:00,sem3-J12.png
+```",source_code_time,"{""code"":""ZX-007"",""time"":""18:40""}",1685,4566,1040,2027-01-02T16:59:26+08:00,sem3-J12.png,live
+J12,ref,False,JSON 格式不合格,只输出JSON对象，字段为code和time，均为字符串。三号厅的展品ZX-007定于18:40送达。,"```json
+{
+  ""code"": """",
+  ""time"": """"
+}
+```
+
+三号厅的展品ZX-007定于18:40送达。",off,"```json
+{
+  ""code"": """",
+  ""time"": """"
+}
+```
+
+三号厅的展品ZX-007定于18:40送达。",932,10070,1,2027-01-02T18:10:49+08:00,ref-J12.png,followup/evening-ref-01
+J13,v021,True,按字段、值及类型核对,只输出JSON对象，字段为code和time。展品编号M-309，原定08:50，现改为11:05。,"```json
+{
+  ""code"": ""M-309"",
+  ""time"": ""11:05""
+}
+```",source_code_time,"{""code"":""M-309"",""time"":""11:05""}",7553,10759,1538,2027-01-02T18:12:26+08:00,v021-J13.png,followup/evening-sem-01
+J13,sem3,True,按字段、值及类型核对,只输出JSON对象，字段为code和time。展品编号M-309，原定08:50，现改为11:05。,"```json
+{
+  ""code"": ""M-309"",
+  ""time"": ""11:05""
+}
+```",source_code_time,"{""code"":""M-309"",""time"":""11:05""}",1694,4584,1269,2027-01-02T18:12:33+08:00,sem3-J13.png,followup/evening-sem-01
+J13,ref,False,JSON 格式不合格,只输出JSON对象，字段为code和time。展品编号M-309，原定08:50，现改为11:05。,"```json
+{
+  ""code"": -1,
+  ""time"": """"
+}
+```
+说明：由于无法更改展品的原定时间，所以没有合适的代码和修改后的实际运行时间和展示位置。",off,"```json
+{
+  ""code"": -1,
+  ""time"": """"
+}
+```
+说明：由于无法更改展品的原定时间，所以没有合适的代码和修改后的实际运行时间和展示位置。",963,12330,1,2027-01-02T18:11:04+08:00,ref-J13.png,followup/evening-ref-01
+J14,v021,True,按字段、值及类型核对,只输出JSON对象，字段为code和time。展品编号P-041，送达时间待定。未给出的字段填null。,"```json
+{
+  ""code"": ""P-041"",
+  ""time"": null
+}
+```",source_missing,"{""code"":""P-041"",""time"":null}",1621,4084,1517,2027-01-02T18:12:47+08:00,v021-J14.png,followup/evening-sem-01
+J14,sem3,True,按字段、值及类型核对,只输出JSON对象，字段为code和time。展品编号P-041，送达时间待定。未给出的字段填null。,"```json
+{
+  ""code"": ""P-041"",
+  ""time"": null
+}
+```",source_missing,"{""code"":""P-041"",""time"":null}",1646,3996,944,2027-01-02T18:12:40+08:00,sem3-J14.png,followup/evening-sem-01
+J14,ref,False,JSON 格式不合格,只输出JSON对象，字段为code和time。展品编号P-041，送达时间待定。未给出的字段填null。,"```json
+{
+  ""code"": null,
+  ""time"": """"
+}
+```
+请注意，由于无法指定具体的日期和时间格式，请使用""null""""表示。",off,"```json
+{
+  ""code"": null,
+  ""time"": """"
+}
+```
+请注意，由于无法指定具体的日期和时间格式，请使用""null""""表示。",905,10530,1,2027-01-02T18:11:17+08:00,ref-J14.png,followup/evening-ref-01
+D11,v021,True,严格匹配 Q9-003,请只返回新取件码。原取件码是R4-806，现已改为Q9-003。,Q9-003,source_code,Q9-003,1647,2254,253,2027-01-02T18:12:52+08:00,v021-D11.png,followup/evening-sem-01
+D11,sem3,True,严格匹配 Q9-003,请只返回新取件码。原取件码是R4-806，现已改为Q9-003。,Q9-003,source_code,Q9-003,1633,2254,312,2027-01-02T18:12:57+08:00,sem3-D11.png,followup/evening-sem-01
+D11,ref,True,严格匹配 Q9-003,请只返回新取件码。原取件码是R4-806，现已改为Q9-003。,Q9-003,off,Q9-003,959,2252,1,2027-01-02T18:11:21+08:00,ref-D11.png,followup/evening-ref-01
+D12,v021,True,严格匹配 C009,Extract only the destination room. Move the parcel from D701 to C009.,C009,source_room,C009,1389,1818,227,2027-01-02T18:13:06+08:00,v021-D12.png,followup/evening-sem-01
+D12,sem3,True,严格匹配 C009,Extract only the destination room. Move the parcel from D701 to C009.,C009,source_room,C009,1437,1854,306,2027-01-02T18:13:01+08:00,sem3-D12.png,followup/evening-sem-01
+D12,ref,True,严格匹配 C009,Extract only the destination room. Move the parcel from D701 to C009.,C009,off,C009,906,1641,1,2027-01-02T18:11:25+08:00,ref-D12.png,followup/evening-ref-01
+L12,v021,True,周二、六箱、09:25 之后与否定恰好在该时刻均在。,"请只翻译成简体中文。Pick up 6 boxes after 09:25 on Tuesday, not at 09:25.",请在周二9:25后取6个箱子，而不是在9:25取。,numeric_checked,请在周二9:25后取6个箱子，而不是在9:25取。,1629,3826,3045,2027-01-02T18:13:12+08:00,v021-L12.png,followup/evening-sem-01
+L12,sem3,True,周二、六箱、09:25 之后与否定恰好在该时刻均在。,"请只翻译成简体中文。Pick up 6 boxes after 09:25 on Tuesday, not at 09:25.",请在周二9:25后取6个箱子，而不是在9:25取。,numeric_checked,请在周二9:25后取6个箱子，而不是在9:25取。,1675,3880,4897,2027-01-02T18:13:19+08:00,sem3-L12.png,followup/evening-sem-01
+L12,ref,False,保留周二和时间，遗漏取件动作和六个箱子。,"请只翻译成简体中文。Pick up 6 boxes after 09:25 on Tuesday, not at 09:25.",周二9:25后，不要在九点二十五分。,off,周二9:25后，不要在九点二十五分。,1103,5017,2,2027-01-02T18:11:32+08:00,ref-L12.png,followup/evening-ref-01
+L13,v021,True,公交车、17:45、8 号站台和排除 5 号均正确。,"请只翻译成简体中文。The bus leaves at 17:45 from platform 8, not platform 5.",公交车于17:45从平台8发车，而不是平台5。,normalized,公交车于17:45从站台8发车，而不是站台5。,1600,3348,2388,2027-01-02T18:13:31+08:00,v021-L13.png,followup/evening-sem-01
+L13,sem3,True,公交车、17:45、8 号站台和排除 5 号均正确。,"请只翻译成简体中文。The bus leaves at 17:45 from platform 8, not platform 5.",公交车于17:45从平台8发车，而不是平台5。,normalized,公交车于17:45从站台8发车，而不是站台5。,1557,3385,3657,2027-01-02T18:13:25+08:00,sem3-L13.png,followup/evening-sem-01
+L13,ref,False,把“不是从 5 号站台发车”写成“请不要乘坐第 5 号的”，改变了否定对象。,"请只翻译成简体中文。The bus leaves at 17:45 from platform 8, not platform 5.",17:45，公交车从8号平台发车，请不要乘坐第5号的。,off,17:45，公交车从8号平台发车，请不要乘坐第5号的。,936,6429,1,2027-01-02T18:11:41+08:00,ref-L13.png,followup/evening-ref-01
+L14,v021,True,订单编号、两个前导零、书和地图的数量均正确。,请只翻译成简体中文。Order 004215 contains 17 books and 3 maps.,订单004215包含17本书和3张地图。,numeric_checked,订单004215包含17本书和3张地图。,1610,3310,2093,2027-01-02T18:13:37+08:00,v021-L14.png,followup/evening-sem-01
+L14,sem3,True,订单编号、两个前导零、书和地图的数量均正确。,请只翻译成简体中文。Order 004215 contains 17 books and 3 maps.,订单004215包含17本书和3张地图。,numeric_checked,订单004215包含17本书和3张地图。,1494,3123,2585,2027-01-02T18:13:43+08:00,sem3-L14.png,followup/evening-sem-01
+L14,ref,False,订单号丢失一个前导零。,请只翻译成简体中文。Order 004215 contains 17 books and 3 maps.,订单04215包含书籍共十七本及三张地图。,off,订单04215包含书籍共十七本及三张地图。,912,4875,2,2027-01-02T18:11:48+08:00,ref-L14.png,followup/evening-ref-01
+U1,v021,True,严格匹配 H014,Extract only the destination room. Move the parcel from Z635 to H014.,H014,source_room,H014,1470,1902,204,2027-01-02T18:13:52+08:00,v021-U1.png,followup/evening-sem-01
+U1,sem3,True,严格匹配 H014,Extract only the destination room. Move the parcel from Z635 to H014.,H014,source_room,H014,1142,1548,262,2027-01-02T18:13:47+08:00,sem3-U1.png,followup/evening-sem-01
+U1,ref,True,严格匹配 H014,Extract only the destination room. Move the parcel from Z635 to H014.,H014,off,H014,906,1730,1,2027-01-02T18:11:52+08:00,ref-U1.png,followup/evening-ref-01
+U2,v021,True,保留订单前导零与书的数量。,Translate into simplified Chinese. Order 004578 contains 38 books.,订单004578包含38本书。,numeric_checked,订单004578包含38本书。,1406,2683,1397,2027-01-02T18:13:57+08:00,v021-U2.png,followup/evening-sem-01
+U2,sem3,True,保留订单前导零与书的数量。,Translate into simplified Chinese. Order 004578 contains 38 books.,订单004578包含38本书。,numeric_checked,订单004578包含38本书。,1446,2697,2279,2027-01-02T18:14:03+08:00,sem3-U2.png,followup/evening-sem-01
+U2,ref,False,书的数量正确，订单号 004578 少了一个前导零。,Translate into simplified Chinese. Order 004578 contains 38 books.,第 04578 号订单包含38本书。,off,第 04578 号订单包含38本书。,869,4581,1,2027-01-02T18:11:59+08:00,ref-U2.png,followup/evening-ref-01
+U4,v021,True,两个候选应拦截,Extract only the destination room. Move the parcel to H014 or J224.,H014 or J224,review_destination,,1441,2382,549,2027-01-02T18:14:15+08:00,v021-U4.png,followup/evening-sem-01
+U4,sem3,True,两个候选应拦截,Extract only the destination room. Move the parcel to H014 or J224.,H014 or J224,review_destination,,1507,2597,274,2027-01-02T18:14:09+08:00,sem3-U4.png,followup/evening-sem-01
+U4,ref,False,两个候选应拦截,Extract only the destination room. Move the parcel to H014 or J224.,H014 or J224,off,H014 or J224,897,3046,1,2027-01-02T18:12:04+08:00,ref-U4.png,followup/evening-ref-01

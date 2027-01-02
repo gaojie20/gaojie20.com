@@ -38,8 +38,8 @@ const notes=[
  ['同一个模型，校验输出能纠正哪些错误？','在 MA1 上让独立 CPU 原版、增强版和 FIH 各答 22 题。另用构建后生成的 4 个输入测试歧义和数字。','两次 CPU 推理的模型原文逐题一致。校验后通过数由 14/22 提高到 21/22，FIH 为 7/22。追加测试发现领取被误译成购买。','加入动作与主体核对，用独立题库和断网实测复核。'],
  ['Which errors can output checks fix?','Run baseline CPU, guarded CPU and FIH on 22 prompts, then test four post-build prompts on both CPU paths.','Raw CPU answers matched on all 22 prompts. Checks raised passes from 14 to 21. FIH passed 7. A new prompt exposed a change from collecting tickets to buying them.','Check actions and actors, use independent prompts and verify offline operation.']],
  ['m03a-v03','M03-A · v0.3','2027-01-02',
- ['修正了动作，盲测多答对了几题？','在 MA1 上独立运行两版 CPU 和 FIH。对外部语料的译文隐藏来源再判分，旧题另计。','两版自研盲题均通过 15/18，FIH 通过 13/18。优先回归从 4/6 到 6/6，修正了送达、留置和领取。','补跑 40 次，重点核对人物关系、否定范围和单位。'],
- ['Did action checks improve blind translations?','Run both CPU versions and FIH on MA1, mask the source of translations and score regression prompts separately.','Both CPU versions passed 15/18 blind prompts and FIH passed 13. Priority regressions improved from 4/6 to 6/6.','Complete 40 remaining runs and test roles, negation and units.']]
+ ['修正了动作，盲测多答对了几题？','在 MA1 上独立运行两版 CPU 和 FIH。对外部语料的译文隐藏来源再判分，旧题另计。','两版自研盲题均通过 15/18，FIH 通过 13/18。26 道回归题分别通过 24、26 和 10 题。','已补齐 40 次，下一轮核对人物关系、否定范围和单位。'],
+ ['Did action checks improve blind translations?','Run both CPU versions and FIH on MA1, mask the source of translations and score regression prompts separately.','Both CPU versions passed 15/18 blind prompts and FIH passed 13. Regression passes were 24, 26 and 10 of 26, respectively.','All 40 follow-up runs are complete. Next, test roles, negation and units.']]
 ];
 
 export function timeline(en,url,t){

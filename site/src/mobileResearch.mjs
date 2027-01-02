@@ -26,7 +26,7 @@ export const phases=topics.filter(([,group,phase])=>phase.startsWith('M'));
 
 export function datasets(t){
  return [
- ['m03a-v03',t('自研引擎 v0.3','Action checks v0.3'),t('18 道盲题 · 92 次推理 · 93 张实机图','18 blind prompts · 92 runs · 93 screenshots'),[['m03a-v03',t('实测','Trials')],['m03a-v03-history',t('旧题复放','Replay')]]],
+ ['m03a-v03',t('自研引擎 v0.3','Action checks v0.3'),t('44 题 · 132 次推理 · 133 张实机图','44 prompts · 132 runs · 133 screenshots'),[['m03a-v03',t('实测','Trials')],['m03a-v03-followup',t('补测','Follow-up')],['m03a-v03-history',t('旧题复放','Replay')]]],
  ['m03a-v021',t('自研引擎 v0.2.1','Guard v0.2.1'),t('22 题三路对照 · 4 题追加 · 79 张原图','22 prompts · 4 extra prompts · 79 screenshots'),[['m03a-v021',t('逐题','Trials')],['m03a-v021-extra',t('追加','Extra')]]],
  ['m03a',t('独立引擎与 FIH 逐题对照','Local Qwen versus FIH'),t('12 道同题 · 48 次交叉复测 · 同包 CPU 与 Vulkan','12 prompts · 48 crossover trials · CPU and Vulkan'),[['m03a',t('记录','Log')],['m03a-fixed',t('同题','Pairs')],['m03a-vulkan','Vulkan'],['m03a-cross',t('复测','Repeat')]]],
  ['m01',t('CPU 绑核与 INT8 点积','CPU affinity and INT8 dot products'),'GMAC/s · 8 KiB / 64 MiB',[['m01',t('逐轮','Trials')]]],

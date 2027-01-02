@@ -63,3 +63,9 @@
  .act .gcols{gap:10px}
 }
 @media(max-width:380px){.ahead,.arow{font-size:12px}.amatrix{padding:13px}.act .eyebrow{letter-spacing:0}}
+
+.act .runStamp{font:500 13px/1.7 var(--mono);margin:0 0 10px;color:#50615e}
+.act .runStamp:not([data-session=live]){color:var(--teal)}
+.act #followup{scroll-margin-top:96px}
+.act .followLinks{display:flex;gap:8px 22px;flex-wrap:wrap;font-size:15px;font-weight:600}
+.act .followLinks a{padding:6px 0}

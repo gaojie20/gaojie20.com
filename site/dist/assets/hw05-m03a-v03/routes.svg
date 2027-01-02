@@ -26,7 +26,7 @@
 <path d="M828 224H935" stroke="#17292b" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#m17292b)"/>
 <rect x="939" y="179" width="224" height="90" fill="#f2f1e9" stroke="#17292b" stroke-width="1.6" rx="7"/>
 <text x="1051.0" y="216.0" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#17292b">旧版结果</text>
-<text x="1051.0" y="246.0" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">34 份</text>
+<text x="1051.0" y="246.0" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">44 份</text>
 <path d="M468 280H495V355H530" stroke="#006861" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#m006861)"/>
 <rect x="534" y="306" width="294" height="96" fill="#ddf2ea" stroke="#006861" stroke-width="1.6" rx="7"/>
 <text x="681.0" y="346.0" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#006861">v0.3   /   Actions</text>
@@ -45,7 +45,7 @@
 <path d="M1051 405V443" stroke="#006861" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#m006861)"/>
 <rect x="939" y="447" width="224" height="90" fill="#ddf2ea" stroke="#006861" stroke-width="1.6" rx="7"/>
 <text x="1051.0" y="484.0" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#006861">新版结果</text>
-<text x="1051.0" y="514.0" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">34 份 · 可拦截</text>
+<text x="1051.0" y="514.0" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">44 份 · 可拦截</text>
 <path d="M150 310V355H530" stroke="#006861" stroke-width="2.3" fill="none" stroke-dasharray="7 5" marker-end="url(#m006861)"/>
 <text x="310" y="341" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="500" text-anchor="middle" fill="#006861">同时读取原始题面</text>
 <path d="M75 310V578H248" stroke="#aa4318" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#maa4318)"/>
@@ -56,7 +56,7 @@
 <text x="681.0" y="585.0" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#aa4318">EDGE_ONLY  /  LlmService</text>
 <path d="M828 578H935" stroke="#aa4318" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#maa4318)"/>
 <rect x="939" y="548" width="224" height="60" fill="#faece2" stroke="#aa4318" stroke-width="1.6" rx="7"/>
-<text x="1051.0" y="585.0" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#aa4318">FIH · 24 份</text>
+<text x="1051.0" y="585.0" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#aa4318">FIH · 44 份</text>
 <text x="38" y="660" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#17292b">电脑端盲评</text>
 <text x="235" y="660" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="19" font-weight="500" text-anchor="start" fill="#17292b">18 题 × 3 路 → 54 份译文 → 同题同答去重 → 29 份匿名候选 → 固定判分后揭盲</text>
 <text x="235" y="695" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="500" text-anchor="start" fill="#50615e">手机仅收到题号和输入。参考译文与评分文件留在电脑上。</text>
