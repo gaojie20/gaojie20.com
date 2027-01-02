@@ -1,0 +1,116 @@
+---
+import {readFileSync} from 'node:fs';
+const {en,solo}=Astro.props;
+const t=(cn,eng)=>en?eng:cn;
+const file='assets/files/hw03-cancellation.csv';
+const layerfile='assets/files/hw03-layer37.csv';
+function read(path){
+ const [head,...data]=readFileSync('public/'+path,'utf8').trim().split(/\r?\n/);
+ return data.map(row=>{const vals=row.split(',');return Object.fromEntries(head.split(',').map((k,i)=>[k,vals[i]]))});
+}
+const runs=read(file), layers=read(layerfile);
+const fmt=(v)=>(Number(v)>0?'+':'')+Number(v).toFixed(4);
+const floor=Math.min(...runs.map(r=>+r.min_free_mib));
+const correct=runs.reduce((s,r)=>s+Number(r.correct),0);
+const moves=runs.reduce((s,r)=>s+Number(r.move_messages),0);
+const labels=[t('原数字','Original'),t('换答案','Answer'),t('换题号','Label'),t('都换','Both')];
+const pairs=['00','01','10','11'].map((code,i)=>{
+ const rows=['0','1'].map(k=>runs.find(x=>x.condition==='C'+code+k));
+ const dots=layers.filter(r=>r.pair==='P'+code);
+ if(dots.length!==5||dots.some((r,l)=>+r.layer!==35+l||r.before!==rows[0].run||r.after!==rows[1].run||Math.abs(+r.attn + +r.ffn - r.net)>1.e-6||Math.abs(+r.net-r['read'+i])>1.e-6))throw Error('Tail check');
+ const total=dots.reduce((n,r)=>n+Number(r.net),0);
+ const gross=dots.reduce((n,r)=>n+Math.abs(+r.net),0);
+ return {code,rows,dots,total,gross,change:rows[1].margin-rows[0].margin,name:labels[i],focus:dots[2]};
+});
+const max=Math.max(...layers.map(d=>Math.abs(+d.net)));
+if(runs.length!==8||layers.length!==20||floor<600||runs.some(x=>Math.abs(+x.answer_score-x.label_score-x.margin)>1.e-6))throw Error('Run mismatch');
+---
+<div id="cancellation" role="region" aria-labelledby="cancellation-title">
+ <div class="hqmeta">H2 · {t('第 35–39 层','Layers 35–39')} · 2027.01.02</div>
+ <h3 id="cancellation-title">{t('题号后移，第 37 层为何有时支持答案，有时抵消它？','Why did layer 37 change sides when the label moved?')}</h3>
+ <div class="hqcount"><strong>384 / 384</strong><span>{t('前序答对','Earlier answers correct')}</span><strong>{correct} / 8</strong><span>{t('末题答对','Final answers correct')}</span></div>
+ <p>{t('本轮交叉更换题号和答案，分别在题号行移动前后测一次。每个进程前 48 次请求相同。末题新增 112 个 token，题号从索引 2 后移到 92，答案始终在 102。下表为首个 token 生成前正确答案减题号的分数，正值表示答案领先。','We crossed two labels with two answers. Each process received the same first 48 requests. On the last request the label moved from index 2 to 92 of 112 new tokens. The answer stayed at 102. A positive pre-sampling margin favors the answer over the label.')}</p>
+ <table>
+  <caption>{t('同一行只改变题号的位置','Only label position changes within each row')}</caption>
+  <thead><tr><th>{t('替换项','Changed')}</th><th>{t('原位','Original')}</th><th>{t('后移','Moved')}</th><th>{t('变化','Shift')}</th></tr></thead>
+  <tbody>{pairs.map(v=><tr class="crrow"><th scope="row">{v.name}</th>{v.rows.map(r=><td class:list={{hqbad:r.correct==='0'}}><strong>{fmt(r.margin)}</strong><span>{r.correct==='1'?t('答对','Correct'):t('答错','Incorrect')}</span></td>)}<td><strong>{fmt(v.change)}</strong></td></tr>)}</tbody>
+ </table>
+ <h4>{t('最后五层怎样相互抵消？','How do the last five layers offset one another?')}</h4>
+ <label class="cvpick">{t('选择数字组合','Choose a pair')} <select>{pairs.map((v,i)=><option value={i}>{v.name}</option>)}</select></label>
+ <div aria-live="polite">{pairs.map((v,i)=><div class="cvview" hidden={i!==0}>
+  <p><b>{v.name} · {t('五层净变化','Net change')} {fmt(v.total)}</b></p>
+  <div class="cvplot">
+    <h5>{t('后移减原位，向右更有利于答案','Moved minus original, right favors the answer')}</h5>
+    {v.dots.map(d=><div class:list={['cvline',{focus:+d.layer===37}]}><span>{t('第 '+d.layer+' 层','Layer '+d.layer)}</span><span class="cvaxis"><i style={{width:Math.abs(+d.net)*50/max+'%',left:50+Math.min(0,+d.net)*50/max+'%',background:+d.net<0?'#a54321':'#24604d'}}></i></span><strong>{fmt(d.net)}</strong></div>)}
+  </div>
+  <p class="hqfine">{t('五层变化绝对值之和为 ','Sum of absolute shifts ')}{v.gross.toFixed(4)}{t('，相抵后净值为 ',' and signed sum ')}{fmt(v.total)}{t('。第 37 层的注意力项为 ','. Layer 37 attention ')}{fmt(v.focus.attn)}{t('，前馈项为 ', ', feed-forward ')}{fmt(v.focus.ffn)}{t('。两种位置的六位专家中有 ','. The routes share ')}{v.focus.shared}{t(' 位相同。',' of six experts.')}</p>
+ </div>)}</div>
+ <h4>{t('把内部变化和评分对象分开','Separating state changes from scoring choices')}</h4>
+ <p>{t('每行保留一组数字的两次内部状态，把第 37 层的更新改用四套候选数字评分。沿一行读，状态不变，只换评分对象。沿一列读，评分对象不变，只换状态。底色标出当次实际候选。','Each row keeps the states observed before and after moving the label. Across a row we score the same layer 37 updates with four candidate pairs. Down a column the scoring pair stays fixed. Shading marks the original pairing.')}</p>
+ <table class="cmatrix">
+  <caption>{t('第 37 层对分差变化的贡献','Layer 37 contribution to the margin change')}</caption>
+  <thead><tr><th>{t('输入 ↓','Input ↓')}</th>{labels.map(x=><th>{x}</th>)}</tr></thead>
+  <tbody>{pairs.map((v,i)=><tr><th scope="row">{v.name}</th>{labels.map((_,j)=><td class:list={{diag:i===j}}>{fmt(v.focus['read'+j])}</td>)}</tr>)}</tbody>
+ </table>
+ <p>{t('原组合后移时，第 37 层贡献 −4.2662。保留这对内部状态，只把评分对象换成两枚新数字，它就变为 +0.4653。反过来，保留原评分对象，只换用新组合的状态，贡献也转为 +0.6163。两条路径都能改变方向。','With the original numbers, layer 37 shifted the margin by −4.2662. Keeping those states and scoring the new numbers gives +0.4653. Keeping the original scoring pair and reading the new states gives +0.6163. Either change alone reversed the sign.')}</p>
+ <p>{t('从原数字到两者都换，实际候选下的第 37 层贡献相差 +4.8792。对两种替换顺序取平均，内部状态占 +2.5151，候选输出行占 +2.3641。上轮留存向量用相同方法重算，分别为 +2.5533 和 +3.2280。方向重现，幅度有变化。','The observed layer 37 shift differed by +4.8792 between the original and fully changed pairs. Averaging the two substitution orders assigned +2.5151 to states and +2.3641 to output rows. Applying the same calculation to the previous experiment gave +2.5533 and +3.2280. The signs held but the magnitudes varied.')}</p>
+ <p class="hqfine">{t('逐层数值固定当次混合、门控与归一化系数。交叉评分不重新推理。每格只测一次，前序分数也有运行间波动，不能据此确定因果或跨题表现。','Each readout holds the observed mixing, gates and normalization fixed. Cross-scoring does not rerun inference. There was one run per cell and earlier scores varied. These observations cannot establish causation or performance on other tasks.')}</p>
+ <h4>{t('单独检查退出阶段','Shutdown diagnostics')}</h4>
+ <p>{t('本轮 '+moves+' 条迁入显存失败记录均出现在停止信号之后，程序在等待时检测到退出标志，取消迁移。此前相同文字的日志没有分支标记，无法逐条追认。','All '+moves+' reported migration failures followed shutdown. Each wait returned on the exit flag. Earlier logs lacked branch markers, so their individual causes are unknown.')}</p>
+ <p class="hqfine">{t('固定 9,226 布局、32 MiB 工作区，最低采样空闲显存 '+floor+' MiB。最长采样间隔 2.771 秒。推理期间无新增 Replay，恢复期新增 3 次。Data 与 Recovery 均无增长。Qwen 已恢复并复验。','Fixed layout with 9,226 experts and 32 MiB scratch space. Lowest sampled free memory was '+floor+' MiB. The longest sampling gap was 2.771 seconds. Replay rose by three during restoration and did not increase in inference. Data and Recovery did not rise. Qwen passed its checks after restart.')}</p>
+ <div class="hqlinks"><a href={'./'+file} download>{t('八次实测','Eight runs')} ↓ CSV</a><a href={'./'+layerfile} download>{t('逐层与交叉评分','Layer comparisons')} ↓ CSV</a>{!solo&&<a href={'./study-direct'+(en?'-en':'')+'.html#cancellation'}>{t('本节固定链接','Link to this section')} ↗</a>}</div>
+</div>
+<script is:inline>
+(()=>{
+ const el=document.getElementById('cancellation');
+ const sel=el.querySelector('select');
+ function draw(){el.querySelectorAll('.cvview').forEach((view,i)=>view.hidden=i!==sel.selectedIndex)}
+ sel.addEventListener('change',draw);
+ draw();
+})();
+</script>
+<style is:inline>
+#cancellation{display:block;width:100%;margin:2.5rem 0 1.5rem;padding-top:1.1rem;scroll-margin-top:5rem;text-align:left;color:var(--ink);border-top:2px solid var(--ink);overflow-wrap:anywhere}
+#cancellation .hqmeta,#cancellation .hqorder,#cancellation .hqlinks{font:500 12px/1.65 var(--mono);color:var(--gray)}
+#cancellation h3{margin:.65rem 0 1rem;font-size:clamp(21px,2.2vw,30px);line-height:1.24;letter-spacing:-.025em;text-wrap:balance}
+#cancellation p{font-size:15px;line-height:1.7;margin:1rem 0;max-width:none}
+#cancellation .hqcount{display:grid;grid-template-columns:auto 1fr auto 1fr;align-items:center;gap:4px 12px;padding:16px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+#cancellation .hqcount strong{font:600 clamp(18px,2vw,25px)/1.3 var(--mono);letter-spacing:-.04em}
+#cancellation .hqcount span{font-size:13px;color:var(--gray)}
+#cancellation table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:14px;line-height:1.35}
+#cancellation caption{font-size:14px;font-weight:600;text-align:left;padding:1rem 0 .55rem}
+#cancellation th,#cancellation td{padding:9px 6px;text-align:center;border-bottom:1px solid #15181942;white-space:normal}
+#cancellation thead th{font-weight:500;color:var(--gray);font-size:12px;border-top:1px solid #15181942}
+#cancellation th:first-child{text-align:left;width:12%;padding-left:0}
+#cancellation td span,#cancellation tbody th span{display:block;margin:2px 0;font:500 12px/1.4 var(--mono);color:var(--gray)}
+#cancellation td.hqbad{background:#ff521510}
+#cancellation .hqbad strong{color:#a42a00}
+#cancellation .hqorder{margin-top:9px;font-size:11px}
+#cancellation p.hqfine{color:var(--gray);font-size:13px}
+#cancellation .hqlinks{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;color:var(--ink)}
+#cancellation .hqlinks a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:620px){#cancellation .hqcount{grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:auto auto;align-items:start}#cancellation .hqcount span,#cancellation table{font-size:12px}#cancellation th,#cancellation td{padding:8px 3px}#cancellation td span{font-size:10px}#cancellation thead th{font-size:11px}}
+
+
+#cancellation table th:first-child{width:32%}
+#cancellation table td strong{font-family:var(--mono)}
+#cancellation h4{font-size:17px;line-height:1.45;margin:1.25rem 0 .5rem}
+
+#cancellation table th:first-child{width:24%}
+#cancellation td strong{font-size:clamp(10px,2.45vw,14px);letter-spacing:-.035em}
+#cancellation .cvpick{display:flex;align-items:center;gap:12px;font-size:14px}
+#cancellation select{font:inherit;border:1px solid currentColor;background:transparent;color:inherit;padding:6px 15px;border-radius:4px}
+#cancellation .cvview[hidden]{display:none}
+#cancellation .cvplot{padding:8px 10px 12px;background:#33594709;border-top:1px solid #20232030}
+#cancellation .cvplot h5{font-size:14px;margin:4px 0 10px}
+#cancellation .cvline{display:grid;grid-template-columns:6.6em minmax(0,1fr) 5.5em;align-items:center;gap:7px;min-height:26px;font-size:13px}
+#cancellation .cvline strong{text-align:right;font:600 13px var(--mono)}
+#cancellation .cvaxis{display:block;position:relative;height:26px;background:linear-gradient(to right,transparent calc(50% - .5px),#646460 50%,transparent calc(50% + .5px))}
+#cancellation .cvaxis i{position:absolute;top:7px;height:12px}
+@media(max-width:465px){#cancellation .cvline,#cancellation .cvline strong{font-size:11px}#cancellation .cvplot{padding:5px}#cancellation th,#cancellation td{padding:7px 1px}#cancellation td strong{font-size:10px}}
+#cancellation .cvline.focus{background:#4c604c0d;font-weight:700}
+#cancellation .cmatrix td{font:500 clamp(10px,2.3vw,14px)/1.6 var(--mono);letter-spacing:-.04em}
+#cancellation .cmatrix th:first-child{width:21%}
+#cancellation .cmatrix .diag{background:#24604d17;font-weight:700}
+@media(max-width:370px){#cancellation .cmatrix td{font-size:9px}#cancellation .cmatrix th{font-size:10px}}
+</style>
