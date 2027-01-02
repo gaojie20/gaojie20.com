@@ -1,0 +1,113 @@
+---
+import {readFileSync} from 'node:fs';
+const {en,solo}=Astro.props;
+const t=(cn,eng)=>en?eng:cn;
+const file='assets/files/hw03-slot-order.csv';
+const layerfile='assets/files/hw03-flow-pairs.csv';
+function read(path){
+ const [head,...data]=readFileSync('public/'+path,'utf8').trim().split(/\r?\n/);
+ return data.map(row=>{const vals=row.split(',');return Object.fromEntries(head.split(',').map((k,i)=>[k,vals[i]]))});
+}
+const runs=read(file), layers=read(layerfile);
+
+
+const modes=['AA','BA','BB','AB'];
+const fmt=(v)=>Number(v).toFixed(4);
+const both=modes.map(code=>runs.filter(r=>r.mode===code));
+const floor=Math.min(...runs.map(r=>Number(r.min_free_mib)));
+const lev=[30,31,32,33,34,35];
+if(runs.length!==8||layers.length!==8||floor<600||both.some(pair=>pair.length!==2))throw Error('Flow study');
+---
+<div id="slot-order" role="region" aria-labelledby="slot-order-title">
+ <div class="hqmeta">H2 · Flow · {t('第 15 次请求','Request 15')} · 2027.01.02</div>
+ <h3 id="slot-order-title">{t('槽位顺序变了，为什么只有两行留下差异？','Why did a change in slot order leave only two rows different?')}</h3>
+ <p>{t('第 31 层有两个从主机读入的专家。一个被选中 7 次，另一个 1 次，没有任何一行同时选中两者。交换它们的虚拟槽位后，只有第 13 和 245 行的合并结果改变。两行都用到两个批次之间计算的常驻专家。行号从 0 开始。','Two streamed experts at layer 31 were selected seven times and once. No row selected both. Swapping their virtual slots changed the merged output only for rows 13 and 245, counting from zero. Both also used a resident expert computed between batches.')}</p>
+ <div class="so-order" role="group" aria-label={t('第 31 层的计算顺序','Layer 31 execution order')}>
+ {['A','B'].map((s,i)=><div><b>{s}</b><span>{t('流式专家','Streamed')} {i?2:1}</span><em>{t('9 个常驻槽','9 resident slots')}</em><span>{t('流式专家','Streamed')} {i?1:2}</span></div>)}
+ </div>
+ <p class="hqfine">{t('图中只标出两位目标专家与中间的常驻计算。对照时固定第 14 次路径为 GC。A 和 B 分别沿用上次 GC 两个进程中目标专家的相对顺序。','The diagram highlights the two target experts and the intervening resident work. Request 14 always used GC. A and B follow the relative orders observed in the two earlier GC runs.')}</p>
+ <h4>{t('从两行微小差异到三次专家替换','From two small differences to three expert substitutions')}</h4>
+ <p>{t('单独交换第 31 层时，该层输入、路由和共享分支相同。合并结果的最大绝对差仅 5.96 × 10⁻⁸。到第 34 层，第 13、24、65 行各有一个专家从前六名中被替换，解释了之前观察到的六个计数变化。','Changing layer 31 alone left its inputs, routes and shared branch unchanged. The largest absolute difference after merging was just 5.96 × 10⁻⁸. At layer 34, rows 13, 24 and 65 each replaced one of their top six experts, accounting for the six count changes seen earlier.')}</p>
+ <label class="cvpick">{t('选择配对','Select pair')}<select>{layers.map((v,i)=><option value={i}>{v.run_A} → {v.run_B} · {t('第 '+v.layer+' 层','Layer '+v.layer)}</option>)}</select></label>
+ <div aria-live="polite">
+ {layers.map((r,i)=><div class="cvview" hidden={i!==0}>
+ <div class="so-chart">
+ <div class="so-row so-head"><b>{t('层','Layer')}</b><span>{t('合并后变化的行','Changed after merge')}</span><b>{t('换专家','Set Δ')}</b></div>
+ {lev.map(l=><div class="so-row"><b>{l}</b><div><i aria-hidden="true" style={'width:'+100*Number(r['merged_rows'+l])/255+'%'}></i><strong>{r['merged_rows'+l]} / 255</strong></div><b>{r['sets'+l]}</b></div>)}
+ </div>
+ <p class="hqfine">{r.mode_A} → {r.mode_B} · {t('第 15 次全词表分数相对差','Relative difference in request 15 scores')} <b>{(Number(r.relative15)*100).toFixed(4)}%</b></p>
+ </div>)}
+ </div>
+ <p class="hqfine">{t('左、右两位分别为第 31、34 层的顺序。右列统计所选专家集合改变的行数，忽略集合内的排序。','The two letters give the orders at layers 31 and 34. The last column counts rows whose selected set changed, ignoring rank changes within a set.')}</p>
+ <p>{t('第 34 层的两个目标专家在同一批次，各有 4 次选择。只换它们的顺序，合并结果和第 15 次分数都没有变化。四组重复均复现首轮分数。部分配对另有第 38 层槽位变化，只有目标槽位变化的配对也得出相同结果。','Both layer 34 experts ran in the same batch with four selections each. Swapping only their order left the merged output and request 15 scores unchanged. All four repeats matched. Some pairs also differed at layer 38. Pairs with no other slot changes gave the same result.')}</p>
+ <table class="scores">
+ <caption>{t('第 15 次生成前的最高分','Top score before generation on request 15')}</caption>
+ <thead><tr><th scope="col">{t('顺序','Order')}</th><th scope="col">{t('正序','Forward')}</th><th scope="col">{t('逆序','Reverse')}</th></tr></thead>
+ <tbody>{both.map(([a,b])=><tr class="irpair"><th scope="row">{a.mode}</th><td><strong>{fmt(a.top15)}</strong></td><td><strong>{fmt(b.top15)}</strong></td></tr>)}</tbody>
+ </table>
+ <p>{t('392 题全部正确，八次运行第 14 次和末题分数均相同。临时区 32 MiB，预留 600 MiB，最低采样空闲显存 693 MiB。Qwen 已恢复并通过复验，生产选路保持不变。','All 392 answers were correct. Request 14 and final scores matched in all eight runs. We kept the 32 MiB workspace and a 600 MiB reserve. The lowest sampled free memory was 693 MiB. Qwen passed recovery checks. Production routing is unchanged.')}</p>
+ <div class="hqlinks"><a href={'./'+file} download>{t('运行与槽位','Runs and slots')} ↓ CSV</a><a href={'./'+layerfile} download>{t('分层对照','Layer comparisons')} ↓ CSV</a>{!solo&&<a href={'./study-direct'+(en?'-en':'')+'.html#slot-order'}>{t('本节固定链接','Link to this section')} ↗</a>}</div>
+</div>
+<script is:inline>
+(()=>{
+ const el=document.getElementById('slot-order');
+ const sel=el.querySelector('select');
+ function draw(){el.querySelectorAll('.cvview').forEach((view,i)=>view.hidden=i!==sel.selectedIndex)}
+ sel.addEventListener('change',draw);
+ draw();
+})();
+</script>
+<style is:inline>
+#slot-order{display:block;width:100%;margin:2.5rem 0 1.5rem;padding-top:1.1rem;scroll-margin-top:5rem;text-align:left;color:var(--ink);border-top:2px solid var(--ink);overflow-wrap:anywhere}
+#slot-order .hqmeta,#slot-order .hqorder,#slot-order .hqlinks{font:500 12px/1.65 var(--mono);color:var(--gray)}
+#slot-order h3{margin:.65rem 0 1rem;font-size:clamp(21px,2.2vw,30px);line-height:1.24;letter-spacing:-.025em;text-wrap:balance}
+#slot-order p{font-size:15px;line-height:1.7;margin:1rem 0;max-width:none}
+#slot-order .hqcount{display:grid;grid-template-columns:auto 1fr auto 1fr;align-items:center;gap:4px 12px;padding:16px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+#slot-order .hqcount strong{font:600 clamp(18px,2vw,25px)/1.3 var(--mono);letter-spacing:-.04em}
+#slot-order .hqcount span{font-size:13px;color:var(--gray)}
+#slot-order table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:14px;line-height:1.35}
+#slot-order caption{font-size:14px;font-weight:600;text-align:left;padding:1rem 0 .55rem}
+#slot-order th,#slot-order td{padding:9px 6px;text-align:center;border-bottom:1px solid #15181942;white-space:normal}
+#slot-order thead th{font-weight:500;color:var(--gray);font-size:12px;border-top:1px solid #15181942}
+#slot-order th:first-child{text-align:left;width:12%;padding-left:0}
+#slot-order td span,#slot-order tbody th span{display:block;margin:2px 0;font:500 12px/1.4 var(--mono);color:var(--gray)}
+#slot-order td.hqbad{background:#ff521510}
+#slot-order .hqbad strong{color:#a42a00}
+#slot-order .hqorder{margin-top:9px;font-size:11px}
+#slot-order p.hqfine{color:var(--gray);font-size:13px}
+#slot-order .hqlinks{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;color:var(--ink)}
+#slot-order .hqlinks a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:620px){#slot-order .hqcount{grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:auto auto;align-items:start}#slot-order .hqcount span,#slot-order table{font-size:12px}#slot-order th,#slot-order td{padding:8px 3px}#slot-order td span{font-size:10px}#slot-order thead th{font-size:11px}}
+
+
+#slot-order table th:first-child{width:32%}
+#slot-order table td strong{font-family:var(--mono)}
+#slot-order h4{font-size:17px;line-height:1.45;margin:1.25rem 0 .5rem}
+
+#slot-order table th:first-child{width:24%}
+#slot-order td strong{font-size:clamp(10px,2.45vw,14px);letter-spacing:-.035em}
+#slot-order .cvpick{display:flex;align-items:center;gap:12px;font-size:14px}
+#slot-order select{font:inherit;border:1px solid currentColor;background:transparent;color:inherit;padding:6px 15px;border-radius:4px}
+#slot-order .cvview[hidden]{display:none}
+
+#slot-order .cvview th:first-child{width:38%;white-space:normal;text-align:left}
+#slot-order .scores th{white-space:normal}
+#slot-order .scores th:first-child{width:18%}
+#slot-order .scores td strong{font-size:clamp(12px,3.5vw,15px)}
+#slot-order .hqcount strong{font-size:clamp(14px,1.75vw,21px)}
+@media(max-width:780px){#slot-order .hqcount{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;grid-auto-flow:column;align-items:start}}
+
+#slot-order .so-order{display:grid;gap:8px;margin:1rem auto}
+#slot-order .so-order>div{display:grid;grid-template-columns:1.2em 1fr 1.3fr 1fr;gap:5px;align-items:center;text-align:center;font-size:clamp(11px,2.55vw,14px)}
+#slot-order .so-order span,#slot-order .so-order em{align-self:stretch;display:grid;place-content:center;padding:.7em .25em;background:#32634d12;border-block:1px solid #32634d66}
+#slot-order .so-order em{background:#b0792817;border-color:#ae7f3580;font-style:normal}
+#slot-order .so-chart{margin-top:1rem;display:grid;gap:6px}
+#slot-order .so-row{display:grid;grid-template-columns:3em 1fr 4.2em;align-items:center;text-align:center;gap:6px;font:500 13px/1.6 var(--mono)}
+#slot-order .so-row>div{display:grid;background:#52635c0d;isolation:isolate}
+#slot-order .so-row i,#slot-order .so-row strong{grid-area:1/1}
+#slot-order .so-row i{background:#24604d3d;min-height:26px;z-index:-1}
+#slot-order .so-row strong{padding-block:3px}
+#slot-order .so-head{font-weight:500;line-height:1.5}
+#slot-order .so-head span{font:500 12px/1.35 var(--mono)}
+@media(max-width:500px){#slot-order .so-row{font-size:11px;gap:2px}#slot-order .cvpick{gap:6px;font-size:12px}#slot-order select{padding:6px}}
+</style>

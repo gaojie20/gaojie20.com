@@ -1,0 +1,35 @@
+---
+import {brand,mail,site} from './identity.mjs';
+const {slug,en,canonical,title,description,profile}=Astro.props;
+const lang=en?'en':'zh-CN';
+const address=canonical(en);
+const image=site+'/assets/brand-cover'+(en?'-en':'')+'.png';
+const lab=site+'/#lab',founder=site+'/about#founder';
+const founderUrl=site+(en?'/about-en':'/about')+'#founder';
+const graph=[
+ {'@type':'ResearchOrganization','@id':lab,name:brand,url:site+'/',description:profile.short,
+  email:mail,logo:site+'/assets/files/mark-standard.png',founder:{'@id':founder}},
+ {'@type':'Person','@id':founder,name:'gaojie20',url:founderUrl,jobTitle:en?'Founder and independent researcher':'创立者、独立研究者'},
+ {'@type':'WebSite','@id':site+'/#site',name:brand,url:site+'/',publisher:{'@id':lab},inLanguage:['zh-CN','en']},
+ {'@type':slug==='about'?'AboutPage':slug==='media'?'CollectionPage':'WebPage','@id':address+'#page',
+  name:title,url:address,inLanguage:lang,description,image,isPartOf:{'@id':site+'/#site'},publisher:{'@id':lab},
+  ...(slug==='index'?{}:{about:{'@id':lab}})}
+];
+---
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content={brand}/>
+<meta property="og:title" content={title}/>
+<meta property="og:description" content={description}/>
+<meta property="og:url" content={address}/>
+<meta property="og:locale" content={en?'en_US':'zh_CN'}/>
+<meta property="og:locale:alternate" content={en?'zh_CN':'en_US'}/>
+<meta property="og:image" content={image}/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content={brand+' · '+profile.position}/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content={title}/>
+<meta name="twitter:description" content={description}/>
+<meta name="twitter:image" content={image}/>
+<meta name="twitter:image:alt" content={brand+' · '+profile.position}/>
+<script type="application/ld+json" is:inline set:html={JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c')}/>

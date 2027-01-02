@@ -6,6 +6,7 @@ async function copy(v){
  try{await navigator.clipboard.writeText(v);$('#toast').textContent=t('已复制','Copied');clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',1500)}
  catch{prompt(t('复制内容','Copy this text'),v)}
 }
+all('[data-press-copy]').forEach(el=>el.onclick=()=>copy(el.dataset.pressCopy));
 if($('[data-copy]'))$('[data-copy]').onclick=()=>copy(location.href);
 const press=(buttons,el)=>buttons.forEach(b=>b.setAttribute('aria-pressed',b===el));
 all('[data-topic]').forEach(el=>el.onclick=()=>{

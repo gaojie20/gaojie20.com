@@ -1,0 +1,34 @@
+---
+const {en}=Astro.props;
+const c=258, cy=193, origin=166;
+---
+<figure class="scalePlate">
+ <svg viewBox="0 0 540 414" role="img" aria-label={en?'Scale 20. The orange needle rises 20 degrees from the horizontal.':'刻度二十标志制图，橙色指针相对水平线向上偏转 20 度。'}>
+  <defs>
+   <pattern id="plate-dots" width="16" height="16" patternUnits="userSpaceOnUse" x="2" y="1"><circle r="1.05" cx="1" cy="1" fill="#a4a698" opacity=".58"/></pattern>
+  </defs>
+  <rect x="10" y="10" width="520" height="390" fill="url(#plate-dots)"/>
+  <g stroke="#88908a" fill="none" stroke-width=".85">
+   <path d="M20 193H508M258 11V374M144 48V344M372 48V344M96 79H414M96 307H414" stroke-dasharray="4 5"/>
+   <circle cx={c} cy={cy} r="163"/>
+   <circle cx={c} cy={cy} r="118"/>
+   <path d="M23 166H509M258 166L486.35 82.89"/>
+  </g>
+  <g transform="translate(258 193)" stroke="currentColor">
+   {Array.from({length:120},(_,i)=><path transform={'rotate('+i*3+')'} d={'M0 -163v'+(i%10===0?17:i%5===0?10:5)} stroke-width={i%10===0?2:1}/>)}
+  </g>
+  <path d="M2 16H30M16 2V30M510 16H538M524 2V30M2 384H30M16 370V398M510 384H538M524 370V398" fill="none" stroke="currentColor" stroke-width="1.3"/>
+  <image href="./assets/mark-standard.svg" x="143.54" y="72.14" width="254.19" height="238.16"/>
+  <g fill="none" stroke="var(--orange)" stroke-width="1.8" class="angleTrace">
+   <path d="M403 166A145 145 0 0 0 394.255 116.406"/>
+   <path d="M391 117.59L488 82.29M392 166H507" stroke-width="1.1"/>
+  </g>
+  <g font-family="var(--mono)" fill="currentColor" font-size="13">
+   <text x="33" y="21">G / 20</text>
+   <text x="506" y="21" text-anchor="end">VI–02</text>
+   <text x="422" y={origin-17} font-size="30" font-weight="600" fill="var(--red)">20°</text>
+   <text x="34" y="390">FIG. 01</text>
+   <text x="505" y="390" text-anchor="end">SCALE 20</text>
+  </g>
+ </svg>
+</figure>
