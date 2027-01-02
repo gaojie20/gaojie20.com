@@ -26,6 +26,7 @@ import data from './data.json';
 import Interior from './Interior.astro';
 const {en,slug='index'}=Astro.props;
 const isHome=slug==='index', study=studies.find(s=>s.id===slug);
+const deepSeek=isHome||study?.topic==='ds';
 const url=(id,lang=en)=>'./'+(id==='index'&&lang?'en':id+(lang?'-en':''))+'.html';
 const canonical=(lang)=>'https://gaojie20.com/'+(isHome&&!lang?'':url(slug,lang).slice(2,-5));
 const route=(id)=>url(({home:'index',data:'lab'})[id]||id);
@@ -105,7 +106,7 @@ const git="https://github.com/gaojie20/gaojie20.com";
  <a class="logo" href={url('index')}><img src="./assets/horizontal-standard.svg" width="531" height="104" alt="gaojie20 Lab"/></a>
  <nav id="menu" aria-label={t('主导航','Primary')}> {nav.map(([id,title])=><>
   <a href={route(id)} data-id={id} aria-current={id===active?'page':undefined}>{title}</a>
-  {id==='rigs'&&<div class="hw05Shortcuts" role="group" aria-label={t('HW-05 移动研究','HW-05 mobile studies')}>
+  {id==='rigs'&&!deepSeek&&<div class="hw05Shortcuts" role="group" aria-label={t('HW-05 移动研究','HW-05 mobile studies')}>
    {tracks.map(([page,cn,eng],i)=><a href={url(page)}>{i===0?'HW-05':t(cn,eng).replace(' / ','/')}</a>)}
    {phases.map(([key,,code,cn,eng])=><a href={dest(url,key)} aria-label={code+' · '+t(cn,eng)} aria-current={slug==='hw05-'+key?'page':undefined}>{code}</a>)}
   </div>}

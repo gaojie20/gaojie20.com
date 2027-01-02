@@ -9,7 +9,9 @@ const sub=active===0?phases:topics.filter(([,g])=>g===active);
 ---
 <div class="platformChoice" role="navigation" aria-label={t('研究平台','Research platforms')}>
  <a href={url('index')} aria-current={!mobile?'true':undefined}><b>HW-03</b> <span>4 × RTX 2080 Ti <small><span class="pc-sep">· </span>{t('每卡 22 GB','22 GB each')} · Turing</small></span></a>
- <a href={url('hw05')} aria-current={mobile?'true':undefined}><b>HW-05</b> <span>MAGNE.AI MAG1 <small><span class="pc-sep">· </span>UNISOC T9100</small></span></a>
+ {slug==='index'
+  ? <a href={url('hw05')} style="align-self:center;min-height:44px;display:flex">{t('移动端研究','Mobile research')} →</a>
+  : <a href={url('hw05')} aria-current={mobile?'true':undefined}><b>HW-05</b> <span>MAGNE.AI MAG1 <small><span class="pc-sep">· </span>UNISOC T9100</small></span></a>}
 </div>
 <div class:list={["projects",{"phoneTopics":mobile}]}>
  <div role="navigation" aria-label={t('平台内研究','Research on this platform')}>

@@ -1,17 +1,11 @@
 ---
 import {mobileReviews} from './studies.mjs';
 import Brief from './Brief.astro';
-import I from './Icon.astro';
-const {en,url,compact=false,rows=[]}=Astro.props;
+const {en,url,rows=[]}=Astro.props;
 const t=(cn,eng)=>en?eng:cn;
 const latest=mobileReviews.at(-1);
 ---
-{compact&&latest&&<div class="finding" data-hw05-latest>
- <b><a href={url('hw05')+'#reports'}>HW-05 · {latest.phase}</a></b>
- <p>{latest.review[en?'en':'zh'][4]}</p>
- <a class="jump" href={url(latest.id)}>{t('阅读报告','Read report')} <I name="arrow" /></a>
-</div>}
-{!compact&&<section class="chapter" id="reports">
+<section class="chapter" id="reports">
  <div class="sectionhead"><h2><i>02</i>{t('阶段报告','Study reports')}</h2>
  <button id="reverse" class="jump" aria-pressed="false">{t('最新在前','Newest first')} ↓</button></div>
  <p class="timing">{t('北京时间 · 复核报告标注复核时间，研究笔记按发布日期排列。同日无时间记录的沿用发布顺序。','UTC+8 · Review timestamps for reviewed reports and publication dates for notes. Same-day notes follow publication order.')}</p>
@@ -20,7 +14,4 @@ const latest=mobileReviews.at(-1);
   {!s.review&&<small class="noteType">{t('研究笔记','Research note')} · {s.phase}</small>}
   <Brief {...{en,url,study:s}}/>
  </details>)}</div>
-</section>}
-<style is:inline>
-.finding[data-hw05-latest] b{white-space:nowrap}
-</style>
+</section>

@@ -13,6 +13,12 @@ for (const en of [false,true]) {
     const home=read(topic==='ds'?(en?'en':'index'):'qwen'+suffix);
     assert.ok(home.includes('<html lang="'+lang+'"'));
     assert.equal((home.match(/<details class="study"/g)||[]).length,list.length);
+    if (topic==='ds') {
+      // The site-wide search index remains available on all pages.
+      const visible=home.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,'');
+      assert.doesNotMatch(visible,/HW-05|MAGNE\.AI MAG1|data-hw05-latest|class="hw05Shortcuts"|href="[^"]*study-hw05-/i);
+      assert.equal((visible.match(/class="finding"/g)||[]).length,1);
+    }
     for (const s of list) {
       const html=read(s.id+suffix);
       assert.ok(html.includes('<html lang="'+lang+'"'));
