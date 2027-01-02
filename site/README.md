@@ -46,3 +46,9 @@ HW-05 M02-C 在 hw05-m02c 和 hw05-m02c-en 展示原厂 A16W8 的十次请求。
 HW-05 M02-D · JobGroups.astro 按照 N = 84 × (⌈(P − C) / 64⌉ + D) 核对 45 条记录。P、C、D 对应 prefill、cached 和 decode。逐项计时缺测留空，组号从 1 开始。运行 py -3.11 verify_m02d.py 复核。
 
 HW-05 M02-E · Attribution.astro 读取 hw05-m02e-vote.csv，按区间内出现次数最多的路径比对。未决与不一致记录保留。运行 py -3.11 verify_m02e.py 核对。
+
+## 双语站点地图
+
+运行 `npm run build` 时，`sitemap.mjs` 在 Astro 构建结束后从实际生成的页面读取规范网址和语言链接，输出 `dist/sitemap.xml`。中英文页面互相引用，默认版本为简体中文。只收录可索引的页面，跳过静态验证文件和错误页。添加页面时需同时提供两种语言，更新路由和页面头部即可。缺少对应页、规范网址不一致或重复时，构建会报错。
+
+站点地图与网页一起提交。构建时保留 Git 中已有的修改日期，新增或修改的页面使用本次构建的 UTC 日期。缺少 Git 历史时可省略日期。可在构建后运行 `py -3.11 verify_sitemap.py` 核对 XML、页面和 robots.txt。线上入口为 [sitemap.xml](https://gaojie20.com/sitemap.xml)，由 [robots.txt](https://gaojie20.com/robots.txt) 声明。Google 在首次成功读取后会定期重读，发布流程不依赖个人电脑或 Google 登录凭据。
