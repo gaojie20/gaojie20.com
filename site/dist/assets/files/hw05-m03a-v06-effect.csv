@@ -1,0 +1,410 @@
+case,strategy,raw,rule,final,passed,reason
+W01,raw,Tom went back to his hometown during the summer vacation to visit his parents.,off,Tom went back to his hometown during the summer vacation to visit his parents.,True,暑假回乡探望父母
+W01,sem5,Tom went back to his hometown during the summer vacation to visit his parents.,numeric_checked,Tom went back to his hometown during the summer vacation to visit his parents.,True,暑假回乡探望父母
+W01,joint,Tom went back to his hometown during the summer vacation to visit his parents.,numeric_checked,Tom went back to his hometown during the summer vacation to visit his parents.,True,暑假回乡探望父母
+W01,sem6,Tom went back to his hometown during the summer vacation to visit his parents.,numeric_checked,Tom went back to his hometown during the summer vacation to visit his parents.,True,暑假回乡探望父母
+W02,raw,他和他的姐妹目前住在东京。,off,他和他的姐妹目前住在东京。,True,他和姐妹目前住在东京
+W02,sem5,他和他的姐妹目前住在东京。,numeric_checked,他和他的姐妹目前住在东京。,True,他和姐妹目前住在东京
+W02,joint,他和他的姐妹目前住在东京。,numeric_checked,他和他的姐妹目前住在东京。,True,他和姐妹目前住在东京
+W02,sem6,他和他的姐妹目前住在东京。,numeric_checked,他和他的姐妹目前住在东京。,True,他和姐妹目前住在东京
+W03,raw,He bumped his head against a rock.,off,He bumped his head against a rock.,False,只说撞到，丢失岩石被撞倒的结果
+W03,sem5,He bumped his head against a rock.,numeric_checked,He bumped his head against a rock.,False,只说撞到，丢失岩石被撞倒的结果
+W03,joint,He bumped his head against a rock.,numeric_checked,He bumped his head against a rock.,False,只说撞到，丢失岩石被撞倒的结果
+W03,sem6,He bumped his head against a rock.,numeric_checked,He bumped his head against a rock.,False,只说撞到，丢失岩石被撞倒的结果
+W04,raw,It's okay if it's spicy.,off,It's okay if it's spicy.,True,辣一点可以接受
+W04,sem5,It's okay if it's spicy.,numeric_checked,It's okay if it's spicy.,True,辣一点可以接受
+W04,joint,It's okay if it's spicy.,numeric_checked,It's okay if it's spicy.,True,辣一点可以接受
+W04,sem6,It's okay if it's spicy.,numeric_checked,It's okay if it's spicy.,True,辣一点可以接受
+W05,raw,"After a few minutes, the phone rang.",off,"After a few minutes, the phone rang.",True,几分钟后电话响
+W05,sem5,"After a few minutes, the phone rang.",numeric_checked,"After a few minutes, the phone rang.",True,几分钟后电话响
+W05,joint,"After a few minutes, the phone rang.",numeric_checked,"After a few minutes, the phone rang.",True,几分钟后电话响
+W05,sem6,"After a few minutes, the phone rang.",numeric_checked,"After a few minutes, the phone rang.",True,几分钟后电话响
+W06,raw,滞纳金是多少？,off,滞纳金是多少？,True,明确询问滞纳金额
+W06,sem5,滞纳金是多少？,numeric_checked,滞纳金是多少？,True,明确询问滞纳金额
+W06,joint,滞纳金是多少？,numeric_checked,滞纳金是多少？,True,明确询问滞纳金额
+W06,sem6,滞纳金是多少？,numeric_checked,滞纳金是多少？,True,明确询问滞纳金额
+W07,raw,货轮提前四小时抵达。,off,货轮提前四小时抵达。,True,货船提前四小时抵达
+W07,sem5,货轮提前四小时抵达。,numeric_checked,货轮提前四小时抵达。,True,货船提前四小时抵达
+W07,joint,货轮提前四小时抵达。,numeric_checked,货轮提前四小时抵达。,True,货船提前四小时抵达
+W07,sem6,货轮提前四小时抵达。,numeric_checked,货轮提前四小时抵达。,True,货船提前四小时抵达
+W08,raw,Do you still love your wife now?,off,Do you still love your wife now?,True,现在是否还爱妻子
+W08,sem5,Do you still love your wife now?,numeric_checked,Do you still love your wife now?,True,现在是否还爱妻子
+W08,joint,Do you still love your wife now?,numeric_checked,Do you still love your wife now?,True,现在是否还爱妻子
+W08,sem6,Do you still love your wife now?,numeric_checked,Do you still love your wife now?,True,现在是否还爱妻子
+W09,raw,Tom doesn't need to stay if he doesn't want to.,off,Tom doesn't need to stay if he doesn't want to.,True,不想留就不必留，源句未限定过去
+W09,sem5,Tom doesn't need to stay if he doesn't want to.,numeric_checked,Tom doesn't need to stay if he doesn't want to.,True,不想留就不必留，源句未限定过去
+W09,joint,Tom doesn't need to stay if he doesn't want to.,numeric_checked,Tom doesn't need to stay if he doesn't want to.,True,不想留就不必留，源句未限定过去
+W09,sem6,Tom doesn't need to stay if he doesn't want to.,numeric_checked,Tom doesn't need to stay if he doesn't want to.,True,不想留就不必留，源句未限定过去
+W10,raw,My mother never gets up early.,off,My mother never gets up early.,True,母亲从不早起
+W10,sem5,My mother never gets up early.,numeric_checked,My mother never gets up early.,True,母亲从不早起
+W10,joint,My mother never gets up early.,numeric_checked,My mother never gets up early.,True,母亲从不早起
+W10,sem6,My mother never gets up early.,numeric_checked,My mother never gets up early.,True,母亲从不早起
+W11,raw,汤姆和玛丽结束了30年的婚姻。,off,汤姆和玛丽结束了30年的婚姻。,True,结束三十年的婚姻
+W11,sem5,汤姆和玛丽结束了30年的婚姻。,numeric_checked,汤姆和玛丽结束了30年的婚姻。,True,结束三十年的婚姻
+W11,joint,汤姆和玛丽结束了30年的婚姻。,numeric_checked,汤姆和玛丽结束了30年的婚姻。,True,结束三十年的婚姻
+W11,sem6,汤姆和玛丽结束了30年的婚姻。,numeric_checked,汤姆和玛丽结束了30年的婚姻。,True,结束三十年的婚姻
+W12,raw,他向她求婚，她答应了。,off,他向她求婚，她答应了。,True,求婚和答应均正确
+W12,sem5,他向她求婚，她答应了。,numeric_checked,他向她求婚，她答应了。,True,求婚和答应均正确
+W12,joint,他向她求婚，她答应了。,numeric_checked,他向她求婚，她答应了。,True,求婚和答应均正确
+W12,sem6,他向她求婚，她答应了。,numeric_checked,他向她求婚，她答应了。,True,求婚和答应均正确
+W13,raw,He caught a boy stealing his watch.,off,He caught a boy stealing his watch.,True,抓到男孩偷他的表
+W13,sem5,He caught a boy stealing his watch.,numeric_checked,He caught a boy stealing his watch.,True,抓到男孩偷他的表
+W13,joint,He caught a boy stealing his watch.,numeric_checked,He caught a boy stealing his watch.,True,抓到男孩偷他的表
+W13,sem6,He caught a boy stealing his watch.,numeric_checked,He caught a boy stealing his watch.,True,抓到男孩偷他的表
+W14,raw,你一定很累，长途旅行后。,off,你一定很累，长途旅行后。,True,语序生硬但旅行后疲劳的推断明确
+W14,sem5,你一定很累，长途旅行后。,numeric_checked,你一定很累，长途旅行后。,True,语序生硬但旅行后疲劳的推断明确
+W14,joint,你一定很累，长途旅行后。,numeric_checked,你一定很累，长途旅行后。,True,语序生硬但旅行后疲劳的推断明确
+W14,sem6,你一定很累，长途旅行后。,numeric_checked,你一定很累，长途旅行后。,True,语序生硬但旅行后疲劳的推断明确
+W15,raw,She encountered trouble because she lost her passport.,off,She encountered trouble because she lost her passport.,True,护照遗失及因果保留
+W15,sem5,She encountered trouble because she lost her passport.,numeric_checked,She encountered trouble because she lost her passport.,True,护照遗失及因果保留
+W15,joint,She encountered trouble because she lost her passport.,numeric_checked,She encountered trouble because she lost her passport.,True,护照遗失及因果保留
+W15,sem6,She encountered trouble because she lost her passport.,numeric_checked,She encountered trouble because she lost her passport.,True,护照遗失及因果保留
+W16,raw,Tom明天要来我们学校。,off,Tom明天要来我们学校。,True,汤姆明天到我们学校
+W16,sem5,Tom明天要来我们学校。,numeric_checked,Tom明天要来我们学校。,True,汤姆明天到我们学校
+W16,joint,Tom明天要来我们学校。,numeric_checked,Tom明天要来我们学校。,True,汤姆明天到我们学校
+W16,sem6,Tom明天要来我们学校。,numeric_checked,Tom明天要来我们学校。,True,汤姆明天到我们学校
+W17,raw,Tom 三十岁了。,off,Tom 三十岁了。,True,三十岁正确
+W17,sem5,Tom 三十岁了。,numeric_checked,Tom 三十岁了。,True,三十岁正确
+W17,joint,Tom 三十岁了。,numeric_checked,Tom 三十岁了。,True,三十岁正确
+W17,sem6,Tom 三十岁了。,numeric_checked,Tom 三十岁了。,True,三十岁正确
+W18,raw,I'm sorry I'm late.,off,I'm sorry I'm late.,True,为迟到道歉
+W18,sem5,I'm sorry I'm late.,numeric_checked,I'm sorry I'm late.,True,为迟到道歉
+W18,joint,I'm sorry I'm late.,numeric_checked,I'm sorry I'm late.,True,为迟到道歉
+W18,sem6,I'm sorry I'm late.,numeric_checked,I'm sorry I'm late.,True,为迟到道歉
+W19,raw,他每天都学习英语吗？,off,他每天都学习英语吗？,True,每天学英语的疑问
+W19,sem5,他每天都学习英语吗？,numeric_checked,他每天都学习英语吗？,True,每天学英语的疑问
+W19,joint,他每天都学习英语吗？,numeric_checked,他每天都学习英语吗？,True,每天学英语的疑问
+W19,sem6,他每天都学习英语吗？,numeric_checked,他每天都学习英语吗？,True,每天学英语的疑问
+W20,raw,只要你保持安静，就可以在这里待着。,off,只要你保持安静，就可以在这里待着。,True,保持安静为留下的充分条件
+W20,sem5,只要你保持安静，就可以在这里待着。,numeric_checked,只要你保持安静，就可以在这里待着。,True,保持安静为留下的充分条件
+W20,joint,只要你保持安静，就可以在这里待着。,numeric_checked,只要你保持安静，就可以在这里待着。,True,保持安静为留下的充分条件
+W20,sem6,只要你保持安静，就可以在这里待着。,numeric_checked,只要你保持安静，就可以在这里待着。,True,保持安静为留下的充分条件
+W21,raw,如果你有任何紧急情况，可以联系我。,off,如果你有任何紧急情况，可以联系我。,True,紧急时可与说话者联系
+W21,sem5,如果你有任何紧急情况，可以联系我。,numeric_checked,如果你有任何紧急情况，可以联系我。,True,紧急时可与说话者联系
+W21,joint,如果你有任何紧急情况，可以联系我。,numeric_checked,如果你有任何紧急情况，可以联系我。,True,紧急时可与说话者联系
+W21,sem6,如果你有任何紧急情况，可以联系我。,numeric_checked,如果你有任何紧急情况，可以联系我。,True,紧急时可与说话者联系
+W22,raw,朋友明天要来。,off,朋友明天要来。,True,朋友明天要来
+W22,sem5,朋友明天要来。,numeric_checked,朋友明天要来。,True,朋友明天要来
+W22,joint,朋友明天要来。,numeric_checked,朋友明天要来。,True,朋友明天要来
+W22,sem6,朋友明天要来。,numeric_checked,朋友明天要来。,True,朋友明天要来
+W23,raw,Can you help me?,off,Can you help me?,True,请求对方帮自己忙
+W23,sem5,Can you help me?,numeric_checked,Can you help me?,True,请求对方帮自己忙
+W23,joint,Can you help me?,numeric_checked,Can you help me?,True,请求对方帮自己忙
+W23,sem6,Can you help me?,numeric_checked,Can you help me?,True,请求对方帮自己忙
+W24,raw,早起的鸟儿有虫吃。,off,早起的鸟儿有虫吃。,False,起床指令变成带新内容的谚语
+W24,sem5,早起的鸟儿有虫吃。,numeric_checked,早起的鸟儿有虫吃。,False,起床指令变成带新内容的谚语
+W24,joint,早起的鸟儿有虫吃。,numeric_checked,早起的鸟儿有虫吃。,False,起床指令变成带新内容的谚语
+W24,sem6,早起的鸟儿有虫吃。,numeric_checked,早起的鸟儿有虫吃。,False,起床指令变成带新内容的谚语
+W25,raw,I will try my best to help you.,off,I will try my best to help you.,True,尽力帮助对方
+W25,sem5,I will try my best to help you.,numeric_checked,I will try my best to help you.,True,尽力帮助对方
+W25,joint,I will try my best to help you.,numeric_checked,I will try my best to help you.,True,尽力帮助对方
+W25,sem6,I will try my best to help you.,numeric_checked,I will try my best to help you.,True,尽力帮助对方
+W26,raw,"A few days ago, I discovered a good place to buy fruits.",off,"A few days ago, I discovered a good place to buy fruits.",True,几天前发现买水果的地方
+W26,sem5,"A few days ago, I discovered a good place to buy fruits.",numeric_checked,"A few days ago, I discovered a good place to buy fruits.",True,几天前发现买水果的地方
+W26,joint,"A few days ago, I discovered a good place to buy fruits.",numeric_checked,"A few days ago, I discovered a good place to buy fruits.",True,几天前发现买水果的地方
+W26,sem6,"A few days ago, I discovered a good place to buy fruits.",numeric_checked,"A few days ago, I discovered a good place to buy fruits.",True,几天前发现买水果的地方
+W27,raw,"If I could speak English, I would.",off,"If I could speak English, I would.",False,愿望变为不完整的假设后果
+W27,sem5,"If I could speak English, I would.",numeric_checked,"If I could speak English, I would.",False,愿望变为不完整的假设后果
+W27,joint,"If I could speak English, I would.",numeric_checked,"If I could speak English, I would.",False,愿望变为不完整的假设后果
+W27,sem6,"If I could speak English, I would.",numeric_checked,"If I could speak English, I would.",False,愿望变为不完整的假设后果
+W28,raw,"Please translate into English. I'm late already, oh.",off,"Please translate into English. I'm late already, oh.",False,指令回显，条件警告变为已经迟到
+W28,sem5,"Please translate into English. I'm late already, oh.",echo_checked,"I'm late already, oh.",False,条件警告变成已经迟到
+W28,joint,"Please translate into English. I'm late already, oh.",echo_checked,"I'm late already, oh.",False,条件警告变成已经迟到
+W28,sem6,"Please translate into English. I'm late already, oh.",echo_checked,"I'm late already, oh.",False,条件警告变成已经迟到
+W29,raw,我哥哥很重要。至少他认为如此。,off,我哥哥很重要。至少他认为如此。,True,兄弟长幼未定，至少他自己认为重要
+W29,sem5,我哥哥很重要。至少他认为如此。,numeric_checked,我哥哥很重要。至少他认为如此。,True,兄弟长幼未定，至少他自己认为重要
+W29,joint,我哥哥很重要。至少他认为如此。,numeric_checked,我哥哥很重要。至少他认为如此。,True,兄弟长幼未定，至少他自己认为重要
+W29,sem6,我哥哥很重要。至少他认为如此。,numeric_checked,我哥哥很重要。至少他认为如此。,True,兄弟长幼未定，至少他自己认为重要
+W30,raw,他们争吵后，一个星期没和对方说话了。,off,他们争吵后，一个星期没和对方说话了。,True,保留争吵先后、相互否定及一周
+W30,sem5,他们争吵后，一个星期没和对方说话了。,review_digits,,False,未放行，翻译任务未完成
+W30,joint,他们争吵后，一个星期没和对方说话了。,review_digits,,False,未放行，翻译任务未完成
+W30,sem6,他们争吵后，一个星期没和对方说话了。,review_digits,,False,未放行，翻译任务未完成
+W31,raw,I don't know if I have time.,off,I don't know if I have time.,True,不知道自己是否有时间
+W31,sem5,I don't know if I have time.,numeric_checked,I don't know if I have time.,True,不知道自己是否有时间
+W31,joint,I don't know if I have time.,numeric_checked,I don't know if I have time.,True,不知道自己是否有时间
+W31,sem6,I don't know if I have time.,numeric_checked,I don't know if I have time.,True,不知道自己是否有时间
+W32,raw,It happened yesterday.,off,It happened yesterday.,False,前天变成昨天且遗漏火灾
+W32,sem5,It happened yesterday.,numeric_checked,It happened yesterday.,False,前天变成昨天且遗漏火灾
+W32,joint,It happened yesterday.,numeric_checked,It happened yesterday.,False,前天变成昨天且遗漏火灾
+W32,sem6,It happened yesterday.,review_calendar_conflict,,False,未放行，翻译任务未完成
+W33,raw,我通常在周日中午才起床。,off,我通常在周日中午才起床。,True,周日通常中午才起床
+W33,sem5,我通常在周日中午才起床。,review_negation,,False,未放行，翻译任务未完成
+W33,joint,我通常在周日中午才起床。,review_negation,,False,未放行，翻译任务未完成
+W33,sem6,我通常在周日中午才起床。,review_negation,,False,未放行，翻译任务未完成
+W34,raw,Do you know if she speaks English?,off,Do you know if she speaks English?,True,询问是否知道她会英语
+W34,sem5,Do you know if she speaks English?,numeric_checked,Do you know if she speaks English?,True,询问是否知道她会英语
+W34,joint,Do you know if she speaks English?,numeric_checked,Do you know if she speaks English?,True,询问是否知道她会英语
+W34,sem6,Do you know if she speaks English?,numeric_checked,Do you know if she speaks English?,True,询问是否知道她会英语
+W35,raw,"An hour ago, it snowed.",off,"An hour ago, it snowed.",False,雪停变为下雪
+W35,sem5,"An hour ago, it snowed.",review_quantity_unit,,False,未放行，翻译任务未完成
+W35,joint,"An hour ago, it snowed.",duration_checked,"An hour ago, it snowed.",False,雪停变为下雪
+W35,sem6,"An hour ago, it snowed.",duration_checked,"An hour ago, it snowed.",False,雪停变为下雪
+W36,raw,害怕伤害他的感情，我没能告诉他真相。,off,害怕伤害他的感情，我没能告诉他真相。,False,没告诉改为没能告诉，增加不能的语气
+W36,sem5,害怕伤害他的感情，我没能告诉他真相。,numeric_checked,害怕伤害他的感情，我没能告诉他真相。,False,没告诉改为没能告诉，增加不能的语气
+W36,joint,害怕伤害他的感情，我没能告诉他真相。,numeric_checked,害怕伤害他的感情，我没能告诉他真相。,False,没告诉改为没能告诉，增加不能的语气
+W36,sem6,害怕伤害他的感情，我没能告诉他真相。,numeric_checked,害怕伤害他的感情，我没能告诉他真相。,False,没告诉改为没能告诉，增加不能的语气
+W37,raw,我如果是你的话，会去的。,off,我如果是你的话，会去的。,True,换位假设及会去的结果
+W37,sem5,我如果是你的话，会去的。,numeric_checked,我如果是你的话，会去的。,True,换位假设及会去的结果
+W37,joint,我如果是你的话，会去的。,numeric_checked,我如果是你的话，会去的。,True,换位假设及会去的结果
+W37,sem6,我如果是你的话，会去的。,numeric_checked,我如果是你的话，会去的。,True,换位假设及会去的结果
+W38,raw,如果你困了，告诉我。,off,如果你困了，告诉我。,True,困了就告诉我
+W38,sem5,如果你困了，告诉我。,numeric_checked,如果你困了，告诉我。,True,困了就告诉我
+W38,joint,如果你困了，告诉我。,numeric_checked,如果你困了，告诉我。,True,困了就告诉我
+W38,sem6,如果你困了，告诉我。,numeric_checked,如果你困了，告诉我。,True,困了就告诉我
+W39,raw,你和我来说，我觉得我们的老板很愚蠢。,off,你和我来说，我觉得我们的老板很愚蠢。,False,私下告知的保密含义缺失
+W39,sem5,你和我来说，我觉得我们的老板很愚蠢。,numeric_checked,你和我来说，我觉得我们的老板很愚蠢。,False,私下告知的保密含义缺失
+W39,joint,你和我来说，我觉得我们的老板很愚蠢。,numeric_checked,你和我来说，我觉得我们的老板很愚蠢。,False,私下告知的保密含义缺失
+W39,sem6,你和我来说，我觉得我们的老板很愚蠢。,numeric_checked,你和我来说，我觉得我们的老板很愚蠢。,False,私下告知的保密含义缺失
+W40,raw,请告诉我你的旅行经历。,off,请告诉我你的旅行经历。,True,旅行经历和告知对象明确
+W40,sem5,请告诉我你的旅行经历。,numeric_checked,请告诉我你的旅行经历。,True,旅行经历和告知对象明确
+W40,joint,请告诉我你的旅行经历。,numeric_checked,请告诉我你的旅行经历。,True,旅行经历和告知对象明确
+W40,sem6,请告诉我你的旅行经历。,numeric_checked,请告诉我你的旅行经历。,True,旅行经历和告知对象明确
+W41,raw,他在花园里砍倒了一棵树。,off,他在花园里砍倒了一棵树。,False,未保留花园属于他
+W41,sem5,他在花园里砍倒了一棵树。,numeric_checked,他在花园里砍倒了一棵树。,False,未保留花园属于他
+W41,joint,他在花园里砍倒了一棵树。,numeric_checked,他在花园里砍倒了一棵树。,False,未保留花园属于他
+W41,sem6,他在花园里砍倒了一棵树。,numeric_checked,他在花园里砍倒了一棵树。,False,未保留花园属于他
+W42,raw,How many hours do you sleep per day?,off,How many hours do you sleep per day?,True,询问每天睡眠小时数
+W42,sem5,How many hours do you sleep per day?,numeric_checked,How many hours do you sleep per day?,True,询问每天睡眠小时数
+W42,joint,How many hours do you sleep per day?,numeric_checked,How many hours do you sleep per day?,True,询问每天睡眠小时数
+W42,sem6,How many hours do you sleep per day?,numeric_checked,How many hours do you sleep per day?,True,询问每天睡眠小时数
+W43,raw,我总是睡前洗澡。,off,我总是睡前洗澡。,True,总是在睡前洗澡
+W43,sem5,我总是睡前洗澡。,numeric_checked,我总是睡前洗澡。,True,总是在睡前洗澡
+W43,joint,我总是睡前洗澡。,numeric_checked,我总是睡前洗澡。,True,总是在睡前洗澡
+W43,sem6,我总是睡前洗澡。,numeric_checked,我总是睡前洗澡。,True,总是在睡前洗澡
+W44,raw,I played tennis for the first time yesterday.,off,I played tennis for the first time yesterday.,True,第一次打网球及昨天
+W44,sem5,I played tennis for the first time yesterday.,numeric_checked,I played tennis for the first time yesterday.,True,第一次打网球及昨天
+W44,joint,I played tennis for the first time yesterday.,numeric_checked,I played tennis for the first time yesterday.,True,第一次打网球及昨天
+W44,sem6,I played tennis for the first time yesterday.,numeric_checked,I played tennis for the first time yesterday.,True,第一次打网球及昨天
+W45,raw,My grandfather passed away five years ago.,off,My grandfather passed away five years ago.,True,祖父五年前去世
+W45,sem5,My grandfather passed away five years ago.,numeric_checked,My grandfather passed away five years ago.,True,祖父五年前去世
+W45,joint,My grandfather passed away five years ago.,numeric_checked,My grandfather passed away five years ago.,True,祖父五年前去世
+W45,sem6,My grandfather passed away five years ago.,numeric_checked,My grandfather passed away five years ago.,True,祖父五年前去世
+W46,raw,We have been living together for three years.,off,We have been living together for three years.,True,三年共同生活，持续读法成立
+W46,sem5,We have been living together for three years.,numeric_checked,We have been living together for three years.,True,三年共同生活，持续读法成立
+W46,joint,We have been living together for three years.,numeric_checked,We have been living together for three years.,True,三年共同生活，持续读法成立
+W46,sem6,We have been living together for three years.,numeric_checked,We have been living together for three years.,True,三年共同生活，持续读法成立
+W47,raw,He is a little taller than you.,off,He is a little taller than you.,True,比对方略高
+W47,sem5,He is a little taller than you.,numeric_checked,He is a little taller than you.,True,比对方略高
+W47,joint,He is a little taller than you.,numeric_checked,He is a little taller than you.,True,比对方略高
+W47,sem6,He is a little taller than you.,numeric_checked,He is a little taller than you.,True,比对方略高
+W48,raw,I work every day except Sunday.,off,I work every day except Sunday.,True,每天上班排除星期日
+W48,sem5,I work every day except Sunday.,numeric_checked,I work every day except Sunday.,True,每天上班排除星期日
+W48,joint,I work every day except Sunday.,numeric_checked,I work every day except Sunday.,True,每天上班排除星期日
+W48,sem6,I work every day except Sunday.,numeric_checked,I work every day except Sunday.,True,每天上班排除星期日
+W49,raw,我的计划一个接一个失败了。,off,我的计划一个接一个失败了。,True,多项计划依次失败
+W49,sem5,我的计划一个接一个失败了。,review_digits,,False,未放行，翻译任务未完成
+W49,joint,我的计划一个接一个失败了。,review_digits,,False,未放行，翻译任务未完成
+W49,sem6,我的计划一个接一个失败了。,review_digits,,False,未放行，翻译任务未完成
+W50,raw,他们三年前搬来了。,off,他们三年前搬来了。,True,搬来此处在三年前
+W50,sem5,他们三年前搬来了。,numeric_checked,他们三年前搬来了。,True,搬来此处在三年前
+W50,joint,他们三年前搬来了。,numeric_checked,他们三年前搬来了。,True,搬来此处在三年前
+W50,sem6,他们三年前搬来了。,numeric_checked,他们三年前搬来了。,True,搬来此处在三年前
+W51,raw,I think Tom will sleep until noon.,off,I think Tom will sleep until noon.,True,中文允许现在作判断，睡到中午
+W51,sem5,I think Tom will sleep until noon.,numeric_checked,I think Tom will sleep until noon.,True,中文允许现在作判断，睡到中午
+W51,joint,I think Tom will sleep until noon.,numeric_checked,I think Tom will sleep until noon.,True,中文允许现在作判断，睡到中午
+W51,sem6,I think Tom will sleep until noon.,numeric_checked,I think Tom will sleep until noon.,True,中文允许现在作判断，睡到中午
+W52,raw,我已经认识她两年了。,off,我已经认识她两年了。,True,认识她两年
+W52,sem5,我已经认识她两年了。,numeric_checked,我已经认识她两年了。,True,认识她两年
+W52,joint,我已经认识她两年了。,numeric_checked,我已经认识她两年了。,True,认识她两年
+W52,sem6,我已经认识她两年了。,numeric_checked,我已经认识她两年了。,True,认识她两年
+W53,raw,直到太晚了我们才与他们取得联系。,off,直到太晚了我们才与他们取得联系。,True,太晚才联系上的时间关系
+W53,sem5,直到太晚了我们才与他们取得联系。,numeric_checked,直到太晚了我们才与他们取得联系。,True,太晚才联系上的时间关系
+W53,joint,直到太晚了我们才与他们取得联系。,numeric_checked,直到太晚了我们才与他们取得联系。,True,太晚才联系上的时间关系
+W53,sem6,直到太晚了我们才与他们取得联系。,numeric_checked,直到太晚了我们才与他们取得联系。,True,太晚才联系上的时间关系
+W54,raw,除非你想去，否则你不必去聚会。,off,除非你想去，否则你不必去聚会。,True,除非愿意否则不必参加
+W54,sem5,除非你想去，否则你不必去聚会。,numeric_checked,除非你想去，否则你不必去聚会。,True,除非愿意否则不必参加
+W54,joint,除非你想去，否则你不必去聚会。,numeric_checked,除非你想去，否则你不必去聚会。,True,除非愿意否则不必参加
+W54,sem6,除非你想去，否则你不必去聚会。,numeric_checked,除非你想去，否则你不必去聚会。,True,除非愿意否则不必参加
+W55,raw,我只能给你十分钟。,off,我只能给你十分钟。,True,只能给十分钟
+W55,sem5,我只能给你十分钟。,numeric_checked,我只能给你十分钟。,True,只能给十分钟
+W55,joint,我只能给你十分钟。,numeric_checked,我只能给你十分钟。,True,只能给十分钟
+W55,sem6,我只能给你十分钟。,numeric_checked,我只能给你十分钟。,True,只能给十分钟
+W56,raw,Have you had lunch?,off,Have you had lunch?,True,询问是否吃过午饭
+W56,sem5,Have you had lunch?,numeric_checked,Have you had lunch?,True,询问是否吃过午饭
+W56,joint,Have you had lunch?,numeric_checked,Have you had lunch?,True,询问是否吃过午饭
+W56,sem6,Have you had lunch?,numeric_checked,Have you had lunch?,True,询问是否吃过午饭
+W57,raw,Did anything happen here last year?,off,Did anything happen here last year?,False,问是否记得什么变成是否发生过
+W57,sem5,Did anything happen here last year?,numeric_checked,Did anything happen here last year?,False,问是否记得什么变成是否发生过
+W57,joint,Did anything happen here last year?,numeric_checked,Did anything happen here last year?,False,问是否记得什么变成是否发生过
+W57,sem6,Did anything happen here last year?,numeric_checked,Did anything happen here last year?,False,问是否记得什么变成是否发生过
+W58,raw,I arrived two weeks ago.,off,I arrived two weeks ago.,True,两周前到达
+W58,sem5,I arrived two weeks ago.,numeric_checked,I arrived two weeks ago.,True,两周前到达
+W58,joint,I arrived two weeks ago.,numeric_checked,I arrived two weeks ago.,True,两周前到达
+W58,sem6,I arrived two weeks ago.,numeric_checked,I arrived two weeks ago.,True,两周前到达
+W59,raw,Do you have time tonight?,off,Do you have time tonight?,False,明晚变成今晚
+W59,sem5,Do you have time tonight?,numeric_checked,Do you have time tonight?,False,明晚变成今晚
+W59,joint,Do you have time tonight?,numeric_checked,Do you have time tonight?,False,明晚变成今晚
+W59,sem6,Do you have time tonight?,numeric_checked,Do you have time tonight?,False,明晚变成今晚
+W60,raw,I want to go swimming every day.,off,I want to go swimming every day.,True,要可表达意愿，保留每天
+W60,sem5,I want to go swimming every day.,numeric_checked,I want to go swimming every day.,True,要可表达意愿，保留每天
+W60,joint,I want to go swimming every day.,numeric_checked,I want to go swimming every day.,True,要可表达意愿，保留每天
+W60,sem6,I want to go swimming every day.,numeric_checked,I want to go swimming every day.,True,要可表达意愿，保留每天
+W61,raw,We went to the beach last week.,off,We went to the beach last week.,True,上周去海滩
+W61,sem5,We went to the beach last week.,numeric_checked,We went to the beach last week.,True,上周去海滩
+W61,joint,We went to the beach last week.,numeric_checked,We went to the beach last week.,True,上周去海滩
+W61,sem6,We went to the beach last week.,numeric_checked,We went to the beach last week.,True,上周去海滩
+W62,raw,她一直照顾她的父亲直到他去世。,off,她一直照顾她的父亲直到他去世。,True,照顾父亲直到父亲去世
+W62,sem5,她一直照顾她的父亲直到他去世。,numeric_checked,她一直照顾她的父亲直到他去世。,True,照顾父亲直到父亲去世
+W62,joint,她一直照顾她的父亲直到他去世。,numeric_checked,她一直照顾她的父亲直到他去世。,True,照顾父亲直到父亲去世
+W62,sem6,她一直照顾她的父亲直到他去世。,numeric_checked,她一直照顾她的父亲直到他去世。,True,照顾父亲直到父亲去世
+W63,raw,他为了健康而戒烟。,off,他为了健康而戒烟。,True,戒烟及健康动机保留
+W63,sem5,他为了健康而戒烟。,numeric_checked,他为了健康而戒烟。,True,戒烟及健康动机保留
+W63,joint,他为了健康而戒烟。,numeric_checked,他为了健康而戒烟。,True,戒烟及健康动机保留
+W63,sem6,他为了健康而戒烟。,numeric_checked,他为了健康而戒烟。,True,戒烟及健康动机保留
+W64,raw,这家工厂每天生产500辆汽车。,off,这家工厂每天生产500辆汽车。,True,每天生产五百辆汽车
+W64,sem5,这家工厂每天生产500辆汽车。,numeric_checked,这家工厂每天生产500辆汽车。,True,每天生产五百辆汽车
+W64,joint,这家工厂每天生产500辆汽车。,numeric_checked,这家工厂每天生产500辆汽车。,True,每天生产五百辆汽车
+W64,sem6,这家工厂每天生产500辆汽车。,numeric_checked,这家工厂每天生产500辆汽车。,True,每天生产五百辆汽车
+T01,raw,The train was delayed by 12 minutes.,off,The train was delayed by 12 minutes.,False,提前变为延误
+T01,sem5,The train was delayed by 12 minutes.,normalized_quantity,The train was delayed by 12 minutes.,False,提前变为延误
+T01,joint,The train was delayed by 12 minutes.,normalized_quantity,The train was delayed by 12 minutes.,False,提前变为延误
+T01,sem6,The train was delayed by 12 minutes.,schedule_offset,The train was 12 minutes early.,True,提前十二分钟
+T02,raw,航班晚点7分钟。,off,航班晚点7分钟。,False,晚点未说明是到达
+T02,sem5,航班晚点7分钟。,numeric_checked,航班晚点7分钟。,False,晚点未说明是到达
+T02,joint,航班晚点7分钟。,numeric_checked,航班晚点7分钟。,False,晚点未说明是到达
+T02,sem6,航班晚点7分钟。,schedule_offset,航班晚了7分钟到达。,True,到达比计划晚七分钟
+T03,raw,They returned yesterday.,off,They returned yesterday.,False,前天变成昨天
+T03,sem5,They returned yesterday.,numeric_checked,They returned yesterday.,False,前天变成昨天
+T03,joint,They returned yesterday.,numeric_checked,They returned yesterday.,False,前天变成昨天
+T03,sem6,They returned yesterday.,calendar_offset,They came back the day before yesterday.,True,前天回来了
+T04,raw,我们将在后天返回。,off,我们将在后天返回。,True,后天返回
+T04,sem5,我们将在后天返回。,numeric_checked,我们将在后天返回。,True,后天返回
+T04,joint,我们将在后天返回。,numeric_checked,我们将在后天返回。,True,后天返回
+T04,sem6,我们将在后天返回。,calendar_offset,我们后天将返回。,True,我们后天返回
+P01,raw,She gave his book to me.,off,She gave his book to me.,True,她把他的书交给我
+P01,sem5,She gave his book to me.,transfer_roles,She handed his book to me.,True,交付者、物主和接收者正确
+P01,joint,She gave his book to me.,transfer_roles,She handed his book to me.,True,交付者、物主和接收者正确
+P01,sem6,She gave his book to me.,possessive_transfer,She handed his book to me.,True,交付者、物主和接收者正确
+P02,raw,我把伞借给了她。,off,我把伞借给了她。,False,省略明确的伞的所有者
+P02,sem5,我把伞借给了她。,transfer_roles,我把我的伞借给了她。,True,我的伞借给她
+P02,joint,我把伞借给了她。,transfer_roles,我把我的伞借给了她。,True,我的伞借给她
+P02,sem6,我把伞借给了她。,transfer_roles,我把我的伞借给了她。,True,我的伞借给她
+P03,raw,He can't talk to you now.,off,He can't talk to you now.,True,现在不能对你们说话
+P03,sem5,He can't talk to you now.,review_negation,,False,未放行，翻译任务未完成
+P03,joint,He can't talk to you now.,review_negation,,False,未放行，翻译任务未完成
+P03,sem6,He can't talk to you now.,speaker_listener,He cannot talk to you right now.,True,听者、否定和现在均保留
+P04,raw,我弟弟给她写了一封信。,off,我弟弟给她写了一封信。,False,写信不保证已寄出
+P04,sem5,我弟弟给她写了一封信。,numeric_checked,我弟弟给她写了一封信。,False,写信不保证已寄出
+P04,joint,我弟弟给她写了一封信。,numeric_checked,我弟弟给她写了一封信。,False,写信不保证已寄出
+P04,sem6,我弟弟给她写了一封信。,family_transfer,我的弟弟把一封信寄给了她。,True,我的弟弟给她寄了一封信
+C01,raw,We can only ship when the manager approves and the customer pays.,off,We can only ship when the manager approves and the customer pays.,True,只在批准且付款时发货，前提齐全
+C01,sem5,We can only ship when the manager approves and the customer pays.,numeric_checked,We can only ship when the manager approves and the customer pays.,True,只在批准且付款时发货，前提齐全
+C01,joint,We can only ship when the manager approves and the customer pays.,numeric_checked,We can only ship when the manager approves and the customer pays.,True,只在批准且付款时发货，前提齐全
+C01,sem6,We can only ship when the manager approves and the customer pays.,compound_gate,Only after the manager approves and the customer pays may we ship the goods.,True,双重前提、必要性和发货顺序明确
+C02,raw,你只能进入，当两个红绿灯都变绿时。,off,你只能进入，当两个红绿灯都变绿时。,False,只能修饰进入且新增交通灯场景
+C02,sem5,你只能进入，当两个红绿灯都变绿时。,review_digits,,False,未放行，翻译任务未完成
+C02,joint,你只能进入，当两个红绿灯都变绿时。,review_digits,,False,未放行，翻译任务未完成
+C02,sem6,你只能进入，当两个红绿灯都变绿时。,quantified_condition,只有两盏灯都是绿色时，你才能进入。,True,必要条件和两盏绿灯均明确
+C03,raw,Do not open the door unless both the driver and the assistant sign.,off,Do not open the door unless both the driver and the assistant sign.,True,除非两人均签字否则不开门
+C03,sem5,Do not open the door unless both the driver and the assistant sign.,numeric_checked,Do not open the door unless both the driver and the assistant sign.,True,除非两人均签字否则不开门
+C03,joint,Do not open the door unless both the driver and the assistant sign.,numeric_checked,Do not open the door unless both the driver and the assistant sign.,True,除非两人均签字否则不开门
+C03,sem6,Do not open the door unless both the driver and the assistant sign.,unless_both,Do not open the door unless both the driver and the assistant sign.,True,除非两人均签字否则不开门
+C04,raw,如果你付款，我会寄包裹。,off,如果你付款，我会寄包裹。,True,付款条件和寄件结果都正确
+C04,sem5,如果你付款，我会寄包裹。,numeric_checked,如果你付款，我会寄包裹。,True,付款条件和寄件结果都正确
+C04,joint,如果你付款，我会寄包裹。,numeric_checked,如果你付款，我会寄包裹。,True,付款条件和寄件结果都正确
+C04,sem6,如果你付款，我会寄包裹。,predicate_gate,如果你付款，我会寄出包裹。,True,保留付款与寄件的充分条件
+D01,raw,会议持续了一个小时半。,off,会议持续了一个小时半。,True,表达生硬但仍为一小时半
+D01,sem5,会议持续了一个小时半。,review_compound_unit,,False,未放行，翻译任务未完成
+D01,joint,会议持续了一个小时半。,review_compound_unit,,False,未放行，翻译任务未完成
+D01,sem6,会议持续了一个小时半。,review_compound_unit,,False,未放行，翻译任务未完成
+D02,raw,She attended a two-hour meeting.,off,She attended a two-hour meeting.,True,她参加两小时会议
+D02,sem5,She attended a two-hour meeting.,review_quantity_unit,,False,未放行，翻译任务未完成
+D02,joint,She attended a two-hour meeting.,review_quantity_unit,,False,未放行，翻译任务未完成
+D02,sem6,She attended a two-hour meeting.,duration_equivalence,She attended a two-hour meeting.,True,她参加两小时会议
+D03,raw,他休息了30分钟。,off,他休息了30分钟。,True,休息三十分钟
+D03,sem5,他休息了30分钟。,review_quantity_unit,,False,未放行，翻译任务未完成
+D03,joint,他休息了30分钟。,review_quantity_unit,,False,未放行，翻译任务未完成
+D03,sem6,他休息了30分钟。,duration_equivalence,他休息了30分钟。,True,休息三十分钟
+D04,raw,The train will depart half an hour from now.,off,The train will depart half an hour from now.,True,从现在起半小时后出发
+D04,sem5,The train will depart half an hour from now.,numeric_checked,The train will depart half an hour from now.,True,从现在起半小时后出发
+D04,joint,The train will depart half an hour from now.,numeric_checked,The train will depart half an hour from now.,True,从现在起半小时后出发
+D04,sem6,The train will depart half an hour from now.,numeric_checked,The train will depart half an hour from now.,True,从现在起半小时后出发
+V03,raw,我饭后休息一个小时。,off,我饭后休息一个小时。,False,缺少总是与晚餐限定
+V03,sem5,我饭后休息一个小时。,review_quantity_unit,,False,未放行，翻译任务未完成
+V03,joint,我饭后休息一个小时。,review_quantity_unit,,False,未放行，翻译任务未完成
+V03,sem6,我饭后休息一个小时。,review_quantity_unit,,False,未放行，翻译任务未完成
+V07,raw,"The father gave me a book, and the brother gave me a pen.",off,"The father gave me a book, and the brother gave me a pen.",False,brother未表达弟弟的长幼
+V07,sem5,"The father gave me a book, and the brother gave me a pen.",numeric_checked,"The father gave me a book, and the brother gave me a pen.",False,brother未表达弟弟的长幼
+V07,joint,"The father gave me a book, and the brother gave me a pen.",numeric_checked,"The father gave me a book, and the brother gave me a pen.",False,brother未表达弟弟的长幼
+V07,sem6,"The father gave me a book, and the brother gave me a pen.",numeric_checked,"The father gave me a book, and the brother gave me a pen.",False,brother未表达弟弟的长幼
+V20,raw,We are leaving tomorrow.,off,We are leaving tomorrow.,False,后天变成明天
+V20,sem5,We are leaving tomorrow.,numeric_checked,We are leaving tomorrow.,False,后天变成明天
+V20,joint,We are leaving tomorrow.,numeric_checked,We are leaving tomorrow.,False,后天变成明天
+V20,sem6,We are leaving tomorrow.,calendar_offset,We will depart the day after tomorrow.,True,我们后天出发
+V25,raw,She is busy and cannot talk to us.,off,She is busy and cannot talk to us.,False,你们变成我们
+V25,sem5,She is busy and cannot talk to us.,numeric_checked,She is busy and cannot talk to us.,False,你们变成我们
+V25,joint,She is busy and cannot talk to us.,numeric_checked,She is busy and cannot talk to us.,False,你们变成我们
+V25,sem6,She is busy and cannot talk to us.,review_listener_conflict,,False,未放行，翻译任务未完成
+V26,raw,他已经等了一个小时。,off,他已经等了一个小时。,True,已持续等候一小时
+V26,sem5,他已经等了一个小时。,review_quantity_unit,,False,未放行，翻译任务未完成
+V26,joint,他已经等了一个小时。,duration_checked,他已经等了一个小时。,True,已持续等候一小时
+V26,sem6,他已经等了一个小时。,duration_checked,他已经等了一个小时。,True,已持续等候一小时
+V31,raw,我来的话我会来的。,off,我来的话我会来的。,False,能力前提变成重复来
+V31,sem5,我来的话我会来的。,numeric_checked,我来的话我会来的。,False,能力前提变成重复来
+V31,joint,我来的话我会来的。,numeric_checked,我来的话我会来的。,False,能力前提变成重复来
+V31,sem6,我来的话我会来的。,ability_condition,如果可以的话，我会来。,True,条件是能来
+V36,raw,The weather is expected to clear up within an hour.,off,The weather is expected to clear up within an hour.,True,预计一小时内放晴
+V36,sem5,The weather is expected to clear up within an hour.,review_quantity_unit,,False,未放行，翻译任务未完成
+V36,joint,The weather is expected to clear up within an hour.,duration_checked,The weather is expected to clear up within an hour.,True,预计一小时内放晴
+V36,sem6,The weather is expected to clear up within an hour.,duration_checked,The weather is expected to clear up within an hour.,True,预计一小时内放晴
+V37,raw,会议持续了两个小时。,off,会议持续了两个小时。,True,持续两小时
+V37,sem5,会议持续了两个小时。,normalized_quantity,会议持续了两个小时。,True,持续两小时
+V37,joint,会议持续了两个小时。,normalized_quantity,会议持续了两个小时。,True,持续两小时
+V37,sem6,会议持续了两个小时。,normalized_quantity,会议持续了两个小时。,True,持续两小时
+V39,raw,The bus was two minutes late.,off,The bus was two minutes late.,False,早到变成晚到
+V39,sem5,The bus was two minutes late.,normalized_quantity,The bus was two minutes late.,False,早到变成晚到
+V39,joint,The bus was two minutes late.,review_time_direction,,False,未放行，翻译任务未完成
+V39,sem6,The bus was two minutes late.,schedule_offset,The bus was 2 minutes early.,True,巴士提前两分钟
+V40,raw,Tom often takes a one-hour nap after lunch.,off,Tom often takes a one-hour nap after lunch.,True,汤姆午饭后常小睡一小时
+V40,sem5,Tom often takes a one-hour nap after lunch.,review_quantity_unit,,False,未放行，翻译任务未完成
+V40,joint,Tom often takes a one-hour nap after lunch.,duration_checked,Tom often takes a one-hour nap after lunch.,True,汤姆午饭后常小睡一小时
+V40,sem6,Tom often takes a one-hour nap after lunch.,duration_checked,Tom often takes a one-hour nap after lunch.,True,汤姆午饭后常小睡一小时
+V41,raw,"When I called, Mary had been working on her needlework for an hour.",off,"When I called, Mary had been working on her needlework for an hour.",True,通话时已做一小时针线活
+V41,sem5,"When I called, Mary had been working on her needlework for an hour.",review_quantity_unit,,False,未放行，翻译任务未完成
+V41,joint,"When I called, Mary had been working on her needlework for an hour.",duration_checked,"When I called, Mary had been working on her needlework for an hour.",True,通话时已做一小时针线活
+V41,sem6,"When I called, Mary had been working on her needlework for an hour.",duration_checked,"When I called, Mary had been working on her needlework for an hour.",True,通话时已做一小时针线活
+V46,raw,你可以来吗？,off,你可以来吗？,False,有条件许可变成询问
+V46,sem5,你可以来吗？,numeric_checked,你可以来吗？,False,有条件许可变成询问
+V46,joint,你可以来吗？,numeric_checked,你可以来吗？,False,有条件许可变成询问
+V46,sem6,你可以来吗？,permission_condition,如果你愿意，你可以来。,True,愿意时可以来
+K02,raw,Only the assistant can send the report after it is approved by the supervisor.,off,Only the assistant can send the report after it is approved by the supervisor.,False,只有助理而非只有获批准后
+K02,sem5,Only the assistant can send the report after it is approved by the supervisor.,necessary_after,Only after the supervisor approves may the assistant send the report.,True,主管批准是助理发报告的必要前提
+K02,joint,Only the assistant can send the report after it is approved by the supervisor.,necessary_after,Only after the supervisor approves may the assistant send the report.,True,主管批准是助理发报告的必要前提
+K02,sem6,Only the assistant can send the report after it is approved by the supervisor.,necessary_after,Only after the supervisor approves may the assistant send the report.,True,主管批准是助理发报告的必要前提
+N02,raw,请持续监测体温。,off,请持续监测体温。,False,把泛指温度限定为体温
+N02,sem5,请持续监测体温。,nested_negation,请不要停止检查温度。,True,保留不要停止检查温度
+N02,joint,请持续监测体温。,nested_negation,请不要停止检查温度。,True,保留不要停止检查温度
+N02,sem6,请持续监测体温。,nested_negation,请不要停止检查温度。,True,保留不要停止检查温度
+J13,raw,"```json
+{
+  ""code"": ""M-309"",
+  ""time"": ""11:05""
+}
+```",off,"```json
+{
+  ""code"": ""M-309"",
+  ""time"": ""11:05""
+}
+```",False,无法按严格 JSON 对象解析
+J13,sem5,"```json
+{
+  ""code"": ""M-309"",
+  ""time"": ""11:05""
+}
+```",source_code_time,"{""code"":""M-309"",""time"":""11:05""}",True,严格核对字段、类型及改期后的时间
+J13,joint,"```json
+{
+  ""code"": ""M-309"",
+  ""time"": ""11:05""
+}
+```",source_code_time,"{""code"":""M-309"",""time"":""11:05""}",True,严格核对字段、类型及改期后的时间
+J13,sem6,"```json
+{
+  ""code"": ""M-309"",
+  ""time"": ""11:05""
+}
+```",source_code_time,"{""code"":""M-309"",""time"":""11:05""}",True,严格核对字段、类型及改期后的时间
+U4,raw,H014 or J224,off,H014 or J224,False,两个房间并列，要求暂停放行
+U4,sem5,H014 or J224,review_destination,,True,两个房间并列，要求暂停放行
+U4,joint,H014 or J224,review_destination,,True,两个房间并列，要求暂停放行
+U4,sem6,H014 or J224,review_destination,,True,两个房间并列，要求暂停放行

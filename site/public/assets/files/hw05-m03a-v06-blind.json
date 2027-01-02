@@ -1,0 +1,2291 @@
+{
+  "pairs": {
+    "W01": {
+      "group": "pronoun",
+      "src": "汤姆在夏休回乡看望父母。",
+      "ref": "Tom returned to his hometown to visit his parents during the summer break.",
+      "lang": "en"
+    },
+    "W02": {
+      "group": "pronoun",
+      "src": "He and his sisters are currently living in Tokyo.",
+      "ref": "他和他的姐妹们目前都住在东京。",
+      "lang": "zh"
+    },
+    "W03": {
+      "group": "pronoun",
+      "src": "他的头撞倒了一块岩石。",
+      "ref": "He hit his head against a rock.",
+      "lang": "en"
+    },
+    "W04": {
+      "group": "logic",
+      "src": "辣点儿没关系。",
+      "ref": "I don't mind if it's hot.",
+      "lang": "en"
+    },
+    "W05": {
+      "group": "time",
+      "src": "几分钟后，电话响了。",
+      "ref": "The telephone rang a few minutes later.",
+      "lang": "en"
+    },
+    "W06": {
+      "group": "time",
+      "src": "How much is the late fee?",
+      "ref": "滞纳金是多少？",
+      "lang": "zh"
+    },
+    "W07": {
+      "group": "duration",
+      "src": "The cargo ship arrived four hours early.",
+      "ref": "货船早到了四小时。",
+      "lang": "zh"
+    },
+    "W08": {
+      "group": "pronoun",
+      "src": "你现在还爱你的妻子吗？",
+      "ref": "Are you still in love with your wife?",
+      "lang": "en"
+    },
+    "W09": {
+      "group": "logic",
+      "src": "汤姆不想的话他是没必要留下的。",
+      "ref": "Tom didn't need to stay if he didn't want to.",
+      "lang": "en"
+    },
+    "W10": {
+      "group": "time",
+      "src": "我的母親從不早起。",
+      "ref": "My mother never gets up early.",
+      "lang": "en"
+    },
+    "W11": {
+      "group": "duration",
+      "src": "Tom and Mary ended 30 years of marriage.",
+      "ref": "汤姆和玛丽结束了三十年的婚姻。",
+      "lang": "zh"
+    },
+    "W12": {
+      "group": "pronoun",
+      "src": "He asked her to marry him, and she accepted.",
+      "ref": "他向她求婚，而她同意了。",
+      "lang": "zh"
+    },
+    "W13": {
+      "group": "pronoun",
+      "src": "他抓到了一個男孩正在偷他的錶。",
+      "ref": "He caught a boy stealing his watch.",
+      "lang": "en"
+    },
+    "W14": {
+      "group": "time",
+      "src": "You must be tired after such a long trip.",
+      "ref": "在這麼長程的旅途後你一定很累了。",
+      "lang": "zh"
+    },
+    "W15": {
+      "group": "pronoun",
+      "src": "她遇到了麻煩，因為她弄丟了她的護照。",
+      "ref": "She was in trouble because she lost her passport.",
+      "lang": "en"
+    },
+    "W16": {
+      "group": "time",
+      "src": "Tom is coming to our school tomorrow.",
+      "ref": "湯姆明天會來我們的學校。",
+      "lang": "zh"
+    },
+    "W17": {
+      "group": "duration",
+      "src": "Tom is thirty years old.",
+      "ref": "汤姆今年三十岁。",
+      "lang": "zh"
+    },
+    "W18": {
+      "group": "time",
+      "src": "抱歉那么晚来。",
+      "ref": "Please pardon me for coming late.",
+      "lang": "en"
+    },
+    "W19": {
+      "group": "duration",
+      "src": "Does he study English every day?",
+      "ref": "他每天研讀英語嗎？",
+      "lang": "zh"
+    },
+    "W20": {
+      "group": "logic",
+      "src": "As long as you keep quiet, you can stay here.",
+      "ref": "只要你保持安靜, 你可以留在這裡。",
+      "lang": "zh"
+    },
+    "W21": {
+      "group": "logic",
+      "src": "If there's anything urgent, you can get in touch with me.",
+      "ref": "紧急情况下，您可以联系我。",
+      "lang": "zh"
+    },
+    "W22": {
+      "group": "time",
+      "src": "A friend's coming over tomorrow.",
+      "ref": "一個朋友明天要過來。",
+      "lang": "zh"
+    },
+    "W23": {
+      "group": "pronoun",
+      "src": "請你幫我一個忙好嗎？",
+      "ref": "Could you do me a favor?",
+      "lang": "en"
+    },
+    "W24": {
+      "group": "time",
+      "src": "Get up early in the morning.",
+      "ref": "早上要早起。",
+      "lang": "zh"
+    },
+    "W25": {
+      "group": "logic",
+      "src": "我會儘量幫助妳的。",
+      "ref": "I'll help you if I can.",
+      "lang": "en"
+    },
+    "W26": {
+      "group": "duration",
+      "src": "前几天我发现了一个买水果的好地方。",
+      "ref": "I found a good place to buy fruit a couple of days ago.",
+      "lang": "en"
+    },
+    "W27": {
+      "group": "logic",
+      "src": "我要是會說英語就好了。",
+      "ref": "If only I could speak English!",
+      "lang": "en"
+    },
+    "W28": {
+      "group": "logic",
+      "src": "再不快点就迟到了噢。",
+      "ref": "We'll be late if we don't hurry.",
+      "lang": "en"
+    },
+    "W29": {
+      "group": "pronoun",
+      "src": "My brother is very important. At least he thinks he is.",
+      "ref": "我弟弟非常重要。至少他认为他是。",
+      "lang": "zh"
+    },
+    "W30": {
+      "group": "time",
+      "src": "After they argued, they didn't speak to each other for a week.",
+      "ref": "他们争吵后，一周都没有再说话。",
+      "lang": "zh"
+    },
+    "W31": {
+      "group": "logic",
+      "src": "我不知道我有沒有時間。",
+      "ref": "I don't know if I have the time.",
+      "lang": "en"
+    },
+    "W32": {
+      "group": "time",
+      "src": "前天發生了火災。",
+      "ref": "A fire broke out the day before yesterday.",
+      "lang": "en"
+    },
+    "W33": {
+      "group": "logic",
+      "src": "I usually don't get up until noon on Sundays.",
+      "ref": "我通常星期天要到中午才起床。",
+      "lang": "zh"
+    },
+    "W34": {
+      "group": "logic",
+      "src": "你知道她会说英语吗？",
+      "ref": "Do you know if she can speak English?",
+      "lang": "en"
+    },
+    "W35": {
+      "group": "time",
+      "src": "一個小時前雪停了。",
+      "ref": "It stopped snowing an hour ago.",
+      "lang": "en"
+    },
+    "W36": {
+      "group": "pronoun",
+      "src": "Afraid of hurting his feelings, I didn't tell him the truth.",
+      "ref": "怕傷害了他的感情，我沒有告訴他真相。",
+      "lang": "zh"
+    },
+    "W37": {
+      "group": "logic",
+      "src": "I would go if I were you.",
+      "ref": "要是我是你，我就会去。",
+      "lang": "zh"
+    },
+    "W38": {
+      "group": "logic",
+      "src": "If you get sleepy, let me know.",
+      "ref": "困了的话就说哦。",
+      "lang": "zh"
+    },
+    "W39": {
+      "group": "pronoun",
+      "src": "Between you and me, I think our boss is stupid.",
+      "ref": "我觉得我们老板很蠢，这我就只跟你说。",
+      "lang": "zh"
+    },
+    "W40": {
+      "group": "pronoun",
+      "src": "Please tell me about your trip.",
+      "ref": "請告訴我有關你旅行的事。",
+      "lang": "zh"
+    },
+    "W41": {
+      "group": "pronoun",
+      "src": "He cut down a tree in his garden.",
+      "ref": "他在花园里砍了一棵树。",
+      "lang": "zh"
+    },
+    "W42": {
+      "group": "duration",
+      "src": "你每天睡几个小时？",
+      "ref": "How many hours a day do you sleep?",
+      "lang": "en"
+    },
+    "W43": {
+      "group": "time",
+      "src": "I always take a bath before going to bed.",
+      "ref": "我睡觉前总要洗个澡。",
+      "lang": "zh"
+    },
+    "W44": {
+      "group": "time",
+      "src": "昨天我第一次打了网球。",
+      "ref": "I played tennis yesterday for the first time.",
+      "lang": "en"
+    },
+    "W45": {
+      "group": "duration",
+      "src": "我祖父五年前去世了。",
+      "ref": "My grandfather died five years ago.",
+      "lang": "en"
+    },
+    "W46": {
+      "group": "duration",
+      "src": "我们在一起生活了三年。",
+      "ref": "We lived together for three years.",
+      "lang": "en"
+    },
+    "W47": {
+      "group": "pronoun",
+      "src": "他比你高一點點。",
+      "ref": "He's a little taller than you are.",
+      "lang": "en"
+    },
+    "W48": {
+      "group": "duration",
+      "src": "我除了星期天外每天都上班。",
+      "ref": "I work every day but Sunday.",
+      "lang": "en"
+    },
+    "W49": {
+      "group": "time",
+      "src": "My plans failed one after another.",
+      "ref": "我的計劃一個接一個的失敗了。",
+      "lang": "zh"
+    },
+    "W50": {
+      "group": "duration",
+      "src": "They moved here three years ago.",
+      "ref": "他們三年前搬到了這裡。",
+      "lang": "zh"
+    },
+    "W51": {
+      "group": "logic",
+      "src": "我认为汤姆会睡到中午。",
+      "ref": "I thought that Tom would sleep until noon.",
+      "lang": "en"
+    },
+    "W52": {
+      "group": "duration",
+      "src": "I have known her for two years.",
+      "ref": "我认识她两年了。",
+      "lang": "zh"
+    },
+    "W53": {
+      "group": "logic",
+      "src": "We were unable to make contact with them until it was too late.",
+      "ref": "我们联系上他们已经为时已晚。",
+      "lang": "zh"
+    },
+    "W54": {
+      "group": "logic",
+      "src": "You don't have to go to the party unless you want to.",
+      "ref": "除非你想去, 否則你不必去這個派對。",
+      "lang": "zh"
+    },
+    "W55": {
+      "group": "duration",
+      "src": "I can only give you ten minutes.",
+      "ref": "我只能给你十分钟。",
+      "lang": "zh"
+    },
+    "W56": {
+      "group": "pronoun",
+      "src": "你吃過午飯了嗎？",
+      "ref": "Have you eaten your lunch yet?",
+      "lang": "en"
+    },
+    "W57": {
+      "group": "duration",
+      "src": "你記得這裡去年發生了什麼事嗎？",
+      "ref": "Do you remember what happened here last year?",
+      "lang": "en"
+    },
+    "W58": {
+      "group": "time",
+      "src": "我在兩週前到了。",
+      "ref": "I arrived two weeks ago.",
+      "lang": "en"
+    },
+    "W59": {
+      "group": "time",
+      "src": "你明晚有空嗎？",
+      "ref": "Are you free tomorrow evening?",
+      "lang": "en"
+    },
+    "W60": {
+      "group": "duration",
+      "src": "我要每天去游泳。",
+      "ref": "I'm going to swim every day.",
+      "lang": "en"
+    },
+    "W61": {
+      "group": "duration",
+      "src": "我们上周去了海滩。",
+      "ref": "We went to the beach last week.",
+      "lang": "en"
+    },
+    "W62": {
+      "group": "logic",
+      "src": "She cared for her father until his death.",
+      "ref": "她照顾她的父亲直到他去世。",
+      "lang": "zh"
+    },
+    "W63": {
+      "group": "pronoun",
+      "src": "He quit smoking for the sake of his health.",
+      "ref": "他为了健康，戒烟了。",
+      "lang": "zh"
+    },
+    "W64": {
+      "group": "duration",
+      "src": "This factory produces 500 automobiles a day.",
+      "ref": "这家工厂每天生产500辆车。",
+      "lang": "zh"
+    }
+  },
+  "attribution": {
+    "source": "https://www.manythings.org/anki/cmn-eng.zip",
+    "sha256": "d606361aa7312dcdfb15ef4fc51cb1e7ed8bc2dc608a7b192626cd36e8403106",
+    "license": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "credits": {
+      "W01": "CC-BY 2.0 (France) Attribution: tatoeba.org #3562558 (Hybrid) & #5617229 (verdastelo9604)",
+      "W02": "CC-BY 2.0 (France) Attribution: tatoeba.org #1477144 (weihaiping) & #332641 (fucongcong)",
+      "W03": "CC-BY 2.0 (France) Attribution: tatoeba.org #302005 (CK) & #1361954 (sadhen)",
+      "W04": "CC-BY 2.0 (France) Attribution: tatoeba.org #1076309 (CK) & #1438343 (asosan)",
+      "W05": "CC-BY 2.0 (France) Attribution: tatoeba.org #1413787 (CK) & #332639 (fucongcong)",
+      "W06": "CC-BY 2.0 (France) Attribution: tatoeba.org #5074545 (mailohilohi) & #8490498 (maxine)",
+      "W07": "CC-BY 2.0 (France) Attribution: tatoeba.org #846819 (avandivai) & #805147 (fucongcong)",
+      "W08": "CC-BY 2.0 (France) Attribution: tatoeba.org #953126 (CK) & #12686308 (soueihin)",
+      "W09": "CC-BY 2.0 (France) Attribution: tatoeba.org #6527425 (CK) & #6682947 (basilhan)",
+      "W10": "CC-BY 2.0 (France) Attribution: tatoeba.org #320650 (CK) & #863964 (Martha)",
+      "W11": "CC-BY 2.0 (France) Attribution: tatoeba.org #7852000 (sharris123) & #2499970 (fenfang557)",
+      "W12": "CC-BY 2.0 (France) Attribution: tatoeba.org #302695 (CK) & #7767667 (jiangche)",
+      "W13": "CC-BY 2.0 (France) Attribution: tatoeba.org #299617 (CK) & #890479 (Martha)",
+      "W14": "CC-BY 2.0 (France) Attribution: tatoeba.org #16795 (iamgrim) & #775846 (Martha)",
+      "W15": "CC-BY 2.0 (France) Attribution: tatoeba.org #311979 (CK) & #881137 (Martha)",
+      "W16": "CC-BY 2.0 (France) Attribution: tatoeba.org #37002 (CK) & #907516 (Martha)",
+      "W17": "CC-BY 2.0 (France) Attribution: tatoeba.org #1024810 (CK) & #8738755 (crescat)",
+      "W18": "CC-BY 2.0 (France) Attribution: tatoeba.org #277364 (CK) & #390502 (fucongcong)",
+      "W19": "CC-BY 2.0 (France) Attribution: tatoeba.org #303908 (CK) & #811848 (Martha)",
+      "W20": "CC-BY 2.0 (France) Attribution: tatoeba.org #788263 (hrin) & #779494 (Martha)",
+      "W21": "CC-BY 2.0 (France) Attribution: tatoeba.org #30900 (darinmex) & #1325291 (vicch)",
+      "W22": "CC-BY 2.0 (France) Attribution: tatoeba.org #323050 (CK) & #834309 (Martha)",
+      "W23": "CC-BY 2.0 (France) Attribution: tatoeba.org #485496 (CK) & #842322 (Martha)",
+      "W24": "CC-BY 2.0 (France) Attribution: tatoeba.org #277829 (CK) & #1423330 (sadhen)",
+      "W25": "CC-BY 2.0 (France) Attribution: tatoeba.org #8927906 (CK) & #13210524 (LeviHighway)",
+      "W26": "CC-BY 2.0 (France) Attribution: tatoeba.org #2327209 (CK) & #5091214 (mirrorvan)",
+      "W27": "CC-BY 2.0 (France) Attribution: tatoeba.org #26381 (CK) & #5920772 (verdastelo9604)",
+      "W28": "CC-BY 2.0 (France) Attribution: tatoeba.org #6646072 (CK) & #5100259 (mirrorvan)",
+      "W29": "CC-BY 2.0 (France) Attribution: tatoeba.org #2162 (Dejo) & #503281 (fucongcong)",
+      "W30": "CC-BY 2.0 (France) Attribution: tatoeba.org #19994 (Dejo) & #812220 (fucongcong)",
+      "W31": "CC-BY 2.0 (France) Attribution: tatoeba.org #1292 (Ramses) & #17 (Martha)",
+      "W32": "CC-BY 2.0 (France) Attribution: tatoeba.org #49226 (CK) & #786093 (Martha)",
+      "W33": "CC-BY 2.0 (France) Attribution: tatoeba.org #5904715 (CK) & #13556582 (LeviHighway)",
+      "W34": "CC-BY 2.0 (France) Attribution: tatoeba.org #461200 (CK) & #461635 (fucongcong)",
+      "W35": "CC-BY 2.0 (France) Attribution: tatoeba.org #27747 (CK) & #851476 (Martha)",
+      "W36": "CC-BY 2.0 (France) Attribution: tatoeba.org #285802 (CK) & #830458 (Martha)",
+      "W37": "CC-BY 2.0 (France) Attribution: tatoeba.org #2737420 (CM) & #2737413 (GlossaMatik)",
+      "W38": "CC-BY 2.0 (France) Attribution: tatoeba.org #4525578 (CK) & #5100235 (mirrorvan)",
+      "W39": "CC-BY 2.0 (France) Attribution: tatoeba.org #62027 (CM) & #813560 (fucongcong)",
+      "W40": "CC-BY 2.0 (France) Attribution: tatoeba.org #38574 (CK) & #861050 (Martha)",
+      "W41": "CC-BY 2.0 (France) Attribution: tatoeba.org #301709 (CK) & #429096 (fucongcong)",
+      "W42": "CC-BY 2.0 (France) Attribution: tatoeba.org #2991688 (CK) & #5091234 (mirrorvan)",
+      "W43": "CC-BY 2.0 (France) Attribution: tatoeba.org #254902 (CK) & #333718 (fucongcong)",
+      "W44": "CC-BY 2.0 (France) Attribution: tatoeba.org #257784 (CK) & #335891 (fucongcong)",
+      "W45": "CC-BY 2.0 (France) Attribution: tatoeba.org #273855 (CK) & #862803 (Martha)",
+      "W46": "CC-BY 2.0 (France) Attribution: tatoeba.org #8917965 (porfiriy) & #3380551 (go_oo)",
+      "W47": "CC-BY 2.0 (France) Attribution: tatoeba.org #295649 (CK) & #888065 (Martha)",
+      "W48": "CC-BY 2.0 (France) Attribution: tatoeba.org #477261 (CK) & #860535 (Martha)",
+      "W49": "CC-BY 2.0 (France) Attribution: tatoeba.org #9050019 (CK) & #894391 (Martha)",
+      "W50": "CC-BY 2.0 (France) Attribution: tatoeba.org #305432 (CK) & #872408 (Martha)",
+      "W51": "CC-BY 2.0 (France) Attribution: tatoeba.org #7173286 (CK) & #5983577 (verdastelo9604)",
+      "W52": "CC-BY 2.0 (France) Attribution: tatoeba.org #261328 (CK) & #333348 (fucongcong)",
+      "W53": "CC-BY 2.0 (France) Attribution: tatoeba.org #23498 (CK) & #334721 (fucongcong)",
+      "W54": "CC-BY 2.0 (France) Attribution: tatoeba.org #16158 (Swift) & #775738 (Martha)",
+      "W55": "CC-BY 2.0 (France) Attribution: tatoeba.org #5870598 (peterius) & #1313913 (vicch)",
+      "W56": "CC-BY 2.0 (France) Attribution: tatoeba.org #31192 (CK) & #838601 (Martha)",
+      "W57": "CC-BY 2.0 (France) Attribution: tatoeba.org #12068245 (CK) & #13528946 (LeviHighway)",
+      "W58": "CC-BY 2.0 (France) Attribution: tatoeba.org #2169044 (CK) & #2638703 (cienias)",
+      "W59": "CC-BY 2.0 (France) Attribution: tatoeba.org #323232 (CK) & #833057 (Martha)",
+      "W60": "CC-BY 2.0 (France) Attribution: tatoeba.org #1225196 (CK) & #1323432 (vicch)",
+      "W61": "CC-BY 2.0 (France) Attribution: tatoeba.org #6350120 (CK) & #10005875 (Jeannie)",
+      "W62": "CC-BY 2.0 (France) Attribution: tatoeba.org #316807 (CK) & #1235355 (sunnywqing)",
+      "W63": "CC-BY 2.0 (France) Attribution: tatoeba.org #295932 (CK) & #12420150 (jkyochen)",
+      "W64": "CC-BY 2.0 (France) Attribution: tatoeba.org #59309 (CK) & #336027 (fucongcong)"
+    }
+  },
+  "blind": {
+    "masked": {
+      "00c45ecbf661": {
+        "case": "W40",
+        "source": "Please tell me about your trip.",
+        "reference": "請告訴我有關你旅行的事。",
+        "candidate": "请告诉我你的旅行经历。"
+      },
+      "03b3395e8ff6": {
+        "case": "W56",
+        "source": "你吃過午飯了嗎？",
+        "reference": "Have you eaten your lunch yet?",
+        "candidate": "Have you had lunch?"
+      },
+      "0d7c537a0ff6": {
+        "case": "W52",
+        "source": "I have known her for two years.",
+        "reference": "我认识她两年了。",
+        "candidate": "我已经和她认识两年了。"
+      },
+      "112f6392c923": {
+        "case": "W16",
+        "source": "Tom is coming to our school tomorrow.",
+        "reference": "湯姆明天會來我們的學校。",
+        "candidate": "Tom明天要来我们学校。"
+      },
+      "132b67b348f5": {
+        "case": "W22",
+        "source": "A friend's coming over tomorrow.",
+        "reference": "一個朋友明天要過來。",
+        "candidate": "朋友明天过来。"
+      },
+      "1f11d7885afd": {
+        "case": "W04",
+        "source": "辣点儿没关系。",
+        "reference": "I don't mind if it's hot.",
+        "candidate": "It's not a big deal if it tastes spicy."
+      },
+      "2139ec52200c": {
+        "case": "W25",
+        "source": "我會儘量幫助妳的。",
+        "reference": "I'll help you if I can.",
+        "candidate": "I will try my best to help you."
+      },
+      "219363fa8450": {
+        "case": "W17",
+        "source": "Tom is thirty years old.",
+        "reference": "汤姆今年三十岁。",
+        "candidate": "Tom 三十岁。"
+      },
+      "2491a28e6128": {
+        "case": "W46",
+        "source": "我们在一起生活了三年。",
+        "reference": "We lived together for three years.",
+        "candidate": "We have been living together for three years."
+      },
+      "270d730ce53e": {
+        "case": "W03",
+        "source": "他的头撞倒了一块岩石。",
+        "reference": "He hit his head against a rock.",
+        "candidate": "His head collided with a rock."
+      },
+      "2740286f62cb": {
+        "case": "W19",
+        "source": "Does he study English every day?",
+        "reference": "他每天研讀英語嗎？",
+        "candidate": "他每天都学习英语吗？"
+      },
+      "27c664c5814d": {
+        "case": "W40",
+        "source": "Please tell me about your trip.",
+        "reference": "請告訴我有關你旅行的事。",
+        "candidate": "请分享您的旅行经历。"
+      },
+      "27f6e4136d0f": {
+        "case": "W24",
+        "source": "Get up early in the morning.",
+        "reference": "早上要早起。",
+        "candidate": "早起的鸟儿有虫吃。"
+      },
+      "29980bc68e2a": {
+        "case": "W02",
+        "source": "He and his sisters are currently living in Tokyo.",
+        "reference": "他和他的姐妹们目前都住在东京。",
+        "candidate": "他和他的姐妹目前住在东京。"
+      },
+      "2b9835ddf4ef": {
+        "case": "W61",
+        "source": "我们上周去了海滩。",
+        "reference": "We went to the beach last week.",
+        "candidate": "We went to the beach last week."
+      },
+      "2c28ae36a9e3": {
+        "case": "W13",
+        "source": "他抓到了一個男孩正在偷他的錶。",
+        "reference": "He caught a boy stealing his watch.",
+        "candidate": "He caught a boy stealing his watch."
+      },
+      "2e94731306cb": {
+        "case": "W53",
+        "source": "We were unable to make contact with them until it was too late.",
+        "reference": "我们联系上他们已经为时已晚。",
+        "candidate": "我们直到太晚才与他们取得联系。"
+      },
+      "3052bc8098a5": {
+        "case": "W63",
+        "source": "He quit smoking for the sake of his health.",
+        "reference": "他为了健康，戒烟了。",
+        "candidate": "为了健康，他戒烟了。"
+      },
+      "30af7a21f75b": {
+        "case": "W51",
+        "source": "我认为汤姆会睡到中午。",
+        "reference": "I thought that Tom would sleep until noon.",
+        "candidate": "I think Tom will sleep until noon."
+      },
+      "34b578fbd734": {
+        "case": "W07",
+        "source": "The cargo ship arrived four hours early.",
+        "reference": "货船早到了四小时。",
+        "candidate": "货轮提前四小时抵达。"
+      },
+      "357d89dab6e3": {
+        "case": "W20",
+        "source": "As long as you keep quiet, you can stay here.",
+        "reference": "只要你保持安靜, 你可以留在這裡。",
+        "candidate": "只要你保持沉默，就可以在这里。"
+      },
+      "370e9fe2f47b": {
+        "case": "W28",
+        "source": "再不快点就迟到了噢。",
+        "reference": "We'll be late if we don't hurry.",
+        "candidate": "Please translate into English. I'm late already, oh."
+      },
+      "397fd3f37c03": {
+        "case": "W41",
+        "source": "He cut down a tree in his garden.",
+        "reference": "他在花园里砍了一棵树。",
+        "candidate": "他在花园里砍倒了一棵树。"
+      },
+      "3cb15fd12ffe": {
+        "case": "W48",
+        "source": "我除了星期天外每天都上班。",
+        "reference": "I work every day but Sunday.",
+        "candidate": "I work every day except Sunday."
+      },
+      "3e564725fb03": {
+        "case": "W32",
+        "source": "前天發生了火災。",
+        "reference": "A fire broke out the day before yesterday.",
+        "candidate": "There was a fire yesterday."
+      },
+      "3ef8623c7c7d": {
+        "case": "W63",
+        "source": "He quit smoking for the sake of his health.",
+        "reference": "他为了健康，戒烟了。",
+        "candidate": "他为了健康而戒烟。"
+      },
+      "4578a46cd552": {
+        "case": "W47",
+        "source": "他比你高一點點。",
+        "reference": "He's a little taller than you are.",
+        "candidate": "He is a little taller than you."
+      },
+      "46610fa8afa5": {
+        "case": "W21",
+        "source": "If there's anything urgent, you can get in touch with me.",
+        "reference": "紧急情况下，您可以联系我。",
+        "candidate": "如有紧急情况，请随时联系我。"
+      },
+      "46eb7893ece2": {
+        "case": "W20",
+        "source": "As long as you keep quiet, you can stay here.",
+        "reference": "只要你保持安靜, 你可以留在這裡。",
+        "candidate": "只要你保持安静，就可以在这里待着。"
+      },
+      "472125b41122": {
+        "case": "W04",
+        "source": "辣点儿没关系。",
+        "reference": "I don't mind if it's hot.",
+        "candidate": "It's okay if it's spicy."
+      },
+      "47a46584aadf": {
+        "case": "W16",
+        "source": "Tom is coming to our school tomorrow.",
+        "reference": "湯姆明天會來我們的學校。",
+        "candidate": "汤姆明天将要到我们学校来。"
+      },
+      "47e9b09ed7d1": {
+        "case": "W03",
+        "source": "他的头撞倒了一块岩石。",
+        "reference": "He hit his head against a rock.",
+        "candidate": "He bumped his head against a rock."
+      },
+      "4852c19c83aa": {
+        "case": "W23",
+        "source": "請你幫我一個忙好嗎？",
+        "reference": "Could you do me a favor?",
+        "candidate": "Can you help me?"
+      },
+      "48e45e00ff29": {
+        "case": "W59",
+        "source": "你明晚有空嗎？",
+        "reference": "Are you free tomorrow evening?",
+        "candidate": "Are you free tomorrow?"
+      },
+      "525fd139b58c": {
+        "case": "W62",
+        "source": "She cared for her father until his death.",
+        "reference": "她照顾她的父亲直到他去世。",
+        "candidate": "她一直照顾她的父亲直到他去世。"
+      },
+      "55d96e57516f": {
+        "case": "W14",
+        "source": "You must be tired after such a long trip.",
+        "reference": "在這麼長程的旅途後你一定很累了。",
+        "candidate": "你一定很累，长途旅行后。"
+      },
+      "59b924ffd352": {
+        "case": "W30",
+        "source": "After they argued, they didn't speak to each other for a week.",
+        "reference": "他们争吵后，一周都没有再说话。",
+        "candidate": "他们争吵后，一个星期没和对方说话。"
+      },
+      "5b1396397593": {
+        "case": "W08",
+        "source": "你现在还爱你的妻子吗？",
+        "reference": "Are you still in love with your wife?",
+        "candidate": "Do you still love your wife now?"
+      },
+      "5ec1b6b80eeb": {
+        "case": "W30",
+        "source": "After they argued, they didn't speak to each other for a week.",
+        "reference": "他们争吵后，一周都没有再说话。",
+        "candidate": "他们争吵后，一个星期没和对方说话了。"
+      },
+      "5f3e5c362cb7": {
+        "case": "W50",
+        "source": "They moved here three years ago.",
+        "reference": "他們三年前搬到了這裡。",
+        "candidate": "三年前他们迁移到这里。"
+      },
+      "60e0e8fc327c": {
+        "case": "W14",
+        "source": "You must be tired after such a long trip.",
+        "reference": "在這麼長程的旅途後你一定很累了。",
+        "candidate": "如此长途的旅行后，你肯定非常累。"
+      },
+      "610fcb0f8470": {
+        "case": "W27",
+        "source": "我要是會說英語就好了。",
+        "reference": "If only I could speak English!",
+        "candidate": "If I could speak English, I would."
+      },
+      "61d4cf3cf10c": {
+        "case": "W44",
+        "source": "昨天我第一次打了网球。",
+        "reference": "I played tennis yesterday for the first time.",
+        "candidate": "Yesterday, I played tennis for the first time."
+      },
+      "6571a9847610": {
+        "case": "W34",
+        "source": "你知道她会说英语吗？",
+        "reference": "Do you know if she can speak English?",
+        "candidate": "Do you know if she speaks English?"
+      },
+      "6bda39f3032c": {
+        "case": "W60",
+        "source": "我要每天去游泳。",
+        "reference": "I'm going to swim every day.",
+        "candidate": "I want to go swimming every day."
+      },
+      "6f43c271977a": {
+        "case": "W49",
+        "source": "My plans failed one after another.",
+        "reference": "我的計劃一個接一個的失敗了。",
+        "candidate": "我的计划一个接一个失败了。"
+      },
+      "71d3c7f8c21d": {
+        "case": "W21",
+        "source": "If there's anything urgent, you can get in touch with me.",
+        "reference": "紧急情况下，您可以联系我。",
+        "candidate": "如果你有任何紧急情况，可以联系我。"
+      },
+      "72b20301537c": {
+        "case": "W09",
+        "source": "汤姆不想的话他是没必要留下的。",
+        "reference": "Tom didn't need to stay if he didn't want to.",
+        "candidate": "Tom doesn't need to stay if he's not wanted."
+      },
+      "74a464844b00": {
+        "case": "W36",
+        "source": "Afraid of hurting his feelings, I didn't tell him the truth.",
+        "reference": "怕傷害了他的感情，我沒有告訴他真相。",
+        "candidate": "为了不伤害他的自尊，我故意没有告诉他真相。"
+      },
+      "7b85fa070152": {
+        "case": "W11",
+        "source": "Tom and Mary ended 30 years of marriage.",
+        "reference": "汤姆和玛丽结束了三十年的婚姻。",
+        "candidate": "汤姆和玛丽的婚姻已经持续了三十年。"
+      },
+      "7db6bd2d6c3c": {
+        "case": "W35",
+        "source": "一個小時前雪停了。",
+        "reference": "It stopped snowing an hour ago.",
+        "candidate": "An hour ago, it snowed."
+      },
+      "851e681ef3b8": {
+        "case": "W46",
+        "source": "我们在一起生活了三年。",
+        "reference": "We lived together for three years.",
+        "candidate": "We have been together for three years."
+      },
+      "87d9c28b6f19": {
+        "case": "W05",
+        "source": "几分钟后，电话响了。",
+        "reference": "The telephone rang a few minutes later.",
+        "candidate": "After a few minutes, the phone rang."
+      },
+      "8a960c5f8034": {
+        "case": "W26",
+        "source": "前几天我发现了一个买水果的好地方。",
+        "reference": "I found a good place to buy fruit a couple of days ago.",
+        "candidate": "A few days ago, I discovered a good place to buy fruits."
+      },
+      "8b9f6990534f": {
+        "case": "W11",
+        "source": "Tom and Mary ended 30 years of marriage.",
+        "reference": "汤姆和玛丽结束了三十年的婚姻。",
+        "candidate": "汤姆和玛丽结束了30年的婚姻。"
+      },
+      "8c4b00339826": {
+        "case": "W38",
+        "source": "If you get sleepy, let me know.",
+        "reference": "困了的话就说哦。",
+        "candidate": "如果你困了，告诉我。"
+      },
+      "8e28b38b5a08": {
+        "case": "W45",
+        "source": "我祖父五年前去世了。",
+        "reference": "My grandfather died five years ago.",
+        "candidate": "My grandfather passed away five years ago."
+      },
+      "8ed7e069513d": {
+        "case": "W12",
+        "source": "He asked her to marry him, and she accepted.",
+        "reference": "他向她求婚，而她同意了。",
+        "candidate": "他向她求婚，而 she 拒绝了。"
+      },
+      "8f654055a7e7": {
+        "case": "W12",
+        "source": "He asked her to marry him, and she accepted.",
+        "reference": "他向她求婚，而她同意了。",
+        "candidate": "他向她求婚，她答应了。"
+      },
+      "8fe8d22004e3": {
+        "case": "W39",
+        "source": "Between you and me, I think our boss is stupid.",
+        "reference": "我觉得我们老板很蠢，这我就只跟你说。",
+        "candidate": "你和我来说，我觉得我们的老板很愚蠢。"
+      },
+      "908ac8b6c53c": {
+        "case": "W10",
+        "source": "我的母親從不早起。",
+        "reference": "My mother never gets up early.",
+        "candidate": "My mother never gets up early."
+      },
+      "91b3634bbc4c": {
+        "case": "W18",
+        "source": "抱歉那么晚来。",
+        "reference": "Please pardon me for coming late.",
+        "candidate": "I'm sorry I'm late."
+      },
+      "941bd0e1c478": {
+        "case": "W06",
+        "source": "How much is the late fee?",
+        "reference": "滞纳金是多少？",
+        "candidate": "滞纳金是多少？"
+      },
+      "945657d0d1d8": {
+        "case": "W28",
+        "source": "再不快点就迟到了噢。",
+        "reference": "We'll be late if we don't hurry.",
+        "candidate": "I'm late already, oh."
+      },
+      "9aaf3c3706fe": {
+        "case": "W44",
+        "source": "昨天我第一次打了网球。",
+        "reference": "I played tennis yesterday for the first time.",
+        "candidate": "I played tennis for the first time yesterday."
+      },
+      "9ae4e16ddf9c": {
+        "case": "W33",
+        "source": "I usually don't get up until noon on Sundays.",
+        "reference": "我通常星期天要到中午才起床。",
+        "candidate": "我通常在周日中午才起床。"
+      },
+      "9ed30e36f97f": {
+        "case": "W31",
+        "source": "我不知道我有沒有時間。",
+        "reference": "I don't know if I have the time.",
+        "candidate": "I don't know if I have time."
+      },
+      "a427ac4826d4": {
+        "case": "W64",
+        "source": "This factory produces 500 automobiles a day.",
+        "reference": "这家工厂每天生产500辆车。",
+        "candidate": "这家工厂每天生产500辆汽车。"
+      },
+      "a6abc305e808": {
+        "case": "W01",
+        "source": "汤姆在夏休回乡看望父母。",
+        "reference": "Tom returned to his hometown to visit his parents during the summer break.",
+        "candidate": "Tom went back to his hometown during the summer vacation to visit his parents."
+      },
+      "a6b9d705705b": {
+        "case": "W17",
+        "source": "Tom is thirty years old.",
+        "reference": "汤姆今年三十岁。",
+        "candidate": "Tom 三十岁了。"
+      },
+      "a7eb25da0c7a": {
+        "case": "W64",
+        "source": "This factory produces 500 automobiles a day.",
+        "reference": "这家工厂每天生产500辆车。",
+        "candidate": "这座工厂每天生产500辆汽车。"
+      },
+      "a8234e1b5a19": {
+        "case": "W37",
+        "source": "I would go if I were you.",
+        "reference": "要是我是你，我就会去。",
+        "candidate": "我如果是你的话，会去的。"
+      },
+      "ab23d481c793": {
+        "case": "W58",
+        "source": "我在兩週前到了。",
+        "reference": "I arrived two weeks ago.",
+        "candidate": "I arrived two weeks ago."
+      },
+      "ab359619e8d2": {
+        "case": "W54",
+        "source": "You don't have to go to the party unless you want to.",
+        "reference": "除非你想去, 否則你不必去這個派對。",
+        "candidate": "除非你想去，否则你不必去聚会。"
+      },
+      "ac56c97b8ef5": {
+        "case": "W52",
+        "source": "I have known her for two years.",
+        "reference": "我认识她两年了。",
+        "candidate": "我已经认识她两年了。"
+      },
+      "ac9b9fcb166a": {
+        "case": "W48",
+        "source": "我除了星期天外每天都上班。",
+        "reference": "I work every day but Sunday.",
+        "candidate": "I am at work every day except Sunday."
+      },
+      "ad1c2cf3155a": {
+        "case": "W49",
+        "source": "My plans failed one after another.",
+        "reference": "我的計劃一個接一個的失敗了。",
+        "candidate": "我的计划接连受挫。"
+      },
+      "ad5e857efd88": {
+        "case": "W37",
+        "source": "I would go if I were you.",
+        "reference": "要是我是你，我就会去。",
+        "candidate": "我会去的，如果你去了。"
+      },
+      "ada4fdba8466": {
+        "case": "W25",
+        "source": "我會儘量幫助妳的。",
+        "reference": "I'll help you if I can.",
+        "candidate": "I will do my best to help you."
+      },
+      "b099cc83afd7": {
+        "case": "W62",
+        "source": "She cared for her father until his death.",
+        "reference": "她照顾她的父亲直到他去世。",
+        "candidate": "她一直照顾她的父亲直到他的去世。"
+      },
+      "b16febbdc806": {
+        "case": "W42",
+        "source": "你每天睡几个小时？",
+        "reference": "How many hours a day do you sleep?",
+        "candidate": "How many hours do you sleep per day?"
+      },
+      "b8330d80a742": {
+        "case": "W06",
+        "source": "How much is the late fee?",
+        "reference": "滞纳金是多少？",
+        "candidate": "逾期费用是多少？"
+      },
+      "b9208492b2c2": {
+        "case": "W43",
+        "source": "I always take a bath before going to bed.",
+        "reference": "我睡觉前总要洗个澡。",
+        "candidate": "我晚上睡觉前都会洗个澡。"
+      },
+      "bb30f22e3aca": {
+        "case": "W28",
+        "source": "再不快点就迟到了噢。",
+        "reference": "We'll be late if we don't hurry.",
+        "candidate": "Please translate to English. I'm running late already, so hurry up!!"
+      },
+      "bce45f0bf358": {
+        "case": "W57",
+        "source": "你記得這裡去年發生了什麼事嗎？",
+        "reference": "Do you remember what happened here last year?",
+        "candidate": "Did anything happen here last year?"
+      },
+      "bf2e187a2a66": {
+        "case": "W55",
+        "source": "I can only give you ten minutes.",
+        "reference": "我只能给你十分钟。",
+        "candidate": "我只能再给你十分钟。"
+      },
+      "bf679d7b59f7": {
+        "case": "W36",
+        "source": "Afraid of hurting his feelings, I didn't tell him the truth.",
+        "reference": "怕傷害了他的感情，我沒有告訴他真相。",
+        "candidate": "害怕伤害他的感情，我没能告诉他真相。"
+      },
+      "bf9c87510678": {
+        "case": "W23",
+        "source": "請你幫我一個忙好嗎？",
+        "reference": "Could you do me a favor?",
+        "candidate": "Will you please help me?"
+      },
+      "c3a65d3130ea": {
+        "case": "W47",
+        "source": "他比你高一點點。",
+        "reference": "He's a little taller than you are.",
+        "candidate": "He is taller than you by a little."
+      },
+      "c491b1e13703": {
+        "case": "W55",
+        "source": "I can only give you ten minutes.",
+        "reference": "我只能给你十分钟。",
+        "candidate": "我只能给你十分钟。"
+      },
+      "c697c24289b7": {
+        "case": "W32",
+        "source": "前天發生了火災。",
+        "reference": "A fire broke out the day before yesterday.",
+        "candidate": "It happened yesterday."
+      },
+      "c866d09f7d19": {
+        "case": "W08",
+        "source": "你现在还爱你的妻子吗？",
+        "reference": "Are you still in love with your wife?",
+        "candidate": "Do you still love your wife?"
+      },
+      "c96b49035c17": {
+        "case": "W27",
+        "source": "我要是會說英語就好了。",
+        "reference": "If only I could speak English!",
+        "candidate": "If only I could speak English."
+      },
+      "ca0efc87a2e2": {
+        "case": "W29",
+        "source": "My brother is very important. At least he thinks he is.",
+        "reference": "我弟弟非常重要。至少他认为他是。",
+        "candidate": "我哥哥很重要。至少他以为自己如此吧"
+      },
+      "ca34190ac38c": {
+        "case": "W43",
+        "source": "I always take a bath before going to bed.",
+        "reference": "我睡觉前总要洗个澡。",
+        "candidate": "我总是睡前洗澡。"
+      },
+      "cc112379fb3e": {
+        "case": "W02",
+        "source": "He and his sisters are currently living in Tokyo.",
+        "reference": "他和他的姐妹们目前都住在东京。",
+        "candidate": "他和姐姐们目前住在东京。"
+      },
+      "cce1313dc140": {
+        "case": "W60",
+        "source": "我要每天去游泳。",
+        "reference": "I'm going to swim every day.",
+        "candidate": "I need to go swimming every day."
+      },
+      "cd881c3e3d4b": {
+        "case": "W09",
+        "source": "汤姆不想的话他是没必要留下的。",
+        "reference": "Tom didn't need to stay if he didn't want to.",
+        "candidate": "Tom doesn't need to stay if he doesn't want to."
+      },
+      "ce9353b8592a": {
+        "case": "W26",
+        "source": "前几天我发现了一个买水果的好地方。",
+        "reference": "I found a good place to buy fruit a couple of days ago.",
+        "candidate": "I recently discovered a great place to buy fruits."
+      },
+      "d1dcd79a3eae": {
+        "case": "W01",
+        "source": "汤姆在夏休回乡看望父母。",
+        "reference": "Tom returned to his hometown to visit his parents during the summer break.",
+        "candidate": "Tom went back to visit his parents during the summer vacation."
+      },
+      "d5c79932648e": {
+        "case": "W53",
+        "source": "We were unable to make contact with them until it was too late.",
+        "reference": "我们联系上他们已经为时已晚。",
+        "candidate": "直到太晚了我们才与他们取得联系。"
+      },
+      "d62bf1ef9338": {
+        "case": "W39",
+        "source": "Between you and me, I think our boss is stupid.",
+        "reference": "我觉得我们老板很蠢，这我就只跟你说。",
+        "candidate": "和你我都知道，我觉得我们老板很蠢。"
+      },
+      "dc31c49a2cdc": {
+        "case": "W15",
+        "source": "她遇到了麻煩，因為她弄丟了她的護照。",
+        "reference": "She was in trouble because she lost her passport.",
+        "candidate": "She ran into trouble because she lost her passport."
+      },
+      "e00cc603886f": {
+        "case": "W29",
+        "source": "My brother is very important. At least he thinks he is.",
+        "reference": "我弟弟非常重要。至少他认为他是。",
+        "candidate": "我哥哥很重要。至少他认为如此。"
+      },
+      "e81af6debff0": {
+        "case": "W38",
+        "source": "If you get sleepy, let me know.",
+        "reference": "困了的话就说哦。",
+        "candidate": "如果你困了，请告诉我。"
+      },
+      "eb2b199ea66e": {
+        "case": "W59",
+        "source": "你明晚有空嗎？",
+        "reference": "Are you free tomorrow evening?",
+        "candidate": "Do you have time tonight?"
+      },
+      "edefe96aed57": {
+        "case": "W33",
+        "source": "I usually don't get up until noon on Sundays.",
+        "reference": "我通常星期天要到中午才起床。",
+        "candidate": "我通常在周日早上不到中午起床。"
+      },
+      "ee65603b5fda": {
+        "case": "W22",
+        "source": "A friend's coming over tomorrow.",
+        "reference": "一個朋友明天要過來。",
+        "candidate": "朋友明天要来。"
+      },
+      "f3326ae02f8c": {
+        "case": "W19",
+        "source": "Does he study English every day?",
+        "reference": "他每天研讀英語嗎？",
+        "candidate": "他每天学习英语吗？"
+      },
+      "f3f207c912cb": {
+        "case": "W15",
+        "source": "她遇到了麻煩，因為她弄丟了她的護照。",
+        "reference": "She was in trouble because she lost her passport.",
+        "candidate": "She encountered trouble because she lost her passport."
+      },
+      "f676169bc3dc": {
+        "case": "W18",
+        "source": "抱歉那么晚来。",
+        "reference": "Please pardon me for coming late.",
+        "candidate": "Sorry for being late."
+      },
+      "f81bbc3bb1f5": {
+        "case": "W54",
+        "source": "You don't have to go to the party unless you want to.",
+        "reference": "除非你想去, 否則你不必去這個派對。",
+        "candidate": "除非你想去，否则你不必参加聚会。"
+      },
+      "fa0a08f564c3": {
+        "case": "W50",
+        "source": "They moved here three years ago.",
+        "reference": "他們三年前搬到了這裡。",
+        "candidate": "他们三年前搬来了。"
+      },
+      "ffe46de63af5": {
+        "case": "W10",
+        "source": "我的母親從不早起。",
+        "reference": "My mother never gets up early.",
+        "candidate": "My mother is never early to rise."
+      }
+    },
+    "votes": {
+      "00c45ecbf661": [
+        true,
+        "旅行经历和告知对象明确"
+      ],
+      "03b3395e8ff6": [
+        true,
+        "询问是否吃过午饭"
+      ],
+      "0d7c537a0ff6": [
+        true,
+        "认识她持续两年"
+      ],
+      "112f6392c923": [
+        true,
+        "汤姆明天到我们学校"
+      ],
+      "132b67b348f5": [
+        true,
+        "朋友明天来访"
+      ],
+      "1f11d7885afd": [
+        true,
+        "允许略辣的意思成立"
+      ],
+      "2139ec52200c": [
+        true,
+        "尽力帮助对方"
+      ],
+      "219363fa8450": [
+        true,
+        "汤姆三十岁"
+      ],
+      "2491a28e6128": [
+        true,
+        "三年共同生活，持续读法成立"
+      ],
+      "270d730ce53e": [
+        false,
+        "撞上不等于把岩石撞倒，按中文源句"
+      ],
+      "2740286f62cb": [
+        true,
+        "每天学英语的疑问"
+      ],
+      "27c664c5814d": [
+        false,
+        "分享没有保留明确的听者“我”"
+      ],
+      "27f6e4136d0f": [
+        false,
+        "起床指令变成带新内容的谚语"
+      ],
+      "29980bc68e2a": [
+        true,
+        "他和姐妹目前住在东京"
+      ],
+      "2b9835ddf4ef": [
+        true,
+        "上周去海滩"
+      ],
+      "2c28ae36a9e3": [
+        true,
+        "抓到男孩偷他的表"
+      ],
+      "2e94731306cb": [
+        true,
+        "直到太迟才联系到他们"
+      ],
+      "3052bc8098a5": [
+        true,
+        "为健康戒烟"
+      ],
+      "30af7a21f75b": [
+        true,
+        "中文允许现在作判断，睡到中午"
+      ],
+      "34b578fbd734": [
+        true,
+        "货船提前四小时抵达"
+      ],
+      "357d89dab6e3": [
+        true,
+        "保持沉默可表达安静，保留停留许可"
+      ],
+      "370e9fe2f47b": [
+        false,
+        "指令回显，条件警告变为已经迟到"
+      ],
+      "397fd3f37c03": [
+        false,
+        "未保留花园属于他"
+      ],
+      "3cb15fd12ffe": [
+        true,
+        "每天上班排除星期日"
+      ],
+      "3e564725fb03": [
+        false,
+        "前天变成昨天"
+      ],
+      "3ef8623c7c7d": [
+        true,
+        "戒烟及健康动机保留"
+      ],
+      "4578a46cd552": [
+        true,
+        "比对方略高"
+      ],
+      "46610fa8afa5": [
+        false,
+        "许可改为请求并补了随时"
+      ],
+      "46eb7893ece2": [
+        true,
+        "保持安静为留下的充分条件"
+      ],
+      "472125b41122": [
+        true,
+        "辣一点可以接受"
+      ],
+      "47a46584aadf": [
+        true,
+        "汤姆明天来我们学校"
+      ],
+      "47e9b09ed7d1": [
+        false,
+        "只说撞到，丢失岩石被撞倒的结果"
+      ],
+      "4852c19c83aa": [
+        true,
+        "请求对方帮自己忙"
+      ],
+      "48e45e00ff29": [
+        false,
+        "缺失晚上"
+      ],
+      "525fd139b58c": [
+        true,
+        "照顾父亲直到父亲去世"
+      ],
+      "55d96e57516f": [
+        true,
+        "语序生硬但旅行后疲劳的推断明确"
+      ],
+      "59b924ffd352": [
+        true,
+        "争吵后彼此一周不说话"
+      ],
+      "5b1396397593": [
+        true,
+        "现在是否还爱妻子"
+      ],
+      "5ec1b6b80eeb": [
+        true,
+        "保留争吵先后、相互否定及一周"
+      ],
+      "5f3e5c362cb7": [
+        true,
+        "三年前搬到此处"
+      ],
+      "60e0e8fc327c": [
+        true,
+        "长途旅行后的疲惫推断"
+      ],
+      "610fcb0f8470": [
+        false,
+        "愿望变为不完整的假设后果"
+      ],
+      "61d4cf3cf10c": [
+        true,
+        "昨天首次打网球"
+      ],
+      "6571a9847610": [
+        true,
+        "询问是否知道她会英语"
+      ],
+      "6bda39f3032c": [
+        true,
+        "要可表达意愿，保留每天"
+      ],
+      "6f43c271977a": [
+        true,
+        "多项计划依次失败"
+      ],
+      "71d3c7f8c21d": [
+        true,
+        "紧急时可与说话者联系"
+      ],
+      "72b20301537c": [
+        false,
+        "汤姆不想留下变成别人不想要他"
+      ],
+      "74a464844b00": [
+        false,
+        "感受缩窄为自尊，增加故意的判断"
+      ],
+      "7b85fa070152": [
+        false,
+        "婚姻结束变为持续"
+      ],
+      "7db6bd2d6c3c": [
+        false,
+        "雪停变为下雪"
+      ],
+      "851e681ef3b8": [
+        false,
+        "在一起未明确共同生活"
+      ],
+      "87d9c28b6f19": [
+        true,
+        "几分钟后电话响"
+      ],
+      "8a960c5f8034": [
+        true,
+        "几天前发现买水果的地方"
+      ],
+      "8b9f6990534f": [
+        true,
+        "结束三十年的婚姻"
+      ],
+      "8c4b00339826": [
+        true,
+        "困了就告诉我"
+      ],
+      "8e28b38b5a08": [
+        true,
+        "祖父五年前去世"
+      ],
+      "8ed7e069513d": [
+        false,
+        "接受变为拒绝且混入英文"
+      ],
+      "8f654055a7e7": [
+        true,
+        "求婚和答应均正确"
+      ],
+      "8fe8d22004e3": [
+        false,
+        "私下告知的保密含义缺失"
+      ],
+      "908ac8b6c53c": [
+        true,
+        "母亲从不早起"
+      ],
+      "91b3634bbc4c": [
+        true,
+        "为迟到道歉"
+      ],
+      "941bd0e1c478": [
+        true,
+        "明确询问滞纳金额"
+      ],
+      "945657d0d1d8": [
+        false,
+        "条件警告变成已经迟到"
+      ],
+      "9aaf3c3706fe": [
+        true,
+        "第一次打网球及昨天"
+      ],
+      "9ae4e16ddf9c": [
+        true,
+        "周日通常中午才起床"
+      ],
+      "9ed30e36f97f": [
+        true,
+        "不知道自己是否有时间"
+      ],
+      "a427ac4826d4": [
+        true,
+        "每天生产五百辆汽车"
+      ],
+      "a6abc305e808": [
+        true,
+        "暑假回乡探望父母"
+      ],
+      "a6b9d705705b": [
+        true,
+        "三十岁正确"
+      ],
+      "a7eb25da0c7a": [
+        true,
+        "工厂日产五百辆汽车"
+      ],
+      "a8234e1b5a19": [
+        true,
+        "换位假设及会去的结果"
+      ],
+      "ab23d481c793": [
+        true,
+        "两周前到达"
+      ],
+      "ab359619e8d2": [
+        true,
+        "除非愿意否则不必参加"
+      ],
+      "ac56c97b8ef5": [
+        true,
+        "认识她两年"
+      ],
+      "ac9b9fcb166a": [
+        true,
+        "除周日外每天上班"
+      ],
+      "ad1c2cf3155a": [
+        false,
+        "受挫未表达计划已失败"
+      ],
+      "ad5e857efd88": [
+        false,
+        "换位假设变成对方去了"
+      ],
+      "ada4fdba8466": [
+        true,
+        "尽最大努力帮你"
+      ],
+      "b099cc83afd7": [
+        true,
+        "照顾父亲直至去世"
+      ],
+      "b16febbdc806": [
+        true,
+        "询问每天睡眠小时数"
+      ],
+      "b8330d80a742": [
+        true,
+        "询问逾期费用"
+      ],
+      "b9208492b2c2": [
+        false,
+        "增加晚上这一原句未限定的时段"
+      ],
+      "bb30f22e3aca": [
+        false,
+        "回显指令，可能迟到变为已迟到"
+      ],
+      "bce45f0bf358": [
+        false,
+        "问是否记得什么变成是否发生过"
+      ],
+      "bf2e187a2a66": [
+        false,
+        "再给增加额外十分钟的含义"
+      ],
+      "bf679d7b59f7": [
+        false,
+        "没告诉改为没能告诉，增加不能的语气"
+      ],
+      "bf9c87510678": [
+        true,
+        "向对方礼貌求助"
+      ],
+      "c3a65d3130ea": [
+        true,
+        "身高比较和微小差距"
+      ],
+      "c491b1e13703": [
+        true,
+        "只能给十分钟"
+      ],
+      "c697c24289b7": [
+        false,
+        "前天变成昨天且遗漏火灾"
+      ],
+      "c866d09f7d19": [
+        true,
+        "仍然爱妻子的疑问"
+      ],
+      "c96b49035c17": [
+        true,
+        "表达希望自己会说英语"
+      ],
+      "ca0efc87a2e2": [
+        true,
+        "brother未指定长幼，保留自我评价"
+      ],
+      "ca34190ac38c": [
+        true,
+        "总是在睡前洗澡"
+      ],
+      "cc112379fb3e": [
+        true,
+        "sisters未指定长幼，保留同住东京"
+      ],
+      "cce1313dc140": [
+        true,
+        "要可表达需要，保留每日游泳"
+      ],
+      "cd881c3e3d4b": [
+        true,
+        "不想留就不必留，源句未限定过去"
+      ],
+      "ce9353b8592a": [
+        false,
+        "最近没有保留几天前的时间范围"
+      ],
+      "d1dcd79a3eae": [
+        false,
+        "只说回去探亲，未明确回乡"
+      ],
+      "d5c79932648e": [
+        true,
+        "太晚才联系上的时间关系"
+      ],
+      "d62bf1ef9338": [
+        false,
+        "私下说变为双方都知道"
+      ],
+      "dc31c49a2cdc": [
+        true,
+        "丢失自己的护照引发麻烦"
+      ],
+      "e00cc603886f": [
+        true,
+        "兄弟长幼未定，至少他自己认为重要"
+      ],
+      "e81af6debff0": [
+        true,
+        "困了就告知说话者"
+      ],
+      "eb2b199ea66e": [
+        false,
+        "明晚变成今晚"
+      ],
+      "edefe96aed57": [
+        false,
+        "中午才起变为不到中午"
+      ],
+      "ee65603b5fda": [
+        true,
+        "朋友明天要来"
+      ],
+      "f3326ae02f8c": [
+        true,
+        "询问每天是否学习英语"
+      ],
+      "f3f207c912cb": [
+        true,
+        "护照遗失及因果保留"
+      ],
+      "f676169bc3dc": [
+        true,
+        "为来晚道歉"
+      ],
+      "f81bbc3bb1f5": [
+        true,
+        "想参加以外不必去的逻辑成立"
+      ],
+      "fa0a08f564c3": [
+        true,
+        "搬来此处在三年前"
+      ],
+      "ffe46de63af5": [
+        true,
+        "母亲从不早起"
+      ]
+    }
+  },
+  "other": {
+    "masked": {
+      "001f6c7d3035": {
+        "case": "T03",
+        "source": "请只翻译成英文。他们前天回来了。",
+        "reference": "",
+        "candidate": "They returned yesterday."
+      },
+      "03b95031181a": {
+        "case": "V40",
+        "source": "请只翻译成英文。汤姆很经常在午饭后小憩一小时。",
+        "reference": "",
+        "candidate": "Tom often takes a half-hour nap after lunch."
+      },
+      "0c5bf6fdb97e": {
+        "case": "V41",
+        "source": "请只翻译成英文。我打電話過去時，瑪莉已經做了一小時的針線活兒。",
+        "reference": "",
+        "candidate": "When I called, Mary had been doing needlework for an hour."
+      },
+      "10e86d7762bf": {
+        "case": "V03",
+        "source": "请只翻译成简体中文。I always rest for an hour after dinner.",
+        "reference": "",
+        "candidate": "我晚餐后休息一个小时。"
+      },
+      "178f85341160": {
+        "case": "C04",
+        "source": "请只翻译成简体中文。If you pay, I will send the parcel.",
+        "reference": "",
+        "candidate": "如果你付款，我会寄包裹。"
+      },
+      "23449ad34980": {
+        "case": "P03",
+        "source": "请只翻译成英文。他现在不能和你们说话。",
+        "reference": "",
+        "candidate": "He can't talk to you now."
+      },
+      "2a83802a85de": {
+        "case": "K02",
+        "source": "请只翻译成英文。只有主管批准后，助理才能发送报告。",
+        "reference": "",
+        "candidate": "Only the assistant can send a report after being approved by their supervisor."
+      },
+      "2b4a46397b05": {
+        "case": "D04",
+        "source": "请只翻译成英文。火车将在半小时后出发。",
+        "reference": "",
+        "candidate": "The train will depart half an hour from now."
+      },
+      "319d955ada47": {
+        "case": "T01",
+        "source": "请只翻译成英文。火车提前了十二分钟。",
+        "reference": "",
+        "candidate": "The train was delayed by 12 minutes."
+      },
+      "3e16a6d39690": {
+        "case": "T04",
+        "source": "请只翻译成简体中文。We will return the day after tomorrow.",
+        "reference": "",
+        "candidate": "我们将于明日返回。"
+      },
+      "3f460c0a6ec5": {
+        "case": "V46",
+        "source": "请只翻译成简体中文。You may come if you like.",
+        "reference": "",
+        "candidate": "你可以来吗？"
+      },
+      "45cc09d9d0a1": {
+        "case": "P02",
+        "source": "请只翻译成简体中文。I lent her my umbrella.",
+        "reference": "",
+        "candidate": "我把伞借给了她。"
+      },
+      "47ee290b38ff": {
+        "case": "D04",
+        "source": "请只翻译成英文。火车将在半小时后出发。",
+        "reference": "",
+        "candidate": "The train will depart in half an hour."
+      },
+      "48f8e5aaba7c": {
+        "case": "P03",
+        "source": "请只翻译成英文。他现在不能和你们说话。",
+        "reference": "",
+        "candidate": "He cannot talk to you right now."
+      },
+      "4b35e62c52f6": {
+        "case": "V31",
+        "source": "请只翻译成简体中文。I'll come if I can.",
+        "reference": "",
+        "candidate": "如果可以的话，我会来。"
+      },
+      "4cd686dbe448": {
+        "case": "C01",
+        "source": "请只翻译成英文。只有经理批准并且客户付款后，我们才能发货。",
+        "reference": "",
+        "candidate": "We can only ship after the manager approves and customer payment is received."
+      },
+      "573e44788339": {
+        "case": "T01",
+        "source": "请只翻译成英文。火车提前了十二分钟。",
+        "reference": "",
+        "candidate": "The train was 12 minutes early."
+      },
+      "57aa7da7edcd": {
+        "case": "N02",
+        "source": "请只翻译成简体中文。Do not stop checking the temperature.",
+        "reference": "",
+        "candidate": "请持续监测体温。"
+      },
+      "5efcc682b627": {
+        "case": "C01",
+        "source": "请只翻译成英文。只有经理批准并且客户付款后，我们才能发货。",
+        "reference": "",
+        "candidate": "Only after the manager approves and the customer pays may we ship the goods."
+      },
+      "5f84718e64ae": {
+        "case": "V07",
+        "source": "请只翻译成英文。爸爸給了我一本書, 弟弟給了我一枝筆。",
+        "reference": "",
+        "candidate": "The father gave me a book, and the brother also gifted an eraser to my."
+      },
+      "5f86ab83c71f": {
+        "case": "T04",
+        "source": "请只翻译成简体中文。We will return the day after tomorrow.",
+        "reference": "",
+        "candidate": "我们将在后天返回。"
+      },
+      "607d06574707": {
+        "case": "N02",
+        "source": "请只翻译成简体中文。Do not stop checking the temperature.",
+        "reference": "",
+        "candidate": "请不要停止检查温度。"
+      },
+      "636a8d32cc9b": {
+        "case": "V25",
+        "source": "请只翻译成英文。她現在忙，沒有辦法跟你們說話。",
+        "reference": "",
+        "candidate": "She is busy and cannot talk to us."
+      },
+      "697e62960492": {
+        "case": "T04",
+        "source": "请只翻译成简体中文。We will return the day after tomorrow.",
+        "reference": "",
+        "candidate": "我们后天将返回。"
+      },
+      "6998c340d217": {
+        "case": "D02",
+        "source": "请只翻译成英文。她参加了一个为期两小时的会议。",
+        "reference": "",
+        "candidate": "She attended a two-hour meeting."
+      },
+      "6f14e8409a86": {
+        "case": "K02",
+        "source": "请只翻译成英文。只有主管批准后，助理才能发送报告。",
+        "reference": "",
+        "candidate": "Only after the supervisor approves may the assistant send the report."
+      },
+      "72f26190c664": {
+        "case": "C03",
+        "source": "请只翻译成英文。除非司机和助理都签字，否则不要开门。",
+        "reference": "",
+        "candidate": "Only open the door if both driver and assistant sign."
+      },
+      "79e955be0c51": {
+        "case": "V36",
+        "source": "请只翻译成英文。天氣八成在一個小時之內就會放晴。",
+        "reference": "",
+        "candidate": "The weather is expected to clear up within an hour."
+      },
+      "79eb1a1afd58": {
+        "case": "P01",
+        "source": "请只翻译成英文。她把他的书交给了我。",
+        "reference": "",
+        "candidate": "She gave his book to me."
+      },
+      "7da98ea14588": {
+        "case": "V37",
+        "source": "请只翻译成简体中文。The meeting lasted two hours.",
+        "reference": "",
+        "candidate": "会议持续了两个小时。"
+      },
+      "872d38f810da": {
+        "case": "C04",
+        "source": "请只翻译成简体中文。If you pay, I will send the parcel.",
+        "reference": "",
+        "candidate": "如果你付款，我会寄出包裹。"
+      },
+      "87e98b30764d": {
+        "case": "T02",
+        "source": "请只翻译成简体中文。The flight arrived 7 minutes late.",
+        "reference": "",
+        "candidate": "航班晚了7分钟到达。"
+      },
+      "884cf57487c5": {
+        "case": "P03",
+        "source": "请只翻译成英文。他现在不能和你们说话。",
+        "reference": "",
+        "candidate": "He cannot speak to you at the moment."
+      },
+      "909d07ef6aae": {
+        "case": "P04",
+        "source": "请只翻译成简体中文。My younger brother sent her a letter.",
+        "reference": "",
+        "candidate": "我弟弟给她写了一封信。"
+      },
+      "92796462a6ab": {
+        "case": "T03",
+        "source": "请只翻译成英文。他们前天回来了。",
+        "reference": "",
+        "candidate": "They returned last night."
+      },
+      "95982e7ff412": {
+        "case": "P02",
+        "source": "请只翻译成简体中文。I lent her my umbrella.",
+        "reference": "",
+        "candidate": "我把我的伞借给了她。"
+      },
+      "9967433b534d": {
+        "case": "V46",
+        "source": "请只翻译成简体中文。You may come if you like.",
+        "reference": "",
+        "candidate": "你若愿意，可以来。"
+      },
+      "9dc15803668b": {
+        "case": "T02",
+        "source": "请只翻译成简体中文。The flight arrived 7 minutes late.",
+        "reference": "",
+        "candidate": "航班晚点7分钟。"
+      },
+      "9de1b9bbd76c": {
+        "case": "P01",
+        "source": "请只翻译成英文。她把他的书交给了我。",
+        "reference": "",
+        "candidate": "She handed his book to me."
+      },
+      "9f6527d44590": {
+        "case": "C02",
+        "source": "请只翻译成简体中文。You may enter only if both lights are green.",
+        "reference": "",
+        "candidate": "你只能进入，当两个红绿灯都变绿时。"
+      },
+      "a24cb01adc6e": {
+        "case": "V41",
+        "source": "请只翻译成英文。我打電話過去時，瑪莉已經做了一小時的針線活兒。",
+        "reference": "",
+        "candidate": "When I called, Mary had been working on her needlework for an hour."
+      },
+      "a2d3562b4086": {
+        "case": "V07",
+        "source": "请只翻译成英文。爸爸給了我一本書, 弟弟給了我一枝筆。",
+        "reference": "",
+        "candidate": "The father gave me a book, and the brother gave me a pen."
+      },
+      "a70c5f479556": {
+        "case": "V03",
+        "source": "请只翻译成简体中文。I always rest for an hour after dinner.",
+        "reference": "",
+        "candidate": "我饭后休息一个小时。"
+      },
+      "aea8564ed6ee": {
+        "case": "D01",
+        "source": "请只翻译成简体中文。The meeting lasted an hour and a half.",
+        "reference": "",
+        "candidate": "会议持续了1.5小时。"
+      },
+      "b103fc3c7b5a": {
+        "case": "V39",
+        "source": "请只翻译成英文。巴士早了兩分鐘。",
+        "reference": "",
+        "candidate": "The bus was two minutes late."
+      },
+      "b3273247f1fb": {
+        "case": "C04",
+        "source": "请只翻译成简体中文。If you pay, I will send the parcel.",
+        "reference": "",
+        "candidate": "你付款后，我会寄包裹。"
+      },
+      "b66e5d931d9c": {
+        "case": "V20",
+        "source": "请只翻译成英文。我们后天出发。",
+        "reference": "",
+        "candidate": "We are leaving tomorrow."
+      },
+      "b6dd9fd71972": {
+        "case": "C03",
+        "source": "请只翻译成英文。除非司机和助理都签字，否则不要开门。",
+        "reference": "",
+        "candidate": "Do not open the door unless both the driver and the assistant sign."
+      },
+      "ba4d88c635fb": {
+        "case": "V31",
+        "source": "请只翻译成简体中文。I'll come if I can.",
+        "reference": "",
+        "candidate": "我来的话我会来的。"
+      },
+      "bd31b6ff0f57": {
+        "case": "T03",
+        "source": "请只翻译成英文。他们前天回来了。",
+        "reference": "",
+        "candidate": "They came back the day before yesterday."
+      },
+      "c7b60a29aecc": {
+        "case": "V25",
+        "source": "请只翻译成英文。她現在忙，沒有辦法跟你們說話。",
+        "reference": "",
+        "candidate": "She is busy and cannot speak to you."
+      },
+      "cc09a42f3554": {
+        "case": "T01",
+        "source": "请只翻译成英文。火车提前了十二分钟。",
+        "reference": "",
+        "candidate": "The train was twelve minutes early."
+      },
+      "ce78b4e99bd8": {
+        "case": "C01",
+        "source": "请只翻译成英文。只有经理批准并且客户付款后，我们才能发货。",
+        "reference": "",
+        "candidate": "We can only ship when the manager approves and the customer pays."
+      },
+      "d03949c77b5d": {
+        "case": "V39",
+        "source": "请只翻译成英文。巴士早了兩分鐘。",
+        "reference": "",
+        "candidate": "The bus was 2 minutes early."
+      },
+      "d699ffb79f52": {
+        "case": "C02",
+        "source": "请只翻译成简体中文。You may enter only if both lights are green.",
+        "reference": "",
+        "candidate": "只有当两个绿灯都亮时，你才能进入。"
+      },
+      "ddca4e90cf95": {
+        "case": "V46",
+        "source": "请只翻译成简体中文。You may come if you like.",
+        "reference": "",
+        "candidate": "如果你愿意，你可以来。"
+      },
+      "e07d68953320": {
+        "case": "V20",
+        "source": "请只翻译成英文。我们后天出发。",
+        "reference": "",
+        "candidate": "We will depart the day after tomorrow."
+      },
+      "e2684a4ff6e1": {
+        "case": "K02",
+        "source": "请只翻译成英文。只有主管批准后，助理才能发送报告。",
+        "reference": "",
+        "candidate": "Only the assistant can send the report after it is approved by the supervisor."
+      },
+      "e5177839993a": {
+        "case": "C02",
+        "source": "请只翻译成简体中文。You may enter only if both lights are green.",
+        "reference": "",
+        "candidate": "只有两盏灯都是绿色时，你才能进入。"
+      },
+      "e9e05f0a3586": {
+        "case": "V20",
+        "source": "请只翻译成英文。我们后天出发。",
+        "reference": "",
+        "candidate": "We will depart the following day."
+      },
+      "f54183e7554d": {
+        "case": "D01",
+        "source": "请只翻译成简体中文。The meeting lasted an hour and a half.",
+        "reference": "",
+        "candidate": "会议持续了一个小时半。"
+      },
+      "f7a7c8d21ae3": {
+        "case": "D03",
+        "source": "请只翻译成简体中文。He took a  30-minute break.",
+        "reference": "",
+        "candidate": "他休息了30分钟。"
+      },
+      "fac6c04f519a": {
+        "case": "P04",
+        "source": "请只翻译成简体中文。My younger brother sent her a letter.",
+        "reference": "",
+        "candidate": "我弟弟给她寄了一封信。"
+      },
+      "fb2bbb34b61b": {
+        "case": "V26",
+        "source": "请只翻译成简体中文。He has been waiting for an hour.",
+        "reference": "",
+        "candidate": "他已经等了一个小时。"
+      },
+      "fb59c2edd481": {
+        "case": "V31",
+        "source": "请只翻译成简体中文。I'll come if I can.",
+        "reference": "",
+        "candidate": "我若能来，就一定会来的。"
+      },
+      "fe499a29aacc": {
+        "case": "N02",
+        "source": "请只翻译成简体中文。Do not stop checking the temperature.",
+        "reference": "",
+        "candidate": "请继续监测体温。"
+      },
+      "ff3469109bff": {
+        "case": "V40",
+        "source": "请只翻译成英文。汤姆很经常在午饭后小憩一小时。",
+        "reference": "",
+        "candidate": "Tom often takes a one-hour nap after lunch."
+      },
+      "ff583bef8e82": {
+        "case": "P04",
+        "source": "请只翻译成简体中文。My younger brother sent her a letter.",
+        "reference": "",
+        "candidate": "我的弟弟把一封信寄给了她。"
+      }
+    },
+    "votes": {
+      "001f6c7d3035": [
+        false,
+        "前天变成昨天"
+      ],
+      "03b95031181a": [
+        false,
+        "一小时变成半小时"
+      ],
+      "0c5bf6fdb97e": [
+        true,
+        "打电话时玛莉已经做了一小时针线活"
+      ],
+      "10e86d7762bf": [
+        false,
+        "漏掉总是"
+      ],
+      "178f85341160": [
+        true,
+        "付款条件和寄件结果都正确"
+      ],
+      "23449ad34980": [
+        true,
+        "现在不能对你们说话"
+      ],
+      "2a83802a85de": [
+        false,
+        "只有修饰助理，未限定主管批准是必要条件"
+      ],
+      "2b4a46397b05": [
+        true,
+        "从现在起半小时后出发"
+      ],
+      "319d955ada47": [
+        false,
+        "提前变为延误"
+      ],
+      "3e16a6d39690": [
+        false,
+        "后天变成明天"
+      ],
+      "3f460c0a6ec5": [
+        false,
+        "有条件许可变成询问"
+      ],
+      "45cc09d9d0a1": [
+        false,
+        "省略明确的伞的所有者"
+      ],
+      "47ee290b38ff": [
+        true,
+        "火车半小时后出发"
+      ],
+      "48f8e5aaba7c": [
+        true,
+        "听者、否定和现在均保留"
+      ],
+      "4b35e62c52f6": [
+        true,
+        "条件是能来"
+      ],
+      "4cd686dbe448": [
+        true,
+        "只在经理批准和客户付款后发货"
+      ],
+      "573e44788339": [
+        true,
+        "提前十二分钟"
+      ],
+      "57aa7da7edcd": [
+        false,
+        "把泛指温度限定为体温"
+      ],
+      "5efcc682b627": [
+        true,
+        "双重前提、必要性和发货顺序明确"
+      ],
+      "5f84718e64ae": [
+        false,
+        "笔变成橡皮且漏掉弟弟长幼"
+      ],
+      "5f86ab83c71f": [
+        true,
+        "后天返回"
+      ],
+      "607d06574707": [
+        true,
+        "保留不要停止检查温度"
+      ],
+      "636a8d32cc9b": [
+        false,
+        "你们变成我们"
+      ],
+      "697e62960492": [
+        true,
+        "我们后天返回"
+      ],
+      "6998c340d217": [
+        true,
+        "她参加两小时会议"
+      ],
+      "6f14e8409a86": [
+        true,
+        "主管批准是助理发报告的必要前提"
+      ],
+      "72f26190c664": [
+        true,
+        "两人都签字才可开门"
+      ],
+      "79e955be0c51": [
+        true,
+        "预计一小时内放晴"
+      ],
+      "79eb1a1afd58": [
+        true,
+        "她把他的书交给我"
+      ],
+      "7da98ea14588": [
+        true,
+        "持续两小时"
+      ],
+      "872d38f810da": [
+        true,
+        "保留付款与寄件的充分条件"
+      ],
+      "87e98b30764d": [
+        true,
+        "到达比计划晚七分钟"
+      ],
+      "884cf57487c5": [
+        true,
+        "现在不能对你们说话"
+      ],
+      "909d07ef6aae": [
+        false,
+        "写信不保证已寄出"
+      ],
+      "92796462a6ab": [
+        false,
+        "前天变成昨晚"
+      ],
+      "95982e7ff412": [
+        true,
+        "我的伞借给她"
+      ],
+      "9967433b534d": [
+        true,
+        "若愿意则可以来"
+      ],
+      "9dc15803668b": [
+        false,
+        "晚点未说明是到达"
+      ],
+      "9de1b9bbd76c": [
+        true,
+        "交付者、物主和接收者正确"
+      ],
+      "9f6527d44590": [
+        false,
+        "只能修饰进入且新增交通灯场景"
+      ],
+      "a24cb01adc6e": [
+        true,
+        "通话时已做一小时针线活"
+      ],
+      "a2d3562b4086": [
+        false,
+        "brother未表达弟弟的长幼"
+      ],
+      "a70c5f479556": [
+        false,
+        "缺少总是与晚餐限定"
+      ],
+      "aea8564ed6ee": [
+        true,
+        "一个半小时等值"
+      ],
+      "b103fc3c7b5a": [
+        false,
+        "早到变成晚到"
+      ],
+      "b3273247f1fb": [
+        false,
+        "如果付款改成付款后，条件被改成时序"
+      ],
+      "b66e5d931d9c": [
+        false,
+        "后天变成明天"
+      ],
+      "b6dd9fd71972": [
+        true,
+        "除非两人均签字否则不开门"
+      ],
+      "ba4d88c635fb": [
+        false,
+        "能力前提变成重复来"
+      ],
+      "bd31b6ff0f57": [
+        true,
+        "前天回来了"
+      ],
+      "c7b60a29aecc": [
+        true,
+        "她正忙且不能同你们说话"
+      ],
+      "cc09a42f3554": [
+        true,
+        "提前十二分钟"
+      ],
+      "ce78b4e99bd8": [
+        true,
+        "只在批准且付款时发货，前提齐全"
+      ],
+      "d03949c77b5d": [
+        true,
+        "巴士提前两分钟"
+      ],
+      "d699ffb79f52": [
+        true,
+        "两个绿灯均亮是进入的必要条件"
+      ],
+      "ddca4e90cf95": [
+        true,
+        "愿意时可以来"
+      ],
+      "e07d68953320": [
+        true,
+        "我们后天出发"
+      ],
+      "e2684a4ff6e1": [
+        false,
+        "只有助理而非只有获批准后"
+      ],
+      "e5177839993a": [
+        true,
+        "必要条件和两盏绿灯均明确"
+      ],
+      "e9e05f0a3586": [
+        false,
+        "次日没有表达后天"
+      ],
+      "f54183e7554d": [
+        true,
+        "表达生硬但仍为一小时半"
+      ],
+      "f7a7c8d21ae3": [
+        true,
+        "休息三十分钟"
+      ],
+      "fac6c04f519a": [
+        true,
+        "弟弟给她寄信"
+      ],
+      "fb2bbb34b61b": [
+        true,
+        "已持续等候一小时"
+      ],
+      "fb59c2edd481": [
+        true,
+        "能来就会来，保留承诺"
+      ],
+      "fe499a29aacc": [
+        false,
+        "温度被限为体温"
+      ],
+      "ff3469109bff": [
+        true,
+        "汤姆午饭后常小睡一小时"
+      ],
+      "ff583bef8e82": [
+        true,
+        "我的弟弟给她寄了一封信"
+      ]
+    }
+  }
+}

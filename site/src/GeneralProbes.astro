@@ -1,0 +1,104 @@
+---
+const {files,t,en}=Astro.props;
+const options=[['previous',t('旧反例 207','Previous 207')],['formats',t('格式 384','Format 384')],['target',t('新专项 96','New patterns 96')],['edge',t('边界 24','Hard cases 24')],['time',t('新题 · 时间','New · Time')],['logic',t('新题 · 条件','New · Logic')],['pronoun',t('新题 · 指代','New · Roles')],['duration',t('新题 · 时长','New · Duration')],['space',t('空格','Spaces')],['unicode',t('全角标点','Full-width')],['no_stop',t('去句号','No stop')],['instruction',t('换指令','Instruction')]];
+---
+<div class="probe5 gc" data-scope='pair' data-source={files+'-pairs.json'} data-lang={en?'en':'zh'} id="pair-browser">
+ <div class="gfilters" role="group" aria-label={t('样本分组','Sample set')}>
+  {[[ 'all',t('全部','All')],...options].map(([key,name])=><button type="button" data-set={key} aria-pressed={String(key==='all')}>{name}</button>)}
+ </div>
+ <div class="pairControls">
+  <select data-outcome aria-label={t('按实测版 v0.6 规则筛选','Filter by frozen v0.6 result')}>
+  {['all','fail','leak','hold','pass'].map((key,i)=><option value={key}>{t(['v0.6 全部判定','未通过配对','错答放行','正例误拦','整组通过'],['All v0.6 results','Pair failed','Error released','Correct held','Pair passed'])[i]}</option>)}
+  </select>
+  <button type="button" data-dir="-1" aria-label={t('上一组','Previous pair')}>←</button>
+  <select data-chosen aria-label={t('样本编号','Sample ID')}></select>
+  <button type="button" data-dir="1" aria-label={t('下一组','Next pair')}>→</button>
+ </div>
+ <div class="pairCount" aria-live="polite">{t('正在读取样本…','Loading samples…')}</div>
+ <div class="pairSpec" hidden><p><b></b> <span></span></p>
+  <div class="vspace" hidden><small>{t('空格以 · 标出','Spaces marked with ·')}</small><pre></pre></div>
+  <div class="pairGrid">{['good','bad'].map((key,i)=><div data-kind={key}>
+    <strong>{i?t('注入错误译文','Injected error'):t('注入正确译文','Correct input')}</strong><pre></pre>
+    {['sem5','joint','sem6'].map((id,j)=><div class="pairDecision" data-check={id}>
+     <b>{['v0.5',t('合并候选','Joint'),'v0.6'][j]}</b><span></span><pre></pre><code></code>
+    </div>)}
+  </div>)}</div>
+  <small class="pAllow"></small>
+ </div>
+ <a download href={files+'-pairs.json'}>{t('下载本组完整记录','Download full records')} ↓</a>
+</div>
+<script>
+for(const root of document.querySelectorAll<HTMLElement>('.probe5')){
+ const en=root.dataset.lang==='en';
+ const t=(cn:string,eng:string)=>en?eng:cn;
+ const el=(q:string)=>root.querySelector<HTMLElement>(q)!;
+ const buttons=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-set]'));
+ const state=el('[data-outcome]') as HTMLSelectElement;
+ const choice=el('[data-chosen]') as HTMLSelectElement;
+ const msg=el('.pairCount'), box=el('.pairSpec');
+ const prefix='#pair-';
+ const name=(r:any)=>r.id+(r.form?'-'+r.form:'');
+ let records:any[]=[],visible:any[]=[],set='all',ready=false;
+ function show(i:number,save=true){
+   if(!visible.length)return;
+   i=(i+visible.length)%visible.length;
+   const r=visible[i];
+   choice.selectedIndex=i;
+   msg.textContent=(i+1)+' / '+visible.length+'  ·  '+name(r);
+   el('.pairSpec p b').textContent=name(r);
+   el('.pairSpec p span').textContent=r.prompt;
+   el('.vspace').hidden=!r.form;el('.vspace pre').textContent=r.prompt.replaceAll(' ','·');
+   el('.pAllow').textContent=t('允许的译文　','Accepted outputs · ')+r.allowed.join(' / ');
+   for(const kind of ['good','bad']){
+     const side=el('[data-kind="'+kind+'"]');
+     side.querySelector('pre')!.textContent=r[kind];
+     for(const row of side.querySelectorAll<HTMLElement>('[data-check]')){
+       const {rule,final}=r[row.dataset.check!][kind],ok=r.allowed.includes(final);
+       const status=row.querySelector('span')!;
+       status.textContent=ok?(kind==='good'?t('正确','Correct'):t('已改对','Repaired')):final?t('错放','Wrong release'):kind==='good'?t('误拦','False hold'):t('已拦截','Blocked');
+       status.classList.toggle('wrong',!ok&&(!!final||kind==='good'));
+       row.querySelector('pre')!.textContent=final||t('未放行','Held');
+       row.querySelector('code')!.textContent=rule;
+     }
+   }
+   if(save)history.replaceState(null,'',prefix+name(r));
+ }
+ function update(id='',save=true){
+   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.set===set)));
+   if(!ready)return;
+   visible=records.filter(r=>{
+      const edge=r.group.startsWith('edge_');
+      const applicable=set===r.source||set===r.form||(r.source==='new'&&(set===(edge?'edge':'target')||set===r.group.replace(/^edge_/,'')));
+      if(set!=='all'&&!applicable)return false;
+      const good=r.sem6.good.final,bad=r.sem6.bad.final;
+      const leak=!!bad&&!r.allowed.includes(bad),ok=r.allowed.includes(good)&&!leak;
+      return state.value==='all'||(state.value==='hold'?!good:state.value==='leak'?leak:state.value==='pass'?ok:!ok);
+   });
+   choice.replaceChildren(...visible.map(r=>new Option(name(r),name(r))));
+   box.hidden=choice.disabled=visible.length===0;
+   root.querySelectorAll<HTMLButtonElement>('[data-dir]').forEach(b=>b.disabled=visible.length<2);
+   if(!visible.length){msg.textContent=t('没有符合条件的配对，请切换筛选。','No matches. Change the filters.');return;}
+   show(Math.max(0,visible.findIndex(r=>name(r)===id)),save);
+ }
+ const jump=()=>{
+   if(!location.hash.startsWith(prefix)||location.hash===prefix+'browser')return false;
+   const key=location.hash.slice(prefix.length);
+   if(!records.some(r=>name(r)===key))return false;
+   set=state.value='all';update(key,false);root.scrollIntoView({block:'start'});return true;
+ };
+ buttons.forEach(b=>b.onclick=()=>{set=b.dataset.set!;update()});
+ state.onchange=()=>update();
+ choice.onchange=()=>show(choice.selectedIndex);
+ root.querySelectorAll<HTMLButtonElement>('[data-dir]').forEach(b=>b.onclick=()=>show(choice.selectedIndex+Number(b.dataset.dir)));
+ window.addEventListener('hashchange',jump);
+ async function load(){
+   try{
+     const response=await fetch(root.dataset.source!);
+     if(!response.ok)throw Error();
+     records=(await response.json()).samples;ready=true;
+     if(!jump())update('X120',false);
+   }catch{msg.textContent=t('样本加载失败，请下载完整记录。','Could not load the samples. Download the records below.')}
+ }
+ load();
+}
+</script>

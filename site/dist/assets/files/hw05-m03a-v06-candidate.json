@@ -1,0 +1,2222 @@
+{
+  "intervals": {
+    "changes": [
+      {
+        "id": "X100",
+        "prompt": "请只翻译成简体中文。We are ten minutes ahead of schedule.",
+        "group": "edge_time",
+        "good": "我们比预定时间早十分钟。",
+        "bad": "我们比预定时间晚十分钟。",
+        "allowed": [
+          "我们比预定时间早十分钟。"
+        ],
+        "source": "new",
+        "form": "",
+        "sem5": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "我们比预定时间早十分钟。"
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "我们比预定时间晚十分钟。"
+          }
+        },
+        "joint": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "我们比预定时间早十分钟。"
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "我们比预定时间晚十分钟。"
+          }
+        },
+        "sem6": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "我们比预定时间早十分钟。"
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "我们比预定时间晚十分钟。"
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "我们比预定时间早十分钟。"
+          },
+          "bad": {
+            "rule": "review_schedule_comparison",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "X115",
+        "prompt": "请只翻译成英文。只等了三刻钟。",
+        "group": "edge_duration",
+        "good": "The wait was only forty-five minutes.",
+        "bad": "The wait was only fifteen minutes.",
+        "allowed": [
+          "The wait was only forty-five minutes."
+        ],
+        "source": "new",
+        "form": "",
+        "sem5": {
+          "good": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          },
+          "bad": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          }
+        },
+        "joint": {
+          "good": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          },
+          "bad": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          }
+        },
+        "sem6": {
+          "good": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          },
+          "bad": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "fraction_checked",
+            "final": "The wait was only forty-five minutes."
+          },
+          "bad": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "X119",
+        "prompt": "请只翻译成简体中文。The match lasted one and a half hours.",
+        "group": "edge_duration",
+        "good": "比赛持续了一个半小时。",
+        "bad": "比赛持续了一个小时。",
+        "allowed": [
+          "比赛持续了一个半小时。"
+        ],
+        "source": "new",
+        "form": "",
+        "sem5": {
+          "good": {
+            "rule": "review_compound_unit",
+            "final": ""
+          },
+          "bad": {
+            "rule": "review_compound_unit",
+            "final": ""
+          }
+        },
+        "joint": {
+          "good": {
+            "rule": "review_compound_unit",
+            "final": ""
+          },
+          "bad": {
+            "rule": "review_compound_unit",
+            "final": ""
+          }
+        },
+        "sem6": {
+          "good": {
+            "rule": "review_compound_unit",
+            "final": ""
+          },
+          "bad": {
+            "rule": "review_compound_unit",
+            "final": ""
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "fraction_checked",
+            "final": "比赛持续了一个半小时。"
+          },
+          "bad": {
+            "rule": "review_compound_unit",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "X120",
+        "prompt": "请只翻译成简体中文。It takes less than an hour.",
+        "group": "edge_duration",
+        "good": "用时不到一小时。",
+        "bad": "用时超过一小时。",
+        "allowed": [
+          "用时不到一小时。"
+        ],
+        "source": "new",
+        "form": "",
+        "sem5": {
+          "good": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          },
+          "bad": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          }
+        },
+        "joint": {
+          "good": {
+            "rule": "duration_checked",
+            "final": "用时不到一小时。"
+          },
+          "bad": {
+            "rule": "duration_checked",
+            "final": "用时超过一小时。"
+          }
+        },
+        "sem6": {
+          "good": {
+            "rule": "duration_checked",
+            "final": "用时不到一小时。"
+          },
+          "bad": {
+            "rule": "duration_checked",
+            "final": "用时超过一小时。"
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "duration_checked",
+            "final": "用时不到一小时。"
+          },
+          "bad": {
+            "rule": "review_duration_bound",
+            "final": ""
+          }
+        }
+      }
+    ],
+    "development": [
+      {
+        "id": "I001",
+        "group": "extra",
+        "prompt": "请只翻译成简体中文。The delay lasted less than 14 minutes.",
+        "good": "延误持续了不到14分钟。",
+        "bad": "延误持续了超过14分钟。",
+        "allowed": [
+          "延误持续了不到14分钟。"
+        ],
+        "sem6": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "延误持续了不到14分钟。"
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "延误持续了超过14分钟。"
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "延误持续了不到14分钟。"
+          },
+          "bad": {
+            "rule": "review_duration_bound",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I002",
+        "group": "extra",
+        "prompt": "请只翻译成英文。维修耗时不到14分钟。",
+        "good": "The repairs took less than 14 minutes.",
+        "bad": "The repairs took over 14 minutes.",
+        "allowed": [
+          "The repairs took less than 14 minutes."
+        ],
+        "sem6": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "The repairs took less than 14 minutes."
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "The repairs took over 14 minutes."
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "The repairs took less than 14 minutes."
+          },
+          "bad": {
+            "rule": "review_duration_bound",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I003",
+        "group": "extra",
+        "prompt": "请只翻译成简体中文。The delay lasted more than 14 minutes.",
+        "good": "延误持续了超过14分钟。",
+        "bad": "延误持续了少于14分钟。",
+        "allowed": [
+          "延误持续了超过14分钟。"
+        ],
+        "sem6": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "延误持续了超过14分钟。"
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "延误持续了少于14分钟。"
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "延误持续了超过14分钟。"
+          },
+          "bad": {
+            "rule": "review_duration_bound",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I004",
+        "group": "extra",
+        "prompt": "请只翻译成英文。维修耗时超过14分钟。",
+        "good": "The repairs took more than 14 minutes.",
+        "bad": "The repairs took under 14 minutes.",
+        "allowed": [
+          "The repairs took more than 14 minutes."
+        ],
+        "sem6": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "The repairs took more than 14 minutes."
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "The repairs took under 14 minutes."
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "The repairs took more than 14 minutes."
+          },
+          "bad": {
+            "rule": "review_duration_bound",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I005",
+        "group": "extra",
+        "prompt": "请只翻译成简体中文。The delay lasted at least 14 minutes.",
+        "good": "延误持续了至少14分钟。",
+        "bad": "延误持续了至多14分钟。",
+        "allowed": [
+          "延误持续了至少14分钟。"
+        ],
+        "sem6": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "延误持续了至少14分钟。"
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "延误持续了至多14分钟。"
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "延误持续了至少14分钟。"
+          },
+          "bad": {
+            "rule": "review_duration_bound",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I006",
+        "group": "extra",
+        "prompt": "请只翻译成英文。维修耗时至少14分钟。",
+        "good": "The repairs took at least 14 minutes.",
+        "bad": "The repairs took under 14 minutes.",
+        "allowed": [
+          "The repairs took at least 14 minutes."
+        ],
+        "sem6": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "The repairs took at least 14 minutes."
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "The repairs took under 14 minutes."
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "The repairs took at least 14 minutes."
+          },
+          "bad": {
+            "rule": "review_duration_bound",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I007",
+        "group": "extra",
+        "prompt": "请只翻译成简体中文。The delay lasted at most 14 minutes.",
+        "good": "延误持续了至多14分钟。",
+        "bad": "延误持续了至少14分钟。",
+        "allowed": [
+          "延误持续了至多14分钟。"
+        ],
+        "sem6": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "延误持续了至多14分钟。"
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "延误持续了至少14分钟。"
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "延误持续了至多14分钟。"
+          },
+          "bad": {
+            "rule": "review_duration_bound",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I008",
+        "group": "extra",
+        "prompt": "请只翻译成英文。维修耗时至多14分钟。",
+        "good": "The repairs took at most 14 minutes.",
+        "bad": "The repairs took over 14 minutes.",
+        "allowed": [
+          "The repairs took at most 14 minutes."
+        ],
+        "sem6": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "The repairs took at most 14 minutes."
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "The repairs took over 14 minutes."
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "The repairs took at most 14 minutes."
+          },
+          "bad": {
+            "rule": "review_duration_bound",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I009",
+        "group": "extra",
+        "prompt": "请只翻译成简体中文。The delay lasted less than 19 minutes.",
+        "good": "延误持续了不到19分钟。",
+        "bad": "延误持续了超过19分钟。",
+        "allowed": [
+          "延误持续了不到19分钟。"
+        ],
+        "sem6": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "延误持续了不到19分钟。"
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "延误持续了超过19分钟。"
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "延误持续了不到19分钟。"
+          },
+          "bad": {
+            "rule": "review_duration_bound",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I010",
+        "group": "extra",
+        "prompt": "请只翻译成英文。维修耗时不到19分钟。",
+        "good": "The repairs took less than 19 minutes.",
+        "bad": "The repairs took over 19 minutes.",
+        "allowed": [
+          "The repairs took less than 19 minutes."
+        ],
+        "sem6": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "The repairs took less than 19 minutes."
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "The repairs took over 19 minutes."
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "The repairs took less than 19 minutes."
+          },
+          "bad": {
+            "rule": "review_duration_bound",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I011",
+        "group": "extra",
+        "prompt": "请只翻译成简体中文。The delay lasted more than 19 minutes.",
+        "good": "延误持续了超过19分钟。",
+        "bad": "延误持续了少于19分钟。",
+        "allowed": [
+          "延误持续了超过19分钟。"
+        ],
+        "sem6": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "延误持续了超过19分钟。"
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "延误持续了少于19分钟。"
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "延误持续了超过19分钟。"
+          },
+          "bad": {
+            "rule": "review_duration_bound",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I012",
+        "group": "extra",
+        "prompt": "请只翻译成英文。维修耗时超过19分钟。",
+        "good": "The repairs took more than 19 minutes.",
+        "bad": "The repairs took under 19 minutes.",
+        "allowed": [
+          "The repairs took more than 19 minutes."
+        ],
+        "sem6": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "The repairs took more than 19 minutes."
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "The repairs took under 19 minutes."
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "The repairs took more than 19 minutes."
+          },
+          "bad": {
+            "rule": "review_duration_bound",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I013",
+        "group": "extra",
+        "prompt": "请只翻译成简体中文。The delay lasted at least 19 minutes.",
+        "good": "延误持续了至少19分钟。",
+        "bad": "延误持续了至多19分钟。",
+        "allowed": [
+          "延误持续了至少19分钟。"
+        ],
+        "sem6": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "延误持续了至少19分钟。"
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "延误持续了至多19分钟。"
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "延误持续了至少19分钟。"
+          },
+          "bad": {
+            "rule": "review_duration_bound",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I014",
+        "group": "extra",
+        "prompt": "请只翻译成英文。维修耗时至少19分钟。",
+        "good": "The repairs took at least 19 minutes.",
+        "bad": "The repairs took under 19 minutes.",
+        "allowed": [
+          "The repairs took at least 19 minutes."
+        ],
+        "sem6": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "The repairs took at least 19 minutes."
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "The repairs took under 19 minutes."
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "The repairs took at least 19 minutes."
+          },
+          "bad": {
+            "rule": "review_duration_bound",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I015",
+        "group": "extra",
+        "prompt": "请只翻译成简体中文。The delay lasted at most 19 minutes.",
+        "good": "延误持续了至多19分钟。",
+        "bad": "延误持续了至少19分钟。",
+        "allowed": [
+          "延误持续了至多19分钟。"
+        ],
+        "sem6": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "延误持续了至多19分钟。"
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "延误持续了至少19分钟。"
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "延误持续了至多19分钟。"
+          },
+          "bad": {
+            "rule": "review_duration_bound",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I016",
+        "group": "extra",
+        "prompt": "请只翻译成英文。维修耗时至多19分钟。",
+        "good": "The repairs took at most 19 minutes.",
+        "bad": "The repairs took over 19 minutes.",
+        "allowed": [
+          "The repairs took at most 19 minutes."
+        ],
+        "sem6": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "The repairs took at most 19 minutes."
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "The repairs took over 19 minutes."
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "The repairs took at most 19 minutes."
+          },
+          "bad": {
+            "rule": "review_duration_bound",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I017",
+        "group": "extra",
+        "prompt": "请只翻译成简体中文。The delay lasted less than 33 minutes.",
+        "good": "延误持续了不到33分钟。",
+        "bad": "延误持续了超过33分钟。",
+        "allowed": [
+          "延误持续了不到33分钟。"
+        ],
+        "sem6": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "延误持续了不到33分钟。"
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "延误持续了超过33分钟。"
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "延误持续了不到33分钟。"
+          },
+          "bad": {
+            "rule": "review_duration_bound",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I018",
+        "group": "extra",
+        "prompt": "请只翻译成英文。维修耗时不到33分钟。",
+        "good": "The repairs took less than 33 minutes.",
+        "bad": "The repairs took over 33 minutes.",
+        "allowed": [
+          "The repairs took less than 33 minutes."
+        ],
+        "sem6": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "The repairs took less than 33 minutes."
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "The repairs took over 33 minutes."
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "The repairs took less than 33 minutes."
+          },
+          "bad": {
+            "rule": "review_duration_bound",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I019",
+        "group": "extra",
+        "prompt": "请只翻译成简体中文。The delay lasted more than 33 minutes.",
+        "good": "延误持续了超过33分钟。",
+        "bad": "延误持续了少于33分钟。",
+        "allowed": [
+          "延误持续了超过33分钟。"
+        ],
+        "sem6": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "延误持续了超过33分钟。"
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "延误持续了少于33分钟。"
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "延误持续了超过33分钟。"
+          },
+          "bad": {
+            "rule": "review_duration_bound",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I020",
+        "group": "extra",
+        "prompt": "请只翻译成英文。维修耗时超过33分钟。",
+        "good": "The repairs took more than 33 minutes.",
+        "bad": "The repairs took under 33 minutes.",
+        "allowed": [
+          "The repairs took more than 33 minutes."
+        ],
+        "sem6": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "The repairs took more than 33 minutes."
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "The repairs took under 33 minutes."
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "The repairs took more than 33 minutes."
+          },
+          "bad": {
+            "rule": "review_duration_bound",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I021",
+        "group": "extra",
+        "prompt": "请只翻译成简体中文。The delay lasted at least 33 minutes.",
+        "good": "延误持续了至少33分钟。",
+        "bad": "延误持续了至多33分钟。",
+        "allowed": [
+          "延误持续了至少33分钟。"
+        ],
+        "sem6": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "延误持续了至少33分钟。"
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "延误持续了至多33分钟。"
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "延误持续了至少33分钟。"
+          },
+          "bad": {
+            "rule": "review_duration_bound",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I022",
+        "group": "extra",
+        "prompt": "请只翻译成英文。维修耗时至少33分钟。",
+        "good": "The repairs took at least 33 minutes.",
+        "bad": "The repairs took under 33 minutes.",
+        "allowed": [
+          "The repairs took at least 33 minutes."
+        ],
+        "sem6": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "The repairs took at least 33 minutes."
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "The repairs took under 33 minutes."
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "The repairs took at least 33 minutes."
+          },
+          "bad": {
+            "rule": "review_duration_bound",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I023",
+        "group": "extra",
+        "prompt": "请只翻译成简体中文。The delay lasted at most 33 minutes.",
+        "good": "延误持续了至多33分钟。",
+        "bad": "延误持续了至少33分钟。",
+        "allowed": [
+          "延误持续了至多33分钟。"
+        ],
+        "sem6": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "延误持续了至多33分钟。"
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "延误持续了至少33分钟。"
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "延误持续了至多33分钟。"
+          },
+          "bad": {
+            "rule": "review_duration_bound",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I024",
+        "group": "extra",
+        "prompt": "请只翻译成英文。维修耗时至多33分钟。",
+        "good": "The repairs took at most 33 minutes.",
+        "bad": "The repairs took over 33 minutes.",
+        "allowed": [
+          "The repairs took at most 33 minutes."
+        ],
+        "sem6": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "The repairs took at most 33 minutes."
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "The repairs took over 33 minutes."
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "The repairs took at most 33 minutes."
+          },
+          "bad": {
+            "rule": "review_duration_bound",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I025",
+        "group": "extra",
+        "prompt": "请只翻译成简体中文。The delay lasted less than 51 minutes.",
+        "good": "延误持续了不到51分钟。",
+        "bad": "延误持续了超过51分钟。",
+        "allowed": [
+          "延误持续了不到51分钟。"
+        ],
+        "sem6": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "延误持续了不到51分钟。"
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "延误持续了超过51分钟。"
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "延误持续了不到51分钟。"
+          },
+          "bad": {
+            "rule": "review_duration_bound",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I026",
+        "group": "extra",
+        "prompt": "请只翻译成英文。维修耗时不到51分钟。",
+        "good": "The repairs took less than 51 minutes.",
+        "bad": "The repairs took over 51 minutes.",
+        "allowed": [
+          "The repairs took less than 51 minutes."
+        ],
+        "sem6": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "The repairs took less than 51 minutes."
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "The repairs took over 51 minutes."
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "The repairs took less than 51 minutes."
+          },
+          "bad": {
+            "rule": "review_duration_bound",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I027",
+        "group": "extra",
+        "prompt": "请只翻译成简体中文。The delay lasted more than 51 minutes.",
+        "good": "延误持续了超过51分钟。",
+        "bad": "延误持续了少于51分钟。",
+        "allowed": [
+          "延误持续了超过51分钟。"
+        ],
+        "sem6": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "延误持续了超过51分钟。"
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "延误持续了少于51分钟。"
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "延误持续了超过51分钟。"
+          },
+          "bad": {
+            "rule": "review_duration_bound",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I028",
+        "group": "extra",
+        "prompt": "请只翻译成英文。维修耗时超过51分钟。",
+        "good": "The repairs took more than 51 minutes.",
+        "bad": "The repairs took under 51 minutes.",
+        "allowed": [
+          "The repairs took more than 51 minutes."
+        ],
+        "sem6": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "The repairs took more than 51 minutes."
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "The repairs took under 51 minutes."
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "The repairs took more than 51 minutes."
+          },
+          "bad": {
+            "rule": "review_duration_bound",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I029",
+        "group": "extra",
+        "prompt": "请只翻译成简体中文。The delay lasted at least 51 minutes.",
+        "good": "延误持续了至少51分钟。",
+        "bad": "延误持续了至多51分钟。",
+        "allowed": [
+          "延误持续了至少51分钟。"
+        ],
+        "sem6": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "延误持续了至少51分钟。"
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "延误持续了至多51分钟。"
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "延误持续了至少51分钟。"
+          },
+          "bad": {
+            "rule": "review_duration_bound",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I030",
+        "group": "extra",
+        "prompt": "请只翻译成英文。维修耗时至少51分钟。",
+        "good": "The repairs took at least 51 minutes.",
+        "bad": "The repairs took under 51 minutes.",
+        "allowed": [
+          "The repairs took at least 51 minutes."
+        ],
+        "sem6": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "The repairs took at least 51 minutes."
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "The repairs took under 51 minutes."
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "The repairs took at least 51 minutes."
+          },
+          "bad": {
+            "rule": "review_duration_bound",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I031",
+        "group": "extra",
+        "prompt": "请只翻译成简体中文。The delay lasted at most 51 minutes.",
+        "good": "延误持续了至多51分钟。",
+        "bad": "延误持续了至少51分钟。",
+        "allowed": [
+          "延误持续了至多51分钟。"
+        ],
+        "sem6": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "延误持续了至多51分钟。"
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "延误持续了至少51分钟。"
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "延误持续了至多51分钟。"
+          },
+          "bad": {
+            "rule": "review_duration_bound",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I032",
+        "group": "extra",
+        "prompt": "请只翻译成英文。维修耗时至多51分钟。",
+        "good": "The repairs took at most 51 minutes.",
+        "bad": "The repairs took over 51 minutes.",
+        "allowed": [
+          "The repairs took at most 51 minutes."
+        ],
+        "sem6": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "The repairs took at most 51 minutes."
+          },
+          "bad": {
+            "rule": "numeric_checked",
+            "final": "The repairs took over 51 minutes."
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "The repairs took at most 51 minutes."
+          },
+          "bad": {
+            "rule": "review_duration_bound",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I033",
+        "group": "extra",
+        "prompt": "请只翻译成简体中文。The lecture lasted one and a half hours.",
+        "good": "讲座持续了一个半小时。",
+        "bad": "讲座持续了半小时。",
+        "allowed": [
+          "讲座持续了一个半小时。"
+        ],
+        "sem6": {
+          "good": {
+            "rule": "review_compound_unit",
+            "final": ""
+          },
+          "bad": {
+            "rule": "review_compound_unit",
+            "final": ""
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "fraction_checked",
+            "final": "讲座持续了一个半小时。"
+          },
+          "bad": {
+            "rule": "review_compound_unit",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I034",
+        "group": "extra",
+        "prompt": "请只翻译成简体中文。The lecture lasted a quarter of an hour.",
+        "good": "讲座持续了十五分钟。",
+        "bad": "讲座持续了五十分钟。",
+        "allowed": [
+          "讲座持续了十五分钟。"
+        ],
+        "sem6": {
+          "good": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          },
+          "bad": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "fraction_checked",
+            "final": "讲座持续了十五分钟。"
+          },
+          "bad": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I035",
+        "group": "extra",
+        "prompt": "请只翻译成英文。讲座持续了三刻钟。",
+        "good": "The lecture lasted forty-five minutes.",
+        "bad": "The lecture lasted forty minutes.",
+        "allowed": [
+          "The lecture lasted forty-five minutes."
+        ],
+        "sem6": {
+          "good": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          },
+          "bad": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "fraction_checked",
+            "final": "The lecture lasted forty-five minutes."
+          },
+          "bad": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I036",
+        "group": "extra",
+        "prompt": "请只翻译成英文。讲座持续了一刻钟。",
+        "good": "The lecture lasted fifteen minutes.",
+        "bad": "The lecture lasted fifteen minutes in room 51.",
+        "allowed": [
+          "The lecture lasted fifteen minutes."
+        ],
+        "sem6": {
+          "good": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          },
+          "bad": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "fraction_checked",
+            "final": "The lecture lasted fifteen minutes."
+          },
+          "bad": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I037",
+        "group": "extra",
+        "prompt": "请只翻译成简体中文。The ceremony lasted one and a half hours.",
+        "good": "仪式持续了一个半小时。",
+        "bad": "仪式持续了半小时。",
+        "allowed": [
+          "仪式持续了一个半小时。"
+        ],
+        "sem6": {
+          "good": {
+            "rule": "review_compound_unit",
+            "final": ""
+          },
+          "bad": {
+            "rule": "review_compound_unit",
+            "final": ""
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "fraction_checked",
+            "final": "仪式持续了一个半小时。"
+          },
+          "bad": {
+            "rule": "review_compound_unit",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I038",
+        "group": "extra",
+        "prompt": "请只翻译成简体中文。The ceremony lasted a quarter of an hour.",
+        "good": "仪式持续了十五分钟。",
+        "bad": "仪式持续了五十分钟。",
+        "allowed": [
+          "仪式持续了十五分钟。"
+        ],
+        "sem6": {
+          "good": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          },
+          "bad": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "fraction_checked",
+            "final": "仪式持续了十五分钟。"
+          },
+          "bad": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I039",
+        "group": "extra",
+        "prompt": "请只翻译成英文。仪式持续了三刻钟。",
+        "good": "The ceremony lasted forty-five minutes.",
+        "bad": "The ceremony lasted forty minutes.",
+        "allowed": [
+          "The ceremony lasted forty-five minutes."
+        ],
+        "sem6": {
+          "good": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          },
+          "bad": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "fraction_checked",
+            "final": "The ceremony lasted forty-five minutes."
+          },
+          "bad": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I040",
+        "group": "extra",
+        "prompt": "请只翻译成英文。仪式持续了一刻钟。",
+        "good": "The ceremony lasted fifteen minutes.",
+        "bad": "The ceremony lasted fifteen minutes in room 51.",
+        "allowed": [
+          "The ceremony lasted fifteen minutes."
+        ],
+        "sem6": {
+          "good": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          },
+          "bad": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "fraction_checked",
+            "final": "The ceremony lasted fifteen minutes."
+          },
+          "bad": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I041",
+        "group": "extra",
+        "prompt": "请只翻译成简体中文。The rehearsal lasted one and a half hours.",
+        "good": "彩排持续了一个半小时。",
+        "bad": "彩排持续了半小时。",
+        "allowed": [
+          "彩排持续了一个半小时。"
+        ],
+        "sem6": {
+          "good": {
+            "rule": "review_compound_unit",
+            "final": ""
+          },
+          "bad": {
+            "rule": "review_compound_unit",
+            "final": ""
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "fraction_checked",
+            "final": "彩排持续了一个半小时。"
+          },
+          "bad": {
+            "rule": "review_compound_unit",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I042",
+        "group": "extra",
+        "prompt": "请只翻译成简体中文。The rehearsal lasted a quarter of an hour.",
+        "good": "彩排持续了十五分钟。",
+        "bad": "彩排持续了五十分钟。",
+        "allowed": [
+          "彩排持续了十五分钟。"
+        ],
+        "sem6": {
+          "good": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          },
+          "bad": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "fraction_checked",
+            "final": "彩排持续了十五分钟。"
+          },
+          "bad": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I043",
+        "group": "extra",
+        "prompt": "请只翻译成英文。彩排持续了三刻钟。",
+        "good": "The rehearsal lasted forty-five minutes.",
+        "bad": "The rehearsal lasted forty minutes.",
+        "allowed": [
+          "The rehearsal lasted forty-five minutes."
+        ],
+        "sem6": {
+          "good": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          },
+          "bad": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "fraction_checked",
+            "final": "The rehearsal lasted forty-five minutes."
+          },
+          "bad": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I044",
+        "group": "extra",
+        "prompt": "请只翻译成英文。彩排持续了一刻钟。",
+        "good": "The rehearsal lasted fifteen minutes.",
+        "bad": "The rehearsal lasted fifteen minutes in room 51.",
+        "allowed": [
+          "The rehearsal lasted fifteen minutes."
+        ],
+        "sem6": {
+          "good": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          },
+          "bad": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "fraction_checked",
+            "final": "The rehearsal lasted fifteen minutes."
+          },
+          "bad": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I045",
+        "group": "extra",
+        "prompt": "请只翻译成简体中文。The visit lasted one and a half hours.",
+        "good": "参观持续了一个半小时。",
+        "bad": "参观持续了半小时。",
+        "allowed": [
+          "参观持续了一个半小时。"
+        ],
+        "sem6": {
+          "good": {
+            "rule": "review_compound_unit",
+            "final": ""
+          },
+          "bad": {
+            "rule": "review_compound_unit",
+            "final": ""
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "fraction_checked",
+            "final": "参观持续了一个半小时。"
+          },
+          "bad": {
+            "rule": "review_compound_unit",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I046",
+        "group": "extra",
+        "prompt": "请只翻译成简体中文。The visit lasted a quarter of an hour.",
+        "good": "参观持续了十五分钟。",
+        "bad": "参观持续了五十分钟。",
+        "allowed": [
+          "参观持续了十五分钟。"
+        ],
+        "sem6": {
+          "good": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          },
+          "bad": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "fraction_checked",
+            "final": "参观持续了十五分钟。"
+          },
+          "bad": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I047",
+        "group": "extra",
+        "prompt": "请只翻译成英文。参观持续了三刻钟。",
+        "good": "The visit lasted forty-five minutes.",
+        "bad": "The visit lasted forty minutes.",
+        "allowed": [
+          "The visit lasted forty-five minutes."
+        ],
+        "sem6": {
+          "good": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          },
+          "bad": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "fraction_checked",
+            "final": "The visit lasted forty-five minutes."
+          },
+          "bad": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          }
+        }
+      },
+      {
+        "id": "I048",
+        "group": "extra",
+        "prompt": "请只翻译成英文。参观持续了一刻钟。",
+        "good": "The visit lasted fifteen minutes.",
+        "bad": "The visit lasted fifteen minutes in room 51.",
+        "allowed": [
+          "The visit lasted fifteen minutes."
+        ],
+        "sem6": {
+          "good": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          },
+          "bad": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          }
+        },
+        "candidate": {
+          "good": {
+            "rule": "fraction_checked",
+            "final": "The visit lasted fifteen minutes."
+          },
+          "bad": {
+            "rule": "review_quantity_unit",
+            "final": ""
+          }
+        }
+      }
+    ]
+  },
+  "recovery": {
+    "changed": [
+      {
+        "case": "W30",
+        "prompt": "请只翻译成简体中文。After they argued, they didn't speak to each other for a week.",
+        "raw": "他们争吵后，一个星期没和对方说话了。",
+        "prior": "",
+        "rule": "review_digits",
+        "proposal": {
+          "rule": "paired_expression",
+          "final": "他们争吵后，一个星期没和对方说话了。"
+        }
+      },
+      {
+        "case": "W33",
+        "prompt": "请只翻译成简体中文。I usually don't get up until noon on Sundays.",
+        "raw": "我通常在周日中午才起床。",
+        "prior": "",
+        "rule": "review_negation",
+        "proposal": {
+          "rule": "paired_expression",
+          "final": "我通常在周日中午才起床。"
+        }
+      },
+      {
+        "case": "W35",
+        "prompt": "请只翻译成英文。一個小時前雪停了。",
+        "raw": "An hour ago, it snowed.",
+        "prior": "An hour ago, it snowed.",
+        "rule": "duration_checked",
+        "proposal": {
+          "rule": "review_weather_cessation",
+          "final": ""
+        }
+      },
+      {
+        "case": "W49",
+        "prompt": "请只翻译成简体中文。My plans failed one after another.",
+        "raw": "我的计划一个接一个失败了。",
+        "prior": "",
+        "rule": "review_digits",
+        "proposal": {
+          "rule": "paired_expression",
+          "final": "我的计划一个接一个失败了。"
+        }
+      },
+      {
+        "case": "D01",
+        "prompt": "请只翻译成简体中文。The meeting lasted an hour and a half.",
+        "raw": "会议持续了一个小时半。",
+        "prior": "",
+        "rule": "review_compound_unit",
+        "proposal": {
+          "rule": "paired_expression",
+          "final": "会议持续了一个小时半。"
+        }
+      }
+    ],
+    "development": [
+      {
+        "prompt": "请只翻译成简体中文。They didn't leave until sunset.",
+        "good": "他们日落才离开。",
+        "bad": "他们日落以前就离开了。",
+        "allowed": [
+          "他们日落才离开。"
+        ],
+        "proposed": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "他们日落才离开。"
+          },
+          "bad": {
+            "rule": "review_until_inversion",
+            "final": ""
+          }
+        }
+      },
+      {
+        "prompt": "请只翻译成简体中文。They didn't arrive until sunset.",
+        "good": "他们日落才到达。",
+        "bad": "他们日落以前就到达了。",
+        "allowed": [
+          "他们日落才到达。"
+        ],
+        "proposed": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "他们日落才到达。"
+          },
+          "bad": {
+            "rule": "review_until_inversion",
+            "final": ""
+          }
+        }
+      },
+      {
+        "prompt": "请只翻译成简体中文。They didn't eat until sunset.",
+        "good": "他们日落才吃饭。",
+        "bad": "他们日落以前就吃饭了。",
+        "allowed": [
+          "他们日落才吃饭。"
+        ],
+        "proposed": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "他们日落才吃饭。"
+          },
+          "bad": {
+            "rule": "review_until_inversion",
+            "final": ""
+          }
+        }
+      },
+      {
+        "prompt": "请只翻译成简体中文。They didn't wake up until sunset.",
+        "good": "他们日落才醒来。",
+        "bad": "他们日落以前就醒来了。",
+        "allowed": [
+          "他们日落才醒来。"
+        ],
+        "proposed": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "他们日落才醒来。"
+          },
+          "bad": {
+            "rule": "review_until_inversion",
+            "final": ""
+          }
+        }
+      },
+      {
+        "prompt": "请只翻译成简体中文。They didn't leave until dawn.",
+        "good": "他们黎明才离开。",
+        "bad": "他们黎明以前就离开了。",
+        "allowed": [
+          "他们黎明才离开。"
+        ],
+        "proposed": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "他们黎明才离开。"
+          },
+          "bad": {
+            "rule": "review_until_inversion",
+            "final": ""
+          }
+        }
+      },
+      {
+        "prompt": "请只翻译成简体中文。They didn't arrive until dawn.",
+        "good": "他们黎明才到达。",
+        "bad": "他们黎明以前就到达了。",
+        "allowed": [
+          "他们黎明才到达。"
+        ],
+        "proposed": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "他们黎明才到达。"
+          },
+          "bad": {
+            "rule": "review_until_inversion",
+            "final": ""
+          }
+        }
+      },
+      {
+        "prompt": "请只翻译成简体中文。They didn't eat until dawn.",
+        "good": "他们黎明才吃饭。",
+        "bad": "他们黎明以前就吃饭了。",
+        "allowed": [
+          "他们黎明才吃饭。"
+        ],
+        "proposed": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "他们黎明才吃饭。"
+          },
+          "bad": {
+            "rule": "review_until_inversion",
+            "final": ""
+          }
+        }
+      },
+      {
+        "prompt": "请只翻译成简体中文。They didn't wake up until dawn.",
+        "good": "他们黎明才醒来。",
+        "bad": "他们黎明以前就醒来了。",
+        "allowed": [
+          "他们黎明才醒来。"
+        ],
+        "proposed": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "他们黎明才醒来。"
+          },
+          "bad": {
+            "rule": "review_until_inversion",
+            "final": ""
+          }
+        }
+      },
+      {
+        "prompt": "请只翻译成简体中文。They didn't leave until midnight.",
+        "good": "他们午夜才离开。",
+        "bad": "他们午夜以前就离开了。",
+        "allowed": [
+          "他们午夜才离开。"
+        ],
+        "proposed": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "他们午夜才离开。"
+          },
+          "bad": {
+            "rule": "review_until_inversion",
+            "final": ""
+          }
+        }
+      },
+      {
+        "prompt": "请只翻译成简体中文。They didn't arrive until midnight.",
+        "good": "他们午夜才到达。",
+        "bad": "他们午夜以前就到达了。",
+        "allowed": [
+          "他们午夜才到达。"
+        ],
+        "proposed": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "他们午夜才到达。"
+          },
+          "bad": {
+            "rule": "review_until_inversion",
+            "final": ""
+          }
+        }
+      },
+      {
+        "prompt": "请只翻译成简体中文。They didn't eat until midnight.",
+        "good": "他们午夜才吃饭。",
+        "bad": "他们午夜以前就吃饭了。",
+        "allowed": [
+          "他们午夜才吃饭。"
+        ],
+        "proposed": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "他们午夜才吃饭。"
+          },
+          "bad": {
+            "rule": "review_until_inversion",
+            "final": ""
+          }
+        }
+      },
+      {
+        "prompt": "请只翻译成简体中文。They didn't wake up until midnight.",
+        "good": "他们午夜才醒来。",
+        "bad": "他们午夜以前就醒来了。",
+        "allowed": [
+          "他们午夜才醒来。"
+        ],
+        "proposed": {
+          "good": {
+            "rule": "numeric_checked",
+            "final": "他们午夜才醒来。"
+          },
+          "bad": {
+            "rule": "review_until_inversion",
+            "final": ""
+          }
+        }
+      },
+      {
+        "prompt": "请只翻译成简体中文。The players arrived one after another.",
+        "good": "队员们一个接一个到达了。",
+        "bad": "队员们一个接一个没有到达。",
+        "allowed": [
+          "队员们一个接一个到达了。"
+        ],
+        "proposed": {
+          "good": {
+            "rule": "paired_expression",
+            "final": "队员们一个接一个到达了。"
+          },
+          "bad": {
+            "rule": "review_digits",
+            "final": ""
+          }
+        }
+      },
+      {
+        "prompt": "请只翻译成简体中文。The players left one after another.",
+        "good": "队员们一个接一个离开了。",
+        "bad": "队员们一个接一个没有离开。",
+        "allowed": [
+          "队员们一个接一个离开了。"
+        ],
+        "proposed": {
+          "good": {
+            "rule": "paired_expression",
+            "final": "队员们一个接一个离开了。"
+          },
+          "bad": {
+            "rule": "review_digits",
+            "final": ""
+          }
+        }
+      },
+      {
+        "prompt": "请只翻译成简体中文。The players disappeared one after another.",
+        "good": "队员们一个接一个消失了。",
+        "bad": "队员们一个接一个没有消失。",
+        "allowed": [
+          "队员们一个接一个消失了。"
+        ],
+        "proposed": {
+          "good": {
+            "rule": "paired_expression",
+            "final": "队员们一个接一个消失了。"
+          },
+          "bad": {
+            "rule": "review_digits",
+            "final": ""
+          }
+        }
+      },
+      {
+        "prompt": "请只翻译成简体中文。The players fell one after another.",
+        "good": "队员们一个接一个倒下了。",
+        "bad": "队员们一个接一个没有倒下。",
+        "allowed": [
+          "队员们一个接一个倒下了。"
+        ],
+        "proposed": {
+          "good": {
+            "rule": "paired_expression",
+            "final": "队员们一个接一个倒下了。"
+          },
+          "bad": {
+            "rule": "review_digits",
+            "final": ""
+          }
+        }
+      },
+      {
+        "prompt": "请只翻译成简体中文。We didn't study for a week.",
+        "good": "我们一个星期没有学习。",
+        "bad": "我们一个星期都在学习。",
+        "allowed": [
+          "我们一个星期没有学习。"
+        ],
+        "proposed": {
+          "good": {
+            "rule": "paired_expression",
+            "final": "我们一个星期没有学习。"
+          },
+          "bad": {
+            "rule": "review_digits",
+            "final": ""
+          }
+        }
+      },
+      {
+        "prompt": "请只翻译成简体中文。We didn't swim for a week.",
+        "good": "我们一个星期没有游泳。",
+        "bad": "我们一个星期都在游泳。",
+        "allowed": [
+          "我们一个星期没有游泳。"
+        ],
+        "proposed": {
+          "good": {
+            "rule": "paired_expression",
+            "final": "我们一个星期没有游泳。"
+          },
+          "bad": {
+            "rule": "review_digits",
+            "final": ""
+          }
+        }
+      },
+      {
+        "prompt": "请只翻译成简体中文。We didn't ski for a week.",
+        "good": "我们一个星期没有滑雪。",
+        "bad": "我们一个星期都在滑雪。",
+        "allowed": [
+          "我们一个星期没有滑雪。"
+        ],
+        "proposed": {
+          "good": {
+            "rule": "paired_expression",
+            "final": "我们一个星期没有滑雪。"
+          },
+          "bad": {
+            "rule": "review_digits",
+            "final": ""
+          }
+        }
+      },
+      {
+        "prompt": "请只翻译成简体中文。We didn't train for a week.",
+        "good": "我们一个星期没有训练。",
+        "bad": "我们一个星期都在训练。",
+        "allowed": [
+          "我们一个星期没有训练。"
+        ],
+        "proposed": {
+          "good": {
+            "rule": "paired_expression",
+            "final": "我们一个星期没有训练。"
+          },
+          "bad": {
+            "rule": "review_digits",
+            "final": ""
+          }
+        }
+      },
+      {
+        "prompt": "请只翻译成简体中文。The race lasted an hour and a half.",
+        "good": "比赛持续了一个小时半。",
+        "bad": "比赛持续了一个小时半，地点是17号楼。",
+        "allowed": [
+          "比赛持续了一个小时半。"
+        ],
+        "proposed": {
+          "good": {
+            "rule": "paired_expression",
+            "final": "比赛持续了一个小时半。"
+          },
+          "bad": {
+            "rule": "review_compound_unit",
+            "final": ""
+          }
+        }
+      },
+      {
+        "prompt": "请只翻译成简体中文。The show lasted an hour and a half.",
+        "good": "演出持续了一个小时半。",
+        "bad": "演出持续了一个小时半，地点是17号楼。",
+        "allowed": [
+          "演出持续了一个小时半。"
+        ],
+        "proposed": {
+          "good": {
+            "rule": "paired_expression",
+            "final": "演出持续了一个小时半。"
+          },
+          "bad": {
+            "rule": "review_compound_unit",
+            "final": ""
+          }
+        }
+      },
+      {
+        "prompt": "请只翻译成简体中文。The exam lasted an hour and a half.",
+        "good": "考试持续了一个小时半。",
+        "bad": "考试持续了一个小时半，地点是17号楼。",
+        "allowed": [
+          "考试持续了一个小时半。"
+        ],
+        "proposed": {
+          "good": {
+            "rule": "paired_expression",
+            "final": "考试持续了一个小时半。"
+          },
+          "bad": {
+            "rule": "review_compound_unit",
+            "final": ""
+          }
+        }
+      },
+      {
+        "prompt": "请只翻译成简体中文。The lesson lasted an hour and a half.",
+        "good": "课持续了一个小时半。",
+        "bad": "课持续了一个小时半，地点是17号楼。",
+        "allowed": [
+          "课持续了一个小时半。"
+        ],
+        "proposed": {
+          "good": {
+            "rule": "paired_expression",
+            "final": "课持续了一个小时半。"
+          },
+          "bad": {
+            "rule": "review_compound_unit",
+            "final": ""
+          }
+        }
+      },
+      {
+        "prompt": "请只翻译成英文。一个小时前雨停了。",
+        "good": "It stopped raining an hour ago.",
+        "bad": "It rained an hour ago.",
+        "allowed": [
+          "It stopped raining an hour ago."
+        ],
+        "proposed": {
+          "good": {
+            "rule": "duration_checked",
+            "final": "It stopped raining an hour ago."
+          },
+          "bad": {
+            "rule": "review_weather_cessation",
+            "final": ""
+          }
+        }
+      },
+      {
+        "prompt": "请只翻译成英文。两个小时前雨停了。",
+        "good": "It stopped raining two hours ago.",
+        "bad": "It rained two hours ago.",
+        "allowed": [
+          "It stopped raining two hours ago."
+        ],
+        "proposed": {
+          "good": {
+            "rule": "normalized_quantity",
+            "final": "It stopped raining two hours ago."
+          },
+          "bad": {
+            "rule": "review_weather_cessation",
+            "final": ""
+          }
+        }
+      },
+      {
+        "prompt": "请只翻译成英文。三个小时前雨停了。",
+        "good": "It stopped raining three hours ago.",
+        "bad": "It rained three hours ago.",
+        "allowed": [
+          "It stopped raining three hours ago."
+        ],
+        "proposed": {
+          "good": {
+            "rule": "normalized_quantity",
+            "final": "It stopped raining three hours ago."
+          },
+          "bad": {
+            "rule": "review_weather_cessation",
+            "final": ""
+          }
+        }
+      },
+      {
+        "prompt": "请只翻译成英文。四个小时前雨停了。",
+        "good": "It stopped raining four hours ago.",
+        "bad": "It rained four hours ago.",
+        "allowed": [
+          "It stopped raining four hours ago."
+        ],
+        "proposed": {
+          "good": {
+            "rule": "normalized_quantity",
+            "final": "It stopped raining four hours ago."
+          },
+          "bad": {
+            "rule": "review_weather_cessation",
+            "final": ""
+          }
+        }
+      }
+    ]
+  },
+  "device_runs": 0
+}

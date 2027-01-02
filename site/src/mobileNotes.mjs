@@ -45,7 +45,10 @@ const notes=[
  ['Why did v0.4 gain four passes but lose one on blind prompts?','Compare v0.3, v0.4 and FIH on 52 prompts. Grade 32 fresh prompts with sources hidden and test 95 paired examples separately.','Version 0.4 fixed three past errors and two ownership prompts but held a correct translation of “two hours”. On blind prompts v0.3 passed 28, v0.4 and FIH each passed 27.','Test number words, negation and conditions on new prompts with a second reviewer.']],
  ['m03a-v05','M03-A · v0.5','2027-01-02',
  ['自研引擎 v0.5 多过 11 题，盲测为何持平？','用同一台 MAG1 比较 v0.4、v0.5 与 FIH 的 76 道答卷。另测 207 组正误配对和 384 组格式变化。','v0.5 在 16 道定向题和 12 道旧题上全部通过。48 道独立盲题中，两版自研都通过 33 题，FIH 通过 29 题。新版误拦了 4 份正确译文。','用新盲题验证时间方向和空格容错，同时记录原答、误拦与错放。'],
- ['Why did v0.5 gain 11 passes but tie on blind prompts?','Compare 76 prompts across v0.4, v0.5 and FIH on MAG1, plus 207 contrast pairs and 384 format variants.','Version 0.5 passed all 16 targeted and 12 regression prompts. On 48 blind prompts, both local engines passed 33 and FIH passed 29. Four correct translations were withheld by v0.5.','Test time direction and spacing on fresh prompts. Track raw grades, false holds and errors released.']]
+ ['Why did v0.5 gain 11 passes but tie on blind prompts?','Compare 76 prompts across v0.4, v0.5 and FIH on MAG1, plus 207 contrast pairs and 384 format variants.','Version 0.5 passed all 16 targeted and 12 regression prompts. On 48 blind prompts, both local engines passed 33 and FIH passed 29. Four correct translations were withheld by v0.5.','Test time direction and spacing on fresh prompts. Track raw grades, false holds and errors released.']],
+ ['m03a-v06','M03-A · v0.6','2027-01-02',
+ ['自研引擎 v0.6 为何在盲测中输给裸模型？','在 MAG1 上独立运行裸模型、v0.5、v0.6 和 FIH。另用 711 组正误配对检查误拦和错放。','v0.6 共通过 78/96，比上版多答对 16 道。独立盲测中裸模型通过 53 道，两版自研均通过 50 道，FIH 通过 41 道。三条正确译文被规则拦下。','用新语料和独立复评验证两个离线候选，检查误拦、错放和转对。'],
+ ['Why did the raw model beat v0.6 on blind prompts?','Run the raw baseline, v0.5, v0.6 and FIH on MAG1. Test another 711 contrast pairs offline.','Version 0.6 gained 16 passes to reach 78/96 overall. On 64 blind prompts the raw model passed 53, both policies 50 and FIH 41. Rules withheld three correct translations.','Use fresh data and a second reviewer to test both proposals, false holds and wrong releases.']]
 ];
 
 export function timeline(en,url,t){

@@ -14,6 +14,7 @@ export const topics = [
  ['m03a-v03',1,'v0.3','动作盲测','Action tests'],
  ['m03a-v04',1,'v0.4','语义冲突','Role checks'],
  ['m03a-v05',1,'v0.5','条件逻辑','Conditions'],
+ ['m03a-v06',1,'v0.6','泛化能力','Generalization'],
  ['m02c',2,'M02-C','A16W8','A16W8'],
  ['m02d',2,'M02-D','84 次任务','84 jobs'],
  ['m02e',2,'M02-E','归因','Attribution'],
@@ -28,6 +29,7 @@ export const phases=topics.filter(([,group,phase])=>phase.startsWith('M'));
 
 export function datasets(t){
  return [
+ ['m03a-v06',t('自研引擎 v0.6','Local engine v0.6'),t('96 题 · 384 次实测 · 711 组正误配对','96 prompts · 384 runs · 711 contrast pairs'),[['m03a-v06',t('四路对比','Trials')],['m03a-v06-effect',t('同原答复放','Replay')],['m03a-v06-pairs',t('正误配对','Pairs')]]],
  ['m03a-v05',t('自研引擎 v0.5','Local engine v0.5'),t('76 题 · 228 次实测 · 207 组反例 · 384 组变体','76 prompts · 228 trials · 207 pairs · 384 variants'),[['m03a-v05',t('实测','Trials')],['m03a-v05-effect',t('原答判分','Raw grades')],['m03a-v05-pairs',t('正误配对','Pairs')],['m03a-v05-variants',t('格式变化','Variants')]]],
  ['m03a-v04',t('自研引擎 v0.4','Semantic checks v0.4'),t('52 题 · 156 次实测 · 95 组反例','52 prompts · 156 trials · 95 pairs'),[['m03a-v04',t('实测','Trials')],['m03a-v04-pairs',t('正误配对','Pairs')]]],
  ['m03a-v03',t('自研引擎 v0.3','Action checks v0.3'),t('44 题 · 132 次推理 · 133 张实机图','44 prompts · 132 runs · 133 screenshots'),[['m03a-v03',t('实测','Trials')],['m03a-v03-followup',t('补测','Follow-up')],['m03a-v03-history',t('旧题复放','Replay')]]],

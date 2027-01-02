@@ -1,0 +1,25 @@
+.general6 .apips.all{grid-template-columns:repeat(24,1fr)}
+.general6 .arow.base6{--bar:#f6e5a2}
+.general6 .arow b{font-family:Plex,Han,sans-serif}
+.general6 .ghero h1 span{font-size:clamp(33px,3.48vw,53px)}
+.general6 .gengine.base6{--tone:#7a5b19}
+.general6 .gcols{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.general6 .gbody{gap:9px;grid-template-columns:minmax(0,1fr) 33%}
+.general6 .gengine,.general6 .gengine pre,.general6 .gbody>div,.general6 .grule{overflow-wrap:anywhere;min-width:0}
+.general6 .gchoices{max-height:320px;overflow-y:auto;overscroll-behavior:auto}
+.general6 .gchoices [hidden]{display:none}
+.general6 .gchoices a{scroll-margin-top:0}
+.general6 .holds6{border-top:2px solid var(--slate);margin:24px 0}
+.general6 .holds6 a{display:grid;grid-template-columns:86px 1fr auto;gap:14px;align-items:center;text-decoration:none;color:var(--slate);padding:20px;border-bottom:1px solid var(--line)}
+.general6 .holds6 a:hover,.general6 .holds6 a:focus-visible{background:var(--soft)}
+.general6 .holds6 strong{font:600 18px var(--mono);color:var(--teal)}
+.general6 .holds6 p{font-size:18px;line-height:1.6;margin:5px 0}
+.general6 .holds6 small{font-size:15px;line-height:1.6;color:var(--muted,#52615d)}
+.general6 .holds6 code{color:var(--rust)}
+.general6 .duration5>div>b{color:var(--teal)}
+.general6 .duration5>div:nth-child(3)>b{color:var(--rust)}
+.general6 section,.general6 .gcase{scroll-margin-top:100px}
+@media(max-width:1130px){.general6 .gcols{grid-template-columns:repeat(2,minmax(0,1fr))}.general6 .gbody{grid-template-columns:minmax(0,1fr) 28%}}
+@media(max-width:960px){.general6 .ghero h1 span{font-size:clamp(27px,3.4vw,36px)}}
+@media(max-width:760px){.general6 .ghero h1 span{font-size:clamp(25px,7.8vw,44px)}.general6 .holds6 a{padding:14px 0;grid-template-columns:62px 1fr;align-items:start;gap:5px}.general6 .holds6 code{grid-column:2}.general6 .holds6 strong{font-size:15px}.general6 .gchoices{max-height:232px}.general6 .gcols{grid-template-columns:1fr}.general6 .gbody{grid-template-columns:minmax(0,1fr) minmax(90px,29%)}.general6 .apips.all{grid-template-columns:repeat(16,1fr)}.general6 .arow i{height:6px}}
+@media(prefers-reduced-motion:no-preference){.general6 .gcase:not([hidden]){animation:reveal6 .23s ease-out}@keyframes reveal6{from{opacity:.4;transform:translateY(5px)}}}

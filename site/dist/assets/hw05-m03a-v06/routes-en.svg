@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 774" width="1200" height="774" role="img"><title>One prompt, four routes, three independent CPU runs</title>
+<rect width="1200" height="774" fill="#fcfbf6"/>
+<defs>
+<marker id="m17292b" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#17292b"/></marker>
+<marker id="m006861" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#006861"/></marker>
+<marker id="maa4318" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#aa4318"/></marker>
+<marker id="m50615e" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#50615e"/></marker>
+</defs>
+<text x="38" y="42" font-family="Consolas,monospace" font-size="17" font-weight="600" text-anchor="start" fill="#006861">HW-05   /   M03-A    v0.6</text>
+<text x="933" y="42" font-family="Consolas,monospace" font-size="17" font-weight="500" text-anchor="start" fill="#50615e">MA1   /   MAG1WW60-1</text>
+<text x="38" y="92" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="33" font-weight="700" text-anchor="start" fill="#17292b">One prompt, four routes, three independent CPU runs</text>
+<path d="M38 118H1162 M38 614H1162" stroke="#bfc9c3"/>
+<rect x="38" y="218" width="148" height="116" fill="#f2f1e9" stroke="#17292b" stroke-width="1.6" rx="7"/>
+<text x="112.0" y="268.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#17292b">96 prompts</text>
+<text x="112.0" y="298.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">Same input</text>
+<path d="M186 267H226" stroke="#17292b" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#m17292b)"/>
+<rect x="230" y="154" width="230" height="226" fill="#f2f1e9" stroke="#17292b" stroke-width="1.6" rx="7"/>
+<text x="345.0" y="214.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#17292b">Qwen2.5 1.5B</text>
+<text x="345.0" y="244.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">Q4_K_M  /  llama.cpp</text>
+<text x="345.0" y="274.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">Rotate the run order</text>
+<text x="345.0" y="304.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">New context per run</text>
+<text x="345.0" y="334.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">3 × 96 generations</text>
+<path d="M460 183H505" stroke="#17292b" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#m17292b)"/>
+<rect x="510" y="145" width="425" height="76" fill="#f2f1e9" stroke="#50615e" stroke-width="1.6" rx="7"/>
+<text x="722.5" y="175.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#50615e">Raw model · unmodified</text>
+<text x="722.5" y="205.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">Same system prompt and decoding, no checks</text>
+<path d="M460 281H505" stroke="#17292b" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#m17292b)"/>
+<rect x="510" y="243" width="425" height="76" fill="#f2f1e9" stroke="#17292b" stroke-width="1.6" rx="7"/>
+<text x="722.5" y="273.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#17292b">v0.5   /   Context</text>
+<text x="722.5" y="303.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">Original semantic and numeric checks</text>
+<path d="M460 350H480V416H505" stroke="#006861" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#m006861)"/>
+<rect x="510" y="342" width="425" height="149" fill="#ddf2ea" stroke="#006861" stroke-width="1.6" rx="7"/>
+<text x="722.5" y="378.5" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#006861">v0.6   /   General</text>
+<text x="722.5" y="408.5" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">Full match → time, roles and conditions</text>
+<text x="722.5" y="438.5" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">Fallback → Spacing → Duration → Context</text>
+<text x="722.5" y="468.5" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">Conflict check → release or hold</text>
+<path d="M112 334V559H225" stroke="#aa4318" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#maa4318)"/>
+<rect x="230" y="521" width="230" height="76" fill="#faece2" stroke="#aa4318" stroke-width="1.6" rx="7"/>
+<text x="345.0" y="551.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#aa4318">FIH   /   EDGE_ONLY</text>
+<text x="345.0" y="581.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">Separate app, runs first</text>
+<path d="M460 559H505" stroke="#aa4318" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#maa4318)"/>
+<rect x="510" y="521" width="425" height="76" fill="#faece2" stroke="#aa4318" stroke-width="1.6" rx="7"/>
+<text x="722.5" y="551.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#aa4318">Firmware service · unmodified</text>
+<text x="722.5" y="581.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">Internal model and backend unverified</text>
+<path d="M935 183H974" stroke="#50615e" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#m50615e)"/>
+<path d="M935 281H974" stroke="#17292b" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#m17292b)"/>
+<path d="M935 416H974" stroke="#006861" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#m006861)"/>
+<path d="M935 559H974" stroke="#aa4318" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#maa4318)"/>
+<rect x="978" y="145" width="184" height="452" fill="#f2f1e9" stroke="#17292b" stroke-width="1.6" rx="7"/>
+<text x="1070.0" y="318.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#17292b">Evidence</text>
+<text x="1070.0" y="348.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">384 ×</text>
+<text x="1070.0" y="378.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">Raw + final</text>
+<text x="1070.0" y="408.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">Rule + timing</text>
+<text x="1070.0" y="438.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">Screenshots</text>
+<path d="M1070 597V644" stroke="#17292b" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#m17292b)"/>
+<rect x="796" y="649" width="366" height="88" fill="#f2f1e9" stroke="#17292b" stroke-width="1.6" rx="7"/>
+<text x="979.0" y="685.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#17292b">Deduplicate and mask</text>
+<text x="979.0" y="715.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">114 blind + 68 other judgments</text>
+<path d="M796 693H738" stroke="#17292b" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#m17292b)"/>
+<rect x="379" y="649" width="354" height="88" fill="#f2f1e9" stroke="#17292b" stroke-width="1.6" rx="7"/>
+<text x="556.0" y="685.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#17292b">Commit grades, reveal routes</text>
+<text x="556.0" y="715.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">J13 and U4 graded automatically</text>
+<path d="M379 693H321" stroke="#006861" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#m006861)"/>
+<rect x="38" y="649" width="278" height="88" fill="#ddf2ea" stroke="#006861" stroke-width="1.6" rx="7"/>
+<text x="177.0" y="685.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#006861">Compare all four routes</text>
+<text x="177.0" y="715.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">Gains, holds and errors</text>
+</svg>
