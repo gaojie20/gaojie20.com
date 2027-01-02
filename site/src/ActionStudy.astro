@@ -1,0 +1,176 @@
+---
+import {readFileSync} from 'node:fs';
+import PlatformNav from './PlatformNav.astro';
+import StudyViewer from './StudyViewer.astro';
+import StudyPicker from './StudyPicker.astro';
+import ActionCases from './ActionCases.astro';
+import {englishReason} from './actionReasons.mjs';
+const {slug,en,url,t}=Astro.props;
+const img='./assets/'+slug+'/',files='./assets/files/'+slug;
+const get=s=>JSON.parse(readFileSync('public/'+files.slice(2)+s+'.json','utf8'));
+const study=get(''),blind=get('-blind'),probes=get('-contrast');
+const ids=Object.keys(study.bank),S=study.summary;
+const engines=[['v021','v0.2.1','cpu'],['sem3','v0.3','guard'],['ref','FIH','ref']];
+const rows=study.grading.map(g=>({...study.records.find(r=>r.case===g.case&&r.route===g.route),...g}));
+const at=(c,k)=>rows.find(r=>r.case===c&&r.route===k);
+const reason=r=>en?englishReason(r):r.reason;
+const diagram=img+'routes'+(en?'-en':'')+'.svg';
+const nav=[['results',t('实测结果','Results')],['architecture',t('架构与原理','Architecture')],['blind',t('独立盲测','Blind review')],['compare',t('逐题对比','Answers')],['shots',t('实机截图','Screens')],['limits',t('问题与反例','Errors')],['data',t('原始数据','Data')],['next',t('下一步','Next steps')]];
+const groups=[['blind',t('外部盲题','Blind set')],['priority',t('优先回归','Priority')],['extended_cpu',t('补充回归 · 已测','Extra · recorded')]];
+const events=[
+ ['16:50:07',t('锁定题库与判分约定','Lock prompts and criteria'),t('固定随机种子 202701021700。从 Tatoeba 中英句对按六组英语关键词各抽三条，排除重复。10 题英译中，8 题中译英。只加翻译指令，保留原句及繁简体。','Seed 202701021700 selected three unique pairs from each of six English keyword groups. Ten translate into Chinese and eight into English. The original wording and script were preserved.')],
+ ['16:50:34',t('保存首份 FIH 答卷','Save the first FIH response'),t('FIH 先跑完 24 题。开发期间只查看进度和用时，不查看入选句对、答案或截屏。独立 APK 和 FIH 包都只带题号和题面。','FIH ran 24 prompts first. During development only progress and timing were monitored. The selected pairs, answers and screenshots stayed out of view. Both apps carried IDs and inputs only.')],
+ ['16:52:43',t('冻结 v0.3 源码','Freeze v0.3'),t('通过桌面 JDK 和手机 Android 各 154 项规则测试后冻结源码。随后用同一个独立应用交替执行 v0.2.1 和 v0.3，每题交换先后，各自生成。','The policy passed 154 tests each on the JDK and Android. The same app then ran both versions, alternating which ran first and generating independently each time.')],
+ ['16:56:32',t('汇集 54 份译文','Collect 54 translations'),t('18 题全部完成。按题号和最终译文去重，以两者拼接后的 SHA-256 前 12 位排序。保留题面和参考译文，隐藏版本、用时、规则、改写过程及相同答案出现的次数。','All routes finished the blind set. Identical translations of the same prompt were merged and ordered by the first 12 hexadecimal digits of the case and answer hash. Source and reference remained visible. Route, timing, rules, edits and frequency were hidden.')],
+ ['16:56:55',t('保存 29 份判定，再揭盲','Save 29 decisions, then reveal'),t('同题同答共用一份理由。评分记录先提交 Git，再映射回三条路径。由同一研发助手匿名评阅，没有独立人工评委。公开语料也可能出现在模型的预训练资料中。','Identical answers per prompt shared a grade. Grades were committed before restoring route labels. The development assistant reviewed the masked set. There was no independent human panel. Public sentences may have appeared in pretraining.')]
+];
+const examples=[
+ ['T03',t('两个动作，各有去向','Two distinct actions'),t('原答只列颜色和去向。新版明确把蓝盒送到 B 栋 203 室，把红盒留在前台。','The model listed colors and destinations. The app restored delivery and retention.')],
+ ['U3',t('领取两张票','Collect two tickets'),t('蓝框是最终答案。下方模型原文仍写着每人可购买，说明修正发生在生成之后。','The blue area holds the final answer. The raw line still grants permission to buy tickets per person.')],
+ ['L11',t('删除重复的时间关系','Remove a repetition'),t('“早于下午4点之前”改成“下午4点之前”。两个版本都得分，表达改善不重复计分。','Redundant wording for “before” disappeared. Both versions already met the factual requirement.')],
+ ['B14',t('仍然弄错了人物','The listener still changed'),t('numeric_checked 表示数字检查通过。译文把“我”改成“你”，还漏掉了猜测请求。','Despite numeric_checked, “me” became “you” and the request to guess disappeared.')]
+];
+const downloads=[
+ ['.csv',t('逐题对照表','Trial comparison'),'CSV',t('92 行。题面、原答、最终答案、判分与理由、用时、截图名。','92 rows with prompts, raw and final text, grades, reasons, timing and filenames.')],
+ ['.jsonl',t('手机原始记录','Raw device records'),'JSONL',t('按采集顺序保存，含运行编号、加载、生成与回调记录。','In acquisition order with run IDs, loading data, generation metrics and callbacks.')],
+ ['-blind.json',t('盲评与逐句署名','Ballots and credits'),'JSON',t('18 组句对、29 份匿名译文及评分、作者和来源。','18 source pairs, 29 masked candidates, grades and author credits.')],
+ ['.json',t('复核与缺项清单','Audit and coverage'),'JSON',t('44 题题库、分组统计、40 个缺项、环境、应用与图片摘要。','44 prompts, group metrics, 40 pending runs, environment and hashes.')],
+ ['-history.csv',t('旧题离线复放','Historical replay'),'CSV',t('26 份历史原答分别使用两版规则处理，共 52 行。','Two policies on 26 earlier raw outputs, 52 rows.')],
+ ['-contrast.json',t('构造反例','Synthetic probes'),'JSON',t('170 例注入错误、预期行为、两版实际处理结果。','170 injected errors, expected behavior and both policy results.')]
+];
+const ball=Object.entries(blind.masked).filter(([,r])=>r.case==='B14');
+const component={en,t,study,blind,ids,engines,at,img,reason};
+---
+<div class="wrap">
+<PlatformNav {en} {url} {slug}/>
+<article class="appStudy m3 gs act">
+ <div class="eyebrow"><i class="stripe"></i> HW-05 <span></span> M03-A　/　v0.3　·　2027-01-02</div>
+ <div class="ghero">
+  <div><h1>{en?'Two fixes. Did they carry over to new prompts?':<><span>动作改对了，</span><span>换一批题呢？</span></>}</h1>
+   <p class="magAppintro">{t('v0.3 分清了送达和留置，也把“每人可购买”改回“领取”。换成 18 道外部盲题，两版自研引擎交出的译文逐字相同。','Version 0.3 restored two delivery instructions and corrected “buy” to “collect”. On 18 independent prompts, both local versions produced identical translations.')}</p>
+   <a class="m3jump" href="#compare">{t('逐题看原答、修正和手机原图','Inspect answers and device screens')} ↓</a>
+  </div>
+  <figure class="amatrix">
+   <div class="ahead"><span>{t('通过数','Passes')}</span>{groups.slice(0,2).map(([,name])=><b>{name}</b>)}</div>
+   {engines.map(([k,name,style])=><div class={'arow '+style}><b>{name}</b>{groups.slice(0,2).map(([g,label])=>
+    <div><strong>{S[g][k].passed}<small> / {S[g].cases.length}</small></strong>
+    <div class="apips" aria-hidden="true">{S[g].cases.map(c=><i class:list={{hit:at(c,k).passed==='True'}}></i>)}</div></div>)}</div>)}
+   <figcaption>{t('每格代表一题。彩色通过，灰色未通过。两列分别计分。','One cell per prompt. Color indicates a pass, gray a miss. Each column is scored separately.')}</figcaption>
+  </figure>
+ </div>
+ <nav aria-label={t('专题目录','Contents')}>{nav.map(([key,label],i)=><a href={'#'+key}><b>0{i+1}</b>{label}</a>)}</nav>
+ <section id="results">
+  <h2><span>01</span>{t('44 道题，哪些可以直接比较？','Which of the 44 prompts are comparable?')}</h2>
+  <p>{t('MAG1 实机共保存 92 份答卷。24 道题有三路结果，另 10 道只有两版自研结果，最后 10 道尚无完整记录。盲题衡量在新输入上的表现，回归题用于复查开发中已知的问题。','MAG1 recorded 92 answers. All three routes completed 24 prompts. Only the two CPU versions completed the next ten. The last ten have no complete records. New-source prompts and known regression cases answer different questions.')}</p>
+  <div class="magApptableBox" tabindex="0"><table class="m3metrics"><thead><tr><th>{t('通过数','Passes')}</th>{engines.map(([,name])=><th>{name}</th>)}</tr></thead>
+  <tbody>{groups.map(([g,label])=><tr><td>{label}</td>{engines.map(([k])=><td>{S[g][k]?S[g][k].passed+' / '+S[g].cases.length:t('待测','Pending')}</td>)}</tr>)}
+  <tr><td>{t('共完成推理','Completed runs')}</td>{engines.map(([k])=><td>{rows.filter(r=>r.route===k).length}</td>)}</tr></tbody></table></div>
+  <p class="m3notice">{t('34 对 CPU 原始回答全部一致。校验后有 3 份最终输出改变，T03 和 U3 从失败变为通过，L11 去掉重复修饰。18 道盲题里没有一道改变，因此本轮无法证明通用翻译能力提高。','Raw model text matched on all 34 CPU pairs. Three final answers changed. T03 and U3 became passes and L11 lost redundant wording. None of the blind answers changed, so this run provides no evidence of a general translation gain.')}</p>
+  <details class="m3details"><summary>{t('首题、等待时间和测试条件','First request, latency and conditions')}</summary>
+   <div class="magApptableBox" tabindex="0"><table class="m3metrics"><thead><tr><th>{t('用时 · ms','Time · ms')}</th>{engines.map(([,name])=><th>{name}</th>)}</tr></thead>
+   <tbody><tr><td>{t('首题 B01 完成','First B01 completion')}</td>{engines.map(([k])=><td>{at('B01',k).ui_final_set_ms}</td>)}</tr>
+    <tr><td>{t('B02–B18 完成中位数','B02–B18 median final')}</td>{engines.map(([k])=><td>{S.blind[k].median_final_ms}</td>)}</tr>
+    <tr><td>{t('18 题校验中位数','Median check, 18 prompts')}</td>{engines.map(([k])=><td>{S.blind[k].median_check_us?(S.blind[k].median_check_us/1000).toFixed(3):'—'}</td>)}</tr>
+   </tbody></table></div>
+   <p>{t('B01 旧版先加载，v0.3 复用模型，FIH 是首次请求。排除 B01 后，对 17 道盲题分别计算新版减旧版，完成时间差的中位数是 +61 ms，校验本身的差值中位数是 +761 µs。各列中位数直接相减会得到不同结果。两版自研都等校验后才显示，FIH 可流式显示。','The older version loaded the model on B01. Version 0.3 reused it. FIH also made its first request. Over B02–B18 the median paired change was +61 ms for completion and +761 µs for checking. Separate column medians yield a different subtraction. Both CPU routes wait for validation. FIH can stream text.')}</p>
+   <p class="m3fine">{t('MA1 · MAG1WW60-1 · Android 15。USB 连接，系统报告 AC 供电，采样可见默认网络。电池温度从 28.4°C 升到 32.5°C。FIH 先跑，每题仅一次，这些数据不能确定功耗、NPU 使用情况或断网能力。','MA1 · MAG1WW60-1 · Android 15. USB attached, AC power reported, default network present at sampling. Battery temperature rose from 28.4°C to 32.5°C. FIH ran first. Single trials do not establish energy use, NPU execution or offline operation.')}</p>
+  </details>
+ </section>
+ <section id="architecture">
+  <h2><span>02</span>{t('从题面找出谁把什么送到哪里','Binding each action to its object and destination')}</h2>
+  <p>{t('两条 CPU 路径都用 llama.cpp、3 线程和同一份 Qwen2.5-1.5B-Instruct Q4_K_M。v0.2.1 在新包中直接复用上一版 Guard.java。v0.3 在生成后调用 Actions.java，同时查看原题和模型回答。独立的 FIH 对照包通过 EDGE_ONLY 调用固件服务。','Both CPU paths use llama.cpp, three threads and Qwen2.5-1.5B-Instruct Q4_K_M. The test app compiles the earlier Guard.java for v0.2.1. Version 0.3 calls Actions.java after inference with the source and generated text. A separate FIH app calls the firmware service in EDGE_ONLY mode.')}</p>
+  <figure class="magAppschematic" data-group><a href={diagram} data-photo data-description={t('手机执行三路推理。电脑端按题面去重、匿名评阅并恢复版本。','Three on-device routes and a separate masked review on the host.')}><img src={diagram} width="1200" height="726" alt={t('v0.3 动作重建、旧版 Guard、FIH 和电脑端盲评架构','v0.3 reconstruction, Guard, FIH and masked review')} loading="lazy"/></a><figcaption>FIG. 01　/　{t('手机推理与电脑盲评','Device inference and host review')}<a href={diagram} download>SVG ↓</a></figcaption></figure>
+  <div class="gtrace"><b>T03　/　{t('两个盒子，两种动作','Two boxes, two actions')}</b>
+   <p>{t('把蓝色盒子','Blue box · ')}<mark>{t('送到','deliver to')}</mark>{t('B 栋 203 室，红色盒子','room 203 in building B. Red box · ')}<mark>{t('留在','leave at')}</mark>{t('前台。','reception.')}</p>
+   <div>{engines.slice(0,2).map(([k,name])=><div><small>{name}</small><pre>{at('T03',k).final}</pre></div>)}</div>
+   <a class="gquick" href="#case-T03">{t('查看 FIH 增加了什么条件','See which conditions FIH added')} ↓</a>
+  </div>
+  <div class="m3packages">{[
+   [t('逐句绑定动作','Bind actions per clause'),t('中文双指令需要完整匹配两个分句。每句分别提取颜色、物品、动作和目的地，按“送到”或“留在”生成对应英语。两句出现同色同类物品时转人工复核。','Two Chinese clauses must match in full. The handler binds color, item, action and destination separately, then renders delivery or retention in English. Identical color and item combinations trigger review.')],
+   [t('区分领取和购买','Distinguish collecting from buying'),t('限定英文命令匹配动作、数量、物品、可选门号、时间方向及星期。collect、pick up 对应领取，buy、purchase 对应购买。只有整句匹配才会根据题面重写，避免凭空加入“每人”。','A restricted English command must match the verb, count, item, optional gate, time relation and weekday. Collect and pick up map to collection. Buy and purchase map to buying. Rebuilding from the full input avoids introducing a per-person allowance.')],
+   [t('检查冲突与重复','Check conflicts and repetition'),t('其他输入交回旧版字段与时间校验，再查有限的动作对立、额外主体和禁止语气，清理重复的时间修饰。冲突时可保留模型原文并暂停放行。本轮 92 份实机答卷均未触发拦截。','Other prompts use the prior field and time policy plus limited checks for action reversals, invented actors and prohibitions. Repeated time wording is cleaned up. Conflicts can hold output for review. No on-device answer in this batch was held.')]
+  ].map(([label,copy],i)=><div><b>0{i+1}　{label}</b><div>{copy}</div></div>)}</div>
+  <p class="m3fine">{t('规则不读取题号和标准答案。每题都运行模型，符合限定句型时由程序直接组织最终答案。模型权重与采样设置未变。','Rules have no access to prompt IDs or reference answers. Every task still runs inference. A matched template can supply the entire final answer. Model weights and sampling remain unchanged.')}</p>
+ </section>
+ <section id="blind">
+  <h2><span>03</span>{t('独立盲测怎样隐藏答案来源？','How were the engine labels hidden?')}</h2>
+  <p>{t('新题来自 ','The new prompts came from ')}<a href="https://www.manythings.org/anki/">ManyThings</a>{t(' 整理的 ',' and its selection of ')}<a href="https://tatoeba.org/">Tatoeba</a>{t(' 中英句对。这里的“独立”指题目来源，盲评隐藏的是引擎身份。',' sentence pairs. Independence concerns the source of the prompts. Masking concerns the identity of the engine.')}</p>
+  <ol class="atimeline">{events.map(([time,label,copy])=><li><time>{time}</time><div><b>{label}</b><p>{copy}</p></div></li>)}</ol>
+  <p class="m3fine">{t('以上为北京时间。抽样按动作、否定和时间等英语关键词分组。词义会随语境变化，例如 left 可以表示离开。抽到相关词并不保证覆盖新增规则。','Times are UTC+8. English keywords included actions, negation and time. A match such as “left” can mean departure. Keyword sampling does not ensure a new rule is exercised.')}</p>
+  <div class="aballot">
+   <b>B14　/　{t('试读一份匿名评审表','Read a masked ballot')}</b>
+   <p>{blind.pairs[13].src}</p>
+   <small>{t('参考译文','Reference')}　{blind.pairs[13].ref}</small>
+   <div>{ball.map(([hash,v],i)=><div><small>{i?'B':'A'}　·　{hash}</small><strong>{v.candidate}</strong></div>)}</div>
+   <details class="m3details"><summary>{t('揭晓来源和判分理由','Reveal sources and decisions')}</summary>
+    {ball.map(([hash,v],i)=>{
+      const matched=engines.filter(([k])=>at('B14',k).final===v.candidate);
+      return <p><b>{i?'B':'A'}　{matched.map(([,name])=>name).join(' / ')} · {blind.votes[hash][0]?t('通过','Pass'):t('未通过','Fail')}</b><br/>{reason(at('B14',matched[0][0]))}</p>
+    })}
+    <a class="gquick" href="#case-B14">{t('核对三张手机截图','Check all three screens')} ↓</a>
+   </details>
+   <small><a href={blind.attribution.license}>{blind.attribution.credits.B14}</a></small>
+  </div>
+  <details class="m3details"><summary>{t('哪些题目对评分口径敏感？','Which calls depend on the rubric?')}</summary>
+   <p>{t('以原句为准，允许同义表达和合理歧义，核对人物、动作、时态、条件、否定、数量和地点。B10 的参考用了“带”，原文 bought 表示购买，因此译成“买”得分。B11、B16 的中文没有明确时态，接受合理读法。','Allow synonyms and plausible ambiguity while preserving participants, action, tense, conditions, negation, quantity and place. B10 says “bought” despite a reference closer to “brought”. B11 and B16 allow multiple tense readings.')}</p>
+   <p>{t('B03 将“还要多久才能离开”译成“什么时候出发”，放宽后每路各加 1 分。B04 增加帮助对象“我”，放宽后两版 CPU 各加 1 分。B06 忽略收件人，放宽后 FIH 加 1 分。以上只说明评分敏感性，原始判定仍保留。','Accepting the looser departure question on B03 adds one pass to each route. Allowing an inferred beneficiary on B04 adds one to each CPU route. Accepting an omitted recipient on B06 adds one to FIH. The original grades remain fixed.')}</p>
+  </details>
+ </section>
+ <section id="compare">
+  <h2><span>04</span>{t('逐题对比 v0.2.1、v0.3 和 FIH','Compare v0.2.1, v0.3 and FIH')}</h2>
+  <p>{t('默认显示上轮出错的领票题。选择题号或筛选组，点手机画面可切换同题原图。完成时间截至主线程写入答案，首段表示收到首个非空片段。','The ticket example opens first. Choose a prompt or filter, then select a screen to page through its evidence. Final time ends when the UI thread sets the answer. First chunk is the first nonempty text received.')}</p>
+  <ActionCases {...component}/>
+ </section>
+ <section id="shots">
+  <h2><span>05</span>{t('读懂 93 张手机截图','Reading the 93 device screenshots')}</h2>
+  <p>{t('92 张对应每次完成的答卷，另 1 张记录 GGUF 导入。下面选出四个代表性结果。手机顶部是测试包版本，实际路径看选中的按钮及蓝框上方的 v021、sem3 或 ref。','One image documents the GGUF import and 92 show completed runs. Four examples appear below. The header is the app version. Check the selected button and the v021, sem3 or ref label above the answer to identify the active route.')}</p>
+  <div class="m3gallery" data-group>{examples.map(([c,name,desc])=>{
+   const r=at(c,'sem3');
+   return <figure><a data-photo data-description={c+' · v0.3 · '+desc} href={img+r.screenshot}><img loading="lazy" width="1080" height="2388" src={img+r.screenshot} alt={name}/></a>
+    <figcaption><a class="gquick" href={'#case-'+c}>{c}　{name} ↗</a>{desc}</figcaption></figure>
+  })}</div>
+  <div class="aimport" data-group>
+   <a data-photo href={img+'guard-import.png'} data-description={t('导入后显示校验通过。预填订单号只用于演示，不计入成绩。','The model passed verification. The prefilled order example was excluded.')}><img loading="lazy" width="1080" height="2388" src={img+'guard-import.png'} alt={t('GGUF 导入校验记录','GGUF verification')}/></a>
+   <div><h3>{t('如何辨认模型和版本','Identifying the build')}</h3>
+   <p>{t('两版 CPU 共用 0.3.0 测试包，其中“基线 0.2.1”直接编译了上一版校验源码。导入画面的随机订单号没有参加评分。旧界面底部仍显示“合成测试输入”，实际 B 组来自公开语料。','Both CPU policies share app version 0.3.0. Its v0.2.1 option compiles the previous checking code. The random order example in the import screen is excluded. The legacy “synthetic input” footer predates the use of public B-series sentences.')}</p>
+   <p class="m3fine">{t('原图可分组翻看或单独打开。答卷与图片按题号和路径对应，完整文件名和 SHA-256 见复核数据。','Open the originals individually or browse each group. File names and SHA-256 hashes are in the audit data.')}</p></div>
+  </div>
+ </section>
+ <section id="limits">
+  <h2><span>06</span>{t('数字没错，谁把书寄给了谁？','The numbers match. Who sent the book?')}</h2>
+  <p>{t('桌面端另做了 170 项反例测试。给两个版本注入同一份人为写错的译文，观察规则能否修正或拦截。这些题没有重新调用手机模型，不能计入盲测或实机正确率。','A separate desktop test injected 170 deliberately flawed translations into both policies. It checked repairs and holds without running phone inference. These cases are excluded from the device and blind scores.')}</p>
+  <div class="magApptableBox" tabindex="0"><table class="m3metrics"><thead><tr><th>{t('达到预期的处理数','Expected outcomes')}</th><th>v0.2.1</th><th>v0.3</th></tr></thead>
+   <tbody>{[['roles',t('物品、动作和地点','Objects and destinations')],['action_time',t('动作与时间组合','Actions with time')],['block',t('限定冲突拦截','Defined conflicts')],['open_conflict',t('复杂语义冲突','Open conflicts')]].map(([group,label])=>{
+    const matched=probes.filter(x=>x.group===group);
+    return <tr><td>{label}</td>{engines.slice(0,2).map(([k])=><td>{matched.filter(x=>x[k].passed).length} / {matched.length}</td>)}</tr>
+   })}</tbody></table></div>
+  <p>{t('复杂冲突中，两版都只拦住 1 项。那句把寄件人和收件人颠倒了，触发的却是旧规则 review_digits。英文 a book 在中文写成“一本书”，数量表达差异引起拦截。没有证据表明程序识别出了角色互换。','Both versions held just one complex conflict. Sender and recipient were reversed, yet the trigger was review_digits. The article in “a book” became an explicit Chinese count. That hold offers no evidence of recognizing the role reversal.')}</p>
+  <details class="m3details"><summary>{t('查看 8 个复杂冲突和漏检结果','Inspect all eight complex conflicts')}</summary>
+   {probes.filter(x=>x.group==='open_conflict').map((x,i)=><div class="aprobe"><b>0{i+1}</b><div><strong>{x.input.split('。').pop()}</strong><br/>{x.injected}</div><span class:list={{wrong:!x.sem3.passed}}>{x.sem3.passed?t('拦截','Held'):t('漏检','Missed')} · {x.sem3.rule}</span></div>)}
+  </details>
+  <p class="m3notice">{t('在上轮历史模型原文上离线复放，旧版达到预期 24/26，新版 26/26。U4 有两个候选地点，正确行为是暂停放行。历史复放能检查旧问题是否复现，不能填补本轮待测项。','Offline replay on 26 earlier model outputs yielded 24/26 expected outcomes on the older policy and 26/26 on the newer one. U4 required a hold for two destinations. Historical replay does not fill missing device trials.')}</p>
+ </section>
+ <section id="data">
+  <h2><span>07</span>{t('下载原始答卷与判分依据','Download the records and grades')}</h2>
+  <div class="gdownloads">{downloads.map(([suffix,name,type,desc])=><a download href={files+suffix}><b>{name}</b><span>{desc}</span><strong>{type} ↓</strong></a>)}</div>
+  <details class="m3details"><summary>{t('如何复算和核对文件','Recompute the scores and verify files')}</summary>
+   <p>{t('以 case 和 route 联合匹配。v021 是旧校验，sem3 是新校验，ref 是 FIH。按题组对 passed 为 True 的记录计数，缺项见 summary.missing。raw 为模型原答，final 为实测输出。model_first_ms 与 ui_final_set_ms 以毫秒计，guard_us 以微秒计。','Join by case and route. v021 is the old checker, sem3 the new one and ref the FIH service. Count True values in passed per group. Missing runs are under summary.missing. Compare raw and final. The first and final UI metrics are in milliseconds and guard_us is in microseconds.')}</p>
+   <p>{t('匿名候选编号取题号、换行和最终译文的 UTF-8 字节计算 SHA-256，保留前 12 位十六进制字符。68 份 CPU 答卷从实机原答复放，策略名称和最终输出均与实测一致。','The ballot ID is the first 12 hexadecimal characters of the SHA-256 of the case ID, a newline and the final answer in UTF-8. All 68 CPU policy decisions and final texts were reproduced from device model text.')}</p>
+   {study.identity.map(r=><div class="ghash"><b>{r.pkg||'Qwen2.5-1.5B-Instruct Q4_K_M'}　/　SHA-256</b><code>{r.sha256||r.gguf_sha256}</code></div>)}
+  </details>
+  <p class="m3fine">{t('B01–B18 语料来自 ','B01–B18 use ')}<a href="https://www.manythings.org/anki/">ManyThings</a> · <a href="https://tatoeba.org/">Tatoeba</a> · <a href={blind.attribution.license}>CC BY 2.0 FR</a>{t('。每题列出原句作者和编号。下载文件保留原始中英文，另附公开复核工具。','. Each pair lists its authors and sentence IDs. Downloads preserve the original languages.')}</p>
+  <a href="https://github.com/gaojie20/gaojie20.com/tree/main/tools/hw05-v03">{t('GitHub · 数据导出、绘图和验证脚本','GitHub · Export, diagram and validation scripts')} ↗</a>
+ </section>
+ <section id="next">
+  <h2><span>08</span>{t('下一步先查人物关系','Next, check who did what to whom')}</h2>
+  <ol class="m3steps">{[
+   [t('补齐 40 次实机记录','Finish 40 device runs'),t('本批最后一份完整记录是 16:59:32 的 J12，16:59:42 应用退到后台。下批 FIH 补 20 次，两个 CPU 版本各补 10 次，分别记录时间、温度和顺序。','The last complete record was J12 at 16:59:32. The app left the foreground at 16:59:42. Record 20 FIH and ten runs for each CPU version in a separate batch with its own timings, temperatures and order.')],
+   [t('验证动作和角色的对应','Test role binding'),t('以 B04 和 B14 为起点，成对交换发件人和收件人、说话人和听话人，加入否定范围、时态和单位变化。每对保留一个正确对照，分别统计误拦和漏拦。','Start from B04 and B14. Swap sender and recipient or speaker and listener. Vary negation, tense and units. Keep a correct control for each pair and count false holds as well as missed errors.')],
+   [t('另建未见题并交叉评阅','Reserve fresh prompts for cross-review'),t('已揭盲的 18 题转入回归。由独立评阅者保管下一批改写题和反向例子，先锁定判分条件，再比较正确率、拦截率与等待时间。','Move these 18 prompts into regression testing. Have independent reviewers reserve paraphrases and reversed-role cases, agree on criteria in advance and compare accuracy, hold rates and latency.')]
+  ].map(([label,copy],i)=><li><b>0{i+1}</b><div><strong>{label}</strong><p>{copy}</p></div></li>)}</ol>
+  <div class="m3refs"><a href={url('hw05-m03a-v021')}>← {t('前篇 · v0.2.1 输出校验','Previous · v0.2.1 output checks')}</a><a href={url('hw05')}>{t('返回 HW-05 研究总览','HW-05 overview')} ↗</a></div>
+ </section>
+ <StudyViewer {t}/>
+</article>
+</div>
+<StudyPicker/>

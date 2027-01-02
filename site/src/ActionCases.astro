@@ -1,0 +1,61 @@
+---
+const {en,t,study,blind,ids,engines,at,img,reason}=Astro.props;
+const names=[
+ ['十分钟前','Departure'],['换衬衫','Exchange'],['何时离开','How soon'],['帮助谁','Help whom'],['主观判断','A sign'],['交报告','Report'],
+ ['到校反问','School'],['尝试意愿','Desire'],['天气预报','Forecast'],['买花','Flowers'],['下午在家','At home'],['离校年龄','Age'],
+ ['转述意愿','Divorce'],['告诉谁','Told whom'],['昨天去过','Yesterday'],['轮流驾驶','Driving'],['星期天','Sunday'],['六码布','Six yards'],
+ ['分送盒子','Two boxes'],['领取票','Tickets'],['十点以后','After ten'],['四点之前','Before four'],['本地草稿','Local draft'],['展品编号','Exhibit'],
+ ['会议改期','Meeting'],['末班车','Last train'],['发货状态','Shipping'],['新取件码','New code'],['目的房间','Destination'],['房间人数','Room size'],
+ ['地点待定','Location'],['班次待定','Departure'],['人数在前','Count first'],['编号零位','Code zeros'],['送达改期','Reschedule'],['时间未定','Null time'],
+ ['取件改号','New ID'],['房号零位','Room zeros'],['不能准点','After 09:25'],['公交站台','Platform'],['订单编号','Order ID'],['移到哪间','Room move'],
+ ['书本数量','Books'],['两个去向','Ambiguity']
+];
+const title=i=>names[i][en?1:0];
+const group=i=>i<18?'blind':i<24?'priority':i<34?'pair':'pending';
+const filters=[['all',t('全部 44','All 44')],['blind',t('盲题 18','Blind 18')],['priority',t('优先回归 6','Priority 6')],['pair',t('仅 CPU 10','CPU only 10')],['pending',t('三路待测 10','All pending 10')],['change',t('改写 3','Changes 3')],['miss',t('自研盲题失分 3','v0.3 misses 3')]];
+const cats=(c,i)=>['all',group(i),study.summary.priority.changed.includes(c)&&'change',study.summary.blind.sem3.failed.includes(c)&&'miss'].filter(Boolean).join(' ');
+const label=i=>i<18?t('独立盲题','Blind prompt'):i<24?t('优先回归','Priority regression'):i<34?t('补充回归 · 仅 CPU','Extra · CPU only'):t('尚无实测记录','Awaiting all runs');
+const status=r=>r.passed==='True'?t('通过','Pass'):t('未通过','Fail');
+---
+<div class="gc" data-quiz data-initial="U3" id="prompts">
+ <div class="gfilters" role="group" aria-label={t('筛选题目','Filter prompts')}>
+  {filters.map(([key,name])=><button type="button" data-filter={key} aria-pressed={String(key==='all')}>{name}</button>)}
+ </div>
+ <div class="gchoices">{ids.map((c,i)=><a href={'#case-'+c} data-choice={c} data-categories={cats(c,i)}><b>{c}</b>{title(i)}</a>)}</div>
+ <div class="gmove" tabindex="-1"><button data-step="-1" type="button">← {t('上一题','Previous')}</button><span data-position aria-live="polite"></span><button data-step="1" type="button">{t('下一题','Next')} →</button></div>
+ {ids.map((c,i)=><div class="gcase" data-card={c} id={'case-'+c} data-group>
+  <div class="gprompt">
+   <span>{c}　/　{label(i)}</span><p>{study.bank[c]}</p>
+   {i<18&&<small>{t('参考译文','Reference')}　{blind.pairs[i].ref}<br/><a href={blind.attribution.license}>{blind.attribution.credits[c]}</a></small>}
+  </div>
+  {i>=34?<p class="m3notice">{t('本轮三个版本均无完整记录。旧题复放结果仅在历史数据文件中提供。','All three routes await a recorded trial. Earlier model text is available in the separate replay file.')}</p>:
+  <div class="gcols">
+   {engines.map(([k,name,style])=>{
+    const r=at(c,k);
+    if(!r)return <div class={'gengine '+style}><div class="gcap"><b>{name}</b><span>{t('待测','Pending')}</span></div><p class="m3fine">{t('USB 窗口内未采集本题的 FIH 答卷，不计分。','No FIH result was recorded during this session. Excluded from scoring.')}</p></div>;
+    const desc=c+' · '+name+' · '+status(r)+' · '+r.ui_final_set_ms+' ms · '+reason(r);
+    return <div class={'gengine '+style} data-route={k}>
+     <div class="gcap"><b>{name}</b><span class:list={{wrong:r.passed==='False'}}>{r.passed==='True'?'✓':'×'} {status(r)}</span></div>
+     <div class="gbody">
+      <div><div class="gms">{t('完成','Final')} <b>{r.ui_final_set_ms}</b> ms<br/>{t('首段','First chunk')} {r.model_first_ms} ms</div>
+       <pre>{r.final}</pre>
+       {k!=='ref'&&<small class="grule">{r.rule} · {r.guard_us} µs</small>}
+       {r.raw!==r.final&&<details class="graw"><summary>{t('查看模型原文','Raw model output')}</summary><pre>{r.raw}</pre></details>}
+      </div>
+      <a class="m3zoom" data-photo href={img+r.screenshot} data-description={desc}><img src={img+r.screenshot} width="1080" height="2388" loading="lazy" alt={desc}/><span>{t('原图','Original')} ↗</span></a>
+     </div>
+     <p class="averdict">{reason(r)}</p>
+    </div>
+   })}
+  </div>}
+ </div>)}
+ <a class="backChoices" href="#prompts">↑ {t('返回题号和筛选','Back to filters')}</a>
+</div>
+<details class="m3details gfull"><summary>{t('查看全部 44 题的判定和完成用时 · ms','All 44 prompts · grades and final times in ms')}</summary>
+ <div class="magApptableBox" tabindex="0"><table class="m3metrics">
+  <thead><tr><th>{t('题目','Prompt')}</th>{engines.map(([,name])=><th>{name}</th>)}</tr></thead>
+  <tbody>{ids.map((c,i)=><tr><td><a href={'#case-'+c}>{c} · {title(i)}</a></td>{engines.map(([k])=>{
+    const r=at(c,k);return <td class:list={{wrong:r?.passed==='False'}}>{r?(r.passed==='True'?'✓ ':'× ')+r.ui_final_set_ms:t('待测','Pending')}</td>
+   })}</tr>)}</tbody>
+ </table></div>
+</details>

@@ -1,4 +1,5 @@
 ---
+import StudyPicker from './StudyPicker.astro';
 const {study,rows,cases,engines,t,en,img}=Astro.props;
 const notes={
  T01:['会议改期','Meeting','两条 CPU 路径均保留周四下午三点半和不要早到。FIH 改成了三点。','CPU kept Thursday, 3:30 pm and the instruction against arriving early. FIH moved the meeting to 3 pm.'],
@@ -67,31 +68,4 @@ const mark=ok=>ok?t('通过','Pass'):t('未通过','Fail');
 <details class="m3details gfull"><summary>{t('展开全部 22 题成绩和完成用时 · ms','All 22 results and final times · ms')}</summary>
 <div class="magApptableBox" tabindex="0"><table class="m3metrics"><thead><tr><th>{t('题目','Prompt')}</th>{engines.map(([,v])=><th>{v}</th>)}</tr></thead>
 <tbody>{cases.map(c=><tr><td><a href={'#case-'+c}>{c} · {title(c)}</a></td>{engines.map(([k])=>{const r=at(c,k);return <td class:list={{wrong:!r.pass}}>{r.pass?'✓':'×'} {r.ui_final_set_ms}</td>})}</tr>)}</tbody></table></div></details>
-<script is:inline>
-(()=>{
- const list=s=>[...document.querySelectorAll('[data-quiz] '+s)];
- const items=list('[data-choice]'), cards=list('[data-card]'), filters=list('[data-filter]');
- let current='X04',active=items;
- const choose=(id,save=false)=>{
-   if(!active.some(a=>a.dataset.choice===id))return;
-   current=id;
-   items.forEach(a=>a.dataset.choice===id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
-   cards.forEach(c=>c.hidden=c.dataset.card!==id);
-   document.querySelector('[data-position]').textContent=(active.findIndex(x=>x.dataset.choice===id)+1)+' / '+active.length+'   ·   '+id;
-   if(save)history.replaceState(null,'','#case-'+id);
- };
- function filter(k,save=true){
-   active=items.filter(a=>a.dataset.categories.split(' ').includes(k));
-   items.forEach(a=>a.hidden=!active.includes(a));
-   filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===k)));
-   choose(active.some(a=>a.dataset.choice===current)?current:active[0].dataset.choice,save);
- }
- filters.forEach(b=>b.onclick=()=>filter(b.dataset.filter));
- list('[data-step]').forEach(b=>b.onclick=()=>choose(active[(active.findIndex(x=>x.dataset.choice===current)+Number(b.dataset.step)+active.length)%active.length].dataset.choice,true));
- items.forEach(a=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();choose(a.dataset.choice,true)}));
- const go=hash=>{const id=hash.slice(6);if(!hash.startsWith('#case-')||!items.some(a=>a.dataset.choice===id))return;filter('all',false);choose(id)};
- choose(current);go(location.hash);
- document.querySelectorAll('.gfull a,.gquick').forEach(a=>a.addEventListener('click',()=>go(a.hash)));
- addEventListener('hashchange',()=>go(location.hash));
-})();
-</script>
+<StudyPicker/>

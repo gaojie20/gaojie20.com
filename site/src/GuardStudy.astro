@@ -1,5 +1,6 @@
 ---
 import PlatformNav from './PlatformNav.astro';
+import StudyViewer from './StudyViewer.astro';
 import GuardCases from './GuardCases.astro';
 import {readFileSync} from 'node:fs';
 const {en,url,t,slug}=Astro.props;
@@ -138,37 +139,8 @@ const downloads=[
     [t('用独立题库复核','Use an independent evaluation set'),t('由另一人保留未见题和判分标准，翻译单独盲评。交换运行顺序并控制起始温度，比较双方正确任务的等待时间。另做断网拔线后的重启、生成和取消测试。','Have an independent reviewer hold out prompts and criteria. Blind-grade translations, reverse the run order and match starting temperatures. Compare latency on shared passes. Verify restart, generation and cancellation unplugged and offline.')],
     [t('单独测量推理成本','Isolate the cost of inference'),t('另设实验，在字段唯一且约束完整时直接处理，比较它和当前先生成再校验的耗时、拒答率和能耗。自有大模型的展锐 NPU 部署仍需另行验证。','Benchmark direct processing for unambiguous, fully constrained fields against today’s generate-then-check path. Measure time, refusal rates and energy. Deployment of custom LLMs on the UNISOC NPU remains a separate question.')]
   ].map(([label,copy],i)=><li><b>0{i+1}</b><div><strong>{label}</strong><p>{copy}</p></div></li>)}</ol>
-  <div class="m3refs"><a href={url('hw05-m03a')}>← {t('前篇 · 独立运行与 FIH 对照','Previous · Independent inference and FIH')}</a><a href={url('hw05')}>{t('返回 HW-05 总览','HW-05 overview')} ↗</a></div>
+  <div class="m3refs"><a href={url('hw05-m03a-v03')}>{t('后续 · v0.3 动作与语义盲测','Next · v0.3 blind translations')} →</a><a href={url('hw05-m03a')}>← {t('前篇 · 独立运行与 FIH 对照','Previous · Independent inference and FIH')}</a><a href={url('hw05')}>{t('返回 HW-05 总览','HW-05 overview')} ↗</a></div>
  </section>
- <dialog class="m3viewer" aria-labelledby="m3caption">
-  <div class="m3controls"><button type="button" data-move="-1" aria-label={t('上一张','Previous image')}>←</button><span class="m3num"></span><button type="button" data-move="1" aria-label={t('下一张','Next image')}>→</button><a target="_blank" rel="noopener">{t('原图','Original')} ↗</a><button type="button" data-close autofocus>{t('关闭','Close')} ×</button></div>
-  <img alt=""/><div id="m3caption" aria-live="polite"></div>
- </dialog>
+ <StudyViewer {t}/>
 </article>
 </div>
-<script is:inline>
-(()=>{
- const dialog=document.querySelector('.gs dialog'),image=dialog.querySelector('img');
- let group=[],index=0;
- const show=delta=>{
-  index=(index+delta+group.length)%group.length;
-  const item=group[index];
-  image.src=item.href;
-  image.alt=item.dataset.description;
-  dialog.querySelector('a').href=item.href;
-  dialog.querySelector('#m3caption').textContent=image.alt;
-  dialog.querySelector('.m3num').textContent=(index+1)+' / '+group.length;
-  dialog.querySelectorAll('[data-move]').forEach(b=>b.hidden=group.length<2);
- };
- document.querySelectorAll('.gs [data-photo]').forEach(el=>el.addEventListener('click',e=>{
-   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!dialog.showModal)return;
-   e.preventDefault();
-   group=[...el.closest('[data-group]').querySelectorAll('[data-photo]')];
-   index=group.indexOf(el);show(0);dialog.showModal();
- }));
- dialog.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>show(Number(b.dataset.move)));
- dialog.querySelector('[data-close]').onclick=()=>dialog.close();
- dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(e.key==='ArrowLeft'?-1:1)}});
- dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
-})();
-</script>

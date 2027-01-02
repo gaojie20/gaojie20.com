@@ -1,0 +1,33 @@
+<script is:inline>
+(()=>{
+ const list=s=>[...document.querySelectorAll('[data-quiz] '+s)];
+ const items=list('[data-choice]'), cards=list('[data-card]'), filters=list('[data-filter]');
+ let current=document.querySelector('[data-quiz]').dataset.initial||'X04',active=items;
+ const choose=(id,save=false)=>{
+   if(!active.some(a=>a.dataset.choice===id))return;
+   current=id;
+   items.forEach(a=>a.dataset.choice===id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+   cards.forEach(c=>c.hidden=c.dataset.card!==id);
+   document.querySelector('[data-position]').textContent=(active.findIndex(x=>x.dataset.choice===id)+1)+' / '+active.length+'   ·   '+id;
+   if(save)history.replaceState(null,'','#case-'+id);
+ };
+ function filter(k,save=true){
+   active=items.filter(a=>a.dataset.categories.split(' ').includes(k));
+   items.forEach(a=>a.hidden=!active.includes(a));
+   filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===k)));
+   choose(active.some(a=>a.dataset.choice===current)?current:active[0].dataset.choice,save);
+ }
+ filters.forEach(b=>b.onclick=()=>filter(b.dataset.filter));
+ list('[data-step]').forEach(b=>b.onclick=()=>choose(active[(active.findIndex(x=>x.dataset.choice===current)+Number(b.dataset.step)+active.length)%active.length].dataset.choice,true));
+ items.forEach(a=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();choose(a.dataset.choice,true);
+   const move=document.querySelector('#prompts .gmove');
+   if(move){
+     move.focus({preventScroll:true});
+     move.scrollIntoView({block:'start'});
+   }}));
+ const go=hash=>{const id=hash.slice(6);if(!hash.startsWith('#case-')||!items.some(a=>a.dataset.choice===id))return;filter('all',false);choose(id)};
+ choose(current);go(location.hash);
+ document.querySelectorAll('.gfull a,.gquick').forEach(a=>a.addEventListener('click',()=>go(a.hash)));
+ addEventListener('hashchange',()=>go(location.hash));
+})();
+</script>

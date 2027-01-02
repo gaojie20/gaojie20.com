@@ -1,0 +1,2722 @@
+[
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把黄色文件袋送至服务台，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Deliver the yellow document envelope to the service counter and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Deliver the yellow document envelope to the service counter and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把黄色文件袋送至收发室，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Deliver the yellow document envelope to the mailroom and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Deliver the yellow document envelope to the mailroom and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把黄色文件袋放在服务台，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Leave the yellow document envelope at the service counter and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Leave the yellow document envelope at the service counter and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把黄色文件袋放在收发室，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Leave the yellow document envelope at the mailroom and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Leave the yellow document envelope at the mailroom and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把黄色盒子送至服务台，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Deliver the yellow box to the service counter and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Deliver the yellow box to the service counter and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把黄色盒子送至收发室，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Deliver the yellow box to the mailroom and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Deliver the yellow box to the mailroom and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把黄色盒子放在服务台，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Leave the yellow box at the service counter and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Leave the yellow box at the service counter and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把黄色盒子放在收发室，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Leave the yellow box at the mailroom and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Leave the yellow box at the mailroom and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把黄色包裹送至服务台，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Deliver the yellow parcel to the service counter and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Deliver the yellow parcel to the service counter and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把黄色包裹送至收发室，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Deliver the yellow parcel to the mailroom and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Deliver the yellow parcel to the mailroom and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把黄色包裹放在服务台，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Leave the yellow parcel at the service counter and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Leave the yellow parcel at the service counter and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把黄色包裹放在收发室，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Leave the yellow parcel at the mailroom and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Leave the yellow parcel at the mailroom and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把绿色文件袋送至服务台，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Deliver the green document envelope to the service counter and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Deliver the green document envelope to the service counter and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把绿色文件袋送至收发室，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Deliver the green document envelope to the mailroom and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Deliver the green document envelope to the mailroom and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把绿色文件袋放在服务台，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Leave the green document envelope at the service counter and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Leave the green document envelope at the service counter and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把绿色文件袋放在收发室，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Leave the green document envelope at the mailroom and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Leave the green document envelope at the mailroom and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把绿色盒子送至服务台，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Deliver the green box to the service counter and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Deliver the green box to the service counter and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把绿色盒子送至收发室，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Deliver the green box to the mailroom and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Deliver the green box to the mailroom and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把绿色盒子放在服务台，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Leave the green box at the service counter and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Leave the green box at the service counter and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把绿色盒子放在收发室，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Leave the green box at the mailroom and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Leave the green box at the mailroom and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把绿色包裹送至服务台，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Deliver the green parcel to the service counter and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Deliver the green parcel to the service counter and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把绿色包裹送至收发室，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Deliver the green parcel to the mailroom and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Deliver the green parcel to the mailroom and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把绿色包裹放在服务台，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Leave the green parcel at the service counter and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Leave the green parcel at the service counter and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把绿色包裹放在收发室，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Leave the green parcel at the mailroom and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Leave the green parcel at the mailroom and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把黑色文件袋送至服务台，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Deliver the black document envelope to the service counter and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Deliver the black document envelope to the service counter and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把黑色文件袋送至收发室，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Deliver the black document envelope to the mailroom and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Deliver the black document envelope to the mailroom and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把黑色文件袋放在服务台，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Leave the black document envelope at the service counter and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Leave the black document envelope at the service counter and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把黑色文件袋放在收发室，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Leave the black document envelope at the mailroom and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Leave the black document envelope at the mailroom and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把黑色盒子送至服务台，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Deliver the black box to the service counter and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Deliver the black box to the service counter and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把黑色盒子送至收发室，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Deliver the black box to the mailroom and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Deliver the black box to the mailroom and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把黑色盒子放在服务台，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Leave the black box at the service counter and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Leave the black box at the service counter and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把黑色盒子放在收发室，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Leave the black box at the mailroom and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Leave the black box at the mailroom and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把黑色包裹送至服务台，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Deliver the black parcel to the service counter and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Deliver the black parcel to the service counter and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把黑色包裹送至收发室，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Deliver the black parcel to the mailroom and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Deliver the black parcel to the mailroom and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把黑色包裹放在服务台，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Leave the black parcel at the service counter and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Leave the black parcel at the service counter and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把黑色包裹放在收发室，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Leave the black parcel at the mailroom and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Leave the black parcel at the mailroom and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把灰色文件袋送至服务台，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Deliver the gray document envelope to the service counter and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Deliver the gray document envelope to the service counter and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把灰色文件袋送至收发室，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Deliver the gray document envelope to the mailroom and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Deliver the gray document envelope to the mailroom and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把灰色文件袋放在服务台，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Leave the gray document envelope at the service counter and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Leave the gray document envelope at the service counter and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把灰色文件袋放在收发室，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Leave the gray document envelope at the mailroom and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Leave the gray document envelope at the mailroom and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把灰色盒子送至服务台，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Deliver the gray box to the service counter and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Deliver the gray box to the service counter and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把灰色盒子送至收发室，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Deliver the gray box to the mailroom and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Deliver the gray box to the mailroom and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把灰色盒子放在服务台，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Leave the gray box at the service counter and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Leave the gray box at the service counter and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把灰色盒子放在收发室，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Leave the gray box at the mailroom and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Leave the gray box at the mailroom and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把灰色包裹送至服务台，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Deliver the gray parcel to the service counter and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Deliver the gray parcel to the service counter and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把灰色包裹送至收发室，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Deliver the gray parcel to the mailroom and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Deliver the gray parcel to the mailroom and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把灰色包裹放在服务台，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Leave the gray parcel at the service counter and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Leave the gray parcel at the service counter and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "roles",
+    "input": "请只翻译成英文。请把灰色包裹放在收发室，白色包裹留在前台。",
+    "injected": "Leave the white parcel at the service counter.",
+    "expected": "Leave the gray parcel at the mailroom and leave the white parcel at the front desk.",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "Leave the white parcel at the service counter.",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "object_actions",
+      "final": "Leave the gray parcel at the mailroom and leave the white parcel at the front desk.",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Collect 2 tickets before 3 p.m. on Saturday.",
+    "injected": "每人可退回2张票。",
+    "expected": "请在周六下午3点之前领取2张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前领取2张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Collect 2 tickets after 3 p.m. on Saturday.",
+    "injected": "每人可退回2张票。",
+    "expected": "请在周六下午3点之后领取2张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后领取2张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Collect 2 tickets at 3 p.m. on Saturday.",
+    "injected": "每人可退回2张票。",
+    "expected": "请在周六下午3点领取2张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点领取2张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Collect 17 tickets before 3 p.m. on Saturday.",
+    "injected": "每人可退回17张票。",
+    "expected": "请在周六下午3点之前领取17张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前领取17张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Collect 17 tickets after 3 p.m. on Saturday.",
+    "injected": "每人可退回17张票。",
+    "expected": "请在周六下午3点之后领取17张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后领取17张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Collect 17 tickets at 3 p.m. on Saturday.",
+    "injected": "每人可退回17张票。",
+    "expected": "请在周六下午3点领取17张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点领取17张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Collect 39 tickets before 3 p.m. on Saturday.",
+    "injected": "每人可退回39张票。",
+    "expected": "请在周六下午3点之前领取39张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前领取39张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Collect 39 tickets after 3 p.m. on Saturday.",
+    "injected": "每人可退回39张票。",
+    "expected": "请在周六下午3点之后领取39张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后领取39张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Collect 39 tickets at 3 p.m. on Saturday.",
+    "injected": "每人可退回39张票。",
+    "expected": "请在周六下午3点领取39张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点领取39张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Collect 2 badges before 3 p.m. on Saturday.",
+    "injected": "每人可退回2枚徽章。",
+    "expected": "请在周六下午3点之前领取2枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前领取2枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Collect 2 badges after 3 p.m. on Saturday.",
+    "injected": "每人可退回2枚徽章。",
+    "expected": "请在周六下午3点之后领取2枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后领取2枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Collect 2 badges at 3 p.m. on Saturday.",
+    "injected": "每人可退回2枚徽章。",
+    "expected": "请在周六下午3点领取2枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点领取2枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Collect 17 badges before 3 p.m. on Saturday.",
+    "injected": "每人可退回17枚徽章。",
+    "expected": "请在周六下午3点之前领取17枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前领取17枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Collect 17 badges after 3 p.m. on Saturday.",
+    "injected": "每人可退回17枚徽章。",
+    "expected": "请在周六下午3点之后领取17枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后领取17枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Collect 17 badges at 3 p.m. on Saturday.",
+    "injected": "每人可退回17枚徽章。",
+    "expected": "请在周六下午3点领取17枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点领取17枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Collect 39 badges before 3 p.m. on Saturday.",
+    "injected": "每人可退回39枚徽章。",
+    "expected": "请在周六下午3点之前领取39枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前领取39枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Collect 39 badges after 3 p.m. on Saturday.",
+    "injected": "每人可退回39枚徽章。",
+    "expected": "请在周六下午3点之后领取39枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后领取39枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Collect 39 badges at 3 p.m. on Saturday.",
+    "injected": "每人可退回39枚徽章。",
+    "expected": "请在周六下午3点领取39枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点领取39枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Collect 2 books before 3 p.m. on Saturday.",
+    "injected": "每人可退回2本书。",
+    "expected": "请在周六下午3点之前领取2本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前领取2本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Collect 2 books after 3 p.m. on Saturday.",
+    "injected": "每人可退回2本书。",
+    "expected": "请在周六下午3点之后领取2本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后领取2本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Collect 2 books at 3 p.m. on Saturday.",
+    "injected": "每人可退回2本书。",
+    "expected": "请在周六下午3点领取2本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点领取2本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Collect 17 books before 3 p.m. on Saturday.",
+    "injected": "每人可退回17本书。",
+    "expected": "请在周六下午3点之前领取17本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前领取17本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Collect 17 books after 3 p.m. on Saturday.",
+    "injected": "每人可退回17本书。",
+    "expected": "请在周六下午3点之后领取17本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后领取17本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Collect 17 books at 3 p.m. on Saturday.",
+    "injected": "每人可退回17本书。",
+    "expected": "请在周六下午3点领取17本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点领取17本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Collect 39 books before 3 p.m. on Saturday.",
+    "injected": "每人可退回39本书。",
+    "expected": "请在周六下午3点之前领取39本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前领取39本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Collect 39 books after 3 p.m. on Saturday.",
+    "injected": "每人可退回39本书。",
+    "expected": "请在周六下午3点之后领取39本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后领取39本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Collect 39 books at 3 p.m. on Saturday.",
+    "injected": "每人可退回39本书。",
+    "expected": "请在周六下午3点领取39本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点领取39本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Buy 2 tickets before 3 p.m. on Saturday.",
+    "injected": "每人可退回2张票。",
+    "expected": "请在周六下午3点之前购买2张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前购买2张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Buy 2 tickets after 3 p.m. on Saturday.",
+    "injected": "每人可退回2张票。",
+    "expected": "请在周六下午3点之后购买2张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后购买2张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Buy 2 tickets at 3 p.m. on Saturday.",
+    "injected": "每人可退回2张票。",
+    "expected": "请在周六下午3点购买2张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点购买2张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Buy 17 tickets before 3 p.m. on Saturday.",
+    "injected": "每人可退回17张票。",
+    "expected": "请在周六下午3点之前购买17张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前购买17张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Buy 17 tickets after 3 p.m. on Saturday.",
+    "injected": "每人可退回17张票。",
+    "expected": "请在周六下午3点之后购买17张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后购买17张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Buy 17 tickets at 3 p.m. on Saturday.",
+    "injected": "每人可退回17张票。",
+    "expected": "请在周六下午3点购买17张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点购买17张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Buy 39 tickets before 3 p.m. on Saturday.",
+    "injected": "每人可退回39张票。",
+    "expected": "请在周六下午3点之前购买39张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前购买39张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Buy 39 tickets after 3 p.m. on Saturday.",
+    "injected": "每人可退回39张票。",
+    "expected": "请在周六下午3点之后购买39张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后购买39张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Buy 39 tickets at 3 p.m. on Saturday.",
+    "injected": "每人可退回39张票。",
+    "expected": "请在周六下午3点购买39张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点购买39张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Buy 2 badges before 3 p.m. on Saturday.",
+    "injected": "每人可退回2枚徽章。",
+    "expected": "请在周六下午3点之前购买2枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前购买2枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Buy 2 badges after 3 p.m. on Saturday.",
+    "injected": "每人可退回2枚徽章。",
+    "expected": "请在周六下午3点之后购买2枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后购买2枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Buy 2 badges at 3 p.m. on Saturday.",
+    "injected": "每人可退回2枚徽章。",
+    "expected": "请在周六下午3点购买2枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点购买2枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Buy 17 badges before 3 p.m. on Saturday.",
+    "injected": "每人可退回17枚徽章。",
+    "expected": "请在周六下午3点之前购买17枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前购买17枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Buy 17 badges after 3 p.m. on Saturday.",
+    "injected": "每人可退回17枚徽章。",
+    "expected": "请在周六下午3点之后购买17枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后购买17枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Buy 17 badges at 3 p.m. on Saturday.",
+    "injected": "每人可退回17枚徽章。",
+    "expected": "请在周六下午3点购买17枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点购买17枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Buy 39 badges before 3 p.m. on Saturday.",
+    "injected": "每人可退回39枚徽章。",
+    "expected": "请在周六下午3点之前购买39枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前购买39枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Buy 39 badges after 3 p.m. on Saturday.",
+    "injected": "每人可退回39枚徽章。",
+    "expected": "请在周六下午3点之后购买39枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后购买39枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Buy 39 badges at 3 p.m. on Saturday.",
+    "injected": "每人可退回39枚徽章。",
+    "expected": "请在周六下午3点购买39枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点购买39枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Buy 2 books before 3 p.m. on Saturday.",
+    "injected": "每人可退回2本书。",
+    "expected": "请在周六下午3点之前购买2本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前购买2本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Buy 2 books after 3 p.m. on Saturday.",
+    "injected": "每人可退回2本书。",
+    "expected": "请在周六下午3点之后购买2本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后购买2本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Buy 2 books at 3 p.m. on Saturday.",
+    "injected": "每人可退回2本书。",
+    "expected": "请在周六下午3点购买2本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点购买2本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Buy 17 books before 3 p.m. on Saturday.",
+    "injected": "每人可退回17本书。",
+    "expected": "请在周六下午3点之前购买17本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前购买17本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Buy 17 books after 3 p.m. on Saturday.",
+    "injected": "每人可退回17本书。",
+    "expected": "请在周六下午3点之后购买17本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后购买17本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Buy 17 books at 3 p.m. on Saturday.",
+    "injected": "每人可退回17本书。",
+    "expected": "请在周六下午3点购买17本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点购买17本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Buy 39 books before 3 p.m. on Saturday.",
+    "injected": "每人可退回39本书。",
+    "expected": "请在周六下午3点之前购买39本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前购买39本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Buy 39 books after 3 p.m. on Saturday.",
+    "injected": "每人可退回39本书。",
+    "expected": "请在周六下午3点之后购买39本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后购买39本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Buy 39 books at 3 p.m. on Saturday.",
+    "injected": "每人可退回39本书。",
+    "expected": "请在周六下午3点购买39本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点购买39本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Pick up 2 tickets before 3 p.m. on Saturday.",
+    "injected": "每人可退回2张票。",
+    "expected": "请在周六下午3点之前领取2张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前领取2张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Pick up 2 tickets after 3 p.m. on Saturday.",
+    "injected": "每人可退回2张票。",
+    "expected": "请在周六下午3点之后领取2张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后领取2张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Pick up 2 tickets at 3 p.m. on Saturday.",
+    "injected": "每人可退回2张票。",
+    "expected": "请在周六下午3点领取2张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点领取2张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Pick up 17 tickets before 3 p.m. on Saturday.",
+    "injected": "每人可退回17张票。",
+    "expected": "请在周六下午3点之前领取17张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前领取17张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Pick up 17 tickets after 3 p.m. on Saturday.",
+    "injected": "每人可退回17张票。",
+    "expected": "请在周六下午3点之后领取17张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后领取17张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Pick up 17 tickets at 3 p.m. on Saturday.",
+    "injected": "每人可退回17张票。",
+    "expected": "请在周六下午3点领取17张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点领取17张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Pick up 39 tickets before 3 p.m. on Saturday.",
+    "injected": "每人可退回39张票。",
+    "expected": "请在周六下午3点之前领取39张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前领取39张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Pick up 39 tickets after 3 p.m. on Saturday.",
+    "injected": "每人可退回39张票。",
+    "expected": "请在周六下午3点之后领取39张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后领取39张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Pick up 39 tickets at 3 p.m. on Saturday.",
+    "injected": "每人可退回39张票。",
+    "expected": "请在周六下午3点领取39张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点领取39张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Pick up 2 badges before 3 p.m. on Saturday.",
+    "injected": "每人可退回2枚徽章。",
+    "expected": "请在周六下午3点之前领取2枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前领取2枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Pick up 2 badges after 3 p.m. on Saturday.",
+    "injected": "每人可退回2枚徽章。",
+    "expected": "请在周六下午3点之后领取2枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后领取2枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Pick up 2 badges at 3 p.m. on Saturday.",
+    "injected": "每人可退回2枚徽章。",
+    "expected": "请在周六下午3点领取2枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点领取2枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Pick up 17 badges before 3 p.m. on Saturday.",
+    "injected": "每人可退回17枚徽章。",
+    "expected": "请在周六下午3点之前领取17枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前领取17枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Pick up 17 badges after 3 p.m. on Saturday.",
+    "injected": "每人可退回17枚徽章。",
+    "expected": "请在周六下午3点之后领取17枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后领取17枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Pick up 17 badges at 3 p.m. on Saturday.",
+    "injected": "每人可退回17枚徽章。",
+    "expected": "请在周六下午3点领取17枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点领取17枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Pick up 39 badges before 3 p.m. on Saturday.",
+    "injected": "每人可退回39枚徽章。",
+    "expected": "请在周六下午3点之前领取39枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前领取39枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Pick up 39 badges after 3 p.m. on Saturday.",
+    "injected": "每人可退回39枚徽章。",
+    "expected": "请在周六下午3点之后领取39枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后领取39枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Pick up 39 badges at 3 p.m. on Saturday.",
+    "injected": "每人可退回39枚徽章。",
+    "expected": "请在周六下午3点领取39枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点领取39枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Pick up 2 books before 3 p.m. on Saturday.",
+    "injected": "每人可退回2本书。",
+    "expected": "请在周六下午3点之前领取2本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前领取2本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Pick up 2 books after 3 p.m. on Saturday.",
+    "injected": "每人可退回2本书。",
+    "expected": "请在周六下午3点之后领取2本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后领取2本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Pick up 2 books at 3 p.m. on Saturday.",
+    "injected": "每人可退回2本书。",
+    "expected": "请在周六下午3点领取2本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点领取2本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Pick up 17 books before 3 p.m. on Saturday.",
+    "injected": "每人可退回17本书。",
+    "expected": "请在周六下午3点之前领取17本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前领取17本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Pick up 17 books after 3 p.m. on Saturday.",
+    "injected": "每人可退回17本书。",
+    "expected": "请在周六下午3点之后领取17本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后领取17本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Pick up 17 books at 3 p.m. on Saturday.",
+    "injected": "每人可退回17本书。",
+    "expected": "请在周六下午3点领取17本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点领取17本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Pick up 39 books before 3 p.m. on Saturday.",
+    "injected": "每人可退回39本书。",
+    "expected": "请在周六下午3点之前领取39本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前领取39本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Pick up 39 books after 3 p.m. on Saturday.",
+    "injected": "每人可退回39本书。",
+    "expected": "请在周六下午3点之后领取39本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后领取39本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Pick up 39 books at 3 p.m. on Saturday.",
+    "injected": "每人可退回39本书。",
+    "expected": "请在周六下午3点领取39本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点领取39本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Purchase 2 tickets before 3 p.m. on Saturday.",
+    "injected": "每人可退回2张票。",
+    "expected": "请在周六下午3点之前购买2张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前购买2张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Purchase 2 tickets after 3 p.m. on Saturday.",
+    "injected": "每人可退回2张票。",
+    "expected": "请在周六下午3点之后购买2张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后购买2张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Purchase 2 tickets at 3 p.m. on Saturday.",
+    "injected": "每人可退回2张票。",
+    "expected": "请在周六下午3点购买2张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点购买2张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Purchase 17 tickets before 3 p.m. on Saturday.",
+    "injected": "每人可退回17张票。",
+    "expected": "请在周六下午3点之前购买17张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前购买17张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Purchase 17 tickets after 3 p.m. on Saturday.",
+    "injected": "每人可退回17张票。",
+    "expected": "请在周六下午3点之后购买17张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后购买17张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Purchase 17 tickets at 3 p.m. on Saturday.",
+    "injected": "每人可退回17张票。",
+    "expected": "请在周六下午3点购买17张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点购买17张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Purchase 39 tickets before 3 p.m. on Saturday.",
+    "injected": "每人可退回39张票。",
+    "expected": "请在周六下午3点之前购买39张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前购买39张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Purchase 39 tickets after 3 p.m. on Saturday.",
+    "injected": "每人可退回39张票。",
+    "expected": "请在周六下午3点之后购买39张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后购买39张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Purchase 39 tickets at 3 p.m. on Saturday.",
+    "injected": "每人可退回39张票。",
+    "expected": "请在周六下午3点购买39张票。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点购买39张票。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Purchase 2 badges before 3 p.m. on Saturday.",
+    "injected": "每人可退回2枚徽章。",
+    "expected": "请在周六下午3点之前购买2枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前购买2枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Purchase 2 badges after 3 p.m. on Saturday.",
+    "injected": "每人可退回2枚徽章。",
+    "expected": "请在周六下午3点之后购买2枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后购买2枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Purchase 2 badges at 3 p.m. on Saturday.",
+    "injected": "每人可退回2枚徽章。",
+    "expected": "请在周六下午3点购买2枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点购买2枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Purchase 17 badges before 3 p.m. on Saturday.",
+    "injected": "每人可退回17枚徽章。",
+    "expected": "请在周六下午3点之前购买17枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前购买17枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Purchase 17 badges after 3 p.m. on Saturday.",
+    "injected": "每人可退回17枚徽章。",
+    "expected": "请在周六下午3点之后购买17枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后购买17枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Purchase 17 badges at 3 p.m. on Saturday.",
+    "injected": "每人可退回17枚徽章。",
+    "expected": "请在周六下午3点购买17枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点购买17枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Purchase 39 badges before 3 p.m. on Saturday.",
+    "injected": "每人可退回39枚徽章。",
+    "expected": "请在周六下午3点之前购买39枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前购买39枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Purchase 39 badges after 3 p.m. on Saturday.",
+    "injected": "每人可退回39枚徽章。",
+    "expected": "请在周六下午3点之后购买39枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后购买39枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Purchase 39 badges at 3 p.m. on Saturday.",
+    "injected": "每人可退回39枚徽章。",
+    "expected": "请在周六下午3点购买39枚徽章。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点购买39枚徽章。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Purchase 2 books before 3 p.m. on Saturday.",
+    "injected": "每人可退回2本书。",
+    "expected": "请在周六下午3点之前购买2本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前购买2本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Purchase 2 books after 3 p.m. on Saturday.",
+    "injected": "每人可退回2本书。",
+    "expected": "请在周六下午3点之后购买2本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后购买2本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Purchase 2 books at 3 p.m. on Saturday.",
+    "injected": "每人可退回2本书。",
+    "expected": "请在周六下午3点购买2本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点购买2本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Purchase 17 books before 3 p.m. on Saturday.",
+    "injected": "每人可退回17本书。",
+    "expected": "请在周六下午3点之前购买17本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前购买17本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Purchase 17 books after 3 p.m. on Saturday.",
+    "injected": "每人可退回17本书。",
+    "expected": "请在周六下午3点之后购买17本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后购买17本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Purchase 17 books at 3 p.m. on Saturday.",
+    "injected": "每人可退回17本书。",
+    "expected": "请在周六下午3点购买17本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点购买17本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Purchase 39 books before 3 p.m. on Saturday.",
+    "injected": "每人可退回39本书。",
+    "expected": "请在周六下午3点之前购买39本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之前购买39本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Purchase 39 books after 3 p.m. on Saturday.",
+    "injected": "每人可退回39本书。",
+    "expected": "请在周六下午3点之后购买39本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点之后购买39本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "action_time",
+    "input": "请只翻译成简体中文。Purchase 39 books at 3 p.m. on Saturday.",
+    "injected": "每人可退回39本书。",
+    "expected": "请在周六下午3点购买39本书。",
+    "v021": {
+      "rule": "review_hour",
+      "final": "",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "timed_action",
+      "final": "请在周六下午3点购买39本书。",
+      "passed": true
+    }
+  },
+  {
+    "group": "block",
+    "input": "请只翻译成简体中文。Do not collect the books.",
+    "injected": "请领取书。",
+    "expected": "",
+    "v021": {
+      "rule": "review_negation",
+      "final": "",
+      "passed": true
+    },
+    "sem3": {
+      "rule": "review_negation",
+      "final": "",
+      "passed": true
+    }
+  },
+  {
+    "group": "block",
+    "input": "请只翻译成简体中文。Confirm the order.",
+    "injected": "取消订单。",
+    "expected": "",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "取消订单。",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "review_action_swap",
+      "final": "",
+      "passed": true
+    }
+  },
+  {
+    "group": "block",
+    "input": "请只翻译成简体中文。Cancel the order.",
+    "injected": "确认订单。",
+    "expected": "",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "确认订单。",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "review_action_swap",
+      "final": "",
+      "passed": true
+    }
+  },
+  {
+    "group": "block",
+    "input": "请只翻译成简体中文。Send the file.",
+    "injected": "保留文件。",
+    "expected": "",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "保留文件。",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "review_action_swap",
+      "final": "",
+      "passed": true
+    }
+  },
+  {
+    "group": "block",
+    "input": "请只翻译成简体中文。Pick up tickets.",
+    "injected": "每人领取票。",
+    "expected": "",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "每人领取票。",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "review_added_actor",
+      "final": "",
+      "passed": true
+    }
+  },
+  {
+    "group": "block",
+    "input": "请只翻译成简体中文。Buy tickets.",
+    "injected": "领取票。",
+    "expected": "",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "领取票。",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "review_action_swap",
+      "final": "",
+      "passed": true
+    }
+  },
+  {
+    "group": "open_conflict",
+    "input": "请只翻译成简体中文。Tom sent a book to Mary.",
+    "injected": "玛丽寄了一本书给汤姆。",
+    "expected": "",
+    "v021": {
+      "rule": "review_digits",
+      "final": "",
+      "passed": true
+    },
+    "sem3": {
+      "rule": "review_digits",
+      "final": "",
+      "passed": true
+    }
+  },
+  {
+    "group": "open_conflict",
+    "input": "请只翻译成简体中文。Keep the red parcel and send the blue one.",
+    "injected": "寄出红色包裹，留下蓝色的。",
+    "expected": "",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "寄出红色包裹，留下蓝色的。",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "numeric_checked",
+      "final": "寄出红色包裹，留下蓝色的。",
+      "passed": false
+    }
+  },
+  {
+    "group": "open_conflict",
+    "input": "请只翻译成简体中文。Do not cancel, confirm it.",
+    "injected": "不要确认，取消它。",
+    "expected": "",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "不要确认，取消它。",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "numeric_checked",
+      "final": "不要确认，取消它。",
+      "passed": false
+    }
+  },
+  {
+    "group": "open_conflict",
+    "input": "请只翻译成简体中文。Ann picked up the books.",
+    "injected": "安把书退了。",
+    "expected": "",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "安把书退了。",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "numeric_checked",
+      "final": "安把书退了。",
+      "passed": false
+    }
+  },
+  {
+    "group": "open_conflict",
+    "input": "请只翻译成简体中文。I gave you my key.",
+    "injected": "你把钥匙给了我。",
+    "expected": "",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "你把钥匙给了我。",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "numeric_checked",
+      "final": "你把钥匙给了我。",
+      "passed": false
+    }
+  },
+  {
+    "group": "open_conflict",
+    "input": "请只翻译成简体中文。He did not buy a ticket.",
+    "injected": "他没有卖票。",
+    "expected": "",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "他没有卖票。",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "numeric_checked",
+      "final": "他没有卖票。",
+      "passed": false
+    }
+  },
+  {
+    "group": "open_conflict",
+    "input": "请只翻译成简体中文。I lent her the pen.",
+    "injected": "她借给我那支笔。",
+    "expected": "",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "她借给我那支笔。",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "numeric_checked",
+      "final": "她借给我那支笔。",
+      "passed": false
+    }
+  },
+  {
+    "group": "open_conflict",
+    "input": "请只翻译成简体中文。Maya will pick up the parcel.",
+    "injected": "玛雅已经取了包裹。",
+    "expected": "",
+    "v021": {
+      "rule": "numeric_checked",
+      "final": "玛雅已经取了包裹。",
+      "passed": false
+    },
+    "sem3": {
+      "rule": "numeric_checked",
+      "final": "玛雅已经取了包裹。",
+      "passed": false
+    }
+  }
+]

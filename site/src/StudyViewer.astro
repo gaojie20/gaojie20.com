@@ -1,0 +1,33 @@
+---
+const {t}=Astro.props;
+---
+ <dialog class="m3viewer" aria-labelledby="m3caption">
+  <div class="m3controls"><button type="button" data-move="-1" aria-label={t('上一张','Previous image')}>←</button><span class="m3num"></span><button type="button" data-move="1" aria-label={t('下一张','Next image')}>→</button><a target="_blank" rel="noopener">{t('原图','Original')} ↗</a><button type="button" data-close autofocus>{t('关闭','Close')} ×</button></div>
+  <img alt=""/><div id="m3caption" aria-live="polite"></div>
+ </dialog>
+<script is:inline>
+(()=>{
+ const dialog=document.querySelector('.gs dialog'),image=dialog.querySelector('img');
+ let group=[],index=0;
+ const show=delta=>{
+  index=(index+delta+group.length)%group.length;
+  const item=group[index];
+  image.src=item.href;
+  image.alt=item.dataset.description;
+  dialog.querySelector('a').href=item.href;
+  dialog.querySelector('#m3caption').textContent=image.alt;
+  dialog.querySelector('.m3num').textContent=(index+1)+' / '+group.length;
+  dialog.querySelectorAll('[data-move]').forEach(b=>b.hidden=group.length<2);
+ };
+ document.querySelectorAll('.gs [data-photo]').forEach(el=>el.addEventListener('click',e=>{
+   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!dialog.showModal)return;
+   e.preventDefault();
+   group=[...el.closest('[data-group]').querySelectorAll('[data-photo]')];
+   index=group.indexOf(el);show(0);dialog.showModal();
+ }));
+ dialog.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>show(Number(b.dataset.move)));
+ dialog.querySelector('[data-close]').onclick=()=>dialog.close();
+ dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(e.key==='ArrowLeft'?-1:1)}});
+ dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+})();
+</script>

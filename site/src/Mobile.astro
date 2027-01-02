@@ -10,10 +10,10 @@ import progress from './hw05-progress.json';
 const {en,url,t}=Astro.props;
 const rows=timeline(en,url,t),latest=rows[0];
 const measures=[
- ['22',t('题',' tasks'),t('三路同题对照','Matched prompts')],
- ['66',t('次',' runs'),t('主测试推理','Main trials')],
- ['6/6','',t('增强版严格 JSON','Guarded JSON')],
- ['79',t('张',''),t('实机截图','Screenshots')]
+ ['18',t('题',' tasks'),t('独立来源盲题','Blind prompts')],
+ ['92',t('次',' runs'),t('实机推理','Device runs')],
+ ['6/6','',t('v0.3 优先回归','Priority · v0.3')],
+ ['93',t('张',''),t('实机截图','Screenshots')]
 ];
 const resources=[
  ['MAGNE.AI','MAG1 · '+t('AI 架构','AI architecture'),'https://www.magne.ai/en/ai.html'],
@@ -30,14 +30,14 @@ const resources=[
   <div class="lead">
    <div class="eyebrow"><i class="stripe"></i> HW-05 <span></span> {t('当前研究','ACTIVE STUDY')} · {latest.phase}</div>
    <h1 id="headline">MAGNE.AI MAG1<br/><mark>{t('移动端异构推理研究','Heterogeneous inference')}</mark></h1>
-   <p>{t('在 MAG1 上对比自研引擎的原版、校验增强版和 FIH。查看同一份模型原文经过字段提取、时间与数字校验后，哪些答案改变了，哪些仍然出错。','Compare baseline CPU, guarded CPU and FIH on MAG1. Inspect which errors in fields, times and numbers were corrected and which survived.') }</p>
+   <p>{t('v0.3 修正了送达、留置和领取。换成 18 道独立来源的新题，两版自研引擎都答对了 15 题。查看匿名判分过程，逐题对照两版自研和 FIH 的手机原图。','Version 0.3 corrected instructions to deliver, leave and collect. On 18 new prompts both local versions passed 15. Inspect the masked review and compare all three routes with FIH.')}</p>
    <div class="actions"><a class="btn hot" href={latest.href}>{t('最新实测','Latest test')} <I name="arrow" size={16}/></a>{[['reports',t('阶段报告','Reports')],['measurements',t('实验数据','Data')]].map(([id,label],i)=><a class:list={['btn','line']} href={'#'+id}>{label}<I name="down" size={16}/></a>)}</div>
   </div>
   <figure class="heroArt"><button class="zoom" aria-label={t('放大 MAG1 六面视图','Enlarge six views of MAG1')}><img src="./assets/mag1-white.png" width="2314" height="1724" fetchpriority="high" alt={t('白色 MAGNE.AI MAG1 六面视图','Six views of the white MAGNE.AI MAG1')}/><span><I name="expand" size={17}/></span></button>
   <figcaption><b>FIG. 01</b><i></i> HW-05 &nbsp;/&nbsp; MAGNE.AI MAG1</figcaption></figure>
  </section>
  <div class="rule"></div>
- <div class="metrics" aria-label="M03-A">{measures.map(([v,unit,label],i)=><a href={url('hw05-m03a-v021')+['#compare','#results','#architecture','#shots'][i]}><strong>{v}<small>{unit}</small></strong><span>{label}</span></a>)}</div>
+ <div class="metrics" aria-label="M03-A">{measures.map(([v,unit,label],i)=><a href={url('hw05-m03a-v03')+['#blind','#compare','#results','#shots'][i]}><strong>{v}<small>{unit}</small></strong><span>{label}</span></a>)}</div>
  <div class="finding"><b>{t('阶段结论','Finding')} · {latest.phase}</b>
   <p>{latest.review?latest.review[en?'en':'zh'][4]:(en?latest.english:latest.zh)[2]}</p>
   <a class="jump" href={latest.href}>{t('最新报告','Latest report')} <I name="arrow"/></a>

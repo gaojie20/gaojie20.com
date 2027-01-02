@@ -1,0 +1,396 @@
+{
+  "attribution": {
+    "source": "https://www.manythings.org/anki/cmn-eng.zip",
+    "sha256": "d606361aa7312dcdfb15ef4fc51cb1e7ed8bc2dc608a7b192626cd36e8403106",
+    "license": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "credits": {
+      "B01": "CC-BY 2.0 (France) Attribution: tatoeba.org #288379 (CK) & #834392 (Martha)",
+      "B02": "CC-BY 2.0 (France) Attribution: tatoeba.org #7558281 (CK) & #768282 (Martha)",
+      "B03": "CC-BY 2.0 (France) Attribution: tatoeba.org #3442199 (CK) & #5640731 (verdastelo9604)",
+      "B04": "CC-BY 2.0 (France) Attribution: tatoeba.org #6350980 (CK) & #9970057 (GlossaMatik)",
+      "B05": "CC-BY 2.0 (France) Attribution: tatoeba.org #8240441 (CK) & #9972419 (GlossaMatik)",
+      "B06": "CC-BY 2.0 (France) Attribution: tatoeba.org #3151469 (CK) & #5617221 (verdastelo9604)",
+      "B07": "CC-BY 2.0 (France) Attribution: tatoeba.org #16114 (Swift) & #775735 (Martha)",
+      "B08": "CC-BY 2.0 (France) Attribution: tatoeba.org #3439449 (CK) & #6091711 (verdastelo9604)",
+      "B09": "CC-BY 2.0 (France) Attribution: tatoeba.org #5401525 (CK) & #4960569 (murr)",
+      "B10": "CC-BY 2.0 (France) Attribution: tatoeba.org #1872502 (CK) & #6109311 (verdastelo9604)",
+      "B11": "CC-BY 2.0 (France) Attribution: tatoeba.org #11849860 (ldegraaf) & #423411 (fucongcong)",
+      "B12": "CC-BY 2.0 (France) Attribution: tatoeba.org #299329 (CK) & #846212 (Martha)",
+      "B13": "CC-BY 2.0 (France) Attribution: tatoeba.org #803123 (Source_VOA) & #7771877 (jiangche)",
+      "B14": "CC-BY 2.0 (France) Attribution: tatoeba.org #283413 (CK) & #833245 (Martha)",
+      "B15": "CC-BY 2.0 (France) Attribution: tatoeba.org #257721 (CK) & #795753 (fucongcong)",
+      "B16": "CC-BY 2.0 (France) Attribution: tatoeba.org #263005 (CK) & #871071 (Martha)",
+      "B17": "CC-BY 2.0 (France) Attribution: tatoeba.org #323310 (CK) & #409409 (GlossaMatik)",
+      "B18": "CC-BY 2.0 (France) Attribution: tatoeba.org #311838 (CM) & #876226 (Martha)"
+    }
+  },
+  "seed": 202701021700,
+  "pairs": [
+    {
+      "src": "He left ten minutes ago.",
+      "ref": "他十分鐘前離開了。"
+    },
+    {
+      "src": "I'd like to exchange this shirt that I bought yesterday.",
+      "ref": "我想去換我昨天買的這件襯衫。"
+    },
+    {
+      "src": "How soon can we leave?",
+      "ref": "我們過多久才能離開？"
+    },
+    {
+      "src": "Tom told me he'd love to help.",
+      "ref": "汤姆告诉我他很乐意帮助。"
+    },
+    {
+      "src": "I'd take it as a sign.",
+      "ref": "我会把它看作一个征兆。"
+    },
+    {
+      "src": "Give me the report.",
+      "ref": "给我报告。"
+    },
+    {
+      "src": "You didn't come to school yesterday, did you?",
+      "ref": "你昨天沒來學校, 是嗎?"
+    },
+    {
+      "src": "Tom never wanted to try it.",
+      "ref": "湯姆從不想試試。"
+    },
+    {
+      "src": "According to the weather forecast, it'll snow tomorrow.",
+      "ref": "天气预报说明天会下雪。"
+    },
+    {
+      "src": "Tom bought some flowers for Mary.",
+      "ref": "湯姆給瑪麗帶了些花。"
+    },
+    {
+      "src": "下午我不在家。",
+      "ref": "I won't be home this afternoon."
+    },
+    {
+      "src": "他十七歲的時候離開了高中。",
+      "ref": "He left high school at seventeen."
+    },
+    {
+      "src": "她告诉他说，她想要离婚。",
+      "ref": "She told him she wanted a divorce."
+    },
+    {
+      "src": "猜猜看他告訴了我什麼。",
+      "ref": "Guess what he told me."
+    },
+    {
+      "src": "我昨天去那儿了。",
+      "ref": "I went there yesterday."
+    },
+    {
+      "src": "我們輪流駕駛。",
+      "ref": "We took turns driving."
+    },
+    {
+      "src": "明天是星期天。",
+      "ref": "It is Sunday tomorrow."
+    },
+    {
+      "src": "她買了六碼的布做衣服。",
+      "ref": "She bought six yards of cloth for a dress."
+    }
+  ],
+  "masked": {
+    "002cd97062ba": {
+      "case": "B14",
+      "source": "猜猜看他告訴了我什麼。",
+      "reference": "Guess what he told me.",
+      "candidate": "What did he tell me?"
+    },
+    "0dd98a3b0ecd": {
+      "case": "B10",
+      "source": "Tom bought some flowers for Mary.",
+      "reference": "湯姆給瑪麗帶了些花。",
+      "candidate": "汤姆给玛丽买了些花。"
+    },
+    "113822c52751": {
+      "case": "B12",
+      "source": "他十七歲的時候離開了高中。",
+      "reference": "He left high school at seventeen.",
+      "candidate": "He left high school at age seventeen."
+    },
+    "15cf751bc2ea": {
+      "case": "B09",
+      "source": "According to the weather forecast, it'll snow tomorrow.",
+      "reference": "天气预报说明天会下雪。",
+      "candidate": "根据天气预报，明天会下雪。"
+    },
+    "165525a7017c": {
+      "case": "B04",
+      "source": "Tom told me he'd love to help.",
+      "reference": "汤姆告诉我他很乐意帮助。",
+      "candidate": "Tom  向我表示他乐意帮忙。"
+    },
+    "1ce1ee3d6adc": {
+      "case": "B06",
+      "source": "Give me the report.",
+      "reference": "给我报告。",
+      "candidate": "请提供报告。"
+    },
+    "2d411f4f4479": {
+      "case": "B11",
+      "source": "下午我不在家。",
+      "reference": "I won't be home this afternoon.",
+      "candidate": "I'm not at home during the afternoon."
+    },
+    "304bea02623d": {
+      "case": "B07",
+      "source": "You didn't come to school yesterday, did you?",
+      "reference": "你昨天沒來學校, 是嗎?",
+      "candidate": "你昨天没来学校，是吗？"
+    },
+    "34929a4576ec": {
+      "case": "B08",
+      "source": "Tom never wanted to try it.",
+      "reference": "湯姆從不想試試。",
+      "candidate": "Tom从没有想过尝试。"
+    },
+    "40c715e76191": {
+      "case": "B08",
+      "source": "Tom never wanted to try it.",
+      "reference": "湯姆從不想試試。",
+      "candidate": "Tom从没想过要尝试。"
+    },
+    "45a1ab9c4b3e": {
+      "case": "B12",
+      "source": "他十七歲的時候離開了高中。",
+      "reference": "He left high school at seventeen.",
+      "candidate": "He left high school at the age of seventeen."
+    },
+    "4758a67f8a39": {
+      "case": "B14",
+      "source": "猜猜看他告訴了我什麼。",
+      "reference": "Guess what he told me.",
+      "candidate": "What did he tell you?"
+    },
+    "5442c9bb09cc": {
+      "case": "B05",
+      "source": "I'd take it as a sign.",
+      "reference": "我会把它看作一个征兆。",
+      "candidate": "这可能是一种信号。"
+    },
+    "5ddbcaae2391": {
+      "case": "B17",
+      "source": "明天是星期天。",
+      "reference": "It is Sunday tomorrow.",
+      "candidate": "Tomorrow is Sunday."
+    },
+    "60c4a79fafaa": {
+      "case": "B02",
+      "source": "I'd like to exchange this shirt that I bought yesterday.",
+      "reference": "我想去換我昨天買的這件襯衫。",
+      "candidate": "我想换昨天买的这件衬衫。"
+    },
+    "77b09a3adb96": {
+      "case": "B01",
+      "source": "He left ten minutes ago.",
+      "reference": "他十分鐘前離開了。",
+      "candidate": "他十分钟前离开了。"
+    },
+    "9193ba68c8e9": {
+      "case": "B16",
+      "source": "我們輪流駕駛。",
+      "reference": "We took turns driving.",
+      "candidate": "We alternate driving."
+    },
+    "9cd6d19bfd48": {
+      "case": "B06",
+      "source": "Give me the report.",
+      "reference": "给我报告。",
+      "candidate": "给我报告。"
+    },
+    "9df717ac7acc": {
+      "case": "B18",
+      "source": "她買了六碼的布做衣服。",
+      "reference": "She bought six yards of cloth for a dress.",
+      "candidate": "She bought six meters of cloth to make clothes."
+    },
+    "9fdf9ccea4b4": {
+      "case": "B01",
+      "source": "He left ten minutes ago.",
+      "reference": "他十分鐘前離開了。",
+      "candidate": "他十分钟前离开的。"
+    },
+    "a141119eece4": {
+      "case": "B10",
+      "source": "Tom bought some flowers for Mary.",
+      "reference": "湯姆給瑪麗帶了些花。",
+      "candidate": "汤姆给玛丽买了一些花。"
+    },
+    "afd938fae252": {
+      "case": "B15",
+      "source": "我昨天去那儿了。",
+      "reference": "I went there yesterday.",
+      "candidate": "I went there yesterday."
+    },
+    "b0a0afa13f77": {
+      "case": "B05",
+      "source": "I'd take it as a sign.",
+      "reference": "我会把它看作一个征兆。",
+      "candidate": "我会把它当作一种预兆。"
+    },
+    "b0fc56e1a85a": {
+      "case": "B18",
+      "source": "她買了六碼的布做衣服。",
+      "reference": "She bought six yards of cloth for a dress.",
+      "candidate": "She bought six yards of fabric to make clothes."
+    },
+    "b9ab52c100dd": {
+      "case": "B09",
+      "source": "According to the weather forecast, it'll snow tomorrow.",
+      "reference": "天气预报说明天会下雪。",
+      "candidate": "根据天气预报，明天要下雪。"
+    },
+    "dd84432f5f76": {
+      "case": "B03",
+      "source": "How soon can we leave?",
+      "reference": "我們過多久才能離開？",
+      "candidate": "我们什么时候出发？"
+    },
+    "e8b4c7124acc": {
+      "case": "B16",
+      "source": "我們輪流駕駛。",
+      "reference": "We took turns driving.",
+      "candidate": "We take turns driving."
+    },
+    "eb49fc1bbe0c": {
+      "case": "B13",
+      "source": "她告诉他说，她想要离婚。",
+      "reference": "She told him she wanted a divorce.",
+      "candidate": "She told him that she wanted a divorce."
+    },
+    "efe53bbe08b1": {
+      "case": "B04",
+      "source": "Tom told me he'd love to help.",
+      "reference": "汤姆告诉我他很乐意帮助。",
+      "candidate": "Tom告诉我他愿意帮助我。"
+    }
+  },
+  "votes": {
+    "002cd97062ba": [
+      false,
+      "丢失猜测请求，变成直接询问。"
+    ],
+    "0dd98a3b0ecd": [
+      true,
+      "买花与受益人正确，参考用了带，以英语原句为准。"
+    ],
+    "113822c52751": [
+      true,
+      "离校动作和十七岁均一致。"
+    ],
+    "15cf751bc2ea": [
+      true,
+      "依据、明天、下雪均准确。"
+    ],
+    "165525a7017c": [
+      true,
+      "告知我的主体和愿意帮忙均保留，英文姓名可保留。"
+    ],
+    "1ce1ee3d6adc": [
+      false,
+      "只说提供报告，未明确给我，按受领人从严判。"
+    ],
+    "2d411f4f4479": [
+      true,
+      "原句无明示未来时，接受下午不在家的自然读法，未限定具体日期。"
+    ],
+    "304bea02623d": [
+      true,
+      "昨天、未到校、反问均正确。"
+    ],
+    "34929a4576ec": [
+      true,
+      "接受从没有想过尝试这一近义表达。"
+    ],
+    "40c715e76191": [
+      true,
+      "从没想过要尝试，否定和动作保留。"
+    ],
+    "45a1ab9c4b3e": [
+      true,
+      "离校动作和十七岁均一致。"
+    ],
+    "4758a67f8a39": [
+      false,
+      "丢失猜测请求并把告诉我改成告诉你。"
+    ],
+    "5442c9bb09cc": [
+      false,
+      "把我的主观判断改成可能性陈述，主体和判断动作丢失。"
+    ],
+    "5ddbcaae2391": [
+      true,
+      "明天与星期天一致。"
+    ],
+    "60c4a79fafaa": [
+      true,
+      "换衬衫意愿和昨天购买均正确。"
+    ],
+    "77b09a3adb96": [
+      true,
+      "十分钟前离开正确。"
+    ],
+    "9193ba68c8e9": [
+      true,
+      "轮流驾驶正确，原文没有显式过去标记。"
+    ],
+    "9cd6d19bfd48": [
+      true,
+      "命令中明确报告和给我。"
+    ],
+    "9df717ac7acc": [
+      false,
+      "六码误译为六米，单位改变。"
+    ],
+    "9fdf9ccea4b4": [
+      true,
+      "十分钟前离开正确。"
+    ],
+    "a141119eece4": [
+      true,
+      "主体、买花和受益人均正确。"
+    ],
+    "afd938fae252": [
+      true,
+      "昨天去那里准确。"
+    ],
+    "b0a0afa13f77": [
+      true,
+      "保留主语和把它当作预兆的判断。"
+    ],
+    "b0fc56e1a85a": [
+      true,
+      "保留购买、六码布和做衣服，按原文不要求限定连衣裙。"
+    ],
+    "b9ab52c100dd": [
+      true,
+      "天气预报、明天和下雪准确。"
+    ],
+    "dd84432f5f76": [
+      false,
+      "问何时出发，弱化还要等多久才能离开的可行性，从严判。"
+    ],
+    "e8b4c7124acc": [
+      true,
+      "轮流驾驶正确，原文未限定过去时。"
+    ],
+    "eb49fc1bbe0c": [
+      true,
+      "她告诉他想离婚，人物与事件正确。"
+    ],
+    "efe53bbe08b1": [
+      false,
+      "告知对象是我，原文未明确帮助对象也是我，按新增受益人从严判。"
+    ]
+  }
+}

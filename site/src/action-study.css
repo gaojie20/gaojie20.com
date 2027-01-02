@@ -1,0 +1,65 @@
+.act .ghero{grid-template-columns:1fr 1.1fr;gap:4%}
+.act .ghero h1 span{font-size:clamp(35px,4.3vw,62px)}
+.amatrix{background:var(--slate);color:white;padding:26px 28px}
+.ahead,.arow{display:grid;grid-template-columns:19% minmax(0,1.36fr) minmax(0,1fr);gap:5%;align-items:center}
+.ahead{font:500 15px/1.5 Plex,Han,sans-serif;color:#d4e1df;padding-bottom:10px}
+.arow{--bar:#a7cbfa;border-top:1px solid #ffffff36;padding:12px 0 16px;font:500 17px/1.4 var(--mono)}
+.arow.guard{--bar:#89e1cb}.arow.ref{--bar:#ffad7b}
+.arow strong{font-size:31px;color:var(--bar);font-weight:550}
+.arow small{font-size:16px;color:#d0dedd}
+.apips{display:flex;gap:2px;margin-top:4px}
+.apips i{flex:1;background:#4c6060;height:12px}
+.apips i.hit{background:var(--bar)}
+.amatrix figcaption{color:#d1deda;font:400 14px/1.6 Plex,Han,sans-serif}
+.act .atimeline{list-style:none;margin-block:26px;max-width:none;padding:0}
+.act .atimeline li{display:grid;grid-template-columns:116px 1fr;margin:0}
+.atimeline time{font:500 16px/1.8 var(--mono);color:var(--rust)}
+.atimeline li div{position:relative;border-left:1px solid #adbbb7;padding:0 0 18px 28px}
+.atimeline li:last-child div{border-left-color:transparent;padding-bottom:0}
+.atimeline li div:before{content:"";position:absolute;left:-5px;top:10px;width:9px;height:9px;border-radius:50%;background:var(--teal)}
+.atimeline b{font-size:18px;line-height:1.5}
+.atimeline p,.act p.averdict{font-size:16px;line-height:1.7;margin:4px 0;color:#3b4544}
+.aballot{padding:22px 28px 20px;background:var(--soft);border-top:3px solid var(--teal);margin:24px 0}
+.aballot>p{font-size:23px;font-weight:600;margin:10px 0 0}
+.aballot>div{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px}
+.aballot>div>div{border-top:1px solid #9daaa4;padding-top:12px}
+.aballot>div small{font:500 14px var(--mono);color:var(--teal)}
+.aballot strong{display:block;font-size:21px}
+.aballot details[open]{padding-bottom:14px}
+.act #prompts,.act .gmove{scroll-margin-top:98px}
+.act .backChoices{display:inline-block;font-weight:600;font-size:15px;line-height:44px}
+.act .gprompt small,.aballot>small{display:block;font-size:14px;line-height:1.65}
+.act .gengine{display:flex;flex-direction:column}
+.act p.averdict{font-size:15px;padding:12px 0 16px;border-top:1px solid var(--line);margin:14px 0 0}
+.act .gbody{flex:1}
+.act .graw{margin-bottom:0}
+.act .graw summary{font-size:14px}
+.act .m3gallery figcaption{display:block}
+.act .m3gallery figcaption a{display:block;font-weight:600;margin-bottom:4px}
+.aimport{display:grid;grid-template-columns:136px 1fr;gap:30px;padding:26px 0 0;border-top:1px solid var(--line)}
+.aimport h3{margin-top:4px}
+.aprobe{display:grid;grid-template-columns:40px 1fr auto;gap:16px;align-items:center;font-size:16px;border-top:1px solid var(--line);padding:12px 0}
+.aprobe b,.aprobe span{font:500 14px var(--mono);color:var(--teal)}
+@media(max-width:960px){
+ .amatrix{padding:20px}.ahead{font-size:14px}.arow{font-size:14px}
+ .arow strong{font-size:26px}.arow small{font-size:14px}
+ .act .gbody .m3zoom{max-width:138px;justify-self:end}
+}
+@media(max-width:760px){
+ .act .ghero{grid-template-columns:minmax(0,1fr);gap:20px}
+ .act .ghero h1 span{font-size:clamp(34px,9.6vw,43px)}
+ .amatrix{padding:16px}.amatrix figcaption{font-size:13px}
+ .ahead,.arow{grid-template-columns:21% minmax(0,1.24fr) minmax(0,1fr);gap:4%}
+ .arow{padding:8px 0 12px}.arow strong{font-size:24px}
+ .apips i{height:10px}.apips{gap:1.5px}
+ .act .atimeline li{grid-template-columns:1fr}
+ .atimeline time{padding-left:20px;font-size:14px}
+ .atimeline li div{margin-left:4px;padding:2px 0 16px 15px}
+ .aballot{padding:16px}.aballot>div{grid-template-columns:1fr;gap:13px}
+ .aballot strong,.aballot>p{font-size:18px}
+ .aimport{grid-template-columns:minmax(92px,28%) 1fr;gap:14px}.aimport p,.aimport p.m3fine{font-size:14px;line-height:1.65}
+ .aimport h3{font-size:17px}.aprobe{grid-template-columns:24px 1fr;gap:6px}
+ .aprobe span{grid-column:2}
+ .act .gcols{gap:10px}
+}
+@media(max-width:380px){.ahead,.arow{font-size:12px}.amatrix{padding:13px}.act .eyebrow{letter-spacing:0}}
