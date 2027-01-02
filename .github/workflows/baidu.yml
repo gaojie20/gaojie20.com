@@ -1,0 +1,31 @@
+name: Baidu ordinary indexing
+on:
+  push:
+    branches: [main]
+    paths: ['site/dist/sitemap.xml', '.github/workflows/baidu.yml', 'tools/baidu.py', 'tools/test_baidu.py']
+  workflow_dispatch:
+    inputs:
+      before:
+        description: Prior main commit SHA to compare with production
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  new-pages:
+    if: github.repository == 'gaojie20/gaojie20.com' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tools -p 'test_baidu.py'
+      - name: Verify published sitemap and submit new pages
+        env:
+          BEFORE: ${{ github.event.before || inputs.before }}
+          BAIDU_PUSH_TOKEN: ${{ secrets.BAIDU_PUSH_TOKEN }}
+        run: python3 tools/baidu.py "$BEFORE" --send
