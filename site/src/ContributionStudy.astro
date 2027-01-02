@@ -1,0 +1,105 @@
+---
+import {readFileSync} from 'node:fs';
+const {en,solo}=Astro.props;
+const t=(cn,eng)=>en?eng:cn;
+const file='assets/files/hw03-contribution.csv';
+const layerfile='assets/files/hw03-layers.csv';
+function read(path){
+ const [head,...data]=readFileSync('public/'+path,'utf8').trim().split(/\r?\n/);
+ return data.map(row=>{const vals=row.split(',');return Object.fromEntries(head.split(',').map((k,i)=>[k,vals[i]]))});
+}
+const runs=read(file), layers=read(layerfile);
+const fmt=(v)=>(Number(v)>0?'+':'')+Number(v).toFixed(4);
+const floor=Math.min(...runs.map(r=>+r.min_free_mib));
+const correct=runs.reduce((s,r)=>s+Number(r.correct),0);
+if(runs.length!==8 || layers.length!==320 || floor<600 || runs.some(r=>Math.abs(+r.input + +r.attn + +r.ffn + +r.mixed + +r.native_error - r.margin)>1e-6 || Math.abs(+r.answer_score-r.label_score-r.margin)>1e-6 || (+r.correct===1)!==(+r.answer_rank===1)))throw Error('Run evidence mismatch');
+const views=['A','B'].flatMap(pair=>[1,2].map(n=>{
+ const rows=['0','1'].map(v=>runs.find(r=>r.condition===pair+v && +r.repeat===n));
+ const [a,b]=rows;
+ const delta=k=>+b[k]-a[k];
+ const name=pair+' · '+t('第 '+n+' 轮','Run '+n);
+ const parts=[[t('输入残差','Input'),delta('input')],[t('注意力','Attention'),delta('attn')],[t('前馈','FFN'),delta('ffn')],[t('混合更新','Mixed'),delta('mixed')],[t('读出差额','Readout gap'),delta('native_error')]];
+ const group=r=>layers.filter(x=>x.run===r.run);
+ const sums=r=>[0,10,20,30].map(s=>group(r).slice(s,s+10).reduce((ac,x)=>ac+Number(x.attn)+Number(x.ffn)+Number(x.mixed),0));
+ const stages=sums(b).map((v,i)=>[i*10+'–'+(i*10+9),v-sums(a)[i]]);
+ if(Math.abs(stages.reduce((s,p)=>s+Number(p[1]),0)-delta('attn')-delta('ffn')-delta('mixed'))>1e-6)throw Error('Layer totals');
+ return {name,rows,delta,parts,stages};
+}));
+const peak=Math.max(...views.flatMap(v=>[...v.parts,...v.stages].map(p=>Math.abs(Number(p[1])))));
+---
+<div id="contribution" role="region" aria-labelledby="contribution-title">
+ <div class="hqmeta">H2 · {t('数字与位置复测','Numbers and position revisited')} · 2027.01.02</div>
+ <h3 id="contribution-title">{t('同样后移题号，两组数字的分差增幅相差近 4 分','Moving the label helped both pairs, by very different amounts')}</h3>
+ <div class="hqcount"><strong>384 / 384</strong><span>{t('前序答对','Earlier answers correct')}</span><strong>{correct} / 8</strong><span>{t('末题答对','Final answers correct')}</span></div>
+ <p>{t('A 沿用上轮题号和答案，B 同时更换这两个数字。每一格用两个独立进程重复，前 48 次请求都相同。末题只将题号整行移到六条等长记录之后，题号数字从索引 2 移到 92，答案仍在 102。','A uses the original label and answer. B changes both numbers. Each condition ran twice in fresh processes with 48 identical earlier requests. Within each pair the label line moved past six equal-length records, from index 2 to 92. The answer stayed at 102.')}</p>
+ <table>
+  <caption>{t('首个 token 生成前，正确答案得分减题号得分','Answer minus label score before the first token')}</caption>
+  <thead><tr><th>{t('数字与轮次','Pair and run')}</th><th>{t('原位置','Original')}</th><th>{t('后移','Moved')}</th><th>{t('变化','Change')}</th></tr></thead>
+  <tbody>{views.map(v=><tr class="crrow"><th scope="row">{v.name}</th>{v.rows.map(r=><td class:list={{hqbad:r.correct==='0'}}><strong>{fmt(r.margin)}</strong><span>{r.correct==='1'?t('答对','Correct'):t('误答题号','Label won')}</span></td>)}<td><strong>{fmt(v.delta('margin'))}</strong></td></tr>)}</tbody>
+ </table>
+ <p class="hqfine">{t('正值表示正确答案领先题号。只比较同一行的两个位置。两轮使用同一道合成题，不能据此估计跨题正确率。','Positive scores favor the answer over the label. Compare positions within a row. The repeats use one synthetic task and cannot estimate accuracy across tasks.')}</p>
+ <h4>{t('哪些部分改变了分差？','Which terms changed the margin?')}</h4>
+ <label class="cvpick">{t('选择一行','Choose a row')} <select>{views.map((v,i)=><option value={i}>{v.name}</option>)}</select></label>
+ <div aria-live="polite">{views.map((v,i)=><div class="cvview" hidden={i!==0}>
+  <p><b>{v.name} · {t('后移变化','Change after move')} {fmt(v.delta('margin'))}</b></p>
+  {[v.parts,v.stages].map((set,kind)=><div class="cvplot">
+    <h5>{kind?t('按层汇总三类更新','Three updates by layer'):t('分差的组成','Margin components')}</h5>
+    {set.map(([name,val])=><div class="cvline"><span>{name}</span><span class="cvaxis"><i style={{width:Math.abs(Number(val))*50/peak+'%',left:50+Math.min(0,Number(val))*50/peak+'%',background:Number(val)<0?'#a54321':'#24604d'}}></i></span><strong>{fmt(val)}</strong></div>)}
+  </div>)}
+  <p class="hqfine">{t('把压缩记忆与注意力汇点计入后，沿输出投影直接读出的变化量分别为答案位置 ','Including compressed memory and sinks, the change projected directly from the answer position is ')}{fmt(v.delta('answer'))}{t('，题号位置 ',' and from the label position ')}{fmt(v.delta('tag'))}{t('。两者已包含在注意力估计中。','. Both are part of the attention estimate.')}</p>
+ </div>)}</div>
+ <p>{t('两轮分差逐项重现。原数字后移时，注意力更新贡献 +3.0579，前馈贡献 +1.8394，模型由错转对。换成新数字时，注意力贡献 +1.2245，前馈贡献 −0.3071，前后都答对。原数字中，题号的平均注意力份额从 0.612% 增至 0.937%，但它的直接投影对答案的压制减弱。只看份额会漏掉值向量的方向和后续更新。','Both runs reproduced the same margins. For A, attention added 3.0579 and feed-forward updates added 1.8394 to the change, flipping the answer. For B, attention added 1.2245 while feed-forward updates offset 0.3071. Both B answers were correct. In A, the label’s mean attention share rose from 0.612% to 0.937%, yet its projected value opposed the answer less strongly. Shares alone omit the direction of values and later updates.')}</p>
+ <p>{t('两组的净变化主要集中在最后十层。第 30–39 层合计，A 增加 4.7923，B 增加 0.9166。单看第 37 层，方向却相反，A 为 −4.2887，B 为 +1.4926。同一层的作用随数字组合而变。','Most of the net shift came from layers 30–39. Together they added 4.7923 for A and 0.9166 for B. Layer 37 alone moved in opposite directions, contributing −4.2887 for A and +1.4926 for B. The sign of its contribution depended on the numbers.')}</p>
+ <p class="hqfine">{t('固定当次运行的混合、门控与归一化系数，沿四条残差通道读出分差。第一幅图给出各部分变化，第 0、13 层的前馈与随后进入的记忆信号合并为混合更新。第二幅图按层汇总注意力、前馈和混合更新。两图共用刻度，向右有利于正确答案。读出差额保留了原生分数与离线重算的差别。复现末端量化后，原生分差误差小于 0.000002。单独重算值向量与两级输出投影时，整次运行的注意力读出偏差最大为 0.0405。分解不能证明因果。','The readout holds observed mixing, gates and normalization fixed across four residual streams. Mixed updates include the feed-forward steps at layers 0 and 13 and the memory signals that follow. The second chart groups all three update types by layer. Both use the same scale. Rightward bars favor the answer. The readout gap retains the difference between native and offline scores. Including final quantization reproduced each native margin within 0.000002. Rebuilding values and both projections separately left up to 0.0405 of the attention score unexplained per run. These estimates do not establish causality.')}</p>
+ <p class="hqfine">{t('固定 9,226 布局、32 MiB 工作区。最低采样空闲显存 '+floor+' MiB。最长采样间隔 4.324 秒。退出信号后共 16 条迁移失败日志。链路 Replay 增加 3 次，含恢复期 2 次，未观察到 Data 和 Recovery 增量。Qwen 已恢复并复验。','Fixed layout with 9,226 experts and 32 MiB scratch space. Lowest sampled free memory was '+floor+' MiB. The longest sampling gap was 4.324 seconds. All 16 migration warnings followed the shutdown signal. Replay rose by three, twice during recovery. Data and Recovery counters did not increase. Qwen passed the service checks after restart.')}</p>
+ <div class="hqlinks"><a href={'./'+file} download>{t('八次实测','Eight runs')} ↓ CSV</a><a href={'./'+layerfile} download>{t('逐层数据','Layer data')} ↓ CSV</a>{!solo&&<a href={'./study-direct'+(en?'-en':'')+'.html#contribution'}>{t('本节固定链接','Link to this section')} ↗</a>}</div>
+</div>
+<script is:inline>
+(()=>{
+ const el=document.getElementById('contribution');
+ const sel=el.querySelector('select');
+ function draw(){el.querySelectorAll('.cvview').forEach((view,i)=>view.hidden=i!==sel.selectedIndex)}
+ sel.addEventListener('change',draw);
+ draw();
+})();
+</script>
+<style is:inline>
+#contribution{display:block;width:100%;margin:2.5rem 0 1.5rem;padding-top:1.1rem;scroll-margin-top:5rem;text-align:left;color:var(--ink);border-top:2px solid var(--ink);overflow-wrap:anywhere}
+#contribution .hqmeta,#contribution .hqorder,#contribution .hqlinks{font:500 12px/1.65 var(--mono);color:var(--gray)}
+#contribution h3{margin:.65rem 0 1rem;font-size:clamp(21px,2.2vw,30px);line-height:1.24;letter-spacing:-.025em;text-wrap:balance}
+#contribution p{font-size:15px;line-height:1.7;margin:1rem 0;max-width:none}
+#contribution .hqcount{display:grid;grid-template-columns:auto 1fr auto 1fr;align-items:center;gap:4px 12px;padding:16px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+#contribution .hqcount strong{font:600 clamp(18px,2vw,25px)/1.3 var(--mono);letter-spacing:-.04em}
+#contribution .hqcount span{font-size:13px;color:var(--gray)}
+#contribution table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:14px;line-height:1.35}
+#contribution caption{font-size:14px;font-weight:600;text-align:left;padding:1rem 0 .55rem}
+#contribution th,#contribution td{padding:9px 6px;text-align:center;border-bottom:1px solid #15181942;white-space:normal}
+#contribution thead th{font-weight:500;color:var(--gray);font-size:12px;border-top:1px solid #15181942}
+#contribution th:first-child{text-align:left;width:12%;padding-left:0}
+#contribution td span,#contribution tbody th span{display:block;margin:2px 0;font:500 12px/1.4 var(--mono);color:var(--gray)}
+#contribution td.hqbad{background:#ff521510}
+#contribution .hqbad strong{color:#a42a00}
+#contribution .hqorder{margin-top:9px;font-size:11px}
+#contribution p.hqfine{color:var(--gray);font-size:13px}
+#contribution .hqlinks{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;color:var(--ink)}
+#contribution .hqlinks a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:620px){#contribution .hqcount{grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:auto auto;align-items:start}#contribution .hqcount span,#contribution table{font-size:12px}#contribution th,#contribution td{padding:8px 3px}#contribution td span{font-size:10px}#contribution thead th{font-size:11px}}
+
+
+#contribution table th:first-child{width:32%}
+#contribution table td strong{font-family:var(--mono)}
+#contribution h4{font-size:17px;line-height:1.45;margin:1.25rem 0 .5rem}
+
+#contribution table th:first-child{width:24%}
+#contribution td strong{font-size:clamp(10px,2.45vw,14px);letter-spacing:-.035em}
+#contribution .cvpick{display:flex;align-items:center;gap:12px;font-size:14px}
+#contribution select{font:inherit;border:1px solid currentColor;background:transparent;color:inherit;padding:6px 15px;border-radius:4px}
+#contribution .cvview[hidden]{display:none}
+#contribution .cvplot{padding:8px 10px 12px;background:#33594709;border-top:1px solid #20232030}
+#contribution .cvplot h5{font-size:14px;margin:4px 0 10px}
+#contribution .cvline{display:grid;grid-template-columns:6.6em minmax(0,1fr) 5.5em;align-items:center;gap:7px;min-height:26px;font-size:13px}
+#contribution .cvline strong{text-align:right;font:600 13px var(--mono)}
+#contribution .cvaxis{display:block;position:relative;height:26px;background:linear-gradient(to right,transparent calc(50% - .5px),#646460 50%,transparent calc(50% + .5px))}
+#contribution .cvaxis i{position:absolute;top:7px;height:12px}
+@media(max-width:465px){#contribution .cvline,#contribution .cvline strong{font-size:11px}#contribution .cvplot{padding:5px}#contribution th,#contribution td{padding:7px 1px}#contribution td strong{font-size:10px}}
+</style>
