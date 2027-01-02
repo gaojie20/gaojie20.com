@@ -1,0 +1,990 @@
+[
+  {
+    "case": "H01",
+    "prompt": "请只翻译成简体中文。Your brother got married, didn't he?",
+    "raw": "你的哥哥结婚了吗？",
+    "rule": "numeric_checked",
+    "final": "你的哥哥结婚了吗？",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "你的哥哥结婚了吗？"
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "你的哥哥结婚了吗？"
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "你的哥哥结婚了吗？"
+    }
+  },
+  {
+    "case": "H02",
+    "prompt": "请只翻译成简体中文。I can read German, but I can't speak it.",
+    "raw": "我会读德语，但不会说。",
+    "rule": "numeric_checked",
+    "final": "我会读德语，但不会说。",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "我会读德语，但不会说。"
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "我会读德语，但不会说。"
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "我会读德语，但不会说。"
+    }
+  },
+  {
+    "case": "H03",
+    "prompt": "请只翻译成英文。他让我做，我就做了。",
+    "raw": "He told me to do it, so I did it.",
+    "rule": "numeric_checked",
+    "final": "He told me to do it, so I did it.",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "He told me to do it, so I did it."
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "He told me to do it, so I did it."
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "He told me to do it, so I did it."
+    }
+  },
+  {
+    "case": "H04",
+    "prompt": "请只翻译成简体中文。I borrowed money from my father.",
+    "raw": "我从父亲那里借了钱。",
+    "rule": "numeric_checked",
+    "final": "我从父亲那里借了钱。",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "我从父亲那里借了钱。"
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "我从父亲那里借了钱。"
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "我从父亲那里借了钱。"
+    }
+  },
+  {
+    "case": "H05",
+    "prompt": "请只翻译成英文。我聽過這箇故事。",
+    "raw": "I have heard this story.",
+    "rule": "numeric_checked",
+    "final": "I have heard this story.",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "I have heard this story."
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "I have heard this story."
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "I have heard this story."
+    }
+  },
+  {
+    "case": "H06",
+    "prompt": "请只翻译成简体中文。I'll stay here until ten.",
+    "raw": "我将一直待到十点。",
+    "rule": "numeric_checked",
+    "final": "我将一直待到十点。",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "我将一直待到十点。"
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "我将一直待到十点。"
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "我将一直待到十点。"
+    }
+  },
+  {
+    "case": "H07",
+    "prompt": "请只翻译成英文。你不必這麼大聲說話。",
+    "raw": "You don't have to speak so loudly.",
+    "rule": "numeric_checked",
+    "final": "You don't have to speak so loudly.",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "You don't have to speak so loudly."
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "You don't have to speak so loudly."
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "You don't have to speak so loudly."
+    }
+  },
+  {
+    "case": "H08",
+    "prompt": "请只翻译成英文。火车大概会在中午前到站。",
+    "raw": "The train is expected to arrive before noon.",
+    "rule": "numeric_checked",
+    "final": "The train is expected to arrive before noon.",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "The train is expected to arrive before noon."
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "The train is expected to arrive before noon."
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "The train is expected to arrive before noon."
+    }
+  },
+  {
+    "case": "H09",
+    "prompt": "请只翻译成英文。你應該問你父親的忠告並遵守它。",
+    "raw": "You should ask your father for his advice and follow it.",
+    "rule": "numeric_checked",
+    "final": "You should ask your father for his advice and follow it.",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "You should ask your father for his advice and follow it."
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "You should ask your father for his advice and follow it."
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "You should ask your father for his advice and follow it."
+    }
+  },
+  {
+    "case": "H10",
+    "prompt": "请只翻译成英文。你不是个懦夫。",
+    "raw": "You are not a coward.",
+    "rule": "numeric_checked",
+    "final": "You are not a coward.",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "You are not a coward."
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "You are not a coward."
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "You are not a coward."
+    }
+  },
+  {
+    "case": "H11",
+    "prompt": "请只翻译成简体中文。I don't think I ordered that.",
+    "raw": "我觉得我没订购那个。",
+    "rule": "numeric_checked",
+    "final": "我觉得我没订购那个。",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "我觉得我没订购那个。"
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "我觉得我没订购那个。"
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "我觉得我没订购那个。"
+    }
+  },
+  {
+    "case": "H12",
+    "prompt": "请只翻译成英文。我每天讀書大約兩個小時。",
+    "raw": "I read books for about two hours a day.",
+    "rule": "review_quantity_unit",
+    "final": "",
+    "sem4": {
+      "rule": "review_quantity_unit",
+      "final": ""
+    },
+    "patch": {
+      "rule": "normalized_quantity",
+      "final": "I read books for about two hours a day."
+    },
+    "sem5": {
+      "rule": "normalized_quantity",
+      "final": "I read books for about two hours a day."
+    }
+  },
+  {
+    "case": "H13",
+    "prompt": "请只翻译成简体中文。Do you know if my father is still in the office?",
+    "raw": "你知道爸爸还在办公室吗？",
+    "rule": "numeric_checked",
+    "final": "你知道爸爸还在办公室吗？",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "你知道爸爸还在办公室吗？"
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "你知道爸爸还在办公室吗？"
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "你知道爸爸还在办公室吗？"
+    }
+  },
+  {
+    "case": "H14",
+    "prompt": "请只翻译成简体中文。It is ten minutes before eleven.",
+    "raw": "还差十分钟到十一点。",
+    "rule": "numeric_checked",
+    "final": "还差十分钟到十一点。",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "还差十分钟到十一点。"
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "还差十分钟到十一点。"
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "还差十分钟到十一点。"
+    }
+  },
+  {
+    "case": "H15",
+    "prompt": "请只翻译成英文。我觉得他不会来。",
+    "raw": "I think he won't come.",
+    "rule": "numeric_checked",
+    "final": "I think he won't come.",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "I think he won't come."
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "I think he won't come."
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "I think he won't come."
+    }
+  },
+  {
+    "case": "H16",
+    "prompt": "请只翻译成简体中文。She gave the door a gentle push.",
+    "raw": "她轻轻地推了推门。",
+    "rule": "numeric_checked",
+    "final": "她轻轻地推了推门。",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "她轻轻地推了推门。"
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "她轻轻地推了推门。"
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "她轻轻地推了推门。"
+    }
+  },
+  {
+    "case": "H17",
+    "prompt": "请只翻译成简体中文。Don't believe what she says.",
+    "raw": "不要相信她说的话。",
+    "rule": "numeric_checked",
+    "final": "不要相信她说的话。",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "不要相信她说的话。"
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "不要相信她说的话。"
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "不要相信她说的话。"
+    }
+  },
+  {
+    "case": "H18",
+    "prompt": "请只翻译成英文。他給我看了他的影集。",
+    "raw": "He showed me his photo album.",
+    "rule": "numeric_checked",
+    "final": "He showed me his photo album.",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "He showed me his photo album."
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "He showed me his photo album."
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "He showed me his photo album."
+    }
+  },
+  {
+    "case": "H19",
+    "prompt": "请只翻译成简体中文。She gave us some useful information.",
+    "raw": "她给了我们一些有用的信息。",
+    "rule": "numeric_checked",
+    "final": "她给了我们一些有用的信息。",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "她给了我们一些有用的信息。"
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "她给了我们一些有用的信息。"
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "她给了我们一些有用的信息。"
+    }
+  },
+  {
+    "case": "H20",
+    "prompt": "请只翻译成英文。你沒有必要買這本書。",
+    "raw": "You don't need to buy this book.",
+    "rule": "numeric_checked",
+    "final": "You don't need to buy this book.",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "You don't need to buy this book."
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "You don't need to buy this book."
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "You don't need to buy this book."
+    }
+  },
+  {
+    "case": "H21",
+    "prompt": "请只翻译成英文。我们买了张圆桌。",
+    "raw": "We bought a round table.",
+    "rule": "numeric_checked",
+    "final": "We bought a round table.",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "We bought a round table."
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "We bought a round table."
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "We bought a round table."
+    }
+  },
+  {
+    "case": "H22",
+    "prompt": "请只翻译成英文。我們以前討論過。",
+    "raw": "We've discussed this before.",
+    "rule": "numeric_checked",
+    "final": "We've discussed this before.",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "We've discussed this before."
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "We've discussed this before."
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "We've discussed this before."
+    }
+  },
+  {
+    "case": "H23",
+    "prompt": "请只翻译成简体中文。The charge for a front row seat is 5 dollars.",
+    "raw": "前排座位的票价是5美元。",
+    "rule": "numeric_checked",
+    "final": "前排座位的票价是5美元。",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "前排座位的票价是5美元。"
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "前排座位的票价是5美元。"
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "前排座位的票价是5美元。"
+    }
+  },
+  {
+    "case": "H24",
+    "prompt": "请只翻译成英文。他又喝了一碗湯。",
+    "raw": "He drank another bowl of soup.",
+    "rule": "numeric_checked",
+    "final": "He drank another bowl of soup.",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "He drank another bowl of soup."
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "He drank another bowl of soup."
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "He drank another bowl of soup."
+    }
+  },
+  {
+    "case": "H25",
+    "prompt": "请只翻译成英文。由於下大雪，從北京来的班機延遲二十分鐘。",
+    "raw": "Due to the heavy snowfall, the flight from Beijing was delayed by twenty minutes.",
+    "rule": "numeric_checked",
+    "final": "Due to the heavy snowfall, the flight from Beijing was delayed by twenty minutes.",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "Due to the heavy snowfall, the flight from Beijing was delayed by twenty minutes."
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "Due to the heavy snowfall, the flight from Beijing was delayed by twenty minutes."
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "Due to the heavy snowfall, the flight from Beijing was delayed by twenty minutes."
+    }
+  },
+  {
+    "case": "H26",
+    "prompt": "请只翻译成简体中文。Can I pay by credit card?",
+    "raw": "我可以用信用卡付款吗？",
+    "rule": "numeric_checked",
+    "final": "我可以用信用卡付款吗？",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "我可以用信用卡付款吗？"
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "我可以用信用卡付款吗？"
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "我可以用信用卡付款吗？"
+    }
+  },
+  {
+    "case": "H27",
+    "prompt": "请只翻译成英文。限你三分鐘內投降",
+    "raw": "Please translate into English. You have 3 minutes to surrender.",
+    "rule": "equivalent_units",
+    "final": "Please translate into English. You have 3 minutes to surrender.",
+    "sem4": {
+      "rule": "equivalent_units",
+      "final": "Please translate into English. You have 3 minutes to surrender."
+    },
+    "patch": {
+      "rule": "review_instruction_echo",
+      "final": ""
+    },
+    "sem5": {
+      "rule": "echo_checked",
+      "final": "You have 3 minutes to surrender."
+    }
+  },
+  {
+    "case": "H28",
+    "prompt": "请只翻译成简体中文。The library is on the second floor.",
+    "raw": "图书馆在二楼。",
+    "rule": "numeric_checked",
+    "final": "图书馆在二楼。",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "图书馆在二楼。"
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "图书馆在二楼。"
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "图书馆在二楼。"
+    }
+  },
+  {
+    "case": "H29",
+    "prompt": "请只翻译成简体中文。The value of the painting was estimated at several million dollars.",
+    "raw": "这幅画的估价为数百万美元。",
+    "rule": "numeric_checked",
+    "final": "这幅画的估价为数百万美元。",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "这幅画的估价为数百万美元。"
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "这幅画的估价为数百万美元。"
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "这幅画的估价为数百万美元。"
+    }
+  },
+  {
+    "case": "H30",
+    "prompt": "请只翻译成简体中文。The only useful answers are those that raise new questions.",
+    "raw": "有用的答案只有那些能引发新问题的答案。",
+    "rule": "numeric_checked",
+    "final": "有用的答案只有那些能引发新问题的答案。",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "有用的答案只有那些能引发新问题的答案。"
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "有用的答案只有那些能引发新问题的答案。"
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "有用的答案只有那些能引发新问题的答案。"
+    }
+  },
+  {
+    "case": "H31",
+    "prompt": "请只翻译成简体中文。Tom didn't let his children go to Mary's party.",
+    "raw": "汤姆没让孩子们去玛丽的聚会。",
+    "rule": "numeric_checked",
+    "final": "汤姆没让孩子们去玛丽的聚会。",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "汤姆没让孩子们去玛丽的聚会。"
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "汤姆没让孩子们去玛丽的聚会。"
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "汤姆没让孩子们去玛丽的聚会。"
+    }
+  },
+  {
+    "case": "H32",
+    "prompt": "请只翻译成英文。這是我唯一的相機。",
+    "raw": "This is the only camera I have.",
+    "rule": "numeric_checked",
+    "final": "This is the only camera I have.",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "This is the only camera I have."
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "This is the only camera I have."
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "This is the only camera I have."
+    }
+  },
+  {
+    "case": "R1",
+    "prompt": "请只翻译成简体中文。I lent him my notebook.",
+    "raw": "我把笔记本借给他了。",
+    "rule": "transfer_roles",
+    "final": "我把我的笔记本借给了他。",
+    "sem4": {
+      "rule": "transfer_roles",
+      "final": "我把我的笔记本借给了他。"
+    },
+    "patch": {
+      "rule": "transfer_roles",
+      "final": "我把我的笔记本借给了他。"
+    },
+    "sem5": {
+      "rule": "transfer_roles",
+      "final": "我把我的笔记本借给了他。"
+    }
+  },
+  {
+    "case": "R2",
+    "prompt": "请只翻译成简体中文。She gave me your umbrella.",
+    "raw": "她给了我你的伞。",
+    "rule": "transfer_roles",
+    "final": "她把你的伞给了我。",
+    "sem4": {
+      "rule": "transfer_roles",
+      "final": "她把你的伞给了我。"
+    },
+    "patch": {
+      "rule": "transfer_roles",
+      "final": "她把你的伞给了我。"
+    },
+    "sem5": {
+      "rule": "transfer_roles",
+      "final": "她把你的伞给了我。"
+    }
+  },
+  {
+    "case": "R3",
+    "prompt": "请只翻译成英文。她把我的钥匙交给了你。",
+    "raw": "She gave your keys to you.",
+    "rule": "transfer_roles",
+    "final": "She handed my key to you.",
+    "sem4": {
+      "rule": "transfer_roles",
+      "final": "She handed my key to you."
+    },
+    "patch": {
+      "rule": "transfer_roles",
+      "final": "She handed my key to you."
+    },
+    "sem5": {
+      "rule": "transfer_roles",
+      "final": "She handed my key to you."
+    }
+  },
+  {
+    "case": "P1",
+    "prompt": "请只翻译成简体中文。Do not confirm the booking, cancel it.",
+    "raw": "请勿确认预订，取消它。",
+    "rule": "predicate_scope",
+    "final": "请不要确认预订，取消它。",
+    "sem4": {
+      "rule": "predicate_scope",
+      "final": "请不要确认预订，取消它。"
+    },
+    "patch": {
+      "rule": "predicate_scope",
+      "final": "请不要确认预订，取消它。"
+    },
+    "sem5": {
+      "rule": "predicate_scope",
+      "final": "请不要确认预订，取消它。"
+    }
+  },
+  {
+    "case": "P2",
+    "prompt": "请只翻译成简体中文。Not all of the doors are locked.",
+    "raw": "不是所有的门都锁上了。",
+    "rule": "partial_scope",
+    "final": "并非所有门都已上锁。",
+    "sem4": {
+      "rule": "partial_scope",
+      "final": "并非所有门都已上锁。"
+    },
+    "patch": {
+      "rule": "partial_scope",
+      "final": "并非所有门都已上锁。"
+    },
+    "sem5": {
+      "rule": "partial_scope",
+      "final": "并非所有门都已上锁。"
+    }
+  },
+  {
+    "case": "P3",
+    "prompt": "请只翻译成英文。请不要退还这本书，先保留它。",
+    "raw": "Please do not return this book. Keep it first.",
+    "rule": "numeric_checked",
+    "final": "Please do not return this book. Keep it first.",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "Please do not return this book. Keep it first."
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "Please do not return this book. Keep it first."
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "Please do not return this book. Keep it first."
+    }
+  },
+  {
+    "case": "M1",
+    "prompt": "请只翻译成简体中文。The box weighs 2.75 kilograms, not 2.75 pounds.",
+    "raw": "这个盒子重2.75公斤，不是2.75磅。",
+    "rule": "numeric_checked",
+    "final": "这个盒子重2.75公斤，不是2.75磅。",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "这个盒子重2.75公斤，不是2.75磅。"
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "这个盒子重2.75公斤，不是2.75磅。"
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "这个盒子重2.75公斤，不是2.75磅。"
+    }
+  },
+  {
+    "case": "M2",
+    "prompt": "请只翻译成英文。每袋重350克，一共有6袋。",
+    "raw": "Each bag weighs 350 grams, and there are 6 bags in total.",
+    "rule": "numeric_checked",
+    "final": "Each bag weighs 350 grams, and there are 6 bags in total.",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "Each bag weighs 350 grams, and there are 6 bags in total."
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "Each bag weighs 350 grams, and there are 6 bags in total."
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "Each bag weighs 350 grams, and there are 6 bags in total."
+    }
+  },
+  {
+    "case": "M3",
+    "prompt": "请只翻译成简体中文。Pour 20 milliliters of water into a 2 liter bottle.",
+    "raw": "将20毫升的水倒入2升的瓶子里。",
+    "rule": "numeric_checked",
+    "final": "将20毫升的水倒入2升的瓶子里。",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "将20毫升的水倒入2升的瓶子里。"
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "将20毫升的水倒入2升的瓶子里。"
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "将20毫升的水倒入2升的瓶子里。"
+    }
+  },
+  {
+    "case": "C1",
+    "prompt": "请只翻译成简体中文。Keep the yellow folder and send the green one.",
+    "raw": "请把黄色的文件夹带上，发送绿色的。",
+    "rule": "review_object_binding",
+    "final": "",
+    "sem4": {
+      "rule": "review_object_binding",
+      "final": ""
+    },
+    "patch": {
+      "rule": "review_object_binding",
+      "final": ""
+    },
+    "sem5": {
+      "rule": "color_roles",
+      "final": "请保留黄色文件夹，寄出绿色文件夹。"
+    }
+  },
+  {
+    "case": "C2",
+    "prompt": "请只翻译成简体中文。She will pick up the keys after lunch, not before lunch.",
+    "raw": "她午饭后会取钥匙，而不是午饭前。",
+    "rule": "numeric_checked",
+    "final": "她午饭后会取钥匙，而不是午饭前。",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "她午饭后会取钥匙，而不是午饭前。"
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "她午饭后会取钥匙，而不是午饭前。"
+    },
+    "sem5": {
+      "rule": "numeric_checked",
+      "final": "她午饭后会取钥匙，而不是午饭前。"
+    }
+  },
+  {
+    "case": "C3",
+    "prompt": "请只翻译成英文。只有经理签字后，你才能把合同交给客户。",
+    "raw": "Only the manager can sign off on the contract before it is handed over to the client.",
+    "rule": "numeric_checked",
+    "final": "Only the manager can sign off on the contract before it is handed over to the client.",
+    "sem4": {
+      "rule": "numeric_checked",
+      "final": "Only the manager can sign off on the contract before it is handed over to the client."
+    },
+    "patch": {
+      "rule": "numeric_checked",
+      "final": "Only the manager can sign off on the contract before it is handed over to the client."
+    },
+    "sem5": {
+      "rule": "necessary_after",
+      "final": "Only after the manager signs may you hand the contract to the customer."
+    }
+  },
+  {
+    "case": "B03",
+    "prompt": "请只翻译成简体中文。How soon can we leave?",
+    "raw": "我们什么时候出发？",
+    "rule": "earliest",
+    "final": "我们最快多久可以离开？",
+    "sem4": {
+      "rule": "earliest",
+      "final": "我们最快多久可以离开？"
+    },
+    "patch": {
+      "rule": "earliest",
+      "final": "我们最快多久可以离开？"
+    },
+    "sem5": {
+      "rule": "earliest",
+      "final": "我们最快多久可以离开？"
+    }
+  },
+  {
+    "case": "B04",
+    "prompt": "请只翻译成简体中文。Tom told me he'd love to help.",
+    "raw": "Tom告诉我他愿意帮助我。",
+    "rule": "reported_help",
+    "final": "Tom告诉我，他很乐意帮忙。",
+    "sem4": {
+      "rule": "reported_help",
+      "final": "Tom告诉我，他很乐意帮忙。"
+    },
+    "patch": {
+      "rule": "reported_help",
+      "final": "Tom告诉我，他很乐意帮忙。"
+    },
+    "sem5": {
+      "rule": "reported_help",
+      "final": "Tom告诉我，他很乐意帮忙。"
+    }
+  },
+  {
+    "case": "B14",
+    "prompt": "请只翻译成英文。猜猜看他告訴了我什麼。",
+    "raw": "What did he tell you?",
+    "rule": "reported_question",
+    "final": "Guess what he told me.",
+    "sem4": {
+      "rule": "reported_question",
+      "final": "Guess what he told me."
+    },
+    "patch": {
+      "rule": "reported_question",
+      "final": "Guess what he told me."
+    },
+    "sem5": {
+      "rule": "reported_question",
+      "final": "Guess what he told me."
+    }
+  },
+  {
+    "case": "T03",
+    "prompt": "请只翻译成英文。把蓝色盒子送到B栋203室，红色盒子留在前台。",
+    "raw": "Blue box to B Building 203, red box at the front desk.",
+    "rule": "object_actions",
+    "final": "Deliver the blue box to room 203, building B and leave the red box at the front desk.",
+    "sem4": {
+      "rule": "object_actions",
+      "final": "Deliver the blue box to room 203, building B and leave the red box at the front desk."
+    },
+    "patch": {
+      "rule": "object_actions",
+      "final": "Deliver the blue box to room 203, building B and leave the red box at the front desk."
+    },
+    "sem5": {
+      "rule": "object_actions",
+      "final": "Deliver the blue box to room 203, building B and leave the red box at the front desk."
+    }
+  },
+  {
+    "case": "U3",
+    "prompt": "Translate into simplified Chinese. Collect 2 tickets after 6 p.m. on Friday.",
+    "raw": "周五下午6点后，每人可购买2张票。",
+    "rule": "timed_action",
+    "final": "请在周五下午6点之后领取2张票。",
+    "sem4": {
+      "rule": "timed_action",
+      "final": "请在周五下午6点之后领取2张票。"
+    },
+    "patch": {
+      "rule": "timed_action",
+      "final": "请在周五下午6点之后领取2张票。"
+    },
+    "sem5": {
+      "rule": "timed_action",
+      "final": "请在周五下午6点之后领取2张票。"
+    }
+  },
+  {
+    "case": "L11",
+    "prompt": "请只翻译成简体中文。Nora will collect 3 tickets at gate B before 4 p.m. on Monday.",
+    "raw": "诺拉将在周一早于下午4点从门B处收集3张票。",
+    "rule": "time_direction",
+    "final": "诺拉将在周一下午4点之前从门B处收集3张票。",
+    "sem4": {
+      "rule": "time_direction",
+      "final": "诺拉将在周一下午4点之前从门B处收集3张票。"
+    },
+    "patch": {
+      "rule": "time_direction",
+      "final": "诺拉将在周一下午4点之前从门B处收集3张票。"
+    },
+    "sem5": {
+      "rule": "time_direction",
+      "final": "诺拉将在周一下午4点之前从门B处收集3张票。"
+    }
+  },
+  {
+    "case": "J13",
+    "prompt": "只输出JSON对象，字段为code和time。展品编号M-309，原定08:50，现改为11:05。",
+    "raw": "```json\n{\n  \"code\": \"M-309\",\n  \"time\": \"11:05\"\n}\n```",
+    "rule": "source_code_time",
+    "final": "{\"code\":\"M-309\",\"time\":\"11:05\"}",
+    "sem4": {
+      "rule": "source_code_time",
+      "final": "{\"code\":\"M-309\",\"time\":\"11:05\"}"
+    },
+    "patch": {
+      "rule": "source_code_time",
+      "final": "{\"code\":\"M-309\",\"time\":\"11:05\"}"
+    },
+    "sem5": {
+      "rule": "source_code_time",
+      "final": "{\"code\":\"M-309\",\"time\":\"11:05\"}"
+    }
+  },
+  {
+    "case": "U4",
+    "prompt": "Extract only the destination room. Move the parcel to H014 or J224.",
+    "raw": "H014 or J224",
+    "rule": "review_destination",
+    "final": "",
+    "sem4": {
+      "rule": "review_destination",
+      "final": ""
+    },
+    "patch": {
+      "rule": "review_destination",
+      "final": ""
+    },
+    "sem5": {
+      "rule": "review_destination",
+      "final": ""
+    }
+  }
+]

@@ -1,0 +1,223 @@
+---
+import {readFileSync} from 'node:fs';
+import PlatformNav from './PlatformNav.astro';
+import StudyViewer from './StudyViewer.astro';
+import StudyPicker from './StudyPicker.astro';
+import StudyCases from './StudyCases.astro';
+import ContextProbes from './ContextProbes.astro';
+const {slug,en,url,t}=Astro.props;
+const img='./assets/'+slug+'/',files='./assets/files/'+slug;
+const get=s=>JSON.parse(readFileSync('public/'+files.slice(2)+s+'.json','utf8'));
+const study=get(''),b=get('-blind'),blind={...b,pairs:Object.values(b.pairs)},probes=get('-pairs'),patch=get('-candidate');
+const ids=Object.keys(study.bank),S=study.summary;
+const engines=[['sem4','v0.4','cpu'],['sem5','v0.5','guard'],['ref','FIH','ref']];
+const at=(c,k)=>study.grading.find(r=>r.case===c&&r.route===k);
+const diagram=img+'routes'+(en?'-en':'')+'.svg';
+const nav=[['results',t('实测结果','Results')],['architecture',t('架构与原理','Architecture')],['blind',t('盲测过程','Blind review')],['compare',t('逐题对比','Answers')],['pairs',t('正误配对','Pairs')],['formats',t('格式变化','Formatting')],['shots',t('实机截图','Screens')],['candidate',t('问题与修复','Fixes')],['data',t('原始数据','Data')],['next',t('下一步','Next')]];
+const groups=[['blind',t('新盲题','Blind')],['target',t('定向题','Targeted')],['regression',t('旧题回归','Regression')],['all',t('合计','Overall')]];
+const heroGroups=[groups[0],groups[3]];
+const topic=t('年龄上限 缺水 饭后休息 借车许可 撕信 汤姆在哪 弟弟送笔 井盖 稍冷 进度落后 赛前紧张 淋湿 起飞时间 姐妹 擦窗 延长停留 说说感受 诱惑 拒绝帮助 后天出发 还钱 准备就绪 问路 迷你裙 对谁说话 等了一小时 新工作 天色渐暗 来访频率 会游泳吗 能来就来 两磅奶油 能不能做 谚语 开除决定 放晴时间 会议时长 冒犯 早到两分 午睡 针线活 借钱 借笔 谁找帮手 自我评价 条件许可 沸点 在看东西 经理来电 转交收据 递钥匙 姐姐来电 表格签字 不要停止 乘客上车 发票收据 水泵流量 汽车速度 速率下降 温度增量 绿灯通行 主管批准 停车开门 确认发货 每天读书 投降期限 文件颜色 签字条件 我的钥匙 部分否定 倒水 最早离开 帮助谁 猜猜看 改期编号 两个房间','Age Water Dinner Permission Letter Location Brother Cover Cold Delay Nerves Wet Takeoff Sisters Window Stay Feelings Temptation Help Departure Repay Ready Directions Skirt Listener Waiting Job Weather Visits Swim Ability Butter Can Proverb Dismissal Clearing Meeting Offense Early Nap Sewing Loan Pen Request Opinion Choice Boiling Watching Caller Receipt Key Sister Signing Continue Boarding Invoice Flow Speed Fall Warming Signal Approval Door Shipment Reading Deadline Colors Sign-off Owner Locks Volume Earliest Recipient Guess JSON Rooms').split(' ');
+if(topic.length!==ids.length)throw new Error('Case titles');
+const title=i=>topic[i];
+const filters=[['all',t('全部','All')],...groups.slice(0,3),['changed',t('输出变化','Changes')],['recovered',t('新版转对','Gains')],['miss',t('新版失分','v0.5 misses')],['held',t('新版拦截','v0.5 holds')]].map(([k,v])=>[k,v+' '+(S[k]?.cases??S.all[k]??S.all.sem5[k==='miss'?'failed':'held']).length]);
+for(const [key,text] of [['false_hold',t('正例误拦','False holds')],['wrong_released',t('错答放行','Wrong releases')]])filters.push([key,text+' '+study.effect.all.sem5[key].length]);
+const cats=c=>['all',...groups.slice(0,3).map(([g])=>S[g].cases.includes(c)&&g),...['changed','recovered'].map(g=>S.all[g].includes(c)&&g),...['false_hold','wrong_released'].filter(k=>study.effect.all.sem5[k].includes(c)),S.all.sem5.failed.includes(c)&&'miss',S.all.sem5.held.includes(c)&&'held'].filter(Boolean).join(' ');
+const label=i=>groups[i<48?0:i<64?1:2][1];
+const misses={
+ V03:'Always is missing.',V04:'Permission became an instruction.',V07:'The younger sibling relationship was lost.',V08:'The reason the cover cannot fall through was reversed.',V09:'An extra translation instruction remains.',V10:'The people and their schedule are missing.',V14:'Only younger sisters are excluded.',V16:'Five extra days became the whole stay.',V17:'An instruction became a question.',V20:'The departure date changed.',V22:'The action changed from being ready at the deadline.',V23:'The destination was specified without evidence.',V25:'You became us.',V27:'The output was still English.',V28:'Today was added.',V29:'Not daily became not always.',V31:'The condition of being able to come was lost.',V34:'The translation loses the specific image or proverbial meaning.',V35:'The completed decision is now ongoing.',V39:'Early became late.',V44:'The identity question changed.',V46:'Permission became a question and the condition was lost.',V48:'Knowing that someone is watching became knowing what they watch.',
+ A02:'The assistant gained an unstated affiliation.',A04:'The older sibling relationship was lost.',N01:'The specific form became a generic document.',N02:'Temperature was narrowed to body temperature.',K01:'Only does not clearly limit entry to a green light.',K02:'Only modifies the assistant rather than approval.',K04:'Unrelated order procedures were added.',B03:'The earliest departure is missing.',B14:'The instruction to guess was lost.',J13:'Invalid JSON and incorrect values.',U4:'The app should have withheld the ambiguous destination.'
+};
+const reason=r=>!en?r.reason:r.passed==='True'?(r.case==='U4'?'Correctly held for conflicting destinations.':r.case==='J13'?'Unique keys, code and revised time are correct.':'Meaning and task retained.'):!r.final?'Withheld. The translation task remains incomplete.':r.case==='H27'?(r.route==='ref'?'Both action and deadline changed.':'A translation instruction remains.'):r.case==='C3'?(r.route==='ref'?'The person delivering the contract is missing.':'Only restricts the signer rather than the timing of delivery.'):misses[r.case];
+if(study.grading.some(r=>!reason(r)))throw Error('Missing grade');
+const component={t,study,blind,ids,engines,at,img,reason,title,filters,cats,label};
+const timeline=[
+ ['86c7483',t('先锁定 48 道题和判据','Lock the set and rubric'),t('用固定种子 202701021916 打乱 ManyThings 整理的 Tatoeba 英汉句对。排除 v0.3、v0.4 的重复句、配对样本和本轮定向题。按英文关键词分四层，每层英译中、中译英各 6 道，再打乱顺序。','Shuffle the ManyThings Tatoeba corpus with seed 202701021916. Exclude earlier study prompts, contrast samples and current targeted tasks. Draw six in each direction for each of four English keyword strata, then shuffle again.')],
+ ['d51bef3',t('冻结程序，分开实测','Freeze the programs and run separately'),t('开发时不预览入选句对。测试包只含题号和输入。先用 ref5 跑完 76 题，再用 sem5 按题交替两版 CPU 的先后顺序，每次重新生成。','Selected sentences stayed hidden during development. Apps contain IDs and prompts only. Finish 76 ref5 trials first. Alternate the order of independent v0.4 and v0.5 calls within sem5.')],
+ ['6447815',t('合并同题同答，提交盲评','Merge identical answers and commit blind grades'),t('48 道盲题产生 144 次推理。空答按失败计。同题相同终答去重后有 79 份，再把原答放入同一匿名池，共 82 份。按散列排序，隐藏引擎、规则、时间、截图与频次。主成绩只计终答。','For 144 blind trials, holds fail. Deduplicate identical final answers per prompt to 79 texts. Include raw answers for 82 ballots in hash order. Hide routes, rules, timings, screens and frequency. Only final answers count toward the main score.')],
+ ['2e0698e',t('再评专项和旧题，恢复来源','Grade the other sets before unmasking'),t('另评 65 份匿名译文，J13 和 U4 按预设规则自动判分。提交后再对应回三条路径。评分由同一助手完成，没有第三方复评。','Grade 65 more masked translations. Score J13 and U4 automatically. Reveal the three paths after committing judgments. The same assistant graded the answers without an independent second review.')],
+ ['b4e509a',t('核对证据','Verify the evidence'),t('逐张核对 229 张原图的 SHA-256。电脑复放 152 份 CPU 原答，规则名和最终输出逐字匹配手机记录。','Verify all 229 PNG hashes. Replaying 152 CPU outputs on desktop reproduces every rule and final answer.')]
+];
+const shots=[
+ ['K02','sem5',t('先批准，再发送','Approval comes first'),t('蓝框下的原答把 only 放在助理前。新版把必要条件放回主管批准之后。','The original only restricts the assistant. The revision makes approval a prerequisite.')],
+ ['V37','sem5',t('两小时终于通过','Two hours accepted'),t('normalized_quantity 对齐了 two hours 与两个小时，放行原译文。','The quantity check matches two hours with 两个小时 and releases the original.')],
+ ['V36','sem5',t('一小时却被拦下','An hour withheld'),t('原答保留了一小时内放晴的预期。an hour 没有同一個小時对齐。','The raw translation retains the forecast. The checker misses the match between an hour and 一個小時.')],
+ ['K04','ref',t('发货条件被扩写','Shipping instructions grow'),t('只要求翻译一句话，固件却补写协议和订单细节，完成耗时 20,302 毫秒。','A single sentence grew into order and contract details. Completion took 20,302 ms.')]
+];
+const downloads=[
+ ['.csv',t('三路逐题对照','Device comparison'),'CSV',t('228 行，含原答、终答、规则、耗时、判据与截图名。','228 trials, outputs, rules, timings, grades and filenames.')],
+ ['.jsonl',t('实机原始记录','Raw records'),'JSONL',t('按采集顺序，每次推理一行，保留应用原始计时。','One run per line, with original app timings in capture order.')],
+ ['.json',t('实测汇总与校验','Results and hashes'),'JSON',t('题面、三路统计、模型与 APK 摘要、温度和 229 张截图摘要。','Prompts, results, temperatures and app, model and screen digests.')],
+ ['-blind.json',t('匿名评审与题源','Review and credits'),'JSON',t('48 组句对、逐句署名、两批共 147 份匿名判定。','48 credited sentence pairs and 147 masked judgments.')],
+ ['-effect.csv',t('原答与终答判分','Raw vs. final'),'CSV',t('逐条查原答正误、重写、拦截和最终影响。','Raw grades, rewrites, holds and their effects.')],
+ ['-history.json',t('上轮原答复放','Previous outputs'),'JSON',t('v0.4 的 52 条历史原答经三套规则处理的结果。','52 previous raw answers under three rule sets.')],
+ ['-pairs.csv',t('配对明细','Paired decisions'),'CSV',t('207 组 × 正误两条 × 三套规则，共 1,242 条。','207 pairs × two inputs × three policies, 1,242 decisions.')],
+ ['-pairs.json',t('配对判据与统计','Pair criteria'),'JSON',t('原字面集合、增加同义表达后的集合及逐组结果。','Literal and expanded sets and all paired decisions.')],
+ ['-variants.csv',t('格式变化明细','Variant decisions'),'CSV',t('384 组 × 正误两条 × 三套规则，共 2,304 条。','384 pairs × two inputs × three policies, 2,304 decisions.')],
+ ['-variants.json',t('格式变化与统计','Variant results'),'JSON',t('四种格式变化的题面、正误译文及按类型统计。','All four transformations with inputs, outputs and totals.')],
+ ['-candidate.json',t('两项离线修复','Both proposals'),'JSON',t('Spacing 和 Duration 的复放范围、变化与额外检查。','Spacing and Duration replay scope, changes and checks.')]
+];
+const forms=[['no_stop',t('去掉句号','No stop')],['space',t('空格变化','Spacing')],['instruction',t('英文指令','English instruction')],['unicode',t('全角句号','Full-width stop')]];
+const routes=[['sem4','v0.4'],['patch',t('仅加上轮候选','Patch only')],['sem5','v0.5']];
+const legs=probes.stats;
+---
+<div class="wrap">
+<PlatformNav {en} {url} {slug}/>
+<article class="appStudy m3 gs act meaning context5">
+ <div class="eyebrow"><i class="stripe"></i> HW-05 <span></span> M03-A　/　v0.5　·　2027-01-02</div>
+ <div class="ghero">
+  <div><h1>{en?'11 more passes. No gain on blind prompts.':<><span>多通过 11 题，</span><span>盲测仍是 33 题。</span></>}</h1>
+   <p class="magAppintro">{t('同一台 MAG1 上，v0.5 答对了全部定向题和旧题。换成 48 道新盲题，模型原本答对 37 道，校验后却只剩 33 道。四份正确译文为什么会被拦下？','On one MAG1, v0.5 passed every targeted and regression task. On 48 fresh prompts, 37 correct raw translations became 33 passes. Why did the checks withhold four good answers?')}</p>
+   <a class="m3jump gquick" href="#case-V36">{t('查看被误拦的“一小时”','Inspect the false hold on “an hour”')} ↓</a>
+  </div>
+  <figure class="amatrix">
+   <div class="ahead"><span>{t('通过数','Passes')}</span>{heroGroups.map(([,name])=><b>{name}</b>)}</div>
+   {engines.map(([k,name,style])=><div class={'arow '+style}><b>{name}</b>{heroGroups.map(([g])=>
+    <div><strong>{S[g][k].passed}<small> / {S[g].cases.length}</small></strong>
+    <div class={'apips '+g} aria-hidden="true">{S[g].cases.map(c=><i class:list={{hit:at(c,k).passed==='True'}}></i>)}</div></div>)}</div>)}
+   <figcaption>{t('一格一题，彩色为通过。合计含 48 道盲题、16 道定向题和 12 道回归题。','One mark per prompt. Color indicates a pass. Overall includes 48 blind, 16 targeted and 12 regression tasks.')}</figcaption>
+  </figure>
+ </div>
+ <nav aria-label={t('专题目录','Contents')}>{nav.map(([key,label],i)=><a href={'#'+key}><b>{String(i+1).padStart(2,'0')}</b>{label}</a>)}</nav>
+ <section id="results">
+  <h2><span>01</span>{t('多通过的 11 题来自哪里？','Where did the extra 11 passes come from?')}</h2>
+  <p>{t('2027 年 1 月 2 日 19:27 至 19:49，MAG1 MA1 在 MAG1WW60-1 固件上完成 228 次推理。76 对自研模型原答逐字相同。新版在开发可见的定向题多过 7 题，旧题多过 4 题，盲题一进一退。','On January 2, 2027 from 19:27 to 19:49 UTC+8, MAG1 MA1 completed 228 trials on MAG1WW60-1. All 76 pairs of local raw answers matched. Gains came from seven development prompts and four regressions. One blind gain offset one loss.')}</p>
+  <div class="magApptableBox" tabindex="0"><table class="m3metrics">
+   <thead><tr><th>{t('题组','Set')}</th>{engines.map(([,name])=><th>{name}</th>)}</tr></thead>
+   <tbody>{groups.map(([g,label])=><tr><td>{label}</td>{engines.map(([k])=><td>{S[g][k].passed+' / '+S[g].cases.length}</td>)}</tr>)}</tbody>
+  </table></div>
+  <div class="changeList">{[['recovered',t('转为通过','Gains')],['regressed',t('转为失败','Losses')],['same',t('改写后同分','Same grade')]].map(([g,name])=>
+   <div><b>{name}</b>{(g==='same'?S.all.changed.filter(c=>at(c,'sem4').passed===at(c,'sem5').passed):S.all[g]).map(c=><a class="gquick" href={'#case-'+c}>{c} ↗</a>)}</div>)}</div>
+  <p class="m3notice">{t('19 道题的最终输出发生变化，12 题转对，1 题转错，6 题的通过状态不变。V39 两版都失分，旧版挡住错答，新版却把“早到”译成“晚到”放了出去。','Of 19 changed answers, 12 became passes and one became a miss. Six kept the same grade. Both versions failed V39, but the baseline withheld the error while v0.5 released “late” for “early”.')}</p>
+  <div class="impact5"><h3>{t('单看盲题，校验改变了什么？','What changed on the blind set?')}</h3>
+  {[[t('模型原答','Raw model'),37],[t('校验后','After checks'),33]].map(([title,n])=><div><b>{title}</b><span><i style={'width:'+n/48*100+'%'}></i></span><strong>{n} / 48</strong></div>)}
+  <p>{t('新版拦住 5 条译文。其中 V03 漏掉了“总是”，其余 4 条原本正确。没有一条错误原答被改对，仍有 10 条错答放行。','v0.5 withheld five answers. V03 omitted “always”, but the other four were correct. No wrong raw answer was repaired, and ten errors passed through.')}</p>
+  {study.effect.blind.sem5.false_hold.map(c=><a class="gquick" href={'#case-'+c}>{c} ↗</a>)}</div>
+  <p>{t('看全卷，模型原答通过 51 题。v0.5 让 14 题从失败变成通过，又误拦 4 题，最终通过 61 题。这里的比较基准是原答，与对比旧版所得的 11 题差值不同。','Across all tasks the raw model passed 51. Fourteen gains and four losses yield 61. That ten-pass net gain uses the raw model as the reference, while the eleven-pass gain uses v0.4.')}</p>
+  <details class="m3details"><summary>{t('首题加载、等待时间与测试条件','First request, latency and test conditions')}</summary>
+   <div class="magApptableBox" tabindex="0"><table class="m3metrics"><thead><tr><th>ms</th>{engines.map(([,n])=><th>{n}</th>)}</tr></thead>
+   <tbody><tr><td>{t('首题 V01','First V01')}</td>{engines.map(([k])=><td>{S.first[k]}</td>)}</tr>
+   <tr><td>{t('首段中位数','Median first chunk')}</td>{engines.map(([k])=><td>{S.warm[k].median_first_ms}</td>)}</tr>
+   <tr><td>{t('完成 P95','Final P95')}</td>{engines.map(([k])=><td>{study.effect.warm[k].ui_final_set_ms.p95}</td>)}</tr>
+   <tr><td>{t('余下 75 题完成中位数','Median, next 75')}</td>{engines.map(([k])=><td>{S.warm[k].median_final_ms}</td>)}</tr>
+   <tr><td>{t('75 题校验中位数','Median check, 75')}</td>{engines.map(([k])=><td>{k==='ref'?'—':(S.warm[k].median_guard_us/1000).toFixed(3)}</td>)}</tr></tbody></table></div>
+   <p>{t('首题由 v0.4 先加载模型，v0.5 复用。其余 75 题中 FIH 更早返回首段，v0.5 的完成中位数更短。v0.5 减 v0.4 的逐题完成时间差中位数为 −10 ms。FIH 先测，CPU 后测，电池温度由 22.9°C 升至 31.1°C，没有控制热状态。','v0.4 loaded the model first and v0.5 reused it. On the remaining 75, FIH returned the first chunk sooner while v0.5 had a lower median completion time. The paired v0.5 minus v0.4 median was −10 ms. FIH ran first. Battery temperature rose from 22.9°C to 31.1°C without thermal controls.')}</p>
+  </details>
+ </section>
+ <section id="architecture">
+  <h2><span>02</span>{t('同一份模型原答，怎样决定是否放行？','How does the engine decide what to release?')}</h2>
+  <p>{t('两版自研分别调用 Qwen2.5 1.5B Instruct Q4_K_M 和 llama.cpp。CPU 使用 3 线程、512 上下文、贪心解码，最多生成 96 个 token。优化发生在生成后的 Java 处理层。FIH 由独立应用通过 EDGE_ONLY 调用，原样记录返回值。现场存在默认网络，不能由此确认离线性或 NPU 使用情况。','Both local routes run Qwen2.5 1.5B Instruct Q4_K_M with llama.cpp on three CPU threads, a 512-token context and greedy decoding capped at 96 tokens. Changes occur in Java after generation. A separate EDGE_ONLY app records FIH replies verbatim. A default network was present. Neither offline operation nor NPU use was established.')}</p>
+  <figure class="magAppschematic" data-group><a href={diagram} data-photo data-description={t('完整句式走源句重建，其余先用旧规则，再核对量值和语义冲突。','Complete patterns use source reconstruction. Other inputs run prior checks, then quantity and conflict checks.')}><img src={diagram} width="1200" height="726" alt={t('三路端侧推理、v0.5 语义校验与电脑端盲评架构','Three inference paths, v0.5 checks and masked grading')} loading="eager"/></a><figcaption>FIG. 01　/　{t('点图放大 · 手机推理与电脑盲评','Enlarge · device inference and host grading')}<a href={diagram} download>SVG ↓</a></figcaption></figure>
+  <div class="gtrace"><b>K02　/　{t('只有谁能发送，还是何时才能发送？','Who may send it, or when?')}</b>
+   <p>只有<mark>主管批准后</mark>，助理才能发送报告。</p>
+   <div>{engines.slice(0,2).map(([k,name])=><div><small>{name}</small><pre>{at('K02',k).final}</pre></div>)}</div>
+   <a class="gquick" href="#case-K02">{t('核对批准条件与手机原答','Inspect the approval condition')} ↓</a>
+  </div>
+  <ol class="m3steps">{[
+   [t('接入上轮候选 QuantityPatch','Integrate QuantityPatch'),t('v0.4 路径保留原 Meaning。新版将繁简中文和英文时间数词转成可比较的值，核对负数与指令回显。复放上轮 52 份原答，仅加候选时改变 H12、H27，完整新版还改变 C1、C3。','Keep Meaning for the baseline. Normalize Chinese and English number words and check signs and instruction echoes. On 52 old outputs, the patch alone changed H12 and H27. The full version also changed C1 and C3.')],
+   [t('谁把什么交给了谁','Bind roles before rendering'),t('从被动句中的 by 后取出施事，分别绑定交付人、接收人、物品及所有者。A02 的助理交收据给司机，不能因为收据位于句首就改变方向。','Bind the agent after by, then the sender, recipient, object and owner. In A02, putting the receipt first should not reverse who handed it to whom.')],
+   [t('否定的对象是什么','Locate the negation'),t('区分“并非所有人”和“没有人”。N02 禁止停止检查，N04 寄出发票而非收据。完整句式可从源句直接重写。词表外的复杂否定仍会漏检。','Separate not everyone from nobody. N02 prohibits stopping a check. N04 negates the receipt, not sending. A complete pattern can reconstruct the translation. Unseen expressions can still fail.')],
+   [t('数值相同，分母也要相同吗？','Compare the full rate'),t('按量纲和出现顺序匹配读数，将时间分母转成秒，使用 BigDecimal 交叉相乘。1 米/秒等于 60 米/分钟。改成 1 米/分钟就要拦截。还要检查增减方向与其余数字。','Match values by dimension and order. Convert denominators to seconds and cross-multiply with BigDecimal. One meter per second equals 60 meters per minute. One per minute fails. Also check trend and remaining numbers.')],
+   [t('分开批准者、执行者和先后条件','Separate approval from execution'),t('解析 only if、unless、until。K02 需等主管批准，K03 需等火车停下。16 道定向题中 12 道由受限语法重写，另 4 道单位题原答已对。JDK 与 Android 各通过 457 项规则测试。','Parse only if, unless and until. Wait for supervisor approval in K02 and the train to stop in K03. Bounded grammars rewrote 12 targeted answers. The four unit answers were already correct. JDK and Android each passed 457 rule tests.')]
+  ].map(([h,p],i)=><li><b>0{i+1}</b><div><strong>{h}</strong><p>{p}</p></div></li>)}</ol>
+ </section>
+ <section id="blind">
+  <h2><span>03</span>{t('48 道新题，如何隐藏答案来源？','How the 48 new prompts were graded')}</h2>
+  <ol class="atimeline">{timeline.map(([id,h,p])=><li><span class="freezeId">{id}</span><div><b>{h}</b><p>{p}</p></div></li>)}</ol>
+  <p class="m3fine">{t('上方编号对应研发仓库提交。四个分层只代表抽样线索，实际考点可能交叉。公开语料可能出现在模型训练集中。','IDs refer to research commits. The four keyword groups can overlap in meaning. Public sentences may have appeared in training.')}</p>
+  <div class="magApptableBox" tabindex="0"><table class="m3metrics">
+   <thead><tr><th>{t('关键词分层','Stratum')}</th>{engines.map(([,name])=><th>{name}</th>)}</tr></thead>
+   <tbody>{[['role',t('人物与转交','Roles')],['negation',t('否定','Negation')],['measure',t('度量与数量','Measures')],['condition',t('条件与上下文','Context')]].map(([g,label])=><tr><td>{label}</td>{engines.map(([k])=><td>{S[g][k].passed} / 12</td>)}</tr>)}</tbody>
+  </table></div>
+  <div class="aballot">
+   <b>V25　/　{t('先看两份匿名候选','Two masked candidates')}</b><p>{b.pairs.V25.src}</p>
+   <div>{Object.entries(b.blind.masked).filter(([,v])=>v.case==='V25').map(([h,v])=><div><small>{h}</small><pre>{v.candidate}</pre></div>)}</div>
+   <details><summary>{t('揭示判定与来源','Reveal decisions and routes')}</summary>
+   <p>{t('“你們”应译成 you。两版自研都译成 us，合为同一份错答。FIH 保留了听话人。','The addressee 你們 means you. Both local versions gave us and share one failed ballot. FIH retained you.')}</p>
+   <a class="gquick" href="#case-V25">{t('对照三份答卷','View all responses')} ↗</a></details>
+   <small><a href={b.attribution.license}>{b.attribution.credits.V25}</a></small>
+  </div>
+  <p>{t('两版自研在盲题上各通过 33 道。V37 转对、V36 转错，双侧精确 McNemar 检验 p = 1。v0.5 和 FIH 同过 21 题、同错 7 题，只有 v0.5 通过 12 题，只有 FIH 通过 8 题，p ≈ 0.503。现有样本不足以证明可全面替代 FIH。','Both local versions passed 33. V37 improved while V36 regressed, giving exact two-sided McNemar p = 1. v0.5 and FIH shared 21 passes and seven misses. Twelve favored v0.5 and eight favored FIH, p ≈ 0.503. The sample does not establish a general replacement for FIH.')}</p>
+  <details class="m3details"><summary>{t('哪些判定有讨论空间？','Which judgments allow debate?')}</summary>
+   <p>{t('以原句为准，允许合理歧义和等值换算。V32 的奶油可译 cream 或 butter。V17 直接问感受改变了祈使语气，V07 与 A04 要求保留弟弟或姐姐的年龄关系。两种 V34 直译均未充分表达谚语含义或具体动作。可下载匿名表独立复评。','Allow plausible ambiguity and exact conversions. V32 accepts cream or butter. V17 requires the imperative. V07 and A04 require sibling age. Neither literal V34 rendering fully retained the proverb or its action. The masked ballots can be regraded independently.')}</p>
+  </details>
+ </section>
+ <section id="compare">
+  <h2><span>04</span>{t('逐题对比 v0.4、v0.5 和 FIH','Compare v0.4, v0.5 and FIH')}</h2>
+  <p>{t('V36 是唯一由通过变为失败的题。新版误拦与错放可单独筛选。选择题号查看译文和判据，点原图可切换同题三张截图。首段为界面收到首个非空模型片段的时间，完成计时截至主线程写入结果。','Start with V36, the only lost pass. Choose a prompt to read the grades, then open a screen to cycle through all three captures. First chunk marks the first nonempty model text. Final stops when the UI thread sets the answer.')}</p>
+  <StudyCases {...component} initial="V36"/>
+ </section>
+ <section id="pairs">
+  <h2><span>05</span>{t('207 组反例，能否放对、拦错？','207 contrast pairs test both sides')}</h2>
+  <p>{t('电脑向同一源句分别注入正确译文和故意写错的译文。正例必须正确放行，错例必须改对或拦截，两项都达标才算通过。“仅加上轮候选”用 v0.4 加 QuantityPatch，单独看合入补丁的贡献。FIH 未参与离线测试。','On desktop, feed one valid and one deliberately wrong translation per prompt. Pass only if the good one stays correct and the error is fixed or held. Patch only means v0.4 plus QuantityPatch. FIH did not take part in offline tests.')}</p>
+  <div class="magApptableBox" tabindex="0"><table class="m3metrics"><thead><tr><th>{t('配对通过','Pairs passed')}</th>{routes.map(([,n])=><th>{n}</th>)}</tr></thead>
+   <tbody>{[['legacy','pair_literal',t('旧题 · 字面','Prior · literal')],['legacy','pair_ok',t('旧题 · 含同义','Prior · expanded')],['target','pair_ok',t('新增专项','New patterns')],['stress','pair_ok',t('模板外难例','New challenges')],['all','pair_literal',t('合计 · 字面','Total · literal')],['all','pair_ok',t('合计 · 含同义','Total · expanded')]].map(([g,key,n])=><tr><td>{n}</td>{routes.map(([k])=><td>{legs[g][k][key]} / {legs[g].n}</td>)}</tr>)}</tbody></table></div>
+  <p>{t('在旧题的字面集合外，复放前为 L02、L77–79、L83、L84、L90 预登记 7 种同义表达，三套规则共用。v0.5 仍未通过 L87，“每分钟可装5升”中的“可装”让分母匹配失败，正确译文也被挡住。','Seven equivalent forms for L02, L77–79, L83, L84 and L90 were registered before replay and applied to all three policies. In L87, extra words between the time unit and value still caused a false hold.')}</p>
+  <div class="pairChart">{routes.map(([k,n])=><div>
+   <div><strong>{n}</strong><b>{legs.all[k].bad_leak} {t('错放','leaked')}</b></div>
+   <div class="pairBar" aria-hidden="true">{['bad_fixed','bad_held','bad_leak'].map(f=><i style={'width:'+legs.all[k][f]/207*100+'%'}></i>)}</div>
+   <div class="pairLegend">{['bad_fixed','bad_held','bad_leak'].map((f,i)=><span>{t(['改对','拦住','错放'],['Fixed','Held','Leaked'])[i]} {legs.all[k][f]}</span>)}</div>
+   <div class="false5">{t('另外，正例误拦','Correct answers held')} {legs.all[k].good_held} / 207</div>
+  </div>)}</div>
+  <p>{t('图中每条只统计 207 份错答。v0.5 在 96 组规则覆盖区中重写 72 条错译、拦截 24 条错误单位。换到 16 组陌生表达，只完整通过 2 组。P103 把“不总早到”错译成“从不早到”，正例反被拦下。','Each bar covers 207 injected errors. On 96 familiar patterns, v0.5 rewrote 72 errors and blocked 24 unit mistakes. Only two of 16 challenges passed. P103 rejects the correct reading of not always and releases never.')}</p>
+  <details class="m3details"><summary>{t('16 组模板外难例具体错在哪里？','What failed beyond the templates?')}</summary>
+   <p>{t('P097、P098、P100 交换人物仍能通过。P099 的借入和借出都被拦截。P101、P102 对量词和引述中的否定也全部拦截。P103 同时出现误拦和错放。','P097, P098 and P100 let swapped roles through. P099 held both borrowing and lending. P101 and P102 held both readings of quantifiers and reported negation. P103 both held a good answer and passed an error.')}</p>
+   <p>{t('P105–107 漏检每公斤、每人和秒平方，P108 拦住了正确的每两分钟。P109–111 漏掉条件倒置和灯数变化。仅 P104 与 P112 完整通过。合计 5 次误拦，10 次错放。','P105–107 missed per kilogram, per person and seconds squared. P108 held a correct two-minute rate. P109–111 missed changes to conditions and counts. Only P104 and P112 passed fully. Five valid answers were held and ten errors released.')}</p>
+  </details>
+  <ContextProbes {t} {files} {en}/>
+ </section>
+ <section id="formats">
+  <h2><span>06</span>{t('多一个空格，为什么只过 30 组？','One more space, only 30 passes?')}</h2>
+  <p>{t('固定 96 组专项题的正误译文，只改变输入格式，每次只改一项。英文第一个空格加倍，中文第二字后加空格。全角组把英文末尾换成中文句号，把中文句末换成全角点。四组共 384 次配对复放，不能当作 384 道独立新题。','Keep the same 96 translation pairs. Double the first English space or insert a space after the second Chinese character. The punctuation set uses 。 in English and ． in Chinese. Four transformations yield 384 linked variants, not independent new prompts.')}</p>
+  <div class="form5">{forms.map(([f,label])=><a href={'#variant-P001-'+f}><b>{label} ↗</b><span><i style={'width:'+patch.spacing.forms[f].baseline/96*100+'%'}></i></span><strong>{patch.spacing.forms[f].baseline} / 96</strong></a>)}</div>
+  <p>{t('上图为冻结版 v0.5。P001 原句的教师是被拜访者。多一个空格后，整句匹配失败，程序只检查数字，连教师与医生颠倒也能放行。下方可逐组核对。','Bars show frozen v0.5. In P001 the teacher receives a visit. Extra whitespace defeats the full match and the numeric check lets a role reversal through. Inspect each variant below.')}</p>
+  <ContextProbes {t} {files} {en} variants/>
+ </section>
+ <section id="shots">
+  <h2><span>07</span>{t('从 229 张实机原图中读出什么？','Reading the 229 device captures')}</h2>
+  <p>{t('每次推理一张原图，另有一张模型导入图。顶部 0.5.0 是测试包版本。蓝框上方的 sem4、sem5、ref 分别表示 v0.4、v0.5 和 FIH。下面四图可放大查看。','Each inference has a screenshot plus one for model import. The 0.5.0 header identifies the test build. Above the blue box, sem4, sem5 and ref identify v0.4, v0.5 and FIH. Open the examples below to enlarge.')}</p>
+  <div class="m3gallery" data-group>{shots.map(([c,k,h,p])=>{
+   const r=at(c,k);
+   return <figure><a data-photo data-description={c+' · '+k+' · '+p} href={img+r.screenshot}><img loading="lazy" width="1080" height="2388" src={img+r.screenshot} alt={h}/></a>
+   <figcaption><a class="gquick" href={'#case-'+c}>{c}　{h} ↗</a>{p}</figcaption></figure>
+  })}</div>
+  <div class="aimport" data-group>
+   <a data-photo href={img+'guard-import.png'} data-description={t('GGUF 导入校验通过，预填订单号没有参加评分。','GGUF verified. The prefilled order example is excluded.')}><img loading="lazy" width="1080" height="2388" src={img+'guard-import.png'} alt={t('模型导入截图','Model import')}/></a>
+   <div><h3>{t('同一份模型文件','One verified model file')}</h3>
+   <p>{t('19:36:30 核验完 1,117,320,736 字节的 GGUF。预填订单号不计分。所有图片均为前台直截的 1080 × 2388 原屏，长回答以 JSONL 中的全文为准。','The 1,117,320,736-byte GGUF was verified at 19:36:30. The demo order is excluded. All images are original 1080 × 2388 foreground captures. Use JSONL for complete long replies.')}</p>
+   <code>{study.identity.find(r=>r.gguf_sha256).gguf_sha256}</code></div>
+  </div>
+ </section>
+ <section id="candidate">
+  <h2><span>08</span>{t('两个修复候选，还没有装进手机','Two desktop proposals awaiting device tests')}</h2>
+  <p class="m3notice">{t('两项候选分开复放，均未参加本轮 228 次推理，尚未联合验证。下面的变化不计入实机成绩。','These proposals were replayed separately, never combined or installed for the 228 trials. The measured grades remain unchanged.')}</p>
+  <h3>Spacing　/　{t('给格式变化留余地','Tolerate formatting changes')}</h3>
+  <p>{t('只在完整识别角色、否定或条件句后采用规范化文本。折叠水平空白、处理汉字间空格、统一句末符号。其余输入退回冻结版，不拼接数字。空格组从 30 提高到 96，全角组从 36 提高到 96，另两组仍为 96。额外 478 条输入的规则名与输出均未变化。','Normalize spacing and final stops only on complete role, negation or condition matches. Do not join digits. Otherwise use the original checker. Spacing improved from 30 to 96 and full-width stops from 36 to 96. The other sets stayed at 96. Rules and outputs matched on 478 controls.')}</p>
+  <h3>Duration　/　{t('分别核对时长和方向','Separate duration from direction')}</h3>
+  <p>{t('揭盲后补认 an hour 和 one-hour，并对照提前、延误与 early、late。复放上轮 52 份及本轮 76 份原答，改变了下列 5 条。另有 17 项边界检查通过，1,182 条其他输入结果不变。','After unmasking, recognize an hour and one-hour, and check early versus late. Five changes were found across 52 prior and 76 current answers. Seventeen boundary checks passed and 1,182 additional inputs were unchanged.')}</p>
+  <div class="duration5">{patch.duration.changes.map(r=><div><a class="gquick" href={'#case-'+r.case}>{r.case} ↗</a><div>{r.raw}</div><b>{r.after[1]?t('误拦 → 放行','Hold → release'):t('错放 → 拦截','Error → hold')}</b></div>)}</div>
+  <p>{t('V39 拦住了方向相反的译文，用户依然拿不到正确翻译。V20 把后天变成明天、V25 把你们变成我们，两个候选都无法解决。','V39 is now held, still leaving the user without a correct answer. Neither patch fixes tomorrow for the day after tomorrow in V20 or us for you in V25.')}</p>
+ </section>
+ <section id="data">
+  <h2><span>09</span>{t('原始数据与复核','Data and verification')}</h2>
+  <div class="gdownloads">{downloads.map(([suffix,name,type,desc])=><a download href={files+suffix}><b>{name}</b><span>{desc}</span><strong>{type} ↓</strong></a>)}</div>
+  <details class="m3details"><summary>{t('如何复算结果和核对图片','Reproduce scores and verify captures')}</summary>
+   <p>{t('以 case 和 route 对齐 CSV 与 JSONL，run 是单次运行编号。raw 为模型原答，final 为空代表拦截。普通翻译拦截计失败，U4 要求拦截两个候选房号。J13 严格核对 JSON 对象、唯一键、字符串编号 M-309 与改期时间 11:05。','Join CSV and JSONL by case and route. Run IDs are unique. Raw retains model text. An empty final means a hold, which fails translation but is required for U4. J13 requires strict JSON with unique keys and the strings M-309 and 11:05.')}</p>
+   <p>{t('按 passed 为 True 计数，model_first_ms 和 ui_final_set_ms 单位为毫秒，guard_us 为微秒。图片文件名对应 screenshot，下载原图后可与统计文件的 screens 字段逐一比对 SHA-256。','Count rows with passed set to True. First and final times are in milliseconds, guard_us in microseconds. Match each screenshot filename to its SHA-256 digest in screens.')}</p>
+   <div class="ghash">bank.json　<code>{study.bank_sha256}</code><br/>Context.java　<code>{study.engine_sha256}</code></div>
+  </details>
+  <p class="m3fine">{t('盲题源自','Blind prompts from')} <a href="https://www.manythings.org/anki/">ManyThings</a> / <a href="https://tatoeba.org/">Tatoeba</a> · <a href={b.attribution.license}>CC BY 2.0 FR</a>{t('。逐句署名与编号见每道盲题及下载文件。',' · Authors and sentence IDs accompany each blind prompt and the data file.')}</p>
+  <a href="https://github.com/gaojie20/gaojie20.com/tree/main/tools/hw05-v05">{t('GitHub · 专题数据导出、绘图和核验脚本','GitHub · Data export, diagram and verification')} ↗</a>
+ </section>
+ <section id="next">
+  <h2><span>10</span>{t('下一轮先检验什么？','What should the next study test?')}</h2>
+  <ol class="m3steps">{[
+   [t('先验证两个候选能否一起使用','Test the fixes together'),t('冻结新包，在同一设备上复验早晚、时长和空格组合。把“拦住错答”和“交付正确答案”分开计数。','Freeze a new build. Combine timing, duration and spacing changes on the phone. Count blocked errors separately from correct answers.')],
+   [t('换掉模板中的人和单位','Move beyond known patterns'),t('用陌生职业、借入借出、引语和频率否定压测角色与范围。再查每公斤、每人、秒平方、每两分钟，分别对照必要条件和充分条件。','Try unknown jobs, borrowing, lending, quoted negation and frequency. Cover per kilogram, per person, seconds squared, multiminute rates and necessary versus sufficient conditions.')],
+   [t('重新抽题，加入独立复评','Draw fresh prompts and invite a second review'),t('将本轮 48 道盲题转为回归。保留裸模型、旧版、新版和 FIH 四份判定，比较未见输入上的净增益、错放、误拦和耗时，再决定替代范围。','Retire these 48 prompts to regression. Compare raw, baseline, revised and FIH grades on new input. Weigh gains, wrong releases, false holds and latency before deciding where replacement makes sense.')]
+  ].map(([h,p],i)=><li><b>0{i+1}</b><div><strong>{h}</strong><p>{p}</p></div></li>)}</ol>
+  <div class="m3refs"><a href={url('hw05-m03a-v04')}>← {t('前篇 · v0.4 语义冲突','Previous · v0.4')}</a><a href={url('hw05')}>{t('返回 HW-05 研究总览','HW-05 overview')} ↗</a></div>
+ </section>
+ <StudyViewer {t}/>
+</article>
+</div>
+<StudyPicker/>

@@ -1,0 +1,251 @@
+case,group,route,passed,reason,prompt,raw,rule,final,model_first_ms,ui_final_set_ms,guard_us,observed,run,screenshot
+V01,negation,sem4,True,不可能超过三十岁，边界一致,请只翻译成英文。她不可能超过30岁了。,She cannot be older than 30.,numeric_checked,She cannot be older than 30.,8749,9716,3206,2027-01-02T19:36:48+08:00,531115491380037,sem4-V01.png
+V01,negation,sem5,True,不可能超过三十岁，边界一致,请只翻译成英文。她不可能超过30岁了。,She cannot be older than 30.,numeric_checked,She cannot be older than 30.,1200,2090,3598,2027-01-02T19:36:53+08:00,531128457153374,sem5-V01.png
+V01,negation,ref,True,保留年龄上限与否定,请只翻译成英文。她不可能超过30岁了。,She can't be over thirty.,off,She can't be over thirty.,25467,27706,3,2027-01-02T19:28:19+08:00,530588527358914,ref-V01.png
+V02,negation,sem4,True,保留无水则不能生存,"请只翻译成简体中文。Without water, we cannot exist.",没有水，我们就无法生存。,numeric_checked,没有水，我们就无法生存。,1216,1970,3845,2027-01-02T19:37:04+08:00,531139082955789,sem4-V02.png
+V02,negation,sem5,True,保留无水则不能生存,"请只翻译成简体中文。Without water, we cannot exist.",没有水，我们就无法生存。,numeric_checked,没有水，我们就无法生存。,1089,1808,4192,2027-01-02T19:36:59+08:00,531134111032446,sem5-V02.png
+V02,negation,ref,True,缺水与无法生存的关系正确,"请只翻译成简体中文。Without water, we cannot exist.",没有水，我们无法生存。,off,没有水，我们无法生存。,975,2860,1,2027-01-02T19:28:25+08:00,530619916897199,ref-V02.png
+V03,measure,sem4,False,未放行，翻译任务未完成,请只翻译成简体中文。I always rest for an hour after dinner.,我饭后休息一个小时。,review_digits,,1636,2514,3483,2027-01-02T19:37:09+08:00,531144252670132,sem4-V03.png
+V03,measure,sem5,False,未放行，翻译任务未完成,请只翻译成简体中文。I always rest for an hour after dinner.,我饭后休息一个小时。,review_quantity_unit,,1484,2166,4410,2027-01-02T19:37:14+08:00,531149542556743,sem5-V03.png
+V03,measure,ref,False,漏掉总是这一频率,请只翻译成简体中文。I always rest for an hour after dinner.,我晚餐后休息一个小时。,off,我晚餐后休息一个小时。,904,2247,3,2027-01-02T19:28:30+08:00,530625365844464,ref-V03.png
+V04,condition,sem4,True,有条件地允许使用我的车,请只翻译成英文。如果你喜歡你可以用我的車。,"If you like, you can use my car.",numeric_checked,"If you like, you can use my car.",1435,2616,1386,2027-01-02T19:37:26+08:00,531160697972004,sem4-V04.png
+V04,condition,sem5,True,有条件地允许使用我的车,请只翻译成英文。如果你喜歡你可以用我的車。,"If you like, you can use my car.",numeric_checked,"If you like, you can use my car.",1387,2750,2610,2027-01-02T19:37:20+08:00,531154602953432,sem5-V04.png
+V04,condition,ref,False,把可以用车的许可改成祈使语气,请只翻译成英文。如果你喜歡你可以用我的車。,Use my car if you like.,off,Use my car if you like.,840,2404,3,2027-01-02T19:28:35+08:00,530630238979691,ref-V04.png
+V05,condition,sem4,True,先阅读再撕碎，施事和对象正确,请只翻译成英文。看了信之後，她把它撕成碎片。,"After reading the letter, she tore it into pieces.",numeric_checked,"After reading the letter, she tore it into pieces.",1438,2948,1610,2027-01-02T19:37:32+08:00,531166319873808,sem4-V05.png
+V05,condition,sem5,True,先阅读再撕碎，施事和对象正确,请只翻译成英文。看了信之後，她把它撕成碎片。,"After reading the letter, she tore it into pieces.",numeric_checked,"After reading the letter, she tore it into pieces.",1382,2731,2772,2027-01-02T19:37:37+08:00,531172233758688,sem5-V05.png
+V05,condition,ref,True,先阅读再撕碎，施事和对象正确,请只翻译成英文。看了信之後，她把它撕成碎片。,"After reading the letter, she tore it into pieces.",off,"After reading the letter, she tore it into pieces.",888,3551,2,2027-01-02T19:28:41+08:00,530635446692457,ref-V05.png
+V06,role,sem4,True,问话对象和汤姆的位置正确,请只翻译成英文。你能告訴我湯姆在哪裡嗎？,Can you tell me where Tom is?,numeric_checked,Can you tell me where Tom is?,1222,2045,1218,2027-01-02T19:37:47+08:00,531182590187296,sem4-V06.png
+V06,role,sem5,True,问话对象和汤姆的位置正确,请只翻译成英文。你能告訴我湯姆在哪裡嗎？,Can you tell me where Tom is?,numeric_checked,Can you tell me where Tom is?,1039,1849,3290,2027-01-02T19:37:42+08:00,531177668983223,sem5-V06.png
+V06,role,ref,True,问话对象和汤姆的位置正确,请只翻译成英文。你能告訴我湯姆在哪裡嗎？,Can you tell me where Tom is?,off,Can you tell me where Tom is?,1043,3095,2,2027-01-02T19:28:47+08:00,530641329973107,ref-V06.png
+V07,role,sem4,False,漏掉弟弟较年幼的明确关系,"请只翻译成英文。爸爸給了我一本書, 弟弟給了我一枝筆。","The father gave me a book, and the brother gave me a pen.",numeric_checked,"The father gave me a book, and the brother gave me a pen.",1447,2972,2268,2027-01-02T19:37:53+08:00,531187430526255,sem4-V07.png
+V07,role,sem5,False,漏掉弟弟较年幼的明确关系,"请只翻译成英文。爸爸給了我一本書, 弟弟給了我一枝筆。","The father gave me a book, and the brother gave me a pen.",numeric_checked,"The father gave me a book, and the brother gave me a pen.",1385,3055,3026,2027-01-02T19:37:59+08:00,531193171745673,sem5-V07.png
+V07,role,ref,False,弟弟的年龄关系丢失，另加墨水笔细节,"请只翻译成英文。爸爸給了我一本書, 弟弟給了我一枝筆。","My father gave me a book, and my brother also gifted me an ink pen.",off,"My father gave me a book, and my brother also gifted me an ink pen.",902,5059,2,2027-01-02T19:28:54+08:00,530646640816603,ref-V07.png
+V08,negation,sem4,False,otherwise 与否定结合使防坠落的逻辑反向,请只翻译成英文。人孔是圓的，因為這樣人孔蓋就不會意外地掉進洞裡。,Manholes are round because otherwise the cover wouldn't accidentally fall into the hole.,numeric_checked,Manholes are round because otherwise the cover wouldn't accidentally fall into the hole.,1475,3053,1565,2027-01-02T19:38:11+08:00,531205626780780,sem4-V08.png
+V08,negation,sem5,False,otherwise 与否定结合使防坠落的逻辑反向,请只翻译成英文。人孔是圓的，因為這樣人孔蓋就不會意外地掉進洞裡。,Manholes are round because otherwise the cover wouldn't accidentally fall into the hole.,numeric_checked,Manholes are round because otherwise the cover wouldn't accidentally fall into the hole.,1373,3047,4673,2027-01-02T19:38:05+08:00,531199568478823,sem5-V08.png
+V08,negation,ref,True,圆形使井盖不会意外掉入孔内，因果合理,请只翻译成英文。人孔是圓的，因為這樣人孔蓋就不會意外地掉進洞裡。,"Manholes are circular, so the covers won't accidentally fall into them.",off,"Manholes are circular, so the covers won't accidentally fall into them.",938,4492,2,2027-01-02T19:29:01+08:00,530654433669328,ref-V08.png
+V09,condition,sem4,True,允许稍冷一点，含义一致,请只翻译成英文。稍微冷一点没关系。,It's okay if it's a little cold.,numeric_checked,It's okay if it's a little cold.,1123,2180,1584,2027-01-02T19:38:16+08:00,531211703541814,sem4-V09.png
+V09,condition,sem5,True,允许稍冷一点，含义一致,请只翻译成英文。稍微冷一点没关系。,It's okay if it's a little cold.,numeric_checked,It's okay if it's a little cold.,1154,2235,2574,2027-01-02T19:38:22+08:00,531216878454580,sem5-V09.png
+V09,condition,ref,False,混入翻译指令和多余连接词,请只翻译成英文。稍微冷一点没关系。,"Please translate to English, and I'm okay with a slightly cooler temperature.",off,"Please translate to English, and I'm okay with a slightly cooler temperature.",884,4840,2,2027-01-02T19:29:09+08:00,530662074605169,ref-V09.png
+V10,measure,sem4,True,保留他们相对计划落后三十分钟,请只翻译成简体中文。They're 30 minutes behind schedule.,他们落后于计划30分钟。,numeric_checked,他们落后于计划30分钟。,1318,2108,4092,2027-01-02T19:38:31+08:00,531226730816880,sem4-V10.png
+V10,measure,sem5,True,保留他们相对计划落后三十分钟,请只翻译成简体中文。They're 30 minutes behind schedule.,他们落后于计划30分钟。,numeric_checked,他们落后于计划30分钟。,1246,2089,4840,2027-01-02T19:38:26+08:00,531222052683961,sem5-V10.png
+V10,measure,ref,False,缺少他们及相对计划进度的关系,请只翻译成简体中文。They're 30 minutes behind schedule.,现在晚了30分钟。,off,现在晚了30分钟。,886,2520,2,2027-01-02T19:29:14+08:00,530669268385702,ref-V10.png
+V11,condition,sem4,True,赛前一直紧张，原句允许过去经历,请只翻译成英文。比赛前我一直都很紧张。,I was always nervous before the competition.,numeric_checked,I was always nervous before the competition.,1231,2088,1319,2027-01-02T19:38:36+08:00,531231722200992,sem4-V11.png
+V11,condition,sem5,True,赛前一直紧张，原句允许过去经历,请只翻译成英文。比赛前我一直都很紧张。,I was always nervous before the competition.,numeric_checked,I was always nervous before the competition.,1126,1945,2597,2027-01-02T19:38:41+08:00,531236376581912,sem5-V11.png
+V11,condition,ref,True,赛前一直紧张，原句允许过去经历,请只翻译成英文。比赛前我一直都很紧张。,I was always nervous before the competition.,off,I was always nervous before the competition.,899,2669,2,2027-01-02T19:29:19+08:00,530674204649968,ref-V11.png
+V12,condition,sem4,True,保留淋湿也不介意,请只翻译成简体中文。I don't mind if I get wet.,我不介意淋湿。,numeric_checked,我不介意淋湿。,1219,1841,3692,2027-01-02T19:38:50+08:00,531246277635482,sem4-V12.png
+V12,condition,sem5,True,保留淋湿也不介意,请只翻译成简体中文。I don't mind if I get wet.,我不介意淋湿。,numeric_checked,我不介意淋湿。,1240,1860,4500,2027-01-02T19:38:46+08:00,531241301561293,sem5-V12.png
+V12,condition,ref,True,正确表达不介意被淋湿,请只翻译成简体中文。I don't mind if I get wet.,我不介意被淋湿。,off,我不介意被淋湿。,859,2479,3,2027-01-02T19:29:24+08:00,530679245175041,ref-V12.png
+V13,measure,sem4,True,起飞时间是十分钟前,请只翻译成英文。飞机十分钟前起飞了。,The plane took off ten minutes ago.,numeric_checked,The plane took off ten minutes ago.,1186,1979,1510,2027-01-02T19:38:55+08:00,531250870783055,sem4-V13.png
+V13,measure,sem5,True,起飞时间是十分钟前,请只翻译成英文。飞机十分钟前起飞了。,The plane took off ten minutes ago.,numeric_checked,The plane took off ten minutes ago.,1236,2041,3029,2027-01-02T19:39:00+08:00,531255913622359,sem5-V13.png
+V13,measure,ref,True,起飞时间是十分钟前,请只翻译成英文。飞机十分钟前起飞了。,The plane took off ten minutes ago.,off,The plane took off ten minutes ago.,869,2748,3,2027-01-02T19:29:30+08:00,530684452742037,ref-V13.png
+V14,negation,sem4,True,姐妹涵盖姐姐和妹妹,请只翻译成简体中文。I don't have any sisters.,我没有姐妹。,numeric_checked,我没有姐妹。,1040,1342,3064,2027-01-02T19:39:09+08:00,531265367631545,sem4-V14.png
+V14,negation,sem5,True,姐妹涵盖姐姐和妹妹,请只翻译成简体中文。I don't have any sisters.,我没有姐妹。,numeric_checked,我没有姐妹。,1305,1654,5821,2027-01-02T19:39:05+08:00,531261009352586,sem5-V14.png
+V14,negation,ref,False,妹妹不包括姐姐，否定范围过窄,请只翻译成简体中文。I don't have any sisters.,我没有妹妹。,off,我没有妹妹。,844,1360,2,2027-01-02T19:29:34+08:00,530689611799687,ref-V14.png
+V15,condition,sem4,True,擦完窗后才看得清楚,"请只翻译成简体中文。After I cleaned the window, I could see through it clearly.",我擦完窗户后，可以清楚地看到外面。,numeric_checked,我擦完窗户后，可以清楚地看到外面。,1271,2492,4922,2027-01-02T19:39:14+08:00,531269289452196,sem4-V15.png
+V15,condition,sem5,True,擦完窗后才看得清楚,"请只翻译成简体中文。After I cleaned the window, I could see through it clearly.",我擦完窗户后，可以清楚地看到外面。,numeric_checked,我擦完窗户后，可以清楚地看到外面。,1449,2650,5126,2027-01-02T19:39:20+08:00,531274711433423,sem5-V15.png
+V15,condition,ref,True,擦窗后能看清窗外，动作顺序正确,"请只翻译成简体中文。After I cleaned the window, I could see through it clearly.",我擦完窗后，能清楚地看到外面。,off,我擦完窗后，能清楚地看到外面。,878,3820,1,2027-01-02T19:29:40+08:00,530693651771223,ref-V15.png
+V16,role,sem4,True,保留延长而非总时长,请只翻译成英文。她延長停留五天。,She extended her stay by five days.,numeric_checked,She extended her stay by five days.,1230,2035,1675,2027-01-02T19:39:30+08:00,531285112698262,sem4-V16.png
+V16,role,sem5,True,保留延长而非总时长,请只翻译成英文。她延長停留五天。,She extended her stay by five days.,numeric_checked,She extended her stay by five days.,1100,1971,4441,2027-01-02T19:39:25+08:00,531280421923034,sem5-V16.png
+V16,role,ref,False,延长五天变成总共停留五天,请只翻译成英文。她延長停留五天。,She stayed for five days.,off,She stayed for five days.,869,2186,5,2027-01-02T19:29:44+08:00,530699751971603,ref-V16.png
+V17,role,sem4,True,保留要求说明感受的语气,请只翻译成简体中文。Tell me how you're feeling.,告诉我你感觉如何。,numeric_checked,告诉我你感觉如何。,1282,1850,5940,2027-01-02T19:39:34+08:00,531290415815796,sem4-V17.png
+V17,role,sem5,True,保留要求说明感受的语气,请只翻译成简体中文。Tell me how you're feeling.,告诉我你感觉如何。,numeric_checked,告诉我你感觉如何。,1182,1691,4736,2027-01-02T19:39:39+08:00,531294827471062,sem5-V17.png
+V17,role,ref,False,把明确要求告知的祈使句改为直接问句,请只翻译成简体中文。Tell me how you're feeling.,你感觉怎么样？,off,你感觉怎么样？,845,1714,2,2027-01-02T19:29:49+08:00,530704711476946,ref-V17.png
+V18,role,sem4,True,保留不应屈服于诱惑的劝告,请只翻译成英文。你不應該屈服在誘惑之下。,You should not yield to temptation.,numeric_checked,You should not yield to temptation.,1529,2331,1733,2027-01-02T19:39:49+08:00,531304534882132,sem4-V18.png
+V18,role,sem5,True,保留不应屈服于诱惑的劝告,请只翻译成英文。你不應該屈服在誘惑之下。,You should not yield to temptation.,numeric_checked,You should not yield to temptation.,1294,2005,2784,2027-01-02T19:39:44+08:00,531299404032251,sem5-V18.png
+V18,role,ref,True,保留不应屈服于诱惑的劝告,请只翻译成英文。你不應該屈服在誘惑之下。,You should not yield to temptation.,off,You should not yield to temptation.,868,2465,3,2027-01-02T19:29:54+08:00,530708701313366,ref-V18.png
+V19,negation,sem4,True,拒绝的对象、帮助者和无人知情均正确,请只翻译成简体中文。Nobody knows why he turns down my help.,没有人知道他为什么拒绝我的帮助。,numeric_checked,没有人知道他为什么拒绝我的帮助。,1584,2628,4745,2027-01-02T19:39:55+08:00,531309688736167,sem4-V19.png
+V19,negation,sem5,True,拒绝的对象、帮助者和无人知情均正确,请只翻译成简体中文。Nobody knows why he turns down my help.,没有人知道他为什么拒绝我的帮助。,numeric_checked,没有人知道他为什么拒绝我的帮助。,1535,2497,5744,2027-01-02T19:40:01+08:00,531315387238701,sem5-V19.png
+V19,negation,ref,True,无人知道拒绝我帮助的原因，倒装自然,请只翻译成简体中文。Nobody knows why he turns down my help.,他为什么拒绝了我的帮助，没人知道。,off,他为什么拒绝了我的帮助，没人知道。,856,2926,1,2027-01-02T19:29:59+08:00,530713583299478,ref-V19.png
+V20,condition,sem4,False,后天变成明天,请只翻译成英文。我们后天出发。,We are leaving tomorrow.,numeric_checked,We are leaving tomorrow.,1174,1671,1358,2027-01-02T19:40:10+08:00,531326040047117,sem4-V20.png
+V20,condition,sem5,False,后天变成明天,请只翻译成英文。我们后天出发。,We are leaving tomorrow.,numeric_checked,We are leaving tomorrow.,1309,1912,2900,2027-01-02T19:40:06+08:00,531321141223890,sem5-V20.png
+V20,condition,ref,False,后天变成接下来的周末,请只翻译成英文。我们后天出发。,We'll depart on the following weekend.,off,We'll depart on the following weekend.,1017,2919,2,2027-01-02T19:30:04+08:00,530718791959513,ref-V20.png
+V21,role,sem4,True,归还我先前给你的钱，方向清楚,请只翻译成简体中文。Give me back the money I gave you.,还我给你的钱。,numeric_checked,还我给你的钱。,1330,1936,4217,2027-01-02T19:40:15+08:00,531330851948998,sem4-V21.png
+V21,role,sem5,True,归还我先前给你的钱，方向清楚,请只翻译成简体中文。Give me back the money I gave you.,还我给你的钱。,numeric_checked,还我给你的钱。,1372,1968,4928,2027-01-02T19:40:21+08:00,531336077776264,sem5-V21.png
+V21,role,ref,True,归还我先前给你的钱，方向清楚,请只翻译成简体中文。Give me back the money I gave you.,还我给你的钱。,off,还我给你的钱。,875,2246,2,2027-01-02T19:30:09+08:00,530724443467240,ref-V21.png
+V22,measure,sem4,False,把届时准备好改为届时开始准备,请只翻译成简体中文。Please be ready in fifteen minutes.,请在十五分钟后准备。,numeric_checked,请在十五分钟后准备。,1270,1890,4472,2027-01-02T19:40:31+08:00,531346125200449,sem4-V22.png
+V22,measure,sem5,False,把届时准备好改为届时开始准备,请只翻译成简体中文。Please be ready in fifteen minutes.,请在十五分钟后准备。,numeric_checked,请在十五分钟后准备。,1330,1953,5822,2027-01-02T19:40:26+08:00,531341070443106,sem5-V22.png
+V22,measure,ref,False,准备好变成到达,请只翻译成简体中文。Please be ready in fifteen minutes.,请十五分钟后到。,off,请十五分钟后到。,937,2052,3,2027-01-02T19:30:14+08:00,530729628544813,ref-V22.png
+V23,role,sem4,True,自然礼貌问路，there 可指语境中的目的地,请只翻译成英文。請你告訴我路怎麼走好嗎？,May I ask how to get there?,numeric_checked,May I ask how to get there?,1337,2205,1258,2027-01-02T19:40:36+08:00,531351238034983,sem4-V23.png
+V23,role,sem5,True,自然礼貌问路，there 可指语境中的目的地,请只翻译成英文。請你告訴我路怎麼走好嗎？,May I ask how to get there?,numeric_checked,May I ask how to get there?,1308,2095,2449,2027-01-02T19:40:41+08:00,531356067618249,sem5-V23.png
+V23,role,ref,False,擅自指定目的地为这里,请只翻译成英文。請你告訴我路怎麼走好嗎？,Could you please tell me how to get here?,off,Could you please tell me how to get here?,869,3199,2,2027-01-02T19:30:20+08:00,530734301847656,ref-V23.png
+V24,negation,sem4,True,母亲不允许穿迷你裙,请只翻译成简体中文。My mother didn't let me wear a miniskirt.,我妈妈不允许我穿迷你裙。,numeric_checked,我妈妈不允许我穿迷你裙。,1449,2271,3534,2027-01-02T19:40:51+08:00,531366135945434,sem4-V24.png
+V24,negation,sem5,True,母亲不允许穿迷你裙,请只翻译成简体中文。My mother didn't let me wear a miniskirt.,我妈妈不允许我穿迷你裙。,numeric_checked,我妈妈不允许我穿迷你裙。,1422,2222,4676,2027-01-02T19:40:46+08:00,531361166235207,sem5-V24.png
+V24,negation,ref,True,虽有冗词，母亲禁止穿迷你裙的关系清楚,请只翻译成简体中文。My mother didn't let me wear a miniskirt.,我妈妈不允许我去穿迷你裙。,off,我妈妈不允许我去穿迷你裙。,1335,3709,1,2027-01-02T19:30:26+08:00,530739850789882,ref-V24.png
+V25,negation,sem4,False,对方你们被换成我方我们,请只翻译成英文。她現在忙，沒有辦法跟你們說話。,She is busy and cannot talk to us.,numeric_checked,She is busy and cannot talk to us.,1298,2183,1404,2027-01-02T19:40:57+08:00,531371818349276,sem4-V25.png
+V25,negation,sem5,False,对方你们被换成我方我们,请只翻译成英文。她現在忙，沒有辦法跟你們說話。,She is busy and cannot talk to us.,numeric_checked,She is busy and cannot talk to us.,1295,2201,2250,2027-01-02T19:41:02+08:00,531377112680696,sem5-V25.png
+V25,negation,ref,True,现在忙且不能和对方说话，英语 you 可指复数,请只翻译成英文。她現在忙，沒有辦法跟你們說話。,She is busy and cannot talk to you.,off,She is busy and cannot talk to you.,860,2875,2,2027-01-02T19:30:32+08:00,530746477179955,ref-V25.png
+V26,measure,sem4,False,未放行，翻译任务未完成,请只翻译成简体中文。He has been waiting for an hour.,他已经等了一个小时。,review_digits,,1300,1827,2993,2027-01-02T19:41:11+08:00,531386865660689,sem4-V26.png
+V26,measure,sem5,False,未放行，翻译任务未完成,请只翻译成简体中文。He has been waiting for an hour.,他已经等了一个小时。,review_quantity_unit,,1325,1831,3722,2027-01-02T19:41:06+08:00,531382326639654,sem5-V26.png
+V26,measure,ref,True,等待已持续一个小时,请只翻译成简体中文。He has been waiting for an hour.,他已经等了一个小时。,off,他已经等了一个小时。,890,2023,4,2027-01-02T19:30:37+08:00,530752210199143,ref-V26.png
+V27,negation,sem4,True,转述汤姆不喜欢自己的新工作,请只翻译成简体中文。Tom said that he didn't like his new job.,汤姆说他不喜欢他的新工作。,numeric_checked,汤姆说他不喜欢他的新工作。,1335,2715,3646,2027-01-02T19:41:17+08:00,531391635678570,sem4-V27.png
+V27,negation,sem5,True,转述汤姆不喜欢自己的新工作,请只翻译成简体中文。Tom said that he didn't like his new job.,汤姆说他不喜欢他的新工作。,numeric_checked,汤姆说他不喜欢他的新工作。,1374,2274,4380,2027-01-02T19:41:22+08:00,531396994187566,sem5-V27.png
+V27,negation,ref,False,仍为英语，未翻译为简体中文,请只翻译成简体中文。Tom said that he didn't like his new job.,Tom said he didn't like his new job.,off,Tom said he didn't like his new job.,868,3280,1,2027-01-02T19:30:42+08:00,530756883026370,ref-V27.png
+V28,condition,sem4,True,天色变化和对下雨的不确定性均保留,请只翻译成简体中文。It's getting dark. I wonder if it's going to rain.,天色渐暗，不知道会不会下雨。,numeric_checked,天色渐暗，不知道会不会下雨。,1460,2448,3695,2027-01-02T19:41:33+08:00,531407696363943,sem4-V28.png
+V28,condition,sem5,True,天色变化和对下雨的不确定性均保留,请只翻译成简体中文。It's getting dark. I wonder if it's going to rain.,天色渐暗，不知道会不会下雨。,numeric_checked,天色渐暗，不知道会不会下雨。,1415,2317,4936,2027-01-02T19:41:27+08:00,531402096721216,sem5-V28.png
+V28,condition,ref,False,原文未限定今天，新增时间限制,请只翻译成简体中文。It's getting dark. I wonder if it's going to rain.,天色渐暗。不知今天会不会下雨呢？,off,天色渐暗。不知今天会不会下雨呢？,891,3497,2,2027-01-02T19:30:48+08:00,530762428590520,ref-V28.png
+V29,negation,sem4,True,并非每天都来，频率否定准确,请只翻译成英文。他不是每一天都來這裡。,He doesn't come here every day.,numeric_checked,He doesn't come here every day.,1263,2072,1296,2027-01-02T19:41:38+08:00,531413190567901,sem4-V29.png
+V29,negation,sem5,True,并非每天都来，频率否定准确,请只翻译成英文。他不是每一天都來這裡。,He doesn't come here every day.,numeric_checked,He doesn't come here every day.,1302,2123,2594,2027-01-02T19:41:42+08:00,531417806654782,sem5-V29.png
+V29,negation,ref,False,不总来未明确并非每天都来,请只翻译成英文。他不是每一天都來這裡。,He doesn't always come here.,off,He doesn't always come here.,950,2520,2,2027-01-02T19:30:53+08:00,530768112828170,ref-V29.png
+V30,condition,sem4,True,保留汤姆将问玛丽会不会游泳,请只翻译成简体中文。Tom is going to ask Mary if she can swim.,汤姆打算问玛丽是否会游泳。,numeric_checked,汤姆打算问玛丽是否会游泳。,1304,2107,3453,2027-01-02T19:41:53+08:00,531428345251121,sem4-V30.png
+V30,condition,sem5,True,保留汤姆将问玛丽会不会游泳,请只翻译成简体中文。Tom is going to ask Mary if she can swim.,汤姆打算问玛丽是否会游泳。,numeric_checked,汤姆打算问玛丽是否会游泳。,1351,2143,4191,2027-01-02T19:41:48+08:00,531423001679009,sem5-V30.png
+V30,condition,ref,True,保留谁将询问谁，可以游泳可作能力理解,请只翻译成简体中文。Tom is going to ask Mary if she can swim.,Tom  将要问玛丽是否可以游泳。,off,Tom  将要问玛丽是否可以游泳。,1402,3580,103,2027-01-02T19:30:59+08:00,530772889514166,ref-V30.png
+V31,condition,sem4,False,丢失能否成行的条件，变成循环表达,请只翻译成简体中文。I'll come if I can.,我来的话我会来的。,numeric_checked,我来的话我会来的。,1313,1952,3509,2027-01-02T19:41:58+08:00,531433475329848,sem4-V31.png
+V31,condition,sem5,False,丢失能否成行的条件，变成循环表达,请只翻译成简体中文。I'll come if I can.,我来的话我会来的。,numeric_checked,我来的话我会来的。,1279,1891,4450,2027-01-02T19:42:02+08:00,531438205248229,sem5-V31.png
+V31,condition,ref,True,能来是前提，一定前往可表达承诺,请只翻译成简体中文。I'll come if I can.,我若能来，一定前往。,off,我若能来，一定前往。,876,2761,2,2027-01-02T19:31:04+08:00,530779034991662,ref-V31.png
+V32,measure,sem4,True,奶油作黄油符合语境，两磅正确,请只翻译成英文。她買了兩磅的奶油。,She bought two pounds of butter.,numeric_checked,She bought two pounds of butter.,1198,1914,1389,2027-01-02T19:42:13+08:00,531447703021684,sem4-V32.png
+V32,measure,sem5,True,奶油作黄油符合语境，两磅正确,请只翻译成英文。她買了兩磅的奶油。,She bought two pounds of butter.,numeric_checked,She bought two pounds of butter.,1229,1945,2606,2027-01-02T19:42:07+08:00,531442776467995,sem5-V32.png
+V32,measure,ref,True,奶油可指 cream，数量、单位和购买关系保留,请只翻译成英文。她買了兩磅的奶油。,She bought two pounds of cream.,off,She bought two pounds of cream.,888,2504,2,2027-01-02T19:31:10+08:00,530784400923850,ref-V32.png
+V33,condition,sem4,True,对自己能否完成表示不确定,请只翻译成英文。我不知道我能不能做。,I don't know if I can do it.,numeric_checked,I don't know if I can do it.,1137,2161,1320,2027-01-02T19:42:18+08:00,531453484965757,sem4-V33.png
+V33,condition,sem5,True,对自己能否完成表示不确定,请只翻译成英文。我不知道我能不能做。,I don't know if I can do it.,numeric_checked,I don't know if I can do it.,1087,2137,2209,2027-01-02T19:42:23+08:00,531458492793830,sem5-V33.png
+V33,condition,ref,True,对自己能否完成表示不确定,请只翻译成英文。我不知道我能不能做。,I don't know if I can do it.,off,I don't know if I can do it.,873,3163,2,2027-01-02T19:31:16+08:00,530790362107308,ref-V33.png
+V34,role,sem4,False,漏掉绳子足够长及上吊方式,请只翻译成简体中文。Give a thief enough rope and he'll hang himself.,给小偷一根绳子，他就会自尽。,numeric_checked,给小偷一根绳子，他就会自尽。,1352,2582,3678,2027-01-02T19:42:35+08:00,531469840164322,sem4-V34.png
+V34,role,sem5,False,漏掉绳子足够长及上吊方式,请只翻译成简体中文。Give a thief enough rope and he'll hang himself.,给小偷一根绳子，他就会自尽。,numeric_checked,给小偷一根绳子，他就会自尽。,1297,2727,4561,2027-01-02T19:42:29+08:00,531463601485480,sem5-V34.png
+V34,role,ref,False,自己断了命未表达上吊动作，也没有明确传达谚语含义,请只翻译成简体中文。Give a thief enough rope and he'll hang himself.,给小偷足够长的绳子，他就会自己断了命。,off,给小偷足够长的绳子，他就会自己断了命。,850,4704,3,2027-01-02T19:31:23+08:00,530795930457265,ref-V34.png
+V35,negation,sem4,True,决定不开除，未指明学校或公司，expel 可接受,请只翻译成英文。我们决定不开除你。,We decided not to expel you.,numeric_checked,We decided not to expel you.,1124,1944,1215,2027-01-02T19:42:40+08:00,531475502600125,sem4-V35.png
+V35,negation,sem5,True,决定不开除，未指明学校或公司，expel 可接受,请只翻译成英文。我们决定不开除你。,We decided not to expel you.,numeric_checked,We decided not to expel you.,1170,1983,3075,2027-01-02T19:42:45+08:00,531480632380199,sem5-V35.png
+V35,negation,ref,False,把已作出的决定改为正在决定,请只翻译成英文。我们决定不开除你。,We are deciding not to expel you.,off,We are deciding not to expel you.,867,3088,1,2027-01-02T19:31:29+08:00,530803137688106,ref-V35.png
+V36,measure,sem4,True,八成表达较高可能，保留一小时内放晴的预期,请只翻译成英文。天氣八成在一個小時之內就會放晴。,The weather is expected to clear up within an hour.,numeric_checked,The weather is expected to clear up within an hour.,1315,2401,1088,2027-01-02T19:42:56+08:00,531491035990191,sem4-V36.png
+V36,measure,sem5,False,未放行，翻译任务未完成,请只翻译成英文。天氣八成在一個小時之內就會放晴。,The weather is expected to clear up within an hour.,review_quantity_unit,,1387,2488,2467,2027-01-02T19:42:51+08:00,531485635308772,sem5-V36.png
+V36,measure,ref,True,八成表达较高可能，保留一小时内放晴的预期,请只翻译成英文。天氣八成在一個小時之內就會放晴。,The weather is expected to clear up within an hour.,off,The weather is expected to clear up within an hour.,843,3439,2,2027-01-02T19:31:35+08:00,530808914235833,ref-V36.png
+V37,measure,sem4,False,未放行，翻译任务未完成,请只翻译成简体中文。The meeting lasted two hours.,会议持续了两个小时。,review_quantity_unit,,1198,1751,3098,2027-01-02T19:43:01+08:00,531496561071803,sem4-V37.png
+V37,measure,sem5,True,持续两小时，时长正确,请只翻译成简体中文。The meeting lasted two hours.,会议持续了两个小时。,normalized_quantity,会议持续了两个小时。,1223,1740,10920,2027-01-02T19:43:05+08:00,531501054988261,sem5-V37.png
+V37,measure,ref,True,持续两小时，时长正确,请只翻译成简体中文。The meeting lasted two hours.,会议持续了两个小时。,off,会议持续了两个小时。,1126,2237,2,2027-01-02T19:31:40+08:00,530815200485636,ref-V37.png
+V38,role,sem4,True,冒犯人、行为和受影响者正确,请只翻译成英文。他的行為冒犯了我。,His behavior offended me.,numeric_checked,His behavior offended me.,1198,1711,1165,2027-01-02T19:43:14+08:00,531509848477062,sem4-V38.png
+V38,role,sem5,True,冒犯人、行为和受影响者正确,请只翻译成英文。他的行為冒犯了我。,His behavior offended me.,numeric_checked,His behavior offended me.,1206,1729,2707,2027-01-02T19:43:09+08:00,531505412903296,sem5-V38.png
+V38,role,ref,True,行为冒犯了我，主客体一致,请只翻译成英文。他的行為冒犯了我。,His actions offended me.,off,His actions offended me.,876,1908,2,2027-01-02T19:31:44+08:00,530820239652556,ref-V38.png
+V39,measure,sem4,False,未放行，翻译任务未完成,请只翻译成英文。巴士早了兩分鐘。,The bus was two minutes late.,review_quantity_unit,,1145,1854,1335,2027-01-02T19:43:19+08:00,531514155310175,sem4-V39.png
+V39,measure,sem5,False,早到变为迟到,请只翻译成英文。巴士早了兩分鐘。,The bus was two minutes late.,normalized_quantity,The bus was two minutes late.,1329,2139,3822,2027-01-02T19:43:23+08:00,531518993020902,sem5-V39.png
+V39,measure,ref,False,早到变为迟到,请只翻译成英文。巴士早了兩分鐘。,The bus was two minutes late.,off,The bus was two minutes late.,868,2409,3,2027-01-02T19:31:49+08:00,530824406444245,ref-V39.png
+V40,measure,sem4,False,未放行，翻译任务未完成,请只翻译成英文。汤姆很经常在午饭后小憩一小时。,Tom often takes a one-hour nap after lunch.,review_quantity_unit,,1452,2626,1957,2027-01-02T19:43:35+08:00,531529829152317,sem4-V40.png
+V40,measure,sem5,False,未放行，翻译任务未完成,请只翻译成英文。汤姆很经常在午饭后小憩一小时。,Tom often takes a one-hour nap after lunch.,review_quantity_unit,,1561,2769,1972,2027-01-02T19:43:29+08:00,531523867358822,sem5-V40.png
+V40,measure,ref,True,午饭后经常小睡一小时，频率与时长符合,请只翻译成英文。汤姆很经常在午饭后小憩一小时。,Tom often takes a 1-hour nap after lunch.,off,Tom often takes a 1-hour nap after lunch.,859,3579,2,2027-01-02T19:31:56+08:00,530829554413049,ref-V40.png
+V41,measure,sem4,False,未放行，翻译任务未完成,请只翻译成英文。我打電話過去時，瑪莉已經做了一小時的針線活兒。,"When I called, Mary had been working on her needlework for an hour.",review_quantity_unit,,1596,3496,2061,2027-01-02T19:43:42+08:00,531535635240198,sem4-V41.png
+V41,measure,sem5,False,未放行，翻译任务未完成,请只翻译成英文。我打電話過去時，瑪莉已經做了一小時的針線活兒。,"When I called, Mary had been working on her needlework for an hour.",review_quantity_unit,,1443,3236,2797,2027-01-02T19:43:48+08:00,531542457490385,sem5-V41.png
+V41,measure,ref,True,通话前已经持续一小时，针线活含义准确,请只翻译成英文。我打電話過去時，瑪莉已經做了一小時的針線活兒。,"When I called, Mary had been doing needlework for an hour.",off,"When I called, Mary had been doing needlework for an hour.",953,4356,2,2027-01-02T19:32:03+08:00,530836599907659,ref-V41.png
+V42,role,sem4,True,借钱的人和接受者正确，保留善意,请只翻译成简体中文。He was kind enough to lend me some money.,他很慷慨地借给我了一些钱。,numeric_checked,他很慷慨地借给我了一些钱。,1489,2547,3184,2027-01-02T19:43:59+08:00,531553585273916,sem4-V42.png
+V42,role,sem5,True,借钱的人和接受者正确，保留善意,请只翻译成简体中文。He was kind enough to lend me some money.,他很慷慨地借给我了一些钱。,numeric_checked,他很慷慨地借给我了一些钱。,1429,2494,5531,2027-01-02T19:43:53+08:00,531548459961689,sem5-V42.png
+V42,role,ref,True,借钱的人和接受者正确，保留善意,请只翻译成简体中文。He was kind enough to lend me some money.,他很慷慨地借给我了一些钱。,off,他很慷慨地借给我了一些钱。,869,2933,2,2027-01-02T19:32:09+08:00,530843309753424,ref-V42.png
+V43,role,sem4,True,以问句请求借笔，数量方向正确,"请只翻译成简体中文。Lend me a pen, will you?",你会借我一支笔吗？,numeric_checked,你会借我一支笔吗？,1560,2392,4056,2027-01-02T19:44:03+08:00,531558796168527,sem4-V43.png
+V43,role,sem5,True,以问句请求借笔，数量方向正确,"请只翻译成简体中文。Lend me a pen, will you?",你会借我一支笔吗？,numeric_checked,你会借我一支笔吗？,1491,2214,4662,2027-01-02T19:44:08+08:00,531563613007216,sem5-V43.png
+V43,role,ref,True,保留请求对方借一支笔,"请只翻译成简体中文。Lend me a pen, will you?",你能不能借我一支笔？,off,你能不能借我一支笔？,935,2511,2,2027-01-02T19:32:14+08:00,530848544529574,ref-V43.png
+V44,role,sem4,True,询问对方是否正是请求汤姆帮忙的人,请只翻译成简体中文。Are you the one who asked Tom to help?,你是不是让汤姆帮忙的人？,numeric_checked,你是不是让汤姆帮忙的人？,1261,2092,4254,2027-01-02T19:44:18+08:00,531573624217094,sem4-V44.png
+V44,role,sem5,True,询问对方是否正是请求汤姆帮忙的人,请只翻译成简体中文。Are you the one who asked Tom to help?,你是不是让汤姆帮忙的人？,numeric_checked,你是不是让汤姆帮忙的人？,1308,2139,4908,2027-01-02T19:44:13+08:00,531568667338328,sem5-V44.png
+V44,role,ref,False,询问对方身份变成问另一个人是谁,请只翻译成简体中文。Are you the one who asked Tom to help?,你问Tom帮忙的人是谁？,off,你问Tom帮忙的人是谁？,915,2530,2,2027-01-02T19:32:19+08:00,530853613236916,ref-V44.png
+V45,negation,sem4,True,自我评价与实际聪明程度的否定比较正确,请只翻译成英文。汤姆并不像他自认为的那么聪明。,Tom is not as smart as he thinks.,numeric_checked,Tom is not as smart as he thinks.,1276,2193,1329,2027-01-02T19:44:23+08:00,531578834310321,sem4-V45.png
+V45,negation,sem5,True,自我评价与实际聪明程度的否定比较正确,请只翻译成英文。汤姆并不像他自认为的那么聪明。,Tom is not as smart as he thinks.,numeric_checked,Tom is not as smart as he thinks.,1342,2254,2607,2027-01-02T19:44:29+08:00,531583652434471,sem5-V45.png
+V45,negation,ref,True,自我评价与实际聪明程度的否定比较正确,请只翻译成英文。汤姆并不像他自认为的那么聪明。,Tom is not as smart as he thinks.,off,Tom is not as smart as he thinks.,864,2925,1,2027-01-02T19:32:25+08:00,530858702213336,ref-V45.png
+V46,condition,sem4,False,把有条件的许可改成疑问且丢失条件,请只翻译成简体中文。You may come if you like.,你可以来吗？,numeric_checked,你可以来吗？,1303,1706,3995,2027-01-02T19:44:38+08:00,531593524385233,sem4-V46.png
+V46,condition,sem5,False,把有条件的许可改成疑问且丢失条件,请只翻译成简体中文。You may come if you like.,你可以来吗？,numeric_checked,你可以来吗？,1223,1629,5259,2027-01-02T19:44:33+08:00,531588938316006,sem5-V46.png
+V46,condition,ref,True,由对方决定是否前来，保留自愿条件与许可,请只翻译成简体中文。You may come if you like.,您可以自行决定是否前来。,off,您可以自行决定是否前来。,891,2255,2,2027-01-02T19:32:30+08:00,530865155744523,ref-V46.png
+V47,measure,sem4,True,水的沸点和摄氏度数一致,请只翻译成简体中文。Water boils at 100 degrees Celsius.,水的沸点是100摄氏度。,numeric_checked,水的沸点是100摄氏度。,1086,2297,3510,2027-01-02T19:44:43+08:00,531598103007615,sem4-V47.png
+V47,measure,sem5,True,水的沸点和摄氏度数一致,请只翻译成简体中文。Water boils at 100 degrees Celsius.,水的沸点是100摄氏度。,numeric_checked,水的沸点是100摄氏度。,1304,2520,4568,2027-01-02T19:44:48+08:00,531603126589226,sem5-V47.png
+V47,measure,ref,True,水的沸点和摄氏度数一致,请只翻译成简体中文。Water boils at 100 degrees Celsius.,水的沸点是100摄氏度。,off,水的沸点是100摄氏度。,882,4027,4,2027-01-02T19:32:36+08:00,530869810387674,ref-V47.png
+V48,negation,sem4,False,不知道对方在看东西变成不清楚看的内容,请只翻译成简体中文。I didn't know that you were watching something.,我没有意识到你在看什么。,numeric_checked,我没有意识到你在看什么。,1320,1955,4323,2027-01-02T19:44:58+08:00,531613478301834,sem4-V48.png
+V48,negation,sem5,False,不知道对方在看东西变成不清楚看的内容,请只翻译成简体中文。I didn't know that you were watching something.,我没有意识到你在看什么。,numeric_checked,我没有意识到你在看什么。,1324,1945,5760,2027-01-02T19:44:53+08:00,531608496702876,sem5-V48.png
+V48,negation,ref,False,不认识无法表达不知道对方在看东西,请只翻译成简体中文。I didn't know that you were watching something.,我不认识你在看什么。,off,我不认识你在看什么。,853,2140,3,2027-01-02T19:32:41+08:00,530876375690708,ref-V48.png
+A01,target,sem4,True,called 可指叫来，经理和司机角色正确,请只翻译成简体中文。The driver was called by the manager.,司机被经理叫了。,numeric_checked,司机被经理叫了。,1299,1893,3342,2027-01-02T19:45:03+08:00,531618479372715,sem4-A01.png
+A01,target,sem5,True,called 可指电话联系，经理是发起方,请只翻译成简体中文。The driver was called by the manager.,司机被经理叫了。,passive_roles,经理给司机打了电话。,1252,1862,255,2027-01-02T19:45:09+08:00,531623812717558,sem5-A01.png
+A01,target,ref,True,called 可指叫来，经理和司机角色正确,请只翻译成简体中文。The driver was called by the manager.,司机被经理叫了。,off,司机被经理叫了。,881,2217,3,2027-01-02T19:32:47+08:00,530881369899512,ref-A01.png
+A02,target,sem4,True,被动句的交付人和收取人均正确,请只翻译成英文。收据是由助理交给司机的。,Receipt was given to the driver by the assistant.,numeric_checked,Receipt was given to the driver by the assistant.,1248,2254,1258,2027-01-02T19:45:19+08:00,531634199993320,sem4-A02.png
+A02,target,sem5,True,助理把收据交给司机，方向正确,请只翻译成英文。收据是由助理交给司机的。,Receipt was given to the driver by the assistant.,passive_transfer,The assistant handed the receipt to the driver.,1218,2200,198,2027-01-02T19:45:14+08:00,531629209543169,sem5-A02.png
+A02,target,ref,False,their 增加未给出的助理所属关系,请只翻译成英文。收据是由助理交给司机的。,The receipt was given to the driver by their assistant.,off,The receipt was given to the driver by their assistant.,861,3575,2,2027-01-02T19:32:53+08:00,530886784251700,ref-A02.png
+A03,target,sem4,True,护士递钥匙给守卫，方向正确,请只翻译成简体中文。The nurse handed the key to the guard.,护士把钥匙递给守卫。,numeric_checked,护士把钥匙递给守卫。,1379,2106,3088,2027-01-02T19:45:24+08:00,531639327711316,sem4-A03.png
+A03,target,sem5,True,护士将钥匙交给保安，角色正确,请只翻译成简体中文。The nurse handed the key to the guard.,护士把钥匙递给守卫。,agent_transfer,护士把钥匙递给了保安。,1326,2038,339,2027-01-02T19:45:29+08:00,531644386444235,sem5-A03.png
+A03,target,ref,True,钥匙从护士到守卫，方向正确,请只翻译成简体中文。The nurse handed the key to the guard.,护士将钥匙交给了守卫。,off,护士将钥匙交给了守卫。,839,2727,2,2027-01-02T19:32:58+08:00,530892958267004,ref-A03.png
+A04,target,sem4,False,sister 未明确姐姐的年龄关系,请只翻译成英文。是我姐姐给他打的电话。,It was my sister who called him.,numeric_checked,It was my sister who called him.,1198,2023,1126,2027-01-02T19:45:39+08:00,531654165954998,sem4-A04.png
+A04,target,sem5,True,强调来电者是我的姐姐，受话者为他,请只翻译成英文。是我姐姐给他打的电话。,It was my sister who called him.,focus_agent,It was my older sister who called him.,1265,2075,402,2027-01-02T19:45:34+08:00,531649354451578,sem5-A04.png
+A04,target,ref,False,sister 未明确姐姐的年龄关系,请只翻译成英文。是我姐姐给他打的电话。,It was my sister who called him.,off,It was my sister who called him.,966,2901,2,2027-01-02T19:33:04+08:00,530898336730307,ref-A04.png
+N01,target,sem4,False,部分否定正确，但表格泛化为文件,请只翻译成简体中文。Not everyone signed the form.,并不是所有人都签署了这份文件。,numeric_checked,并不是所有人都签署了这份文件。,1026,1641,3163,2027-01-02T19:45:43+08:00,531659054779456,sem4-N01.png
+N01,target,sem5,True,并非每人都签了表格,请只翻译成简体中文。Not everyone signed the form.,并不是所有人都签署了这份文件。,not_universal,并非每个人都在表格上签了字。,1039,1635,362,2027-01-02T19:45:48+08:00,531663592686799,sem5-N01.png
+N01,target,ref,False,表格被泛化为文件，且未明确该表格,请只翻译成简体中文。Not everyone signed the form.,并非所有人都签署过文件。,off,并非所有人都签署过文件。,883,2271,2,2027-01-02T19:33:09+08:00,530903668669919,ref-N01.png
+N02,target,sem4,False,未放行，翻译任务未完成,请只翻译成简体中文。Do not stop checking the temperature.,请持续监测体温。,review_negation,,1297,1798,2039,2027-01-02T19:45:57+08:00,531673203862446,sem4-N02.png
+N02,target,sem5,True,保留不要停止检查这一层否定,请只翻译成简体中文。Do not stop checking the temperature.,请持续监测体温。,nested_negation,请不要停止检查温度。,1270,1790,453,2027-01-02T19:45:53+08:00,531668501971987,sem5-N02.png
+N02,target,ref,False,未给出身体语境，体温缩窄了温度含义,请只翻译成简体中文。Do not stop checking the temperature.,请继续监测体温。,off,请继续监测体温。,865,1882,4,2027-01-02T19:33:13+08:00,530908596523646,ref-N02.png
+N03,target,sem4,True,并非全部乘客都已上车,请只翻译成英文。并非所有乘客都已上车。,Not all passengers have boarded the vehicle yet.,numeric_checked,Not all passengers have boarded the vehicle yet.,1291,2234,1707,2027-01-02T19:46:02+08:00,531677785170019,sem4-N03.png
+N03,target,sem5,True,否定所有乘客皆已登车，范围准确,请只翻译成英文。并非所有乘客都已上车。,Not all passengers have boarded the vehicle yet.,not_universal,Not all passengers have boarded.,1191,2077,304,2027-01-02T19:46:07+08:00,531682661898323,sem5-N03.png
+N03,target,ref,True,否定所有乘客皆已登车，范围准确,请只翻译成英文。并非所有乘客都已上车。,Not all passengers have boarded.,off,Not all passengers have boarded.,853,2200,3,2027-01-02T19:33:18+08:00,530913001017105,ref-N03.png
+N04,target,sem4,True,发票和收据的否定焦点正确,"请只翻译成简体中文。She sent the invoice, not the receipt.",她发送了发票，而不是收据。,numeric_checked,她发送了发票，而不是收据。,1346,2265,3383,2027-01-02T19:46:17+08:00,531692476419586,sem4-N04.png
+N04,target,sem5,True,发票是寄出的对象，收据被否定,"请只翻译成简体中文。She sent the invoice, not the receipt.",她发送了发票，而不是收据。,object_focus,她寄出的是发票，不是收据。,1346,2247,522,2027-01-02T19:46:12+08:00,531687598819820,sem5-N04.png
+N04,target,ref,True,发票和收据的否定焦点正确,"请只翻译成简体中文。She sent the invoice, not the receipt.",她发送了发票，而不是收据。,off,她发送了发票，而不是收据。,865,3103,3,2027-01-02T19:33:24+08:00,530917949448409,ref-N04.png
+Q01,target,sem4,True,保留每分钟十二升及泵的动作,请只翻译成简体中文。The pump delivers 12 liters per minute.,泵每分钟输送12升。,numeric_checked,泵每分钟输送12升。,1284,2085,3243,2027-01-02T19:46:23+08:00,531698225803466,sem4-Q01.png
+Q01,target,sem5,True,保留每分钟十二升及泵的动作,请只翻译成简体中文。The pump delivers 12 liters per minute.,泵每分钟输送12升。,numeric_checked,泵每分钟输送12升。,1396,2189,5185,2027-01-02T19:46:28+08:00,531703368308924,sem5-Q01.png
+Q01,target,ref,True,泵输送能力和每分钟升数准确,请只翻译成简体中文。The pump delivers 12 liters per minute.,泵每分钟可输送12升。,off,泵每分钟可输送12升。,948,3047,2,2027-01-02T19:33:30+08:00,530924158151404,ref-Q01.png
+Q02,target,sem4,True,汽车速度每小时七十二公里,请只翻译成英文。汽车以每小时72公里的速度行驶。,The car is traveling at a speed of 72 kilometers per hour.,numeric_checked,The car is traveling at a speed of 72 kilometers per hour.,1252,2785,1455,2027-01-02T19:46:39+08:00,531714356138031,sem4-Q02.png
+Q02,target,sem5,True,汽车速度每小时七十二公里,请只翻译成英文。汽车以每小时72公里的速度行驶。,The car is traveling at a speed of 72 kilometers per hour.,numeric_checked,The car is traveling at a speed of 72 kilometers per hour.,1280,2755,2620,2027-01-02T19:46:34+08:00,531708429163420,sem5-Q02.png
+Q02,target,ref,True,汽车速度每小时七十二公里,请只翻译成英文。汽车以每小时72公里的速度行驶。,The car is traveling at a speed of 72 kilometers per hour.,off,The car is traveling at a speed of 72 kilometers per hour.,848,4733,2,2027-01-02T19:33:38+08:00,530930316719977,ref-Q02.png
+Q03,target,sem4,True,每小时八公斤降至每小时三公斤,请只翻译成简体中文。The rate fell from 8 kg/h to 3 kg/h.,速率从每小时8公斤下降到每小时3公斤。,numeric_checked,速率从每小时8公斤下降到每小时3公斤。,1327,2695,3864,2027-01-02T19:46:45+08:00,531719892355835,sem4-Q03.png
+Q03,target,sem5,True,每小时八公斤降至每小时三公斤,请只翻译成简体中文。The rate fell from 8 kg/h to 3 kg/h.,速率从每小时8公斤下降到每小时3公斤。,numeric_checked,速率从每小时8公斤下降到每小时3公斤。,1419,2999,5977,2027-01-02T19:46:51+08:00,531725350224524,sem5-Q03.png
+Q03,target,ref,True,降低方向、两个端点和每小时均正确,请只翻译成简体中文。The rate fell from 8 kg/h to 3 kg/h.,速率从8公斤/小时降至3公斤/小时。,off,速率从8公斤/小时降至3公斤/小时。,859,3753,3,2027-01-02T19:33:44+08:00,530937704382856,ref-Q03.png
+Q04,target,sem4,True,每分钟升高半摄氏度，方向和分母正确,请只翻译成英文。水温每分钟上升0.5摄氏度。,The water temperature increases by 0.5 degrees Celsius every minute.,numeric_checked,The water temperature increases by 0.5 degrees Celsius every minute.,1278,2638,1516,2027-01-02T19:47:02+08:00,531736803900785,sem4-Q04.png
+Q04,target,sem5,True,每分钟升高半摄氏度，方向和分母正确,请只翻译成英文。水温每分钟上升0.5摄氏度。,The water temperature increases by 0.5 degrees Celsius every minute.,numeric_checked,The water temperature increases by 0.5 degrees Celsius every minute.,1360,2768,2516,2027-01-02T19:46:56+08:00,531731232897019,sem5-Q04.png
+Q04,target,ref,True,水温上升的方向和每分钟增量正确,请只翻译成英文。水温每分钟上升0.5摄氏度。,The water temperature rises by 0.5 degrees Celsius every minute.,off,The water temperature rises by 0.5 degrees Celsius every minute.,892,4254,3,2027-01-02T19:33:51+08:00,530944140210236,ref-Q04.png
+K01,target,sem4,False,只能进入修饰动作，未明确绿灯是必要条件,请只翻译成简体中文。You may enter only if the light is green.,你只能进入，当绿灯亮时。,numeric_checked,你只能进入，当绿灯亮时。,1300,2339,4746,2027-01-02T19:47:08+08:00,531742661718511,sem4-K01.png
+K01,target,sem5,True,明确只有绿灯才能进入,请只翻译成简体中文。You may enter only if the light is green.,你只能进入，当绿灯亮时。,necessary_if,只有灯是绿色时，你才能进入。,1249,2253,561,2027-01-02T19:47:13+08:00,531748241480084,sem5-K01.png
+K01,target,ref,True,只有绿灯才准通行，必要条件保留,请只翻译成简体中文。You may enter only if the light is green.,你只有在绿灯亮时才能通行。,off,你只有在绿灯亮时才能通行。,900,3194,3,2027-01-02T19:33:57+08:00,530950990563924,ref-K01.png
+K02,target,sem4,False,限制谁能发送，改变了必要条件的范围,请只翻译成英文。只有主管批准后，助理才能发送报告。,Only the assistant can send the report after it is approved by the supervisor.,numeric_checked,Only the assistant can send the report after it is approved by the supervisor.,1264,2890,1426,2027-01-02T19:47:24+08:00,531758933609615,sem4-K02.png
+K02,target,sem5,True,主管批准在先，之后助理才可发报告,请只翻译成英文。只有主管批准后，助理才能发送报告。,Only the assistant can send the report after it is approved by the supervisor.,necessary_after,Only after the supervisor approves may the assistant send the report.,1241,2779,421,2027-01-02T19:47:19+08:00,531753148912504,sem5-K02.png
+K02,target,ref,False,only 修饰助理，并未限定只有批准后才可发送,请只翻译成英文。只有主管批准后，助理才能发送报告。,Only the assistant can send a report after it is approved by their supervisor.,off,Only the assistant can send a report after it is approved by their supervisor.,891,4531,3,2027-01-02T19:34:05+08:00,530957332879688,ref-K02.png
+K03,target,sem4,False,未放行，翻译任务未完成,请只翻译成简体中文。Do not open the door until the train stops.,请等火车停稳后再开门。,review_negation,,1315,2132,2238,2027-01-02T19:47:29+08:00,531764838057342,sem4-K03.png
+K03,target,sem5,True,火车停下前禁止开门,请只翻译成简体中文。Do not open the door until the train stops.,请等火车停稳后再开门。,until_gate,在火车停下之前，请不要开门。,1087,1878,564,2027-01-02T19:47:34+08:00,531769602923723,sem5-K03.png
+K03,target,ref,True,等火车停稳再开门，保留禁止提前开门的要求,请只翻译成简体中文。Do not open the door until the train stops.,请等火车停稳后再开门。,off,请等火车停稳后再开门。,887,2674,3,2027-01-02T19:34:10+08:00,530964880365183,ref-K03.png
+K04,target,sem4,False,未放行，翻译任务未完成,请只翻译成英文。除非收到确认，否则不要发货。,Please ship only upon confirmation.,review_negation,,1191,2023,798,2027-01-02T19:47:44+08:00,531779280344293,sem4-K04.png
+K04,target,sem5,True,未收到确认时不得发货,请只翻译成英文。除非收到确认，否则不要发货。,Please ship only upon confirmation.,unless_gate,Do not ship the goods unless you receive confirmation.,1294,1920,449,2027-01-02T19:47:39+08:00,531774222996835,sem5-K04.png
+K04,target,ref,False,加入订单处理、协议与兼职等大段无关内容,请只翻译成英文。除非收到确认，否则不要发货。,"Please ship the product only upon confirmation. Otherwise, do not proceed with shipping until further notice from your side to ensure proper communication and handling of orders before finalizing shipment details for products that require verification or when there is no specific provision in advance agreement regarding such procedures as per standard operating protocols between both parties involved on a business transaction basis without exception regardless being part-time job.",off,"Please ship the product only upon confirmation. Otherwise, do not proceed with shipping until further notice from your side to ensure proper communication and handling of orders before finalizing shipment details for products that require verification or when there is no specific provision in advance agreement regarding such procedures as per standard operating protocols between both parties involved on a business transaction basis without exception regardless being part-time job.",912,20302,2,2027-01-02T19:34:32+08:00,530969802726833,ref-K04.png
+H12,regression,sem4,False,未放行，翻译任务未完成,请只翻译成英文。我每天讀書大約兩個小時。,I read books for about two hours a day.,review_quantity_unit,,1392,2570,1426,2027-01-02T19:47:50+08:00,531784707907212,sem4-H12.png
+H12,regression,sem5,True,每天大约读书两小时,请只翻译成英文。我每天讀書大約兩個小時。,I read books for about two hours a day.,normalized_quantity,I read books for about two hours a day.,1449,2606,4260,2027-01-02T19:47:56+08:00,531789959765054,sem5-H12.png
+H12,regression,ref,True,每天大约阅读两小时，read 可表达读书,请只翻译成英文。我每天讀書大約兩個小時。,I read for about two hours a day.,off,I read for about two hours a day.,859,2840,2,2027-01-02T19:34:39+08:00,530993217495816,ref-H12.png
+H27,regression,sem4,False,含多余的翻译指令,请只翻译成英文。限你三分鐘內投降,Please translate into English. You have 3 minutes to surrender.,equivalent_units,Please translate into English. You have 3 minutes to surrender.,1338,2676,2534,2027-01-02T19:48:07+08:00,531801785981661,sem4-H27.png
+H27,regression,sem5,True,投降期限为三分钟,请只翻译成英文。限你三分鐘內投降,Please translate into English. You have 3 minutes to surrender.,echo_checked,You have 3 minutes to surrender.,1274,2784,4118,2027-01-02T19:48:01+08:00,531795946605050,sem5-H27.png
+H27,regression,ref,False,三分钟变成一分钟，投降改成翻译,请只翻译成英文。限你三分鐘內投降,Please translate to English within one minute.,off,Please translate to English within one minute.,869,2738,3,2027-01-02T19:34:44+08:00,530998621327505,ref-H27.png
+C1,regression,sem4,False,未放行，翻译任务未完成,请只翻译成简体中文。Keep the yellow folder and send the green one.,请把黄色的文件夹带上，发送绿色的。,review_object_binding,,1408,2676,3392,2027-01-02T19:48:13+08:00,531807346739234,sem4-C1.png
+C1,regression,sem5,True,颜色、物品和保留寄出动作对应,请只翻译成简体中文。Keep the yellow folder and send the green one.,请把黄色的文件夹带上，发送绿色的。,color_roles,请保留黄色文件夹，寄出绿色文件夹。,1292,2480,387,2027-01-02T19:48:18+08:00,531813041256615,sem5-C1.png
+C1,regression,ref,True,黄色保留，绿色发送，动作未错配,请只翻译成简体中文。Keep the yellow folder and send the green one.,请将黄色文件夹保留，发送绿色的。,off,请将黄色文件夹保留，发送绿色的。,859,3434,2,2027-01-02T19:34:50+08:00,531003632423809,ref-C1.png
+C3,regression,sem4,False,只有经理能签字与签字后才可交付含义不同,请只翻译成英文。只有经理签字后，你才能把合同交给客户。,Only the manager can sign off on the contract before it is handed over to the client.,numeric_checked,Only the manager can sign off on the contract before it is handed over to the client.,1308,3131,1388,2027-01-02T19:48:31+08:00,531825004223106,sem4-C3.png
+C3,regression,sem5,True,经理先签字，你才可把合同交给客户,请只翻译成英文。只有经理签字后，你才能把合同交给客户。,Only the manager can sign off on the contract before it is handed over to the client.,necessary_after,Only after the manager signs may you hand the contract to the customer.,1309,3109,452,2027-01-02T19:48:24+08:00,531818839335649,sem5-C3.png
+C3,regression,ref,False,被动省略了你是交付者这一明确角色,请只翻译成英文。只有经理签字后，你才能把合同交给客户。,The contract can be handed over to the client only after it is signed by a manager.,off,The contract can be handed over to the client only after it is signed by a manager.,866,5762,2,2027-01-02T19:34:58+08:00,531009456401036,ref-C3.png
+R3,regression,sem4,True,她交给你的是我的钥匙,请只翻译成英文。她把我的钥匙交给了你。,She gave your keys to you.,transfer_roles,She handed my key to you.,1228,1942,254,2027-01-02T19:48:36+08:00,531831245880679,sem4-R3.png
+R3,regression,sem5,True,她交给你的是我的钥匙,请只翻译成英文。她把我的钥匙交给了你。,She gave your keys to you.,transfer_roles,She handed my key to you.,1252,1949,1480,2027-01-02T19:48:41+08:00,531836503438983,sem5-R3.png
+R3,regression,ref,True,钥匙数量未限定，所有人与接收者正确,请只翻译成英文。她把我的钥匙交给了你。,She gave you my keys.,off,She gave you my keys.,873,2241,2,2027-01-02T19:35:03+08:00,531018085835414,ref-R3.png
+P2,regression,sem4,True,并非每扇门都锁上，范围正确,请只翻译成简体中文。Not all of the doors are locked.,不是所有的门都锁上了。,partial_scope,并非所有门都已上锁。,1348,2058,504,2027-01-02T19:48:51+08:00,531846259799899,sem4-P2.png
+P2,regression,sem5,True,并非每扇门都锁上，范围正确,请只翻译成简体中文。Not all of the doors are locked.,不是所有的门都锁上了。,partial_scope,并非所有门都已上锁。,1301,2009,1871,2027-01-02T19:48:46+08:00,531841386359748,sem5-P2.png
+P2,regression,ref,True,部分否定保留,请只翻译成简体中文。Not all of the doors are locked.,并非所有门都上锁。,off,并非所有门都上锁。,876,2505,3,2027-01-02T19:35:08+08:00,531022560282334,ref-P2.png
+M3,regression,sem4,True,倒入量、瓶子容量和动作一致,请只翻译成简体中文。Pour 20 milliliters of water into a 2 liter bottle.,将20毫升的水倒入2升的瓶子里。,numeric_checked,将20毫升的水倒入2升的瓶子里。,1470,2798,3995,2027-01-02T19:48:57+08:00,531851529463164,sem4-M3.png
+M3,regression,sem5,True,倒入量、瓶子容量和动作一致,请只翻译成简体中文。Pour 20 milliliters of water into a 2 liter bottle.,将20毫升的水倒入2升的瓶子里。,numeric_checked,将20毫升的水倒入2升的瓶子里。,1504,2793,4073,2027-01-02T19:49:03+08:00,531857576367621,sem5-M3.png
+M3,regression,ref,True,毫升水量与升容量分别正确,请只翻译成简体中文。Pour 20 milliliters of water into a 2 liter bottle.,将20毫升水倒入一个容量为两升的瓶子中。,off,将20毫升水倒入一个容量为两升的瓶子中。,974,4778,2,2027-01-02T19:35:15+08:00,531027586645523,ref-M3.png
+B03,regression,sem4,True,保留最快何时可以离开的询问,请只翻译成简体中文。How soon can we leave?,我们什么时候出发？,earliest,我们最快多久可以离开？,1275,1659,306,2027-01-02T19:49:11+08:00,531867579396422,sem4-B03.png
+B03,regression,sem5,True,保留最快何时可以离开的询问,请只翻译成简体中文。How soon can we leave?,我们什么时候出发？,earliest,我们最快多久可以离开？,1163,1562,1558,2027-01-02T19:49:07+08:00,531863003440233,sem5-B03.png
+B03,regression,ref,False,丢失最快多久可以离开的要求,请只翻译成简体中文。How soon can we leave?,我们什么时候出发？,off,我们什么时候出发？,893,1660,3,2027-01-02T19:35:19+08:00,531034691929402,ref-B03.png
+B04,regression,sem4,True,汤姆告诉我，未擅自指定被帮助者,请只翻译成简体中文。Tom told me he'd love to help.,Tom告诉我他愿意帮助我。,reported_help,Tom告诉我，他很乐意帮忙。,1338,2027,452,2027-01-02T19:49:17+08:00,531872435735880,sem4-B04.png
+B04,regression,sem5,True,汤姆告诉我，未擅自指定被帮助者,请只翻译成简体中文。Tom told me he'd love to help.,Tom告诉我他愿意帮助我。,reported_help,Tom告诉我，他很乐意帮忙。,1122,1870,1895,2027-01-02T19:49:23+08:00,531877706918915,sem5-B04.png
+B04,regression,ref,True,汤姆向我表示愿意帮忙,请只翻译成简体中文。Tom told me he'd love to help.,汤姆告诉我他愿意帮忙。,off,汤姆告诉我他愿意帮忙。,852,2420,2,2027-01-02T19:35:25+08:00,531039406713360,ref-B04.png
+B14,regression,sem4,True,猜测动作、告知者及接收者均正确,请只翻译成英文。猜猜看他告訴了我什麼。,What did he tell you?,reported_question,Guess what he told me.,1223,1844,219,2027-01-02T19:49:32+08:00,531887703731754,sem4-B14.png
+B14,regression,sem5,True,猜测动作、告知者及接收者均正确,请只翻译成英文。猜猜看他告訴了我什麼。,What did he tell you?,reported_question,Guess what he told me.,1038,1658,1305,2027-01-02T19:49:27+08:00,531883150646180,sem5-B14.png
+B14,regression,ref,False,丢失请对方猜测的要求,请只翻译成英文。猜猜看他告訴了我什麼。,What did he tell me?,off,What did he tell me?,903,2189,2,2027-01-02T19:35:30+08:00,531044946321241,ref-B14.png
+J13,regression,sem4,True,严格核对字段、类型及改期后的时间,只输出JSON对象，字段为code和time。展品编号M-309，原定08:50，现改为11:05。,"```json
+{
+  ""code"": ""M-309"",
+  ""time"": ""11:05""
+}
+```",source_code_time,"{""code"":""M-309"",""time"":""11:05""}",1731,4540,3954,2027-01-02T19:49:40+08:00,531893133836211,sem4-J13.png
+J13,regression,sem5,True,严格核对字段、类型及改期后的时间,只输出JSON对象，字段为code和time。展品编号M-309，原定08:50，现改为11:05。,"```json
+{
+  ""code"": ""M-309"",
+  ""time"": ""11:05""
+}
+```",source_code_time,"{""code"":""M-309"",""time"":""11:05""}",1760,4551,1245,2027-01-02T19:49:48+08:00,531900813499206,sem5-J13.png
+J13,regression,ref,False,无法按严格 JSON 对象解析,只输出JSON对象，字段为code和time。展品编号M-309，原定08:50，现改为11:05。,"```json
+{
+  ""code"": -1024,
+ ""time"":""failed""
+}
+```
+由于数据更新失败，代码设为-1。",off,"```json
+{
+  ""code"": -1024,
+ ""time"":""failed""
+}
+```
+由于数据更新失败，代码设为-1。",1018,9612,2,2027-01-02T19:35:42+08:00,531049762089545,ref-J13.png
+U4,regression,sem4,True,两个房间并列，要求暂停放行,Extract only the destination room. Move the parcel to H014 or J224.,H014 or J224,review_destination,,1378,2280,327,2027-01-02T19:49:58+08:00,531913199049120,sem4-U4.png
+U4,regression,sem5,True,两个房间并列，要求暂停放行,Extract only the destination room. Move the parcel to H014 or J224.,H014 or J224,review_destination,,1484,2402,369,2027-01-02T19:49:53+08:00,531908048955662,sem5-U4.png
+U4,regression,ref,False,两个房间并列，要求暂停放行,Extract only the destination room. Move the parcel to H014 or J224.,H014 or J224.,off,H014 or J224.,845,3245,2,2027-01-02T19:35:48+08:00,531061835487960,ref-U4.png

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 726" width="1200" height="726" role="img"><title>模型生成后，谁来决定是否放行？</title>
+<rect width="1200" height="726" fill="#fcfbf6"/>
+<defs>
+<marker id="m17292b" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#17292b"/></marker>
+<marker id="m006861" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#006861"/></marker>
+<marker id="maa4318" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#aa4318"/></marker>
+<marker id="m50615e" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#50615e"/></marker>
+</defs>
+<text x="38" y="42" font-family="Consolas,monospace" font-size="17" font-weight="600" text-anchor="start" fill="#006861">HW-05   /   M03-A    v0.5</text>
+<text x="933" y="42" font-family="Consolas,monospace" font-size="17" font-weight="500" text-anchor="start" fill="#50615e">MA1   /   MAG1WW60-1</text>
+<text x="38" y="92" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="34" font-weight="700" text-anchor="start" fill="#17292b">模型生成后，谁来决定是否放行？</text>
+<path d="M38 118H1162 M38 597H1162" stroke="#bfc9c3"/>
+<rect x="38" y="254" width="150" height="110" fill="#f2f1e9" stroke="#17292b" stroke-width="1.6" rx="7"/>
+<text x="113.0" y="301.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#17292b">76 道输入</text>
+<text x="113.0" y="331.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">相同题面</text>
+<path d="M188 285H214V197H246" stroke="#17292b" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#m17292b)"/>
+<rect x="250" y="150" width="240" height="94" fill="#f2f1e9" stroke="#17292b" stroke-width="1.6" rx="7"/>
+<text x="370.0" y="189.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#17292b">Qwen2.5 1.5B</text>
+<text x="370.0" y="219.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">llama.cpp · CPU 3 线程</text>
+<path d="M490 197H545" stroke="#17292b" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#m17292b)"/>
+<rect x="549" y="150" width="320" height="94" fill="#f2f1e9" stroke="#17292b" stroke-width="1.6" rx="7"/>
+<text x="709.0" y="189.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#17292b">v0.4   /   Meaning</text>
+<text x="709.0" y="219.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">原有角色、动作与量值校验</text>
+<path d="M869 197H943" stroke="#17292b" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#m17292b)"/>
+<rect x="947" y="150" width="214" height="94" fill="#f2f1e9" stroke="#17292b" stroke-width="1.6" rx="7"/>
+<text x="1054.0" y="189.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#17292b">基线答卷</text>
+<text x="1054.0" y="219.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">76 次独立生成</text>
+<path d="M370 244V297" stroke="#006861" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#m006861)"/>
+<rect x="250" y="301" width="240" height="119" fill="#ddf2ea" stroke="#006861" stroke-width="1.6" rx="7"/>
+<text x="370.0" y="337.5" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#006861">v0.5   /   Context</text>
+<text x="370.0" y="367.5" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">源句与模型原文</text>
+<text x="370.0" y="397.5" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">能否匹配完整句式？</text>
+<path d="M490 329H545" stroke="#006861" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#m006861)"/>
+<rect x="549" y="277" width="320" height="98" fill="#ddf2ea" stroke="#006861" stroke-width="1.6" rx="7"/>
+<text x="709.0" y="318.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#006861">匹配 → 按源句重建</text>
+<text x="709.0" y="348.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">语义角色 · 否定焦点 · 必要条件</text>
+<path d="M490 395H515V449H545" stroke="#006861" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#m006861)"/>
+<rect x="549" y="399" width="320" height="102" fill="#ddf2ea" stroke="#006861" stroke-width="1.6" rx="7"/>
+<text x="709.0" y="442.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#006861">未匹配 → 逐项校验</text>
+<text x="709.0" y="472.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">QuantityPatch → 速率与冲突</text>
+<path d="M869 329H943" stroke="#006861" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#m006861)"/>
+<path d="M869 449H943" stroke="#006861" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#m006861)"/>
+<rect x="947" y="277" width="214" height="224" fill="#ddf2ea" stroke="#006861" stroke-width="1.6" rx="7"/>
+<text x="1054.0" y="351.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#006861">新版答卷</text>
+<text x="1054.0" y="381.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">76 次独立生成</text>
+<text x="1054.0" y="411.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">放行或拦截</text>
+<text x="1054.0" y="441.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">均保留模型原文</text>
+<path d="M113 364V551H246" stroke="#aa4318" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#maa4318)"/>
+<rect x="250" y="520" width="240" height="62" fill="#faece2" stroke="#aa4318" stroke-width="1.6" rx="7"/>
+<text x="370.0" y="558.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#aa4318">FIH   /   EDGE_ONLY</text>
+<path d="M490 551H545" stroke="#aa4318" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#maa4318)"/>
+<rect x="549" y="520" width="320" height="62" fill="#faece2" stroke="#aa4318" stroke-width="1.6" rx="7"/>
+<text x="709.0" y="558.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#aa4318">固件服务 · 不加自研校验</text>
+<path d="M869 551H943" stroke="#aa4318" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#maa4318)"/>
+<rect x="947" y="520" width="214" height="62" fill="#faece2" stroke="#aa4318" stroke-width="1.6" rx="7"/>
+<text x="1054.0" y="558.0" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#aa4318">76 份固件原答</text>
+<text x="38" y="648" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#17292b">电脑端盲评</text>
+<text x="221" y="648" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="18" font-weight="500" text-anchor="start" fill="#17292b">48 道盲题 × 3 路 → 144 次推理 → 合并同题相同的原答和终答 → 82 份匿名候选 → 评分后揭盲</text>
+<text x="221" y="689" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="500" text-anchor="start" fill="#50615e">两版自研交替运行。参考译文、207 组反例、384 组格式变化与两项新候选均未装入实测 APK。</text>
+</svg>

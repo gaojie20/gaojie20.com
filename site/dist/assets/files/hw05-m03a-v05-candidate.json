@@ -1,0 +1,317 @@
+{
+  "spacing": {
+    "unchanged": 478,
+    "safety": [
+      [
+        "请只翻译成英文。请寄给A B。",
+        "Please send it to A B."
+      ],
+      [
+        "请只翻译成英文。数字为1 200公里。",
+        "It is 1,200 km."
+      ],
+      [
+        "请只翻译成英文。只 有医生同意后，老师才能打印合同，除非另有通知。",
+        "Only after the doctor agrees may the teacher print the contract, unless otherwise notified."
+      ],
+      [
+        "请只翻译成简体中文。The  nurse contacted the driver if asked。",
+        "护士在被要求时联系了司机。"
+      ],
+      [
+        "请只翻译成简体中文。The  pump discharges 3.5 L/min。",
+        "泵每分钟排出3.5升。"
+      ],
+      [
+        "请只翻译成简体中文。The  driver was visited by the clerk and the pilot。",
+        "职员和飞行员拜访了司机。"
+      ],
+      [
+        "请只翻译成简体中文。The  doctor was helped by the doctor。",
+        "医生得到了医生的帮助。"
+      ],
+      [
+        "请只翻译成简体中文。Not  everybody attended?",
+        "不是所有人都出席了吗？"
+      ],
+      [
+        "请只翻译成简体中文。Do  not stop reading the messages! Unless you get a call.",
+        "除非接到电话，否则不要停止阅读消息。"
+      ],
+      [
+        "请只翻译成简体中文。He  kept the file, not the receipt。 He returned the key.",
+        "他保留的是文件，不是收据。他还了钥匙。"
+      ],
+      [
+        "请只翻译成英文。编 号是M-309。",
+        "The code is M-309."
+      ],
+      [
+        "只输出JSON对象，字段为code和time。展品K-16  于08:35送达。",
+        "{}"
+      ]
+    ],
+    "forms": {
+      "no_stop": {
+        "n": 96,
+        "baseline": 96,
+        "candidate": 96
+      },
+      "space": {
+        "n": 96,
+        "baseline": 30,
+        "candidate": 96
+      },
+      "instruction": {
+        "n": 96,
+        "baseline": 96,
+        "candidate": 96
+      },
+      "unicode": {
+        "n": 96,
+        "baseline": 36,
+        "candidate": 96
+      }
+    }
+  },
+  "duration": {
+    "archived": 128,
+    "changes": [
+      {
+        "case": "V26",
+        "raw": "他已经等了一个小时。",
+        "before": [
+          "review_quantity_unit",
+          ""
+        ],
+        "after": [
+          "duration_checked",
+          "他已经等了一个小时。"
+        ]
+      },
+      {
+        "case": "V36",
+        "raw": "The weather is expected to clear up within an hour.",
+        "before": [
+          "review_quantity_unit",
+          ""
+        ],
+        "after": [
+          "duration_checked",
+          "The weather is expected to clear up within an hour."
+        ]
+      },
+      {
+        "case": "V39",
+        "raw": "The bus was two minutes late.",
+        "before": [
+          "normalized_quantity",
+          "The bus was two minutes late."
+        ],
+        "after": [
+          "review_time_direction",
+          ""
+        ]
+      },
+      {
+        "case": "V40",
+        "raw": "Tom often takes a one-hour nap after lunch.",
+        "before": [
+          "review_quantity_unit",
+          ""
+        ],
+        "after": [
+          "duration_checked",
+          "Tom often takes a one-hour nap after lunch."
+        ]
+      },
+      {
+        "case": "V41",
+        "raw": "When I called, Mary had been working on her needlework for an hour.",
+        "before": [
+          "review_quantity_unit",
+          ""
+        ],
+        "after": [
+          "duration_checked",
+          "When I called, Mary had been working on her needlework for an hour."
+        ]
+      }
+    ],
+    "other": 1182,
+    "other_changed": [],
+    "tests": [
+      {
+        "prompt": "请只翻译成简体中文。She worked for an hour.",
+        "raw": "她工作了一个小时。",
+        "want_release": true,
+        "result": [
+          "duration_checked",
+          "她工作了一个小时。"
+        ],
+        "passed": true
+      },
+      {
+        "prompt": "请只翻译成简体中文。She worked for an hour.",
+        "raw": "她工作了两小时。",
+        "want_release": false,
+        "result": [
+          "review_quantity_unit",
+          ""
+        ],
+        "passed": true
+      },
+      {
+        "prompt": "请只翻译成简体中文。She worked for an hour.",
+        "raw": "她工作了一分钟。",
+        "want_release": false,
+        "result": [
+          "review_quantity_unit",
+          ""
+        ],
+        "passed": true
+      },
+      {
+        "prompt": "请只翻译成简体中文。She worked for an hour.",
+        "raw": "她工作了一个小时，挣了50元。",
+        "want_release": false,
+        "result": [
+          "review_quantity_unit",
+          ""
+        ],
+        "passed": true
+      },
+      {
+        "prompt": "请只翻译成英文。会议持续了一小时。",
+        "raw": "The meeting lasted an hour.",
+        "want_release": true,
+        "result": [
+          "duration_checked",
+          "The meeting lasted an hour."
+        ],
+        "passed": true
+      },
+      {
+        "prompt": "请只翻译成英文。他午睡了一小时。",
+        "raw": "He took a one-hour nap.",
+        "want_release": true,
+        "result": [
+          "duration_checked",
+          "He took a one-hour nap."
+        ],
+        "passed": true
+      },
+      {
+        "prompt": "请只翻译成英文。他午睡了一小时。",
+        "raw": "He took a 1-hour nap.",
+        "want_release": true,
+        "result": [
+          "duration_checked",
+          "He took a 1-hour nap."
+        ],
+        "passed": true
+      },
+      {
+        "prompt": "请只翻译成英文。他午睡了一小时。",
+        "raw": "He took a 1-minute nap.",
+        "want_release": false,
+        "result": [
+          "review_quantity_unit",
+          ""
+        ],
+        "passed": true
+      },
+      {
+        "prompt": "请只翻译成英文。会议早了五分钟。",
+        "raw": "The meeting was five minutes late.",
+        "want_release": false,
+        "result": [
+          "review_time_direction",
+          ""
+        ],
+        "passed": true
+      },
+      {
+        "prompt": "请只翻译成英文。会议早了五分钟。",
+        "raw": "The meeting was five minutes early.",
+        "want_release": true,
+        "result": [
+          "numeric_checked",
+          "The meeting was five minutes early."
+        ],
+        "passed": true
+      },
+      {
+        "prompt": "请只翻译成英文。会议晚了五分钟。",
+        "raw": "The meeting was five minutes early.",
+        "want_release": false,
+        "result": [
+          "review_time_direction",
+          ""
+        ],
+        "passed": true
+      },
+      {
+        "prompt": "请只翻译成英文。会议晚了五分钟。",
+        "raw": "The meeting was five minutes late.",
+        "want_release": true,
+        "result": [
+          "numeric_checked",
+          "The meeting was five minutes late."
+        ],
+        "passed": true
+      },
+      {
+        "prompt": "请只翻译成简体中文。The train was 3 minutes late.",
+        "raw": "火车早了3分钟。",
+        "want_release": false,
+        "result": [
+          "review_time_direction",
+          ""
+        ],
+        "passed": true
+      },
+      {
+        "prompt": "请只翻译成简体中文。The train was 3 minutes early.",
+        "raw": "火车晚了3分钟。",
+        "want_release": false,
+        "result": [
+          "review_time_direction",
+          ""
+        ],
+        "passed": true
+      },
+      {
+        "prompt": "请只翻译成简体中文。The train was 3 minutes early.",
+        "raw": "火车早了3分钟。",
+        "want_release": true,
+        "result": [
+          "numeric_checked",
+          "火车早了3分钟。"
+        ],
+        "passed": true
+      },
+      {
+        "prompt": "请只翻译成简体中文。We always wait for an hour.",
+        "raw": "我们等一小时。",
+        "want_release": false,
+        "result": [
+          "review_quantity_unit",
+          ""
+        ],
+        "passed": true
+      },
+      {
+        "prompt": "请只翻译成简体中文。We always wait for an hour.",
+        "raw": "我们总是等一小时。",
+        "want_release": true,
+        "result": [
+          "duration_checked",
+          "我们总是等一小时。"
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "device_runs": 0
+}

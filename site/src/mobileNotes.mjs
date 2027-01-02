@@ -42,7 +42,10 @@ const notes=[
  ['Did action checks improve blind translations?','Run both CPU versions and FIH on MA1, mask the source of translations and score regression prompts separately.','Both CPU versions passed 15/18 blind prompts and FIH passed 13. Regression passes were 24, 26 and 10 of 26, respectively.','All 40 follow-up runs are complete. Next, test roles, negation and units.']],
  ['m03a-v04','M03-A · v0.4','2027-01-02',
  ['自研引擎 v0.4 多过 4 题，盲测为何少过 1 题？','52 道题分别运行 v0.3、v0.4 与 FIH。隐藏来源评阅 32 道新盲题，另查 95 组正误样本。','v0.4 修复了三道旧错题和两道人物关系题，却误拦了“兩個小時”的正确译文。独立盲测中 v0.3 通过 28 题，v0.4 与 FIH 各通过 27 题。','换新题验证数词、否定范围与条件关系，加入第二位评阅者。'],
- ['Why did v0.4 gain four passes but lose one on blind prompts?','Compare v0.3, v0.4 and FIH on 52 prompts. Grade 32 fresh prompts with sources hidden and test 95 paired examples separately.','Version 0.4 fixed three past errors and two ownership prompts but held a correct translation of “two hours”. On blind prompts v0.3 passed 28, v0.4 and FIH each passed 27.','Test number words, negation and conditions on new prompts with a second reviewer.']]
+ ['Why did v0.4 gain four passes but lose one on blind prompts?','Compare v0.3, v0.4 and FIH on 52 prompts. Grade 32 fresh prompts with sources hidden and test 95 paired examples separately.','Version 0.4 fixed three past errors and two ownership prompts but held a correct translation of “two hours”. On blind prompts v0.3 passed 28, v0.4 and FIH each passed 27.','Test number words, negation and conditions on new prompts with a second reviewer.']],
+ ['m03a-v05','M03-A · v0.5','2027-01-02',
+ ['自研引擎 v0.5 多过 11 题，盲测为何持平？','用同一台 MAG1 比较 v0.4、v0.5 与 FIH 的 76 道答卷。另测 207 组正误配对和 384 组格式变化。','v0.5 在 16 道定向题和 12 道旧题上全部通过。48 道独立盲题中，两版自研都通过 33 题，FIH 通过 29 题。新版误拦了 4 份正确译文。','用新盲题验证时间方向和空格容错，同时记录原答、误拦与错放。'],
+ ['Why did v0.5 gain 11 passes but tie on blind prompts?','Compare 76 prompts across v0.4, v0.5 and FIH on MAG1, plus 207 contrast pairs and 384 format variants.','Version 0.5 passed all 16 targeted and 12 regression prompts. On 48 blind prompts, both local engines passed 33 and FIH passed 29. Four correct translations were withheld by v0.5.','Test time direction and spacing on fresh prompts. Track raw grades, false holds and errors released.']]
 ];
 
 export function timeline(en,url,t){

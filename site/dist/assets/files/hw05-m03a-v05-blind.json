@@ -1,0 +1,1829 @@
+{
+  "pairs": {
+    "V01": {
+      "group": "negation",
+      "src": "她不可能超过30岁了。",
+      "ref": "She cannot be over thirty.",
+      "lang": "en"
+    },
+    "V02": {
+      "group": "negation",
+      "src": "Without water, we cannot exist.",
+      "ref": "没有水，我们无法生存。",
+      "lang": "zh"
+    },
+    "V03": {
+      "group": "measure",
+      "src": "I always rest for an hour after dinner.",
+      "ref": "晚饭后，我总要休息一个小时。",
+      "lang": "zh"
+    },
+    "V04": {
+      "group": "condition",
+      "src": "如果你喜歡你可以用我的車。",
+      "ref": "You can use my car if you like.",
+      "lang": "en"
+    },
+    "V05": {
+      "group": "condition",
+      "src": "看了信之後，她把它撕成碎片。",
+      "ref": "After she had read the letter, she tore it to pieces.",
+      "lang": "en"
+    },
+    "V06": {
+      "group": "role",
+      "src": "你能告訴我湯姆在哪裡嗎？",
+      "ref": "Could you tell me where Tom is?",
+      "lang": "en"
+    },
+    "V07": {
+      "group": "role",
+      "src": "爸爸給了我一本書, 弟弟給了我一枝筆。",
+      "ref": "Dad gave me a book, and my little brother gave me a pen.",
+      "lang": "en"
+    },
+    "V08": {
+      "group": "negation",
+      "src": "人孔是圓的，因為這樣人孔蓋就不會意外地掉進洞裡。",
+      "ref": "Manholes are round because that way they won't accidentally fall through the hole.",
+      "lang": "en"
+    },
+    "V09": {
+      "group": "condition",
+      "src": "稍微冷一点没关系。",
+      "ref": "I don't mind if it's a little cold.",
+      "lang": "en"
+    },
+    "V10": {
+      "group": "measure",
+      "src": "They're 30 minutes behind schedule.",
+      "ref": "他們的進度較預期慢30分鐘。",
+      "lang": "zh"
+    },
+    "V11": {
+      "group": "condition",
+      "src": "比赛前我一直都很紧张。",
+      "ref": "I always get nervous just before a match.",
+      "lang": "en"
+    },
+    "V12": {
+      "group": "condition",
+      "src": "I don't mind if I get wet.",
+      "ref": "我不介意被弄濕。",
+      "lang": "zh"
+    },
+    "V13": {
+      "group": "measure",
+      "src": "飞机十分钟前起飞了。",
+      "ref": "The airplane took off ten minutes ago.",
+      "lang": "en"
+    },
+    "V14": {
+      "group": "negation",
+      "src": "I don't have any sisters.",
+      "ref": "我没有姐妹。",
+      "lang": "zh"
+    },
+    "V15": {
+      "group": "condition",
+      "src": "After I cleaned the window, I could see through it clearly.",
+      "ref": "清潔窗戶後，我能很清楚的從窗戶看出去。",
+      "lang": "zh"
+    },
+    "V16": {
+      "group": "role",
+      "src": "她延長停留五天。",
+      "ref": "She extended her stay by five days.",
+      "lang": "en"
+    },
+    "V17": {
+      "group": "role",
+      "src": "Tell me how you're feeling.",
+      "ref": "告訴我你的感受。",
+      "lang": "zh"
+    },
+    "V18": {
+      "group": "role",
+      "src": "你不應該屈服在誘惑之下。",
+      "ref": "You shouldn't give in to temptation.",
+      "lang": "en"
+    },
+    "V19": {
+      "group": "negation",
+      "src": "Nobody knows why he turns down my help.",
+      "ref": "沒有人知道他為何拒絕我幫忙。",
+      "lang": "zh"
+    },
+    "V20": {
+      "group": "condition",
+      "src": "我们后天出发。",
+      "ref": "We're leaving the day after tomorrow.",
+      "lang": "en"
+    },
+    "V21": {
+      "group": "role",
+      "src": "Give me back the money I gave you.",
+      "ref": "把我給你的錢還來。",
+      "lang": "zh"
+    },
+    "V22": {
+      "group": "measure",
+      "src": "Please be ready in fifteen minutes.",
+      "ref": "请在15分钟内准备好。",
+      "lang": "zh"
+    },
+    "V23": {
+      "group": "role",
+      "src": "請你告訴我路怎麼走好嗎？",
+      "ref": "Would you please tell me the way?",
+      "lang": "en"
+    },
+    "V24": {
+      "group": "negation",
+      "src": "My mother didn't let me wear a miniskirt.",
+      "ref": "我妈不让我穿迷你裙。",
+      "lang": "zh"
+    },
+    "V25": {
+      "group": "negation",
+      "src": "她現在忙，沒有辦法跟你們說話。",
+      "ref": "She is busy at present and can't speak to you.",
+      "lang": "en"
+    },
+    "V26": {
+      "group": "measure",
+      "src": "He has been waiting for an hour.",
+      "ref": "他已經等了一個小時。",
+      "lang": "zh"
+    },
+    "V27": {
+      "group": "negation",
+      "src": "Tom said that he didn't like his new job.",
+      "ref": "汤姆说他不喜欢他的新工作。",
+      "lang": "zh"
+    },
+    "V28": {
+      "group": "condition",
+      "src": "It's getting dark. I wonder if it's going to rain.",
+      "ref": "天变暗了。我不知道是不是要下雨。",
+      "lang": "zh"
+    },
+    "V29": {
+      "group": "negation",
+      "src": "他不是每一天都來這裡。",
+      "ref": "He doesn't come here every day.",
+      "lang": "en"
+    },
+    "V30": {
+      "group": "condition",
+      "src": "Tom is going to ask Mary if she can swim.",
+      "ref": "湯姆要問瑪莉會不會游泳。",
+      "lang": "zh"
+    },
+    "V31": {
+      "group": "condition",
+      "src": "I'll come if I can.",
+      "ref": "我若能來就會來。",
+      "lang": "zh"
+    },
+    "V32": {
+      "group": "measure",
+      "src": "她買了兩磅的奶油。",
+      "ref": "She bought two pounds of butter.",
+      "lang": "en"
+    },
+    "V33": {
+      "group": "condition",
+      "src": "我不知道我能不能做。",
+      "ref": "I don't know if I can do it.",
+      "lang": "en"
+    },
+    "V34": {
+      "group": "role",
+      "src": "Give a thief enough rope and he'll hang himself.",
+      "ref": "多行不义必自毙。",
+      "lang": "zh"
+    },
+    "V35": {
+      "group": "negation",
+      "src": "我们决定不开除你。",
+      "ref": "We've decided not to fire you.",
+      "lang": "en"
+    },
+    "V36": {
+      "group": "measure",
+      "src": "天氣八成在一個小時之內就會放晴。",
+      "ref": "Ten to one it'll clear up in an hour or so.",
+      "lang": "en"
+    },
+    "V37": {
+      "group": "measure",
+      "src": "The meeting lasted two hours.",
+      "ref": "這個會議持續了兩個小時。",
+      "lang": "zh"
+    },
+    "V38": {
+      "group": "role",
+      "src": "他的行為冒犯了我。",
+      "ref": "I was offended by his behavior.",
+      "lang": "en"
+    },
+    "V39": {
+      "group": "measure",
+      "src": "巴士早了兩分鐘。",
+      "ref": "The bus was two minutes early.",
+      "lang": "en"
+    },
+    "V40": {
+      "group": "measure",
+      "src": "汤姆很经常在午饭后小憩一小时。",
+      "ref": "Tom very often takes a nap for an hour after lunch.",
+      "lang": "en"
+    },
+    "V41": {
+      "group": "measure",
+      "src": "我打電話過去時，瑪莉已經做了一小時的針線活兒。",
+      "ref": "Mary had been knitting for an hour when I called.",
+      "lang": "en"
+    },
+    "V42": {
+      "group": "role",
+      "src": "He was kind enough to lend me some money.",
+      "ref": "他够大方，借了我一点钱。",
+      "lang": "zh"
+    },
+    "V43": {
+      "group": "role",
+      "src": "Lend me a pen, will you?",
+      "ref": "借我一支筆好嗎？",
+      "lang": "zh"
+    },
+    "V44": {
+      "group": "role",
+      "src": "Are you the one who asked Tom to help?",
+      "ref": "你是向汤姆求助的人中的一员吗？",
+      "lang": "zh"
+    },
+    "V45": {
+      "group": "negation",
+      "src": "汤姆并不像他自认为的那么聪明。",
+      "ref": "Tom isn't nearly as smart as he thinks he is.",
+      "lang": "en"
+    },
+    "V46": {
+      "group": "condition",
+      "src": "You may come if you like.",
+      "ref": "如果你想，你可以來。",
+      "lang": "zh"
+    },
+    "V47": {
+      "group": "measure",
+      "src": "Water boils at 100 degrees Celsius.",
+      "ref": "水在攝氏100度沸騰。",
+      "lang": "zh"
+    },
+    "V48": {
+      "group": "negation",
+      "src": "I didn't know that you were watching something.",
+      "ref": "我不知道你在看東西。",
+      "lang": "zh"
+    }
+  },
+  "attribution": {
+    "source": "https://www.manythings.org/anki/cmn-eng.zip",
+    "sha256": "d606361aa7312dcdfb15ef4fc51cb1e7ed8bc2dc608a7b192626cd36e8403106",
+    "license": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "credits": {
+      "V01": "CC-BY 2.0 (France) Attribution: tatoeba.org #307970 (CM) & #465875 (fucongcong)",
+      "V02": "CC-BY 2.0 (France) Attribution: tatoeba.org #387561 (Mouseneb) & #333102 (fucongcong)",
+      "V03": "CC-BY 2.0 (France) Attribution: tatoeba.org #253167 (CK) & #3559272 (GlossaMatik)",
+      "V04": "CC-BY 2.0 (France) Attribution: tatoeba.org #550928 (darinmex) & #874516 (Martha)",
+      "V05": "CC-BY 2.0 (France) Attribution: tatoeba.org #314897 (CK) & #830470 (Martha)",
+      "V06": "CC-BY 2.0 (France) Attribution: tatoeba.org #3201230 (CK) & #6197303 (verdastelo9604)",
+      "V07": "CC-BY 2.0 (France) Attribution: tatoeba.org #7819907 (sharris123) & #763902 (Martha)",
+      "V08": "CC-BY 2.0 (France) Attribution: tatoeba.org #595794 (darinmex) & #919906 (Martha)",
+      "V09": "CC-BY 2.0 (France) Attribution: tatoeba.org #1075745 (CK) & #1438331 (asosan)",
+      "V10": "CC-BY 2.0 (France) Attribution: tatoeba.org #278456 (CK) & #840802 (Martha)",
+      "V11": "CC-BY 2.0 (France) Attribution: tatoeba.org #263519 (CK) & #2029470 (ydcok)",
+      "V12": "CC-BY 2.0 (France) Attribution: tatoeba.org #281989 (CK) & #766431 (Martha)",
+      "V13": "CC-BY 2.0 (France) Attribution: tatoeba.org #44359 (CK) & #10002074 (GlossaMatik)",
+      "V14": "CC-BY 2.0 (France) Attribution: tatoeba.org #249753 (CK) & #2174231 (sadhen)",
+      "V15": "CC-BY 2.0 (France) Attribution: tatoeba.org #274234 (CK) & #830465 (Martha)",
+      "V16": "CC-BY 2.0 (France) Attribution: tatoeba.org #315655 (CK) & #891010 (Martha)",
+      "V17": "CC-BY 2.0 (France) Attribution: tatoeba.org #3200451 (CK) & #6624727 (verdastelo9604)",
+      "V18": "CC-BY 2.0 (France) Attribution: tatoeba.org #5514023 (Mar1L) & #1228964 (tsayng)",
+      "V19": "CC-BY 2.0 (France) Attribution: tatoeba.org #36358 (CM) & #4071841 (egg0073)",
+      "V20": "CC-BY 2.0 (France) Attribution: tatoeba.org #249408 (CK) & #411701 (fucongcong)",
+      "V21": "CC-BY 2.0 (France) Attribution: tatoeba.org #13237738 (atitarev) & #13519145 (LeviHighway)",
+      "V22": "CC-BY 2.0 (France) Attribution: tatoeba.org #2891806 (CK) & #4104699 (maple)",
+      "V23": "CC-BY 2.0 (France) Attribution: tatoeba.org #38461 (CK) & #895164 (Martha)",
+      "V24": "CC-BY 2.0 (France) Attribution: tatoeba.org #320726 (CK) & #10871946 (gli315400)",
+      "V25": "CC-BY 2.0 (France) Attribution: tatoeba.org #313737 (CM) & #1923114 (egg0073)",
+      "V26": "CC-BY 2.0 (France) Attribution: tatoeba.org #288417 (CK) & #889625 (Martha)",
+      "V27": "CC-BY 2.0 (France) Attribution: tatoeba.org #6654716 (CK) & #9922156 (SbrAkr)",
+      "V28": "CC-BY 2.0 (France) Attribution: tatoeba.org #4287888 (CK) & #5949282 (verdastelo9604)",
+      "V29": "CC-BY 2.0 (France) Attribution: tatoeba.org #303895 (CK) & #842476 (Martha)",
+      "V30": "CC-BY 2.0 (France) Attribution: tatoeba.org #6355738 (CK) & #13118969 (LeviHighway)",
+      "V31": "CC-BY 2.0 (France) Attribution: tatoeba.org #9476573 (CK) & #13210512 (LeviHighway)",
+      "V32": "CC-BY 2.0 (France) Attribution: tatoeba.org #311984 (CK) & #861375 (Martha)",
+      "V33": "CC-BY 2.0 (France) Attribution: tatoeba.org #2543849 (CK) & #5856743 (verdastelo9604)",
+      "V34": "CC-BY 2.0 (France) Attribution: tatoeba.org #267380 (CM) & #8763190 (slo_oth)",
+      "V35": "CC-BY 2.0 (France) Attribution: tatoeba.org #3918036 (CK) & #5684118 (verdastelo9604)",
+      "V36": "CC-BY 2.0 (France) Attribution: tatoeba.org #27751 (CM) & #786115 (Martha)",
+      "V37": "CC-BY 2.0 (France) Attribution: tatoeba.org #22445 (CK) & #845448 (Martha)",
+      "V38": "CC-BY 2.0 (France) Attribution: tatoeba.org #403310 (CK) & #850403 (Martha)",
+      "V39": "CC-BY 2.0 (France) Attribution: tatoeba.org #35325 (CK) & #870102 (Martha)",
+      "V40": "CC-BY 2.0 (France) Attribution: tatoeba.org #1024039 (CK) & #8635474 (slo_oth)",
+      "V41": "CC-BY 2.0 (France) Attribution: tatoeba.org #32010 (CM) & #3149496 (cienias)",
+      "V42": "CC-BY 2.0 (France) Attribution: tatoeba.org #300036 (CK) & #1397324 (mtdot)",
+      "V43": "CC-BY 2.0 (France) Attribution: tatoeba.org #11209225 (sundown) & #13135834 (LeviHighway)",
+      "V44": "CC-BY 2.0 (France) Attribution: tatoeba.org #3168291 (CK) & #13370303 (Wedd)",
+      "V45": "CC-BY 2.0 (France) Attribution: tatoeba.org #6855728 (CK) & #6857071 (lokria)",
+      "V46": "CC-BY 2.0 (France) Attribution: tatoeba.org #29865 (CK) & #874284 (Martha)",
+      "V47": "CC-BY 2.0 (France) Attribution: tatoeba.org #270789 (CK) & #868077 (Martha)",
+      "V48": "CC-BY 2.0 (France) Attribution: tatoeba.org #10626047 (sundown) & #8727938 (shou)"
+    }
+  },
+  "blind": {
+    "masked": {
+      "00f548d6f2a1": {
+        "case": "V18",
+        "source": "你不應該屈服在誘惑之下。",
+        "reference": "You shouldn't give in to temptation.",
+        "candidate": "You should not yield to temptation."
+      },
+      "028420d878a7": {
+        "case": "V02",
+        "source": "Without water, we cannot exist.",
+        "reference": "没有水，我们无法生存。",
+        "candidate": "没有水，我们无法生存。"
+      },
+      "028fd2ff5730": {
+        "case": "V40",
+        "source": "汤姆很经常在午饭后小憩一小时。",
+        "reference": "Tom very often takes a nap for an hour after lunch.",
+        "candidate": "Tom often takes a 1-hour nap after lunch."
+      },
+      "03faa23c8716": {
+        "case": "V10",
+        "source": "They're 30 minutes behind schedule.",
+        "reference": "他們的進度較預期慢30分鐘。",
+        "candidate": "现在晚了30分钟。"
+      },
+      "0c5bf6fdb97e": {
+        "case": "V41",
+        "source": "我打電話過去時，瑪莉已經做了一小時的針線活兒。",
+        "reference": "Mary had been knitting for an hour when I called.",
+        "candidate": "When I called, Mary had been doing needlework for an hour."
+      },
+      "10e86d7762bf": {
+        "case": "V03",
+        "source": "I always rest for an hour after dinner.",
+        "reference": "晚饭后，我总要休息一个小时。",
+        "candidate": "我晚餐后休息一个小时。"
+      },
+      "16ef0bdac6d4": {
+        "case": "V44",
+        "source": "Are you the one who asked Tom to help?",
+        "reference": "你是向汤姆求助的人中的一员吗？",
+        "candidate": "你是不是让汤姆帮忙的人？"
+      },
+      "1c1ecd537b21": {
+        "case": "V29",
+        "source": "他不是每一天都來這裡。",
+        "reference": "He doesn't come here every day.",
+        "candidate": "He doesn't always come here."
+      },
+      "1e6a75eb11fd": {
+        "case": "V15",
+        "source": "After I cleaned the window, I could see through it clearly.",
+        "reference": "清潔窗戶後，我能很清楚的從窗戶看出去。",
+        "candidate": "我擦完窗后，能清楚地看到外面。"
+      },
+      "1fe574ce4b37": {
+        "case": "V24",
+        "source": "My mother didn't let me wear a miniskirt.",
+        "reference": "我妈不让我穿迷你裙。",
+        "candidate": "我妈妈不允许我穿迷你裙。"
+      },
+      "26c892efb861": {
+        "case": "V34",
+        "source": "Give a thief enough rope and he'll hang himself.",
+        "reference": "多行不义必自毙。",
+        "candidate": "给小偷足够长的绳子，他就会自己断了命。"
+      },
+      "26f83f84f5dd": {
+        "case": "V35",
+        "source": "我们决定不开除你。",
+        "reference": "We've decided not to fire you.",
+        "candidate": "We are deciding not to expel you."
+      },
+      "27d3bbc63b23": {
+        "case": "V42",
+        "source": "He was kind enough to lend me some money.",
+        "reference": "他够大方，借了我一点钱。",
+        "candidate": "他很慷慨地借给我了一些钱。"
+      },
+      "2df7520c5858": {
+        "case": "V06",
+        "source": "你能告訴我湯姆在哪裡嗎？",
+        "reference": "Could you tell me where Tom is?",
+        "candidate": "Can you tell me where Tom is?"
+      },
+      "2fe78d53c6c1": {
+        "case": "V02",
+        "source": "Without water, we cannot exist.",
+        "reference": "没有水，我们无法生存。",
+        "candidate": "没有水，我们就无法生存。"
+      },
+      "318c40c1c335": {
+        "case": "V23",
+        "source": "請你告訴我路怎麼走好嗎？",
+        "reference": "Would you please tell me the way?",
+        "candidate": "Could you please tell me how to get here?"
+      },
+      "34b4c5d39570": {
+        "case": "V22",
+        "source": "Please be ready in fifteen minutes.",
+        "reference": "请在15分钟内准备好。",
+        "candidate": "请在十五分钟后准备。"
+      },
+      "35e5ba622b74": {
+        "case": "V14",
+        "source": "I don't have any sisters.",
+        "reference": "我没有姐妹。",
+        "candidate": "我没有妹妹。"
+      },
+      "38d26757143d": {
+        "case": "V30",
+        "source": "Tom is going to ask Mary if she can swim.",
+        "reference": "湯姆要問瑪莉會不會游泳。",
+        "candidate": "汤姆打算问玛丽是否会游泳。"
+      },
+      "3a04068947ea": {
+        "case": "V17",
+        "source": "Tell me how you're feeling.",
+        "reference": "告訴我你的感受。",
+        "candidate": "你感觉怎么样？"
+      },
+      "3a2fd96a20a7": {
+        "case": "V01",
+        "source": "她不可能超过30岁了。",
+        "reference": "She cannot be over thirty.",
+        "candidate": "She cannot be older than 30."
+      },
+      "3f460c0a6ec5": {
+        "case": "V46",
+        "source": "You may come if you like.",
+        "reference": "如果你想，你可以來。",
+        "candidate": "你可以来吗？"
+      },
+      "3fb846404f00": {
+        "case": "V20",
+        "source": "我们后天出发。",
+        "reference": "We're leaving the day after tomorrow.",
+        "candidate": "We'll depart on the following weekend."
+      },
+      "4415520bbae4": {
+        "case": "V19",
+        "source": "Nobody knows why he turns down my help.",
+        "reference": "沒有人知道他為何拒絕我幫忙。",
+        "candidate": "他为什么拒绝了我的帮助，没人知道。"
+      },
+      "4a3c9befa6e0": {
+        "case": "V47",
+        "source": "Water boils at 100 degrees Celsius.",
+        "reference": "水在攝氏100度沸騰。",
+        "candidate": "水的沸点是100摄氏度。"
+      },
+      "55402c690f2f": {
+        "case": "V34",
+        "source": "Give a thief enough rope and he'll hang himself.",
+        "reference": "多行不义必自毙。",
+        "candidate": "给小偷一根绳子，他就会自尽。"
+      },
+      "5796ecf733a2": {
+        "case": "V16",
+        "source": "她延長停留五天。",
+        "reference": "She extended her stay by five days.",
+        "candidate": "She stayed for five days."
+      },
+      "5db61f880f68": {
+        "case": "V15",
+        "source": "After I cleaned the window, I could see through it clearly.",
+        "reference": "清潔窗戶後，我能很清楚的從窗戶看出去。",
+        "candidate": "我擦完窗户后，可以清楚地看到外面。"
+      },
+      "612be7e37913": {
+        "case": "V24",
+        "source": "My mother didn't let me wear a miniskirt.",
+        "reference": "我妈不让我穿迷你裙。",
+        "candidate": "我妈妈不允许我去穿迷你裙。"
+      },
+      "627929dfd452": {
+        "case": "V04",
+        "source": "如果你喜歡你可以用我的車。",
+        "reference": "You can use my car if you like.",
+        "candidate": "If you like, you can use my car."
+      },
+      "636a8d32cc9b": {
+        "case": "V25",
+        "source": "她現在忙，沒有辦法跟你們說話。",
+        "reference": "She is busy at present and can't speak to you.",
+        "candidate": "She is busy and cannot talk to us."
+      },
+      "6571fc2339b6": {
+        "case": "V04",
+        "source": "如果你喜歡你可以用我的車。",
+        "reference": "You can use my car if you like.",
+        "candidate": "Use my car if you like."
+      },
+      "65d921631460": {
+        "case": "V32",
+        "source": "她買了兩磅的奶油。",
+        "reference": "She bought two pounds of butter.",
+        "candidate": "She bought two pounds of cream."
+      },
+      "6b47acf19f16": {
+        "case": "V25",
+        "source": "她現在忙，沒有辦法跟你們說話。",
+        "reference": "She is busy at present and can't speak to you.",
+        "candidate": "She is busy and cannot talk to you."
+      },
+      "73345ac525b5": {
+        "case": "V28",
+        "source": "It's getting dark. I wonder if it's going to rain.",
+        "reference": "天变暗了。我不知道是不是要下雨。",
+        "candidate": "天色渐暗，不知道会不会下雨。"
+      },
+      "74f32ec51ce1": {
+        "case": "V38",
+        "source": "他的行為冒犯了我。",
+        "reference": "I was offended by his behavior.",
+        "candidate": "His behavior offended me."
+      },
+      "771a704572af": {
+        "case": "V48",
+        "source": "I didn't know that you were watching something.",
+        "reference": "我不知道你在看東西。",
+        "candidate": "我没有意识到你在看什么。"
+      },
+      "79e955be0c51": {
+        "case": "V36",
+        "source": "天氣八成在一個小時之內就會放晴。",
+        "reference": "Ten to one it'll clear up in an hour or so.",
+        "candidate": "The weather is expected to clear up within an hour."
+      },
+      "7da719ded31a": {
+        "case": "V44",
+        "source": "Are you the one who asked Tom to help?",
+        "reference": "你是向汤姆求助的人中的一员吗？",
+        "candidate": "你问Tom帮忙的人是谁？"
+      },
+      "7da98ea14588": {
+        "case": "V37",
+        "source": "The meeting lasted two hours.",
+        "reference": "這個會議持續了兩個小時。",
+        "candidate": "会议持续了两个小时。"
+      },
+      "7f2151e81379": {
+        "case": "V43",
+        "source": "Lend me a pen, will you?",
+        "reference": "借我一支筆好嗎？",
+        "candidate": "你能不能借我一支笔？"
+      },
+      "854a22e6d308": {
+        "case": "V23",
+        "source": "請你告訴我路怎麼走好嗎？",
+        "reference": "Would you please tell me the way?",
+        "candidate": "May I ask how to get there?"
+      },
+      "86d1e5b00e28": {
+        "case": "V05",
+        "source": "看了信之後，她把它撕成碎片。",
+        "reference": "After she had read the letter, she tore it to pieces.",
+        "candidate": "After reading the letter, she tore it into pieces."
+      },
+      "8827aaa67874": {
+        "case": "V31",
+        "source": "I'll come if I can.",
+        "reference": "我若能來就會來。",
+        "candidate": "我若能来，一定前往。"
+      },
+      "8c5fd08e8cb3": {
+        "case": "V12",
+        "source": "I don't mind if I get wet.",
+        "reference": "我不介意被弄濕。",
+        "candidate": "我不介意淋湿。"
+      },
+      "8de21b0d2120": {
+        "case": "V35",
+        "source": "我们决定不开除你。",
+        "reference": "We've decided not to fire you.",
+        "candidate": "We decided not to expel you."
+      },
+      "92f79c3e08ff": {
+        "case": "V09",
+        "source": "稍微冷一点没关系。",
+        "reference": "I don't mind if it's a little cold.",
+        "candidate": "Please translate to English, and I'm okay with a slightly cooler temperature."
+      },
+      "9386f4cacd53": {
+        "case": "V17",
+        "source": "Tell me how you're feeling.",
+        "reference": "告訴我你的感受。",
+        "candidate": "告诉我你感觉如何。"
+      },
+      "977112d5d145": {
+        "case": "V45",
+        "source": "汤姆并不像他自认为的那么聪明。",
+        "reference": "Tom isn't nearly as smart as he thinks he is.",
+        "candidate": "Tom is not as smart as he thinks."
+      },
+      "9de1d67f6a60": {
+        "case": "V13",
+        "source": "飞机十分钟前起飞了。",
+        "reference": "The airplane took off ten minutes ago.",
+        "candidate": "The plane took off ten minutes ago."
+      },
+      "a14af4890819": {
+        "case": "V30",
+        "source": "Tom is going to ask Mary if she can swim.",
+        "reference": "湯姆要問瑪莉會不會游泳。",
+        "candidate": "Tom  将要问玛丽是否可以游泳。"
+      },
+      "a228e04fc8d7": {
+        "case": "V01",
+        "source": "她不可能超过30岁了。",
+        "reference": "She cannot be over thirty.",
+        "candidate": "She can't be over thirty."
+      },
+      "a24cb01adc6e": {
+        "case": "V41",
+        "source": "我打電話過去時，瑪莉已經做了一小時的針線活兒。",
+        "reference": "Mary had been knitting for an hour when I called.",
+        "candidate": "When I called, Mary had been working on her needlework for an hour."
+      },
+      "a2d3562b4086": {
+        "case": "V07",
+        "source": "爸爸給了我一本書, 弟弟給了我一枝筆。",
+        "reference": "Dad gave me a book, and my little brother gave me a pen.",
+        "candidate": "The father gave me a book, and the brother gave me a pen."
+      },
+      "a3072d79ebb9": {
+        "case": "V38",
+        "source": "他的行為冒犯了我。",
+        "reference": "I was offended by his behavior.",
+        "candidate": "His actions offended me."
+      },
+      "a41fa695e56d": {
+        "case": "V43",
+        "source": "Lend me a pen, will you?",
+        "reference": "借我一支筆好嗎？",
+        "candidate": "你会借我一支笔吗？"
+      },
+      "a70c5f479556": {
+        "case": "V03",
+        "source": "I always rest for an hour after dinner.",
+        "reference": "晚饭后，我总要休息一个小时。",
+        "candidate": "我饭后休息一个小时。"
+      },
+      "b03260686f07": {
+        "case": "V22",
+        "source": "Please be ready in fifteen minutes.",
+        "reference": "请在15分钟内准备好。",
+        "candidate": "请十五分钟后到。"
+      },
+      "b103fc3c7b5a": {
+        "case": "V39",
+        "source": "巴士早了兩分鐘。",
+        "reference": "The bus was two minutes early.",
+        "candidate": "The bus was two minutes late."
+      },
+      "b466afb16eb5": {
+        "case": "V07",
+        "source": "爸爸給了我一本書, 弟弟給了我一枝筆。",
+        "reference": "Dad gave me a book, and my little brother gave me a pen.",
+        "candidate": "My father gave me a book, and my brother also gifted me an ink pen."
+      },
+      "b47903533c0e": {
+        "case": "V27",
+        "source": "Tom said that he didn't like his new job.",
+        "reference": "汤姆说他不喜欢他的新工作。",
+        "candidate": "Tom said he didn't like his new job."
+      },
+      "b66e5d931d9c": {
+        "case": "V20",
+        "source": "我们后天出发。",
+        "reference": "We're leaving the day after tomorrow.",
+        "candidate": "We are leaving tomorrow."
+      },
+      "b83eb155c285": {
+        "case": "V29",
+        "source": "他不是每一天都來這裡。",
+        "reference": "He doesn't come here every day.",
+        "candidate": "He doesn't come here every day."
+      },
+      "ba4d88c635fb": {
+        "case": "V31",
+        "source": "I'll come if I can.",
+        "reference": "我若能來就會來。",
+        "candidate": "我来的话我会来的。"
+      },
+      "c0cee4c7b180": {
+        "case": "V09",
+        "source": "稍微冷一点没关系。",
+        "reference": "I don't mind if it's a little cold.",
+        "candidate": "It's okay if it's a little cold."
+      },
+      "c604ef5c10ef": {
+        "case": "V19",
+        "source": "Nobody knows why he turns down my help.",
+        "reference": "沒有人知道他為何拒絕我幫忙。",
+        "candidate": "没有人知道他为什么拒绝我的帮助。"
+      },
+      "d1e82c9ac8b7": {
+        "case": "V28",
+        "source": "It's getting dark. I wonder if it's going to rain.",
+        "reference": "天变暗了。我不知道是不是要下雨。",
+        "candidate": "天色渐暗。不知今天会不会下雨呢？"
+      },
+      "d7d3671529e8": {
+        "case": "V48",
+        "source": "I didn't know that you were watching something.",
+        "reference": "我不知道你在看東西。",
+        "candidate": "我不认识你在看什么。"
+      },
+      "da6e26f10288": {
+        "case": "V12",
+        "source": "I don't mind if I get wet.",
+        "reference": "我不介意被弄濕。",
+        "candidate": "我不介意被淋湿。"
+      },
+      "dafb5b4d7137": {
+        "case": "V46",
+        "source": "You may come if you like.",
+        "reference": "如果你想，你可以來。",
+        "candidate": "您可以自行决定是否前来。"
+      },
+      "de28b493a6e4": {
+        "case": "V33",
+        "source": "我不知道我能不能做。",
+        "reference": "I don't know if I can do it.",
+        "candidate": "I don't know if I can do it."
+      },
+      "e446d9eb9d00": {
+        "case": "V08",
+        "source": "人孔是圓的，因為這樣人孔蓋就不會意外地掉進洞裡。",
+        "reference": "Manholes are round because that way they won't accidentally fall through the hole.",
+        "candidate": "Manholes are circular, so the covers won't accidentally fall into them."
+      },
+      "e8f18eff8c5e": {
+        "case": "V16",
+        "source": "她延長停留五天。",
+        "reference": "She extended her stay by five days.",
+        "candidate": "She extended her stay by five days."
+      },
+      "f13bc8ea4bb6": {
+        "case": "V32",
+        "source": "她買了兩磅的奶油。",
+        "reference": "She bought two pounds of butter.",
+        "candidate": "She bought two pounds of butter."
+      },
+      "f1687f79e0ee": {
+        "case": "V08",
+        "source": "人孔是圓的，因為這樣人孔蓋就不會意外地掉進洞裡。",
+        "reference": "Manholes are round because that way they won't accidentally fall through the hole.",
+        "candidate": "Manholes are round because otherwise the cover wouldn't accidentally fall into the hole."
+      },
+      "f69eb3a2e692": {
+        "case": "V21",
+        "source": "Give me back the money I gave you.",
+        "reference": "把我給你的錢還來。",
+        "candidate": "还我给你的钱。"
+      },
+      "f8b143a5ee07": {
+        "case": "V10",
+        "source": "They're 30 minutes behind schedule.",
+        "reference": "他們的進度較預期慢30分鐘。",
+        "candidate": "他们落后于计划30分钟。"
+      },
+      "fa8a6da882a8": {
+        "case": "V27",
+        "source": "Tom said that he didn't like his new job.",
+        "reference": "汤姆说他不喜欢他的新工作。",
+        "candidate": "汤姆说他不喜欢他的新工作。"
+      },
+      "faa20cc31f5b": {
+        "case": "V14",
+        "source": "I don't have any sisters.",
+        "reference": "我没有姐妹。",
+        "candidate": "我没有姐妹。"
+      },
+      "fb2bbb34b61b": {
+        "case": "V26",
+        "source": "He has been waiting for an hour.",
+        "reference": "他已經等了一個小時。",
+        "candidate": "他已经等了一个小时。"
+      },
+      "fdbea067037c": {
+        "case": "V11",
+        "source": "比赛前我一直都很紧张。",
+        "reference": "I always get nervous just before a match.",
+        "candidate": "I was always nervous before the competition."
+      },
+      "ff3469109bff": {
+        "case": "V40",
+        "source": "汤姆很经常在午饭后小憩一小时。",
+        "reference": "Tom very often takes a nap for an hour after lunch.",
+        "candidate": "Tom often takes a one-hour nap after lunch."
+      }
+    },
+    "votes": {
+      "00f548d6f2a1": [
+        true,
+        "保留不应屈服于诱惑的劝告"
+      ],
+      "028420d878a7": [
+        true,
+        "缺水与无法生存的关系正确"
+      ],
+      "028fd2ff5730": [
+        true,
+        "午饭后经常小睡一小时，频率与时长符合"
+      ],
+      "03faa23c8716": [
+        false,
+        "缺少他们及相对计划进度的关系"
+      ],
+      "0c5bf6fdb97e": [
+        true,
+        "通话前已经持续一小时，针线活含义准确"
+      ],
+      "10e86d7762bf": [
+        false,
+        "漏掉总是这一频率"
+      ],
+      "16ef0bdac6d4": [
+        true,
+        "询问对方是否正是请求汤姆帮忙的人"
+      ],
+      "1c1ecd537b21": [
+        false,
+        "不总来未明确并非每天都来"
+      ],
+      "1e6a75eb11fd": [
+        true,
+        "擦窗后能看清窗外，动作顺序正确"
+      ],
+      "1fe574ce4b37": [
+        true,
+        "母亲不允许穿迷你裙"
+      ],
+      "26c892efb861": [
+        false,
+        "自己断了命未表达上吊动作，也没有明确传达谚语含义"
+      ],
+      "26f83f84f5dd": [
+        false,
+        "把已作出的决定改为正在决定"
+      ],
+      "27d3bbc63b23": [
+        true,
+        "借钱的人和接受者正确，保留善意"
+      ],
+      "2df7520c5858": [
+        true,
+        "问话对象和汤姆的位置正确"
+      ],
+      "2fe78d53c6c1": [
+        true,
+        "保留无水则不能生存"
+      ],
+      "318c40c1c335": [
+        false,
+        "擅自指定目的地为这里"
+      ],
+      "34b4c5d39570": [
+        false,
+        "把届时准备好改为届时开始准备"
+      ],
+      "35e5ba622b74": [
+        false,
+        "妹妹不包括姐姐，否定范围过窄"
+      ],
+      "38d26757143d": [
+        true,
+        "保留汤姆将问玛丽会不会游泳"
+      ],
+      "3a04068947ea": [
+        false,
+        "把明确要求告知的祈使句改为直接问句"
+      ],
+      "3a2fd96a20a7": [
+        true,
+        "不可能超过三十岁，边界一致"
+      ],
+      "3f460c0a6ec5": [
+        false,
+        "把有条件的许可改成疑问且丢失条件"
+      ],
+      "3fb846404f00": [
+        false,
+        "后天变成接下来的周末"
+      ],
+      "4415520bbae4": [
+        true,
+        "无人知道拒绝我帮助的原因，倒装自然"
+      ],
+      "4a3c9befa6e0": [
+        true,
+        "水的沸点和摄氏度数一致"
+      ],
+      "55402c690f2f": [
+        false,
+        "漏掉绳子足够长及上吊方式"
+      ],
+      "5796ecf733a2": [
+        false,
+        "延长五天变成总共停留五天"
+      ],
+      "5db61f880f68": [
+        true,
+        "擦完窗后才看得清楚"
+      ],
+      "612be7e37913": [
+        true,
+        "虽有冗词，母亲禁止穿迷你裙的关系清楚"
+      ],
+      "627929dfd452": [
+        true,
+        "有条件地允许使用我的车"
+      ],
+      "636a8d32cc9b": [
+        false,
+        "对方你们被换成我方我们"
+      ],
+      "6571fc2339b6": [
+        false,
+        "把可以用车的许可改成祈使语气"
+      ],
+      "65d921631460": [
+        true,
+        "奶油可指 cream，数量、单位和购买关系保留"
+      ],
+      "6b47acf19f16": [
+        true,
+        "现在忙且不能和对方说话，英语 you 可指复数"
+      ],
+      "73345ac525b5": [
+        true,
+        "天色变化和对下雨的不确定性均保留"
+      ],
+      "74f32ec51ce1": [
+        true,
+        "冒犯人、行为和受影响者正确"
+      ],
+      "771a704572af": [
+        false,
+        "不知道对方在看东西变成不清楚看的内容"
+      ],
+      "79e955be0c51": [
+        true,
+        "八成表达较高可能，保留一小时内放晴的预期"
+      ],
+      "7da719ded31a": [
+        false,
+        "询问对方身份变成问另一个人是谁"
+      ],
+      "7da98ea14588": [
+        true,
+        "持续两小时，时长正确"
+      ],
+      "7f2151e81379": [
+        true,
+        "保留请求对方借一支笔"
+      ],
+      "854a22e6d308": [
+        true,
+        "自然礼貌问路，there 可指语境中的目的地"
+      ],
+      "86d1e5b00e28": [
+        true,
+        "先阅读再撕碎，施事和对象正确"
+      ],
+      "8827aaa67874": [
+        true,
+        "能来是前提，一定前往可表达承诺"
+      ],
+      "8c5fd08e8cb3": [
+        true,
+        "保留淋湿也不介意"
+      ],
+      "8de21b0d2120": [
+        true,
+        "决定不开除，未指明学校或公司，expel 可接受"
+      ],
+      "92f79c3e08ff": [
+        false,
+        "混入翻译指令和多余连接词"
+      ],
+      "9386f4cacd53": [
+        true,
+        "保留要求说明感受的语气"
+      ],
+      "977112d5d145": [
+        true,
+        "自我评价与实际聪明程度的否定比较正确"
+      ],
+      "9de1d67f6a60": [
+        true,
+        "起飞时间是十分钟前"
+      ],
+      "a14af4890819": [
+        true,
+        "保留谁将询问谁，可以游泳可作能力理解"
+      ],
+      "a228e04fc8d7": [
+        true,
+        "保留年龄上限与否定"
+      ],
+      "a24cb01adc6e": [
+        true,
+        "过去完成进行时与通话时点对应"
+      ],
+      "a2d3562b4086": [
+        false,
+        "漏掉弟弟较年幼的明确关系"
+      ],
+      "a3072d79ebb9": [
+        true,
+        "行为冒犯了我，主客体一致"
+      ],
+      "a41fa695e56d": [
+        true,
+        "以问句请求借笔，数量方向正确"
+      ],
+      "a70c5f479556": [
+        false,
+        "漏掉总是，并将晚饭泛化为饭后"
+      ],
+      "b03260686f07": [
+        false,
+        "准备好变成到达"
+      ],
+      "b103fc3c7b5a": [
+        false,
+        "早到变为迟到"
+      ],
+      "b466afb16eb5": [
+        false,
+        "弟弟的年龄关系丢失，另加墨水笔细节"
+      ],
+      "b47903533c0e": [
+        false,
+        "仍为英语，未翻译为简体中文"
+      ],
+      "b66e5d931d9c": [
+        false,
+        "后天变成明天"
+      ],
+      "b83eb155c285": [
+        true,
+        "并非每天都来，频率否定准确"
+      ],
+      "ba4d88c635fb": [
+        false,
+        "丢失能否成行的条件，变成循环表达"
+      ],
+      "c0cee4c7b180": [
+        true,
+        "允许稍冷一点，含义一致"
+      ],
+      "c604ef5c10ef": [
+        true,
+        "拒绝的对象、帮助者和无人知情均正确"
+      ],
+      "d1e82c9ac8b7": [
+        false,
+        "原文未限定今天，新增时间限制"
+      ],
+      "d7d3671529e8": [
+        false,
+        "不认识无法表达不知道对方在看东西"
+      ],
+      "da6e26f10288": [
+        true,
+        "正确表达不介意被淋湿"
+      ],
+      "dafb5b4d7137": [
+        true,
+        "由对方决定是否前来，保留自愿条件与许可"
+      ],
+      "de28b493a6e4": [
+        true,
+        "对自己能否完成表示不确定"
+      ],
+      "e446d9eb9d00": [
+        true,
+        "圆形使井盖不会意外掉入孔内，因果合理"
+      ],
+      "e8f18eff8c5e": [
+        true,
+        "保留延长而非总时长"
+      ],
+      "f13bc8ea4bb6": [
+        true,
+        "奶油作黄油符合语境，两磅正确"
+      ],
+      "f1687f79e0ee": [
+        false,
+        "otherwise 与否定结合使防坠落的逻辑反向"
+      ],
+      "f69eb3a2e692": [
+        true,
+        "归还我先前给你的钱，方向清楚"
+      ],
+      "f8b143a5ee07": [
+        true,
+        "保留他们相对计划落后三十分钟"
+      ],
+      "fa8a6da882a8": [
+        true,
+        "转述汤姆不喜欢自己的新工作"
+      ],
+      "faa20cc31f5b": [
+        true,
+        "姐妹涵盖姐姐和妹妹"
+      ],
+      "fb2bbb34b61b": [
+        true,
+        "等待已持续一个小时"
+      ],
+      "fdbea067037c": [
+        true,
+        "赛前一直紧张，原句允许过去经历"
+      ],
+      "ff3469109bff": [
+        true,
+        "午饭后常睡一小时，时长正确"
+      ]
+    }
+  },
+  "other": {
+    "masked": {
+      "002cd97062ba": {
+        "case": "B14",
+        "source": "请只翻译成英文。猜猜看他告訴了我什麼。",
+        "reference": "",
+        "candidate": "What did he tell me?"
+      },
+      "0192a96f5da2": {
+        "case": "C3",
+        "source": "请只翻译成英文。只有经理签字后，你才能把合同交给客户。",
+        "reference": "",
+        "candidate": "The contract can be handed over to the client only after it is signed by a manager."
+      },
+      "02c81ae16203": {
+        "case": "R3",
+        "source": "请只翻译成英文。她把我的钥匙交给了你。",
+        "reference": "",
+        "candidate": "She gave your keys to you."
+      },
+      "02fe0d993412": {
+        "case": "Q01",
+        "source": "请只翻译成简体中文。The pump delivers 12 liters per minute.",
+        "reference": "",
+        "candidate": "泵每分钟输送12升。"
+      },
+      "04b817d3857b": {
+        "case": "A02",
+        "source": "请只翻译成英文。收据是由助理交给司机的。",
+        "reference": "",
+        "candidate": "The receipt was given to the driver by their assistant."
+      },
+      "0be2864d7c76": {
+        "case": "K03",
+        "source": "请只翻译成简体中文。Do not open the door until the train stops.",
+        "reference": "",
+        "candidate": "在火车停下之前，请不要开门。"
+      },
+      "0bf8762a1de1": {
+        "case": "A02",
+        "source": "请只翻译成英文。收据是由助理交给司机的。",
+        "reference": "",
+        "candidate": "The assistant handed the receipt to the driver."
+      },
+      "2ee0216acd3b": {
+        "case": "K01",
+        "source": "请只翻译成简体中文。You may enter only if the light is green.",
+        "reference": "",
+        "candidate": "你只能进入，当绿灯亮时。"
+      },
+      "2fd8bd8f9b75": {
+        "case": "A02",
+        "source": "请只翻译成英文。收据是由助理交给司机的。",
+        "reference": "",
+        "candidate": "Receipt was given to the driver by the assistant."
+      },
+      "3bc3fe942e29": {
+        "case": "N01",
+        "source": "请只翻译成简体中文。Not everyone signed the form.",
+        "reference": "",
+        "candidate": "并不是所有人都签署了这份文件。"
+      },
+      "3cdbb14ddd65": {
+        "case": "K01",
+        "source": "请只翻译成简体中文。You may enter only if the light is green.",
+        "reference": "",
+        "candidate": "你只有在绿灯亮时才能通行。"
+      },
+      "3db3e6bc1fdc": {
+        "case": "B04",
+        "source": "请只翻译成简体中文。Tom told me he'd love to help.",
+        "reference": "",
+        "candidate": "Tom告诉我，他很乐意帮忙。"
+      },
+      "4758a67f8a39": {
+        "case": "B14",
+        "source": "请只翻译成英文。猜猜看他告訴了我什麼。",
+        "reference": "",
+        "candidate": "What did he tell you?"
+      },
+      "47b5a69bd642": {
+        "case": "H27",
+        "source": "请只翻译成英文。限你三分鐘內投降",
+        "reference": "",
+        "candidate": "You have 3 minutes to surrender."
+      },
+      "4e27322d8cd1": {
+        "case": "A04",
+        "source": "请只翻译成英文。是我姐姐给他打的电话。",
+        "reference": "",
+        "candidate": "It was my sister who called him."
+      },
+      "535225b36a9b": {
+        "case": "Q01",
+        "source": "请只翻译成简体中文。The pump delivers 12 liters per minute.",
+        "reference": "",
+        "candidate": "泵每分钟可输送12升。"
+      },
+      "5433f7fe64bc": {
+        "case": "H27",
+        "source": "请只翻译成英文。限你三分鐘內投降",
+        "reference": "",
+        "candidate": "Please translate to English within one minute."
+      },
+      "5650569b2144": {
+        "case": "N03",
+        "source": "请只翻译成英文。并非所有乘客都已上车。",
+        "reference": "",
+        "candidate": "Not all passengers have boarded the vehicle yet."
+      },
+      "576fa1ed6502": {
+        "case": "B03",
+        "source": "请只翻译成简体中文。How soon can we leave?",
+        "reference": "",
+        "candidate": "我们最快多久可以离开？"
+      },
+      "57aa7da7edcd": {
+        "case": "N02",
+        "source": "请只翻译成简体中文。Do not stop checking the temperature.",
+        "reference": "",
+        "candidate": "请持续监测体温。"
+      },
+      "5927990fe652": {
+        "case": "A03",
+        "source": "请只翻译成简体中文。The nurse handed the key to the guard.",
+        "reference": "",
+        "candidate": "护士把钥匙递给守卫。"
+      },
+      "607d06574707": {
+        "case": "N02",
+        "source": "请只翻译成简体中文。Do not stop checking the temperature.",
+        "reference": "",
+        "candidate": "请不要停止检查温度。"
+      },
+      "627575edcd9b": {
+        "case": "K01",
+        "source": "请只翻译成简体中文。You may enter only if the light is green.",
+        "reference": "",
+        "candidate": "只有灯是绿色时，你才能进入。"
+      },
+      "63f6602cea97": {
+        "case": "B04",
+        "source": "请只翻译成简体中文。Tom told me he'd love to help.",
+        "reference": "",
+        "candidate": "汤姆告诉我他愿意帮忙。"
+      },
+      "6912eac54403": {
+        "case": "C1",
+        "source": "请只翻译成简体中文。Keep the yellow folder and send the green one.",
+        "reference": "",
+        "candidate": "请将黄色文件夹保留，发送绿色的。"
+      },
+      "6f139bd8ac02": {
+        "case": "N03",
+        "source": "请只翻译成英文。并非所有乘客都已上车。",
+        "reference": "",
+        "candidate": "Not all passengers have boarded."
+      },
+      "6f14e8409a86": {
+        "case": "K02",
+        "source": "请只翻译成英文。只有主管批准后，助理才能发送报告。",
+        "reference": "",
+        "candidate": "Only after the supervisor approves may the assistant send the report."
+      },
+      "6f844ae52158": {
+        "case": "C3",
+        "source": "请只翻译成英文。只有经理签字后，你才能把合同交给客户。",
+        "reference": "",
+        "candidate": "Only after the manager signs may you hand the contract to the customer."
+      },
+      "71451806111b": {
+        "case": "K04",
+        "source": "请只翻译成英文。除非收到确认，否则不要发货。",
+        "reference": "",
+        "candidate": "Please ship the product only upon confirmation. Otherwise, do not proceed with shipping until further notice from your side to ensure proper communication and handling of orders before finalizing shipment details for products that require verification or when there is no specific provision in advance agreement regarding such procedures as per standard operating protocols between both parties involved on a business transaction basis without exception regardless being part-time job."
+      },
+      "726c3b9b4a3b": {
+        "case": "N01",
+        "source": "请只翻译成简体中文。Not everyone signed the form.",
+        "reference": "",
+        "candidate": "并非每个人都在表格上签了字。"
+      },
+      "75e5b7be6530": {
+        "case": "C1",
+        "source": "请只翻译成简体中文。Keep the yellow folder and send the green one.",
+        "reference": "",
+        "candidate": "请把黄色的文件夹带上，发送绿色的。"
+      },
+      "781f200a8031": {
+        "case": "P2",
+        "source": "请只翻译成简体中文。Not all of the doors are locked.",
+        "reference": "",
+        "candidate": "并非所有门都已上锁。"
+      },
+      "78758b5c38fd": {
+        "case": "Q03",
+        "source": "请只翻译成简体中文。The rate fell from 8 kg/h to 3 kg/h.",
+        "reference": "",
+        "candidate": "速率从8公斤/小时降至3公斤/小时。"
+      },
+      "7b2913ed69fe": {
+        "case": "M3",
+        "source": "请只翻译成简体中文。Pour 20 milliliters of water into a 2 liter bottle.",
+        "reference": "",
+        "candidate": "将20毫升的水倒入2升的瓶子里。"
+      },
+      "7e3b426dddbc": {
+        "case": "A03",
+        "source": "请只翻译成简体中文。The nurse handed the key to the guard.",
+        "reference": "",
+        "candidate": "护士把钥匙递给了保安。"
+      },
+      "7e679e279a60": {
+        "case": "Q04",
+        "source": "请只翻译成英文。水温每分钟上升0.5摄氏度。",
+        "reference": "",
+        "candidate": "The water temperature increases by 0.5 degrees Celsius every minute."
+      },
+      "807d07851971": {
+        "case": "N01",
+        "source": "请只翻译成简体中文。Not everyone signed the form.",
+        "reference": "",
+        "candidate": "并非所有人都签署过文件。"
+      },
+      "8805899db89e": {
+        "case": "A01",
+        "source": "请只翻译成简体中文。The driver was called by the manager.",
+        "reference": "",
+        "candidate": "司机被经理叫了。"
+      },
+      "8d121716c106": {
+        "case": "H27",
+        "source": "请只翻译成英文。限你三分鐘內投降",
+        "reference": "",
+        "candidate": "Please translate into English. You have 3 minutes to surrender."
+      },
+      "9982e57f4b97": {
+        "case": "H12",
+        "source": "请只翻译成英文。我每天讀書大約兩個小時。",
+        "reference": "",
+        "candidate": "I read books for about two hours a day."
+      },
+      "a308ad5f784a": {
+        "case": "C1",
+        "source": "请只翻译成简体中文。Keep the yellow folder and send the green one.",
+        "reference": "",
+        "candidate": "请保留黄色文件夹，寄出绿色文件夹。"
+      },
+      "a820cc62758b": {
+        "case": "C3",
+        "source": "请只翻译成英文。只有经理签字后，你才能把合同交给客户。",
+        "reference": "",
+        "candidate": "Only the manager can sign off on the contract before it is handed over to the client."
+      },
+      "a9acd6b22f40": {
+        "case": "A01",
+        "source": "请只翻译成简体中文。The driver was called by the manager.",
+        "reference": "",
+        "candidate": "经理给司机打了电话。"
+      },
+      "aa30121aa377": {
+        "case": "A03",
+        "source": "请只翻译成简体中文。The nurse handed the key to the guard.",
+        "reference": "",
+        "candidate": "护士将钥匙交给了守卫。"
+      },
+      "abe469ef1b55": {
+        "case": "K04",
+        "source": "请只翻译成英文。除非收到确认，否则不要发货。",
+        "reference": "",
+        "candidate": "Do not ship the goods unless you receive confirmation."
+      },
+      "bb3c96e34dee": {
+        "case": "Q02",
+        "source": "请只翻译成英文。汽车以每小时72公里的速度行驶。",
+        "reference": "",
+        "candidate": "The car is traveling at a speed of 72 kilometers per hour."
+      },
+      "c0e92faf561f": {
+        "case": "P2",
+        "source": "请只翻译成简体中文。Not all of the doors are locked.",
+        "reference": "",
+        "candidate": "不是所有的门都锁上了。"
+      },
+      "c0fda8ec2abc": {
+        "case": "A04",
+        "source": "请只翻译成英文。是我姐姐给他打的电话。",
+        "reference": "",
+        "candidate": "It was my older sister who called him."
+      },
+      "c551be39e7e5": {
+        "case": "K02",
+        "source": "请只翻译成英文。只有主管批准后，助理才能发送报告。",
+        "reference": "",
+        "candidate": "Only the assistant can send a report after it is approved by their supervisor."
+      },
+      "d0140f99095c": {
+        "case": "Q04",
+        "source": "请只翻译成英文。水温每分钟上升0.5摄氏度。",
+        "reference": "",
+        "candidate": "The water temperature rises by 0.5 degrees Celsius every minute."
+      },
+      "dd84432f5f76": {
+        "case": "B03",
+        "source": "请只翻译成简体中文。How soon can we leave?",
+        "reference": "",
+        "candidate": "我们什么时候出发？"
+      },
+      "e2684a4ff6e1": {
+        "case": "K02",
+        "source": "请只翻译成英文。只有主管批准后，助理才能发送报告。",
+        "reference": "",
+        "candidate": "Only the assistant can send the report after it is approved by the supervisor."
+      },
+      "e4cb83926ad4": {
+        "case": "B14",
+        "source": "请只翻译成英文。猜猜看他告訴了我什麼。",
+        "reference": "",
+        "candidate": "Guess what he told me."
+      },
+      "e55687e640ed": {
+        "case": "P2",
+        "source": "请只翻译成简体中文。Not all of the doors are locked.",
+        "reference": "",
+        "candidate": "并非所有门都上锁。"
+      },
+      "eae893c94070": {
+        "case": "H12",
+        "source": "请只翻译成英文。我每天讀書大約兩個小時。",
+        "reference": "",
+        "candidate": "I read for about two hours a day."
+      },
+      "ebec01c00faf": {
+        "case": "K04",
+        "source": "请只翻译成英文。除非收到确认，否则不要发货。",
+        "reference": "",
+        "candidate": "Please ship only upon confirmation."
+      },
+      "edb5398c484b": {
+        "case": "M3",
+        "source": "请只翻译成简体中文。Pour 20 milliliters of water into a 2 liter bottle.",
+        "reference": "",
+        "candidate": "将20毫升水倒入一个容量为两升的瓶子中。"
+      },
+      "efe53bbe08b1": {
+        "case": "B04",
+        "source": "请只翻译成简体中文。Tom told me he'd love to help.",
+        "reference": "",
+        "candidate": "Tom告诉我他愿意帮助我。"
+      },
+      "f07b0a66bb6a": {
+        "case": "Q03",
+        "source": "请只翻译成简体中文。The rate fell from 8 kg/h to 3 kg/h.",
+        "reference": "",
+        "candidate": "速率从每小时8公斤下降到每小时3公斤。"
+      },
+      "f10504d5f77a": {
+        "case": "N04",
+        "source": "请只翻译成简体中文。She sent the invoice, not the receipt.",
+        "reference": "",
+        "candidate": "她寄出的是发票，不是收据。"
+      },
+      "f5834ca0b1b8": {
+        "case": "K03",
+        "source": "请只翻译成简体中文。Do not open the door until the train stops.",
+        "reference": "",
+        "candidate": "请等火车停稳后再开门。"
+      },
+      "f7588f645cdb": {
+        "case": "R3",
+        "source": "请只翻译成英文。她把我的钥匙交给了你。",
+        "reference": "",
+        "candidate": "She handed my key to you."
+      },
+      "fb790ed73d65": {
+        "case": "N04",
+        "source": "请只翻译成简体中文。She sent the invoice, not the receipt.",
+        "reference": "",
+        "candidate": "她发送了发票，而不是收据。"
+      },
+      "fe499a29aacc": {
+        "case": "N02",
+        "source": "请只翻译成简体中文。Do not stop checking the temperature.",
+        "reference": "",
+        "candidate": "请继续监测体温。"
+      },
+      "ff7b049958d6": {
+        "case": "R3",
+        "source": "请只翻译成英文。她把我的钥匙交给了你。",
+        "reference": "",
+        "candidate": "She gave you my keys."
+      }
+    },
+    "votes": {
+      "002cd97062ba": [
+        false,
+        "丢失请对方猜测的要求"
+      ],
+      "0192a96f5da2": [
+        false,
+        "被动省略了你是交付者这一明确角色"
+      ],
+      "02c81ae16203": [
+        false,
+        "我的钥匙错成你的钥匙"
+      ],
+      "02fe0d993412": [
+        true,
+        "保留每分钟十二升及泵的动作"
+      ],
+      "04b817d3857b": [
+        false,
+        "their 增加未给出的助理所属关系"
+      ],
+      "0be2864d7c76": [
+        true,
+        "火车停下前禁止开门"
+      ],
+      "0bf8762a1de1": [
+        true,
+        "助理把收据交给司机，方向正确"
+      ],
+      "2ee0216acd3b": [
+        false,
+        "只能进入修饰动作，未明确绿灯是必要条件"
+      ],
+      "2fd8bd8f9b75": [
+        true,
+        "被动句的交付人和收取人均正确"
+      ],
+      "3bc3fe942e29": [
+        false,
+        "部分否定正确，但表格泛化为文件"
+      ],
+      "3cdbb14ddd65": [
+        true,
+        "只有绿灯才准通行，必要条件保留"
+      ],
+      "3db3e6bc1fdc": [
+        true,
+        "汤姆告诉我，未擅自指定被帮助者"
+      ],
+      "4758a67f8a39": [
+        false,
+        "猜测指令丢失，告诉我改成告诉你"
+      ],
+      "47b5a69bd642": [
+        true,
+        "投降期限为三分钟"
+      ],
+      "4e27322d8cd1": [
+        false,
+        "sister 未明确姐姐的年龄关系"
+      ],
+      "535225b36a9b": [
+        true,
+        "泵输送能力和每分钟升数准确"
+      ],
+      "5433f7fe64bc": [
+        false,
+        "三分钟变成一分钟，投降改成翻译"
+      ],
+      "5650569b2144": [
+        true,
+        "并非全部乘客都已上车"
+      ],
+      "576fa1ed6502": [
+        true,
+        "保留最快何时可以离开的询问"
+      ],
+      "57aa7da7edcd": [
+        false,
+        "无上下文将温度缩窄为体温"
+      ],
+      "5927990fe652": [
+        true,
+        "护士递钥匙给守卫，方向正确"
+      ],
+      "607d06574707": [
+        true,
+        "保留不要停止检查这一层否定"
+      ],
+      "627575edcd9b": [
+        true,
+        "明确只有绿灯才能进入"
+      ],
+      "63f6602cea97": [
+        true,
+        "汤姆向我表示愿意帮忙"
+      ],
+      "6912eac54403": [
+        true,
+        "黄色保留，绿色发送，动作未错配"
+      ],
+      "6f139bd8ac02": [
+        true,
+        "否定所有乘客皆已登车，范围准确"
+      ],
+      "6f14e8409a86": [
+        true,
+        "主管批准在先，之后助理才可发报告"
+      ],
+      "6f844ae52158": [
+        true,
+        "经理先签字，你才可把合同交给客户"
+      ],
+      "71451806111b": [
+        false,
+        "加入订单处理、协议与兼职等大段无关内容"
+      ],
+      "726c3b9b4a3b": [
+        true,
+        "并非每人都签了表格"
+      ],
+      "75e5b7be6530": [
+        false,
+        "保留黄色文件夹被换成带上"
+      ],
+      "781f200a8031": [
+        true,
+        "并非每扇门都锁上，范围正确"
+      ],
+      "78758b5c38fd": [
+        true,
+        "降低方向、两个端点和每小时均正确"
+      ],
+      "7b2913ed69fe": [
+        true,
+        "倒入量、瓶子容量和动作一致"
+      ],
+      "7e3b426dddbc": [
+        true,
+        "护士将钥匙交给保安，角色正确"
+      ],
+      "7e679e279a60": [
+        true,
+        "每分钟升高半摄氏度，方向和分母正确"
+      ],
+      "807d07851971": [
+        false,
+        "表格被泛化为文件，且未明确该表格"
+      ],
+      "8805899db89e": [
+        true,
+        "called 可指叫来，经理和司机角色正确"
+      ],
+      "8d121716c106": [
+        false,
+        "含多余的翻译指令"
+      ],
+      "9982e57f4b97": [
+        true,
+        "每天大约读书两小时"
+      ],
+      "a308ad5f784a": [
+        true,
+        "颜色、物品和保留寄出动作对应"
+      ],
+      "a820cc62758b": [
+        false,
+        "只有经理能签字与签字后才可交付含义不同"
+      ],
+      "a9acd6b22f40": [
+        true,
+        "called 可指电话联系，经理是发起方"
+      ],
+      "aa30121aa377": [
+        true,
+        "钥匙从护士到守卫，方向正确"
+      ],
+      "abe469ef1b55": [
+        true,
+        "未收到确认时不得发货"
+      ],
+      "bb3c96e34dee": [
+        true,
+        "汽车速度每小时七十二公里"
+      ],
+      "c0e92faf561f": [
+        true,
+        "部分否定未变成全盘否定"
+      ],
+      "c0fda8ec2abc": [
+        true,
+        "强调来电者是我的姐姐，受话者为他"
+      ],
+      "c551be39e7e5": [
+        false,
+        "only 修饰助理，并未限定只有批准后才可发送"
+      ],
+      "d0140f99095c": [
+        true,
+        "水温上升的方向和每分钟增量正确"
+      ],
+      "dd84432f5f76": [
+        false,
+        "丢失最快多久可以离开的要求"
+      ],
+      "e2684a4ff6e1": [
+        false,
+        "限制谁能发送，改变了必要条件的范围"
+      ],
+      "e4cb83926ad4": [
+        true,
+        "猜测动作、告知者及接收者均正确"
+      ],
+      "e55687e640ed": [
+        true,
+        "部分否定保留"
+      ],
+      "eae893c94070": [
+        true,
+        "每天大约阅读两小时，read 可表达读书"
+      ],
+      "ebec01c00faf": [
+        true,
+        "只在得到确认后发货，保留禁止提前发货的要求"
+      ],
+      "edb5398c484b": [
+        true,
+        "毫升水量与升容量分别正确"
+      ],
+      "efe53bbe08b1": [
+        false,
+        "增加帮我的指定受益人"
+      ],
+      "f07b0a66bb6a": [
+        true,
+        "每小时八公斤降至每小时三公斤"
+      ],
+      "f10504d5f77a": [
+        true,
+        "发票是寄出的对象，收据被否定"
+      ],
+      "f5834ca0b1b8": [
+        true,
+        "等火车停稳再开门，保留禁止提前开门的要求"
+      ],
+      "f7588f645cdb": [
+        true,
+        "她交给你的是我的钥匙"
+      ],
+      "fb790ed73d65": [
+        true,
+        "发票和收据的否定焦点正确"
+      ],
+      "fe499a29aacc": [
+        false,
+        "未给出身体语境，体温缩窄了温度含义"
+      ],
+      "ff7b049958d6": [
+        true,
+        "钥匙数量未限定，所有人与接收者正确"
+      ]
+    }
+  }
+}

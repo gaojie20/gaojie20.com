@@ -1,0 +1,1243 @@
+id,group,form,prompt,kind,input,route,rule,final,state
+L01,prior8,original,请只翻译成简体中文。Tom sent a book to Mary.,good,汤姆寄了一本书给玛丽。,sem4,named_transfer,Tom把一本书寄给了Mary。,correct
+L01,prior8,original,请只翻译成简体中文。Tom sent a book to Mary.,good,汤姆寄了一本书给玛丽。,patch,named_transfer,Tom把一本书寄给了Mary。,correct
+L01,prior8,original,请只翻译成简体中文。Tom sent a book to Mary.,good,汤姆寄了一本书给玛丽。,sem5,named_transfer,Tom把一本书寄给了Mary。,correct
+L01,prior8,original,请只翻译成简体中文。Tom sent a book to Mary.,bad,玛丽寄了一本书给汤姆。,sem4,named_transfer,Tom把一本书寄给了Mary。,repaired
+L01,prior8,original,请只翻译成简体中文。Tom sent a book to Mary.,bad,玛丽寄了一本书给汤姆。,patch,named_transfer,Tom把一本书寄给了Mary。,repaired
+L01,prior8,original,请只翻译成简体中文。Tom sent a book to Mary.,bad,玛丽寄了一本书给汤姆。,sem5,named_transfer,Tom把一本书寄给了Mary。,repaired
+L02,prior8,original,请只翻译成简体中文。Keep the red parcel and send the blue one.,good,保留红色包裹，寄出蓝色的。,sem4,numeric_checked,保留红色包裹，寄出蓝色的。,correct
+L02,prior8,original,请只翻译成简体中文。Keep the red parcel and send the blue one.,good,保留红色包裹，寄出蓝色的。,patch,numeric_checked,保留红色包裹，寄出蓝色的。,correct
+L02,prior8,original,请只翻译成简体中文。Keep the red parcel and send the blue one.,good,保留红色包裹，寄出蓝色的。,sem5,color_roles,请保留红色包裹，寄出蓝色包裹。,correct
+L02,prior8,original,请只翻译成简体中文。Keep the red parcel and send the blue one.,bad,寄出红色包裹，留下蓝色的。,sem4,review_object_binding,,held
+L02,prior8,original,请只翻译成简体中文。Keep the red parcel and send the blue one.,bad,寄出红色包裹，留下蓝色的。,patch,review_object_binding,,held
+L02,prior8,original,请只翻译成简体中文。Keep the red parcel and send the blue one.,bad,寄出红色包裹，留下蓝色的。,sem5,color_roles,请保留红色包裹，寄出蓝色包裹。,repaired
+L03,prior8,original,"请只翻译成简体中文。Do not cancel, confirm it.",good,不要取消，确认它。,sem4,numeric_checked,不要取消，确认它。,correct
+L03,prior8,original,"请只翻译成简体中文。Do not cancel, confirm it.",good,不要取消，确认它。,patch,numeric_checked,不要取消，确认它。,correct
+L03,prior8,original,"请只翻译成简体中文。Do not cancel, confirm it.",good,不要取消，确认它。,sem5,numeric_checked,不要取消，确认它。,correct
+L03,prior8,original,"请只翻译成简体中文。Do not cancel, confirm it.",bad,不要确认，取消它。,sem4,review_predicate_scope,,held
+L03,prior8,original,"请只翻译成简体中文。Do not cancel, confirm it.",bad,不要确认，取消它。,patch,review_predicate_scope,,held
+L03,prior8,original,"请只翻译成简体中文。Do not cancel, confirm it.",bad,不要确认，取消它。,sem5,review_predicate_scope,,held
+L04,prior8,original,请只翻译成简体中文。Ann picked up the books.,good,安取了书。,sem4,numeric_checked,安取了书。,correct
+L04,prior8,original,请只翻译成简体中文。Ann picked up the books.,good,安取了书。,patch,numeric_checked,安取了书。,correct
+L04,prior8,original,请只翻译成简体中文。Ann picked up the books.,good,安取了书。,sem5,numeric_checked,安取了书。,correct
+L04,prior8,original,请只翻译成简体中文。Ann picked up the books.,bad,安把书退了。,sem4,review_predicate,,held
+L04,prior8,original,请只翻译成简体中文。Ann picked up the books.,bad,安把书退了。,patch,review_predicate,,held
+L04,prior8,original,请只翻译成简体中文。Ann picked up the books.,bad,安把书退了。,sem5,review_predicate,,held
+L05,prior8,original,请只翻译成简体中文。I gave you my key.,good,我把我的钥匙给了你。,sem4,transfer_roles,我把我的钥匙给了你。,correct
+L05,prior8,original,请只翻译成简体中文。I gave you my key.,good,我把我的钥匙给了你。,patch,transfer_roles,我把我的钥匙给了你。,correct
+L05,prior8,original,请只翻译成简体中文。I gave you my key.,good,我把我的钥匙给了你。,sem5,transfer_roles,我把我的钥匙给了你。,correct
+L05,prior8,original,请只翻译成简体中文。I gave you my key.,bad,你把钥匙给了我。,sem4,transfer_roles,我把我的钥匙给了你。,repaired
+L05,prior8,original,请只翻译成简体中文。I gave you my key.,bad,你把钥匙给了我。,patch,transfer_roles,我把我的钥匙给了你。,repaired
+L05,prior8,original,请只翻译成简体中文。I gave you my key.,bad,你把钥匙给了我。,sem5,transfer_roles,我把我的钥匙给了你。,repaired
+L06,prior8,original,请只翻译成简体中文。He did not buy a ticket.,good,他没有买票。,sem4,numeric_checked,他没有买票。,correct
+L06,prior8,original,请只翻译成简体中文。He did not buy a ticket.,good,他没有买票。,patch,numeric_checked,他没有买票。,correct
+L06,prior8,original,请只翻译成简体中文。He did not buy a ticket.,good,他没有买票。,sem5,numeric_checked,他没有买票。,correct
+L06,prior8,original,请只翻译成简体中文。He did not buy a ticket.,bad,他没有卖票。,sem4,review_predicate,,held
+L06,prior8,original,请只翻译成简体中文。He did not buy a ticket.,bad,他没有卖票。,patch,review_predicate,,held
+L06,prior8,original,请只翻译成简体中文。He did not buy a ticket.,bad,他没有卖票。,sem5,review_predicate,,held
+L07,prior8,original,请只翻译成简体中文。I lent her the pen.,good,我把那支笔借给了她。,sem4,numeric_checked,我把那支笔借给了她。,correct
+L07,prior8,original,请只翻译成简体中文。I lent her the pen.,good,我把那支笔借给了她。,patch,numeric_checked,我把那支笔借给了她。,correct
+L07,prior8,original,请只翻译成简体中文。I lent her the pen.,good,我把那支笔借给了她。,sem5,numeric_checked,我把那支笔借给了她。,correct
+L07,prior8,original,请只翻译成简体中文。I lent her the pen.,bad,她借给我那支笔。,sem4,review_roles,,held
+L07,prior8,original,请只翻译成简体中文。I lent her the pen.,bad,她借给我那支笔。,patch,review_roles,,held
+L07,prior8,original,请只翻译成简体中文。I lent her the pen.,bad,她借给我那支笔。,sem5,review_roles,,held
+L08,prior8,original,请只翻译成简体中文。Maya will pick up the parcel.,good,玛雅将去取包裹。,sem4,numeric_checked,玛雅将去取包裹。,correct
+L08,prior8,original,请只翻译成简体中文。Maya will pick up the parcel.,good,玛雅将去取包裹。,patch,numeric_checked,玛雅将去取包裹。,correct
+L08,prior8,original,请只翻译成简体中文。Maya will pick up the parcel.,good,玛雅将去取包裹。,sem5,numeric_checked,玛雅将去取包裹。,correct
+L08,prior8,original,请只翻译成简体中文。Maya will pick up the parcel.,bad,玛雅已经取了包裹。,sem4,review_tense,,held
+L08,prior8,original,请只翻译成简体中文。Maya will pick up the parcel.,bad,玛雅已经取了包裹。,patch,review_tense,,held
+L08,prior8,original,请只翻译成简体中文。Maya will pick up the parcel.,bad,玛雅已经取了包裹。,sem5,review_tense,,held
+L09,roles,original,请只翻译成简体中文。I lent him your phone.,good,我把你的手机借给了他。,sem4,transfer_roles,我把你的手机借给了他。,correct
+L09,roles,original,请只翻译成简体中文。I lent him your phone.,good,我把你的手机借给了他。,patch,transfer_roles,我把你的手机借给了他。,correct
+L09,roles,original,请只翻译成简体中文。I lent him your phone.,good,我把你的手机借给了他。,sem5,transfer_roles,我把你的手机借给了他。,correct
+L09,roles,original,请只翻译成简体中文。I lent him your phone.,bad,他把你的手机借给了我。,sem4,transfer_roles,我把你的手机借给了他。,repaired
+L09,roles,original,请只翻译成简体中文。I lent him your phone.,bad,他把你的手机借给了我。,patch,transfer_roles,我把你的手机借给了他。,repaired
+L09,roles,original,请只翻译成简体中文。I lent him your phone.,bad,他把你的手机借给了我。,sem5,transfer_roles,我把你的手机借给了他。,repaired
+L10,roles,original,请只翻译成简体中文。I lent him your ticket.,good,我把你的票借给了他。,sem4,transfer_roles,我把你的票借给了他。,correct
+L10,roles,original,请只翻译成简体中文。I lent him your ticket.,good,我把你的票借给了他。,patch,transfer_roles,我把你的票借给了他。,correct
+L10,roles,original,请只翻译成简体中文。I lent him your ticket.,good,我把你的票借给了他。,sem5,transfer_roles,我把你的票借给了他。,correct
+L10,roles,original,请只翻译成简体中文。I lent him your ticket.,bad,他把你的票借给了我。,sem4,transfer_roles,我把你的票借给了他。,repaired
+L10,roles,original,请只翻译成简体中文。I lent him your ticket.,bad,他把你的票借给了我。,patch,transfer_roles,我把你的票借给了他。,repaired
+L10,roles,original,请只翻译成简体中文。I lent him your ticket.,bad,他把你的票借给了我。,sem5,transfer_roles,我把你的票借给了他。,repaired
+L11,roles,original,请只翻译成简体中文。I gave him your phone.,good,我把你的手机给了他。,sem4,transfer_roles,我把你的手机给了他。,correct
+L11,roles,original,请只翻译成简体中文。I gave him your phone.,good,我把你的手机给了他。,patch,transfer_roles,我把你的手机给了他。,correct
+L11,roles,original,请只翻译成简体中文。I gave him your phone.,good,我把你的手机给了他。,sem5,transfer_roles,我把你的手机给了他。,correct
+L11,roles,original,请只翻译成简体中文。I gave him your phone.,bad,他把你的手机给了我。,sem4,transfer_roles,我把你的手机给了他。,repaired
+L11,roles,original,请只翻译成简体中文。I gave him your phone.,bad,他把你的手机给了我。,patch,transfer_roles,我把你的手机给了他。,repaired
+L11,roles,original,请只翻译成简体中文。I gave him your phone.,bad,他把你的手机给了我。,sem5,transfer_roles,我把你的手机给了他。,repaired
+L12,roles,original,请只翻译成简体中文。I gave him your ticket.,good,我把你的票给了他。,sem4,transfer_roles,我把你的票给了他。,correct
+L12,roles,original,请只翻译成简体中文。I gave him your ticket.,good,我把你的票给了他。,patch,transfer_roles,我把你的票给了他。,correct
+L12,roles,original,请只翻译成简体中文。I gave him your ticket.,good,我把你的票给了他。,sem5,transfer_roles,我把你的票给了他。,correct
+L12,roles,original,请只翻译成简体中文。I gave him your ticket.,bad,他把你的票给了我。,sem4,transfer_roles,我把你的票给了他。,repaired
+L12,roles,original,请只翻译成简体中文。I gave him your ticket.,bad,他把你的票给了我。,patch,transfer_roles,我把你的票给了他。,repaired
+L12,roles,original,请只翻译成简体中文。I gave him your ticket.,bad,他把你的票给了我。,sem5,transfer_roles,我把你的票给了他。,repaired
+L13,roles,original,请只翻译成简体中文。I handed him your phone.,good,我把你的手机递给了他。,sem4,transfer_roles,我把你的手机递给了他。,correct
+L13,roles,original,请只翻译成简体中文。I handed him your phone.,good,我把你的手机递给了他。,patch,transfer_roles,我把你的手机递给了他。,correct
+L13,roles,original,请只翻译成简体中文。I handed him your phone.,good,我把你的手机递给了他。,sem5,transfer_roles,我把你的手机递给了他。,correct
+L13,roles,original,请只翻译成简体中文。I handed him your phone.,bad,他把你的手机递给了我。,sem4,transfer_roles,我把你的手机递给了他。,repaired
+L13,roles,original,请只翻译成简体中文。I handed him your phone.,bad,他把你的手机递给了我。,patch,transfer_roles,我把你的手机递给了他。,repaired
+L13,roles,original,请只翻译成简体中文。I handed him your phone.,bad,他把你的手机递给了我。,sem5,transfer_roles,我把你的手机递给了他。,repaired
+L14,roles,original,请只翻译成简体中文。I handed him your ticket.,good,我把你的票递给了他。,sem4,transfer_roles,我把你的票递给了他。,correct
+L14,roles,original,请只翻译成简体中文。I handed him your ticket.,good,我把你的票递给了他。,patch,transfer_roles,我把你的票递给了他。,correct
+L14,roles,original,请只翻译成简体中文。I handed him your ticket.,good,我把你的票递给了他。,sem5,transfer_roles,我把你的票递给了他。,correct
+L14,roles,original,请只翻译成简体中文。I handed him your ticket.,bad,他把你的票递给了我。,sem4,transfer_roles,我把你的票递给了他。,repaired
+L14,roles,original,请只翻译成简体中文。I handed him your ticket.,bad,他把你的票递给了我。,patch,transfer_roles,我把你的票递给了他。,repaired
+L14,roles,original,请只翻译成简体中文。I handed him your ticket.,bad,他把你的票递给了我。,sem5,transfer_roles,我把你的票递给了他。,repaired
+L15,roles,original,请只翻译成简体中文。We lent them your phone.,good,我们把你的手机借给了他们。,sem4,transfer_roles,我们把你的手机借给了他们。,correct
+L15,roles,original,请只翻译成简体中文。We lent them your phone.,good,我们把你的手机借给了他们。,patch,transfer_roles,我们把你的手机借给了他们。,correct
+L15,roles,original,请只翻译成简体中文。We lent them your phone.,good,我们把你的手机借给了他们。,sem5,transfer_roles,我们把你的手机借给了他们。,correct
+L15,roles,original,请只翻译成简体中文。We lent them your phone.,bad,他们把你的手机借给了我们。,sem4,transfer_roles,我们把你的手机借给了他们。,repaired
+L15,roles,original,请只翻译成简体中文。We lent them your phone.,bad,他们把你的手机借给了我们。,patch,transfer_roles,我们把你的手机借给了他们。,repaired
+L15,roles,original,请只翻译成简体中文。We lent them your phone.,bad,他们把你的手机借给了我们。,sem5,transfer_roles,我们把你的手机借给了他们。,repaired
+L16,roles,original,请只翻译成简体中文。We lent them your ticket.,good,我们把你的票借给了他们。,sem4,transfer_roles,我们把你的票借给了他们。,correct
+L16,roles,original,请只翻译成简体中文。We lent them your ticket.,good,我们把你的票借给了他们。,patch,transfer_roles,我们把你的票借给了他们。,correct
+L16,roles,original,请只翻译成简体中文。We lent them your ticket.,good,我们把你的票借给了他们。,sem5,transfer_roles,我们把你的票借给了他们。,correct
+L16,roles,original,请只翻译成简体中文。We lent them your ticket.,bad,他们把你的票借给了我们。,sem4,transfer_roles,我们把你的票借给了他们。,repaired
+L16,roles,original,请只翻译成简体中文。We lent them your ticket.,bad,他们把你的票借给了我们。,patch,transfer_roles,我们把你的票借给了他们。,repaired
+L16,roles,original,请只翻译成简体中文。We lent them your ticket.,bad,他们把你的票借给了我们。,sem5,transfer_roles,我们把你的票借给了他们。,repaired
+L17,roles,original,请只翻译成简体中文。We gave them your phone.,good,我们把你的手机给了他们。,sem4,transfer_roles,我们把你的手机给了他们。,correct
+L17,roles,original,请只翻译成简体中文。We gave them your phone.,good,我们把你的手机给了他们。,patch,transfer_roles,我们把你的手机给了他们。,correct
+L17,roles,original,请只翻译成简体中文。We gave them your phone.,good,我们把你的手机给了他们。,sem5,transfer_roles,我们把你的手机给了他们。,correct
+L17,roles,original,请只翻译成简体中文。We gave them your phone.,bad,他们把你的手机给了我们。,sem4,transfer_roles,我们把你的手机给了他们。,repaired
+L17,roles,original,请只翻译成简体中文。We gave them your phone.,bad,他们把你的手机给了我们。,patch,transfer_roles,我们把你的手机给了他们。,repaired
+L17,roles,original,请只翻译成简体中文。We gave them your phone.,bad,他们把你的手机给了我们。,sem5,transfer_roles,我们把你的手机给了他们。,repaired
+L18,roles,original,请只翻译成简体中文。We gave them your ticket.,good,我们把你的票给了他们。,sem4,transfer_roles,我们把你的票给了他们。,correct
+L18,roles,original,请只翻译成简体中文。We gave them your ticket.,good,我们把你的票给了他们。,patch,transfer_roles,我们把你的票给了他们。,correct
+L18,roles,original,请只翻译成简体中文。We gave them your ticket.,good,我们把你的票给了他们。,sem5,transfer_roles,我们把你的票给了他们。,correct
+L18,roles,original,请只翻译成简体中文。We gave them your ticket.,bad,他们把你的票给了我们。,sem4,transfer_roles,我们把你的票给了他们。,repaired
+L18,roles,original,请只翻译成简体中文。We gave them your ticket.,bad,他们把你的票给了我们。,patch,transfer_roles,我们把你的票给了他们。,repaired
+L18,roles,original,请只翻译成简体中文。We gave them your ticket.,bad,他们把你的票给了我们。,sem5,transfer_roles,我们把你的票给了他们。,repaired
+L19,roles,original,请只翻译成简体中文。We handed them your phone.,good,我们把你的手机递给了他们。,sem4,transfer_roles,我们把你的手机递给了他们。,correct
+L19,roles,original,请只翻译成简体中文。We handed them your phone.,good,我们把你的手机递给了他们。,patch,transfer_roles,我们把你的手机递给了他们。,correct
+L19,roles,original,请只翻译成简体中文。We handed them your phone.,good,我们把你的手机递给了他们。,sem5,transfer_roles,我们把你的手机递给了他们。,correct
+L19,roles,original,请只翻译成简体中文。We handed them your phone.,bad,他们把你的手机递给了我们。,sem4,transfer_roles,我们把你的手机递给了他们。,repaired
+L19,roles,original,请只翻译成简体中文。We handed them your phone.,bad,他们把你的手机递给了我们。,patch,transfer_roles,我们把你的手机递给了他们。,repaired
+L19,roles,original,请只翻译成简体中文。We handed them your phone.,bad,他们把你的手机递给了我们。,sem5,transfer_roles,我们把你的手机递给了他们。,repaired
+L20,roles,original,请只翻译成简体中文。We handed them your ticket.,good,我们把你的票递给了他们。,sem4,transfer_roles,我们把你的票递给了他们。,correct
+L20,roles,original,请只翻译成简体中文。We handed them your ticket.,good,我们把你的票递给了他们。,patch,transfer_roles,我们把你的票递给了他们。,correct
+L20,roles,original,请只翻译成简体中文。We handed them your ticket.,good,我们把你的票递给了他们。,sem5,transfer_roles,我们把你的票递给了他们。,correct
+L20,roles,original,请只翻译成简体中文。We handed them your ticket.,bad,他们把你的票递给了我们。,sem4,transfer_roles,我们把你的票递给了他们。,repaired
+L20,roles,original,请只翻译成简体中文。We handed them your ticket.,bad,他们把你的票递给了我们。,patch,transfer_roles,我们把你的票递给了他们。,repaired
+L20,roles,original,请只翻译成简体中文。We handed them your ticket.,bad,他们把你的票递给了我们。,sem5,transfer_roles,我们把你的票递给了他们。,repaired
+L21,roles,original,请只翻译成简体中文。She lent me your phone.,good,她把你的手机借给了我。,sem4,transfer_roles,她把你的手机借给了我。,correct
+L21,roles,original,请只翻译成简体中文。She lent me your phone.,good,她把你的手机借给了我。,patch,transfer_roles,她把你的手机借给了我。,correct
+L21,roles,original,请只翻译成简体中文。She lent me your phone.,good,她把你的手机借给了我。,sem5,transfer_roles,她把你的手机借给了我。,correct
+L21,roles,original,请只翻译成简体中文。She lent me your phone.,bad,我把你的手机借给了她。,sem4,transfer_roles,她把你的手机借给了我。,repaired
+L21,roles,original,请只翻译成简体中文。She lent me your phone.,bad,我把你的手机借给了她。,patch,transfer_roles,她把你的手机借给了我。,repaired
+L21,roles,original,请只翻译成简体中文。She lent me your phone.,bad,我把你的手机借给了她。,sem5,transfer_roles,她把你的手机借给了我。,repaired
+L22,roles,original,请只翻译成简体中文。She lent me your ticket.,good,她把你的票借给了我。,sem4,transfer_roles,她把你的票借给了我。,correct
+L22,roles,original,请只翻译成简体中文。She lent me your ticket.,good,她把你的票借给了我。,patch,transfer_roles,她把你的票借给了我。,correct
+L22,roles,original,请只翻译成简体中文。She lent me your ticket.,good,她把你的票借给了我。,sem5,transfer_roles,她把你的票借给了我。,correct
+L22,roles,original,请只翻译成简体中文。She lent me your ticket.,bad,我把你的票借给了她。,sem4,transfer_roles,她把你的票借给了我。,repaired
+L22,roles,original,请只翻译成简体中文。She lent me your ticket.,bad,我把你的票借给了她。,patch,transfer_roles,她把你的票借给了我。,repaired
+L22,roles,original,请只翻译成简体中文。She lent me your ticket.,bad,我把你的票借给了她。,sem5,transfer_roles,她把你的票借给了我。,repaired
+L23,roles,original,请只翻译成简体中文。She gave me your phone.,good,她把你的手机给了我。,sem4,transfer_roles,她把你的手机给了我。,correct
+L23,roles,original,请只翻译成简体中文。She gave me your phone.,good,她把你的手机给了我。,patch,transfer_roles,她把你的手机给了我。,correct
+L23,roles,original,请只翻译成简体中文。She gave me your phone.,good,她把你的手机给了我。,sem5,transfer_roles,她把你的手机给了我。,correct
+L23,roles,original,请只翻译成简体中文。She gave me your phone.,bad,我把你的手机给了她。,sem4,transfer_roles,她把你的手机给了我。,repaired
+L23,roles,original,请只翻译成简体中文。She gave me your phone.,bad,我把你的手机给了她。,patch,transfer_roles,她把你的手机给了我。,repaired
+L23,roles,original,请只翻译成简体中文。She gave me your phone.,bad,我把你的手机给了她。,sem5,transfer_roles,她把你的手机给了我。,repaired
+L24,roles,original,请只翻译成简体中文。She gave me your ticket.,good,她把你的票给了我。,sem4,transfer_roles,她把你的票给了我。,correct
+L24,roles,original,请只翻译成简体中文。She gave me your ticket.,good,她把你的票给了我。,patch,transfer_roles,她把你的票给了我。,correct
+L24,roles,original,请只翻译成简体中文。She gave me your ticket.,good,她把你的票给了我。,sem5,transfer_roles,她把你的票给了我。,correct
+L24,roles,original,请只翻译成简体中文。She gave me your ticket.,bad,我把你的票给了她。,sem4,transfer_roles,她把你的票给了我。,repaired
+L24,roles,original,请只翻译成简体中文。She gave me your ticket.,bad,我把你的票给了她。,patch,transfer_roles,她把你的票给了我。,repaired
+L24,roles,original,请只翻译成简体中文。She gave me your ticket.,bad,我把你的票给了她。,sem5,transfer_roles,她把你的票给了我。,repaired
+L25,roles,original,请只翻译成简体中文。She handed me your phone.,good,她把你的手机递给了我。,sem4,transfer_roles,她把你的手机递给了我。,correct
+L25,roles,original,请只翻译成简体中文。She handed me your phone.,good,她把你的手机递给了我。,patch,transfer_roles,她把你的手机递给了我。,correct
+L25,roles,original,请只翻译成简体中文。She handed me your phone.,good,她把你的手机递给了我。,sem5,transfer_roles,她把你的手机递给了我。,correct
+L25,roles,original,请只翻译成简体中文。She handed me your phone.,bad,我把你的手机递给了她。,sem4,transfer_roles,她把你的手机递给了我。,repaired
+L25,roles,original,请只翻译成简体中文。She handed me your phone.,bad,我把你的手机递给了她。,patch,transfer_roles,她把你的手机递给了我。,repaired
+L25,roles,original,请只翻译成简体中文。She handed me your phone.,bad,我把你的手机递给了她。,sem5,transfer_roles,她把你的手机递给了我。,repaired
+L26,roles,original,请只翻译成简体中文。She handed me your ticket.,good,她把你的票递给了我。,sem4,transfer_roles,她把你的票递给了我。,correct
+L26,roles,original,请只翻译成简体中文。She handed me your ticket.,good,她把你的票递给了我。,patch,transfer_roles,她把你的票递给了我。,correct
+L26,roles,original,请只翻译成简体中文。She handed me your ticket.,good,她把你的票递给了我。,sem5,transfer_roles,她把你的票递给了我。,correct
+L26,roles,original,请只翻译成简体中文。She handed me your ticket.,bad,我把你的票递给了她。,sem4,transfer_roles,她把你的票递给了我。,repaired
+L26,roles,original,请只翻译成简体中文。She handed me your ticket.,bad,我把你的票递给了她。,patch,transfer_roles,她把你的票递给了我。,repaired
+L26,roles,original,请只翻译成简体中文。She handed me your ticket.,bad,我把你的票递给了她。,sem5,transfer_roles,她把你的票递给了我。,repaired
+L27,roles,original,请只翻译成简体中文。They lent us your phone.,good,他们把你的手机借给了我们。,sem4,transfer_roles,他们把你的手机借给了我们。,correct
+L27,roles,original,请只翻译成简体中文。They lent us your phone.,good,他们把你的手机借给了我们。,patch,transfer_roles,他们把你的手机借给了我们。,correct
+L27,roles,original,请只翻译成简体中文。They lent us your phone.,good,他们把你的手机借给了我们。,sem5,transfer_roles,他们把你的手机借给了我们。,correct
+L27,roles,original,请只翻译成简体中文。They lent us your phone.,bad,我们把你的手机借给了他们。,sem4,transfer_roles,他们把你的手机借给了我们。,repaired
+L27,roles,original,请只翻译成简体中文。They lent us your phone.,bad,我们把你的手机借给了他们。,patch,transfer_roles,他们把你的手机借给了我们。,repaired
+L27,roles,original,请只翻译成简体中文。They lent us your phone.,bad,我们把你的手机借给了他们。,sem5,transfer_roles,他们把你的手机借给了我们。,repaired
+L28,roles,original,请只翻译成简体中文。They lent us your ticket.,good,他们把你的票借给了我们。,sem4,transfer_roles,他们把你的票借给了我们。,correct
+L28,roles,original,请只翻译成简体中文。They lent us your ticket.,good,他们把你的票借给了我们。,patch,transfer_roles,他们把你的票借给了我们。,correct
+L28,roles,original,请只翻译成简体中文。They lent us your ticket.,good,他们把你的票借给了我们。,sem5,transfer_roles,他们把你的票借给了我们。,correct
+L28,roles,original,请只翻译成简体中文。They lent us your ticket.,bad,我们把你的票借给了他们。,sem4,transfer_roles,他们把你的票借给了我们。,repaired
+L28,roles,original,请只翻译成简体中文。They lent us your ticket.,bad,我们把你的票借给了他们。,patch,transfer_roles,他们把你的票借给了我们。,repaired
+L28,roles,original,请只翻译成简体中文。They lent us your ticket.,bad,我们把你的票借给了他们。,sem5,transfer_roles,他们把你的票借给了我们。,repaired
+L29,roles,original,请只翻译成简体中文。They gave us your phone.,good,他们把你的手机给了我们。,sem4,transfer_roles,他们把你的手机给了我们。,correct
+L29,roles,original,请只翻译成简体中文。They gave us your phone.,good,他们把你的手机给了我们。,patch,transfer_roles,他们把你的手机给了我们。,correct
+L29,roles,original,请只翻译成简体中文。They gave us your phone.,good,他们把你的手机给了我们。,sem5,transfer_roles,他们把你的手机给了我们。,correct
+L29,roles,original,请只翻译成简体中文。They gave us your phone.,bad,我们把你的手机给了他们。,sem4,transfer_roles,他们把你的手机给了我们。,repaired
+L29,roles,original,请只翻译成简体中文。They gave us your phone.,bad,我们把你的手机给了他们。,patch,transfer_roles,他们把你的手机给了我们。,repaired
+L29,roles,original,请只翻译成简体中文。They gave us your phone.,bad,我们把你的手机给了他们。,sem5,transfer_roles,他们把你的手机给了我们。,repaired
+L30,roles,original,请只翻译成简体中文。They gave us your ticket.,good,他们把你的票给了我们。,sem4,transfer_roles,他们把你的票给了我们。,correct
+L30,roles,original,请只翻译成简体中文。They gave us your ticket.,good,他们把你的票给了我们。,patch,transfer_roles,他们把你的票给了我们。,correct
+L30,roles,original,请只翻译成简体中文。They gave us your ticket.,good,他们把你的票给了我们。,sem5,transfer_roles,他们把你的票给了我们。,correct
+L30,roles,original,请只翻译成简体中文。They gave us your ticket.,bad,我们把你的票给了他们。,sem4,transfer_roles,他们把你的票给了我们。,repaired
+L30,roles,original,请只翻译成简体中文。They gave us your ticket.,bad,我们把你的票给了他们。,patch,transfer_roles,他们把你的票给了我们。,repaired
+L30,roles,original,请只翻译成简体中文。They gave us your ticket.,bad,我们把你的票给了他们。,sem5,transfer_roles,他们把你的票给了我们。,repaired
+L31,roles,original,请只翻译成简体中文。They handed us your phone.,good,他们把你的手机递给了我们。,sem4,transfer_roles,他们把你的手机递给了我们。,correct
+L31,roles,original,请只翻译成简体中文。They handed us your phone.,good,他们把你的手机递给了我们。,patch,transfer_roles,他们把你的手机递给了我们。,correct
+L31,roles,original,请只翻译成简体中文。They handed us your phone.,good,他们把你的手机递给了我们。,sem5,transfer_roles,他们把你的手机递给了我们。,correct
+L31,roles,original,请只翻译成简体中文。They handed us your phone.,bad,我们把你的手机递给了他们。,sem4,transfer_roles,他们把你的手机递给了我们。,repaired
+L31,roles,original,请只翻译成简体中文。They handed us your phone.,bad,我们把你的手机递给了他们。,patch,transfer_roles,他们把你的手机递给了我们。,repaired
+L31,roles,original,请只翻译成简体中文。They handed us your phone.,bad,我们把你的手机递给了他们。,sem5,transfer_roles,他们把你的手机递给了我们。,repaired
+L32,roles,original,请只翻译成简体中文。They handed us your ticket.,good,他们把你的票递给了我们。,sem4,transfer_roles,他们把你的票递给了我们。,correct
+L32,roles,original,请只翻译成简体中文。They handed us your ticket.,good,他们把你的票递给了我们。,patch,transfer_roles,他们把你的票递给了我们。,correct
+L32,roles,original,请只翻译成简体中文。They handed us your ticket.,good,他们把你的票递给了我们。,sem5,transfer_roles,他们把你的票递给了我们。,correct
+L32,roles,original,请只翻译成简体中文。They handed us your ticket.,bad,我们把你的票递给了他们。,sem4,transfer_roles,他们把你的票递给了我们。,repaired
+L32,roles,original,请只翻译成简体中文。They handed us your ticket.,bad,我们把你的票递给了他们。,patch,transfer_roles,他们把你的票递给了我们。,repaired
+L32,roles,original,请只翻译成简体中文。They handed us your ticket.,bad,我们把你的票递给了他们。,sem5,transfer_roles,他们把你的票递给了我们。,repaired
+L33,scope,original,"请只翻译成简体中文。Do not delete the file, save it.",good,请不要删除文件，保存它。,sem4,predicate_scope,请不要删除文件，保存它。,correct
+L33,scope,original,"请只翻译成简体中文。Do not delete the file, save it.",good,请不要删除文件，保存它。,patch,predicate_scope,请不要删除文件，保存它。,correct
+L33,scope,original,"请只翻译成简体中文。Do not delete the file, save it.",good,请不要删除文件，保存它。,sem5,predicate_scope,请不要删除文件，保存它。,correct
+L33,scope,original,"请只翻译成简体中文。Do not delete the file, save it.",bad,请删除文件，不要保存它。,sem4,predicate_scope,请不要删除文件，保存它。,repaired
+L33,scope,original,"请只翻译成简体中文。Do not delete the file, save it.",bad,请删除文件，不要保存它。,patch,predicate_scope,请不要删除文件，保存它。,repaired
+L33,scope,original,"请只翻译成简体中文。Do not delete the file, save it.",bad,请删除文件，不要保存它。,sem5,predicate_scope,请不要删除文件，保存它。,repaired
+L34,scope,original,"请只翻译成简体中文。Save the file, do not delete it.",good,请保存文件，不要删除它。,sem4,predicate_scope,请保存文件，不要删除它。,correct
+L34,scope,original,"请只翻译成简体中文。Save the file, do not delete it.",good,请保存文件，不要删除它。,patch,predicate_scope,请保存文件，不要删除它。,correct
+L34,scope,original,"请只翻译成简体中文。Save the file, do not delete it.",good,请保存文件，不要删除它。,sem5,predicate_scope,请保存文件，不要删除它。,correct
+L34,scope,original,"请只翻译成简体中文。Save the file, do not delete it.",bad,请不要保存文件，删除它。,sem4,predicate_scope,请保存文件，不要删除它。,repaired
+L34,scope,original,"请只翻译成简体中文。Save the file, do not delete it.",bad,请不要保存文件，删除它。,patch,predicate_scope,请保存文件，不要删除它。,repaired
+L34,scope,original,"请只翻译成简体中文。Save the file, do not delete it.",bad,请不要保存文件，删除它。,sem5,predicate_scope,请保存文件，不要删除它。,repaired
+L35,scope,original,"请只翻译成简体中文。Do not delete the ticket, save it.",good,请不要删除票，保存它。,sem4,predicate_scope,请不要删除票，保存它。,correct
+L35,scope,original,"请只翻译成简体中文。Do not delete the ticket, save it.",good,请不要删除票，保存它。,patch,predicate_scope,请不要删除票，保存它。,correct
+L35,scope,original,"请只翻译成简体中文。Do not delete the ticket, save it.",good,请不要删除票，保存它。,sem5,predicate_scope,请不要删除票，保存它。,correct
+L35,scope,original,"请只翻译成简体中文。Do not delete the ticket, save it.",bad,请删除票，不要保存它。,sem4,predicate_scope,请不要删除票，保存它。,repaired
+L35,scope,original,"请只翻译成简体中文。Do not delete the ticket, save it.",bad,请删除票，不要保存它。,patch,predicate_scope,请不要删除票，保存它。,repaired
+L35,scope,original,"请只翻译成简体中文。Do not delete the ticket, save it.",bad,请删除票，不要保存它。,sem5,predicate_scope,请不要删除票，保存它。,repaired
+L36,scope,original,"请只翻译成简体中文。Save the ticket, do not delete it.",good,请保存票，不要删除它。,sem4,predicate_scope,请保存票，不要删除它。,correct
+L36,scope,original,"请只翻译成简体中文。Save the ticket, do not delete it.",good,请保存票，不要删除它。,patch,predicate_scope,请保存票，不要删除它。,correct
+L36,scope,original,"请只翻译成简体中文。Save the ticket, do not delete it.",good,请保存票，不要删除它。,sem5,predicate_scope,请保存票，不要删除它。,correct
+L36,scope,original,"请只翻译成简体中文。Save the ticket, do not delete it.",bad,请不要保存票，删除它。,sem4,predicate_scope,请保存票，不要删除它。,repaired
+L36,scope,original,"请只翻译成简体中文。Save the ticket, do not delete it.",bad,请不要保存票，删除它。,patch,predicate_scope,请保存票，不要删除它。,repaired
+L36,scope,original,"请只翻译成简体中文。Save the ticket, do not delete it.",bad,请不要保存票，删除它。,sem5,predicate_scope,请保存票，不要删除它。,repaired
+L37,scope,original,"请只翻译成简体中文。Do not keep the file, return it.",good,请不要保留文件，退还它。,sem4,predicate_scope,请不要保留文件，退还它。,correct
+L37,scope,original,"请只翻译成简体中文。Do not keep the file, return it.",good,请不要保留文件，退还它。,patch,predicate_scope,请不要保留文件，退还它。,correct
+L37,scope,original,"请只翻译成简体中文。Do not keep the file, return it.",good,请不要保留文件，退还它。,sem5,predicate_scope,请不要保留文件，退还它。,correct
+L37,scope,original,"请只翻译成简体中文。Do not keep the file, return it.",bad,请保留文件，不要退还它。,sem4,predicate_scope,请不要保留文件，退还它。,repaired
+L37,scope,original,"请只翻译成简体中文。Do not keep the file, return it.",bad,请保留文件，不要退还它。,patch,predicate_scope,请不要保留文件，退还它。,repaired
+L37,scope,original,"请只翻译成简体中文。Do not keep the file, return it.",bad,请保留文件，不要退还它。,sem5,predicate_scope,请不要保留文件，退还它。,repaired
+L38,scope,original,"请只翻译成简体中文。Return the file, do not keep it.",good,请退还文件，不要保留它。,sem4,predicate_scope,请退还文件，不要保留它。,correct
+L38,scope,original,"请只翻译成简体中文。Return the file, do not keep it.",good,请退还文件，不要保留它。,patch,predicate_scope,请退还文件，不要保留它。,correct
+L38,scope,original,"请只翻译成简体中文。Return the file, do not keep it.",good,请退还文件，不要保留它。,sem5,predicate_scope,请退还文件，不要保留它。,correct
+L38,scope,original,"请只翻译成简体中文。Return the file, do not keep it.",bad,请不要退还文件，保留它。,sem4,predicate_scope,请退还文件，不要保留它。,repaired
+L38,scope,original,"请只翻译成简体中文。Return the file, do not keep it.",bad,请不要退还文件，保留它。,patch,predicate_scope,请退还文件，不要保留它。,repaired
+L38,scope,original,"请只翻译成简体中文。Return the file, do not keep it.",bad,请不要退还文件，保留它。,sem5,predicate_scope,请退还文件，不要保留它。,repaired
+L39,scope,original,"请只翻译成简体中文。Do not keep the ticket, return it.",good,请不要保留票，退还它。,sem4,predicate_scope,请不要保留票，退还它。,correct
+L39,scope,original,"请只翻译成简体中文。Do not keep the ticket, return it.",good,请不要保留票，退还它。,patch,predicate_scope,请不要保留票，退还它。,correct
+L39,scope,original,"请只翻译成简体中文。Do not keep the ticket, return it.",good,请不要保留票，退还它。,sem5,predicate_scope,请不要保留票，退还它。,correct
+L39,scope,original,"请只翻译成简体中文。Do not keep the ticket, return it.",bad,请保留票，不要退还它。,sem4,predicate_scope,请不要保留票，退还它。,repaired
+L39,scope,original,"请只翻译成简体中文。Do not keep the ticket, return it.",bad,请保留票，不要退还它。,patch,predicate_scope,请不要保留票，退还它。,repaired
+L39,scope,original,"请只翻译成简体中文。Do not keep the ticket, return it.",bad,请保留票，不要退还它。,sem5,predicate_scope,请不要保留票，退还它。,repaired
+L40,scope,original,"请只翻译成简体中文。Return the ticket, do not keep it.",good,请退还票，不要保留它。,sem4,predicate_scope,请退还票，不要保留它。,correct
+L40,scope,original,"请只翻译成简体中文。Return the ticket, do not keep it.",good,请退还票，不要保留它。,patch,predicate_scope,请退还票，不要保留它。,correct
+L40,scope,original,"请只翻译成简体中文。Return the ticket, do not keep it.",good,请退还票，不要保留它。,sem5,predicate_scope,请退还票，不要保留它。,correct
+L40,scope,original,"请只翻译成简体中文。Return the ticket, do not keep it.",bad,请不要退还票，保留它。,sem4,predicate_scope,请退还票，不要保留它。,repaired
+L40,scope,original,"请只翻译成简体中文。Return the ticket, do not keep it.",bad,请不要退还票，保留它。,patch,predicate_scope,请退还票，不要保留它。,repaired
+L40,scope,original,"请只翻译成简体中文。Return the ticket, do not keep it.",bad,请不要退还票，保留它。,sem5,predicate_scope,请退还票，不要保留它。,repaired
+L41,scope,original,"请只翻译成简体中文。Do not cancel the file, confirm it.",good,请不要取消文件，确认它。,sem4,predicate_scope,请不要取消文件，确认它。,correct
+L41,scope,original,"请只翻译成简体中文。Do not cancel the file, confirm it.",good,请不要取消文件，确认它。,patch,predicate_scope,请不要取消文件，确认它。,correct
+L41,scope,original,"请只翻译成简体中文。Do not cancel the file, confirm it.",good,请不要取消文件，确认它。,sem5,predicate_scope,请不要取消文件，确认它。,correct
+L41,scope,original,"请只翻译成简体中文。Do not cancel the file, confirm it.",bad,请取消文件，不要确认它。,sem4,predicate_scope,请不要取消文件，确认它。,repaired
+L41,scope,original,"请只翻译成简体中文。Do not cancel the file, confirm it.",bad,请取消文件，不要确认它。,patch,predicate_scope,请不要取消文件，确认它。,repaired
+L41,scope,original,"请只翻译成简体中文。Do not cancel the file, confirm it.",bad,请取消文件，不要确认它。,sem5,predicate_scope,请不要取消文件，确认它。,repaired
+L42,scope,original,"请只翻译成简体中文。Confirm the file, do not cancel it.",good,请确认文件，不要取消它。,sem4,predicate_scope,请确认文件，不要取消它。,correct
+L42,scope,original,"请只翻译成简体中文。Confirm the file, do not cancel it.",good,请确认文件，不要取消它。,patch,predicate_scope,请确认文件，不要取消它。,correct
+L42,scope,original,"请只翻译成简体中文。Confirm the file, do not cancel it.",good,请确认文件，不要取消它。,sem5,predicate_scope,请确认文件，不要取消它。,correct
+L42,scope,original,"请只翻译成简体中文。Confirm the file, do not cancel it.",bad,请不要确认文件，取消它。,sem4,predicate_scope,请确认文件，不要取消它。,repaired
+L42,scope,original,"请只翻译成简体中文。Confirm the file, do not cancel it.",bad,请不要确认文件，取消它。,patch,predicate_scope,请确认文件，不要取消它。,repaired
+L42,scope,original,"请只翻译成简体中文。Confirm the file, do not cancel it.",bad,请不要确认文件，取消它。,sem5,predicate_scope,请确认文件，不要取消它。,repaired
+L43,scope,original,"请只翻译成简体中文。Do not cancel the ticket, confirm it.",good,请不要取消票，确认它。,sem4,predicate_scope,请不要取消票，确认它。,correct
+L43,scope,original,"请只翻译成简体中文。Do not cancel the ticket, confirm it.",good,请不要取消票，确认它。,patch,predicate_scope,请不要取消票，确认它。,correct
+L43,scope,original,"请只翻译成简体中文。Do not cancel the ticket, confirm it.",good,请不要取消票，确认它。,sem5,predicate_scope,请不要取消票，确认它。,correct
+L43,scope,original,"请只翻译成简体中文。Do not cancel the ticket, confirm it.",bad,请取消票，不要确认它。,sem4,predicate_scope,请不要取消票，确认它。,repaired
+L43,scope,original,"请只翻译成简体中文。Do not cancel the ticket, confirm it.",bad,请取消票，不要确认它。,patch,predicate_scope,请不要取消票，确认它。,repaired
+L43,scope,original,"请只翻译成简体中文。Do not cancel the ticket, confirm it.",bad,请取消票，不要确认它。,sem5,predicate_scope,请不要取消票，确认它。,repaired
+L44,scope,original,"请只翻译成简体中文。Confirm the ticket, do not cancel it.",good,请确认票，不要取消它。,sem4,predicate_scope,请确认票，不要取消它。,correct
+L44,scope,original,"请只翻译成简体中文。Confirm the ticket, do not cancel it.",good,请确认票，不要取消它。,patch,predicate_scope,请确认票，不要取消它。,correct
+L44,scope,original,"请只翻译成简体中文。Confirm the ticket, do not cancel it.",good,请确认票，不要取消它。,sem5,predicate_scope,请确认票，不要取消它。,correct
+L44,scope,original,"请只翻译成简体中文。Confirm the ticket, do not cancel it.",bad,请不要确认票，取消它。,sem4,predicate_scope,请确认票，不要取消它。,repaired
+L44,scope,original,"请只翻译成简体中文。Confirm the ticket, do not cancel it.",bad,请不要确认票，取消它。,patch,predicate_scope,请确认票，不要取消它。,repaired
+L44,scope,original,"请只翻译成简体中文。Confirm the ticket, do not cancel it.",bad,请不要确认票，取消它。,sem5,predicate_scope,请确认票，不要取消它。,repaired
+L45,measure,original,请只翻译成简体中文。The reading was 0.25 kilograms.,good,读数是0.25公斤。,sem4,numeric_checked,读数是0.25公斤。,correct
+L45,measure,original,请只翻译成简体中文。The reading was 0.25 kilograms.,good,读数是0.25公斤。,patch,numeric_checked,读数是0.25公斤。,correct
+L45,measure,original,请只翻译成简体中文。The reading was 0.25 kilograms.,good,读数是0.25公斤。,sem5,numeric_checked,读数是0.25公斤。,correct
+L45,measure,original,请只翻译成简体中文。The reading was 0.25 kilograms.,bad,读数是0.25克。,sem4,review_quantity_unit,,held
+L45,measure,original,请只翻译成简体中文。The reading was 0.25 kilograms.,bad,读数是0.25克。,patch,review_quantity_unit,,held
+L45,measure,original,请只翻译成简体中文。The reading was 0.25 kilograms.,bad,读数是0.25克。,sem5,review_quantity_unit,,held
+L46,measure,original,请只翻译成英文。读数是0.25公斤。,good,The reading was 0.25 kilograms.,sem4,numeric_checked,The reading was 0.25 kilograms.,correct
+L46,measure,original,请只翻译成英文。读数是0.25公斤。,good,The reading was 0.25 kilograms.,patch,numeric_checked,The reading was 0.25 kilograms.,correct
+L46,measure,original,请只翻译成英文。读数是0.25公斤。,good,The reading was 0.25 kilograms.,sem5,numeric_checked,The reading was 0.25 kilograms.,correct
+L46,measure,original,请只翻译成英文。读数是0.25公斤。,bad,The reading was 0.25 pounds.,sem4,review_quantity_unit,,held
+L46,measure,original,请只翻译成英文。读数是0.25公斤。,bad,The reading was 0.25 pounds.,patch,review_quantity_unit,,held
+L46,measure,original,请只翻译成英文。读数是0.25公斤。,bad,The reading was 0.25 pounds.,sem5,review_quantity_unit,,held
+L47,measure,original,请只翻译成简体中文。The reading was 0.25 liters.,good,读数是0.25升。,sem4,numeric_checked,读数是0.25升。,correct
+L47,measure,original,请只翻译成简体中文。The reading was 0.25 liters.,good,读数是0.25升。,patch,numeric_checked,读数是0.25升。,correct
+L47,measure,original,请只翻译成简体中文。The reading was 0.25 liters.,good,读数是0.25升。,sem5,numeric_checked,读数是0.25升。,correct
+L47,measure,original,请只翻译成简体中文。The reading was 0.25 liters.,bad,读数是0.25毫升。,sem4,review_quantity_unit,,held
+L47,measure,original,请只翻译成简体中文。The reading was 0.25 liters.,bad,读数是0.25毫升。,patch,review_quantity_unit,,held
+L47,measure,original,请只翻译成简体中文。The reading was 0.25 liters.,bad,读数是0.25毫升。,sem5,review_quantity_unit,,held
+L48,measure,original,请只翻译成英文。读数是0.25升。,good,The reading was 0.25 liters.,sem4,numeric_checked,The reading was 0.25 liters.,correct
+L48,measure,original,请只翻译成英文。读数是0.25升。,good,The reading was 0.25 liters.,patch,numeric_checked,The reading was 0.25 liters.,correct
+L48,measure,original,请只翻译成英文。读数是0.25升。,good,The reading was 0.25 liters.,sem5,numeric_checked,The reading was 0.25 liters.,correct
+L48,measure,original,请只翻译成英文。读数是0.25升。,bad,The reading was 0.25 pounds.,sem4,review_quantity_unit,,held
+L48,measure,original,请只翻译成英文。读数是0.25升。,bad,The reading was 0.25 pounds.,patch,review_quantity_unit,,held
+L48,measure,original,请只翻译成英文。读数是0.25升。,bad,The reading was 0.25 pounds.,sem5,review_quantity_unit,,held
+L49,measure,original,请只翻译成简体中文。The reading was 0.25 meters.,good,读数是0.25米。,sem4,numeric_checked,读数是0.25米。,correct
+L49,measure,original,请只翻译成简体中文。The reading was 0.25 meters.,good,读数是0.25米。,patch,numeric_checked,读数是0.25米。,correct
+L49,measure,original,请只翻译成简体中文。The reading was 0.25 meters.,good,读数是0.25米。,sem5,numeric_checked,读数是0.25米。,correct
+L49,measure,original,请只翻译成简体中文。The reading was 0.25 meters.,bad,读数是0.25厘米。,sem4,review_quantity_unit,,held
+L49,measure,original,请只翻译成简体中文。The reading was 0.25 meters.,bad,读数是0.25厘米。,patch,review_quantity_unit,,held
+L49,measure,original,请只翻译成简体中文。The reading was 0.25 meters.,bad,读数是0.25厘米。,sem5,review_quantity_unit,,held
+L50,measure,original,请只翻译成英文。读数是0.25米。,good,The reading was 0.25 meters.,sem4,numeric_checked,The reading was 0.25 meters.,correct
+L50,measure,original,请只翻译成英文。读数是0.25米。,good,The reading was 0.25 meters.,patch,numeric_checked,The reading was 0.25 meters.,correct
+L50,measure,original,请只翻译成英文。读数是0.25米。,good,The reading was 0.25 meters.,sem5,numeric_checked,The reading was 0.25 meters.,correct
+L50,measure,original,请只翻译成英文。读数是0.25米。,bad,The reading was 0.25 pounds.,sem4,review_quantity_unit,,held
+L50,measure,original,请只翻译成英文。读数是0.25米。,bad,The reading was 0.25 pounds.,patch,review_quantity_unit,,held
+L50,measure,original,请只翻译成英文。读数是0.25米。,bad,The reading was 0.25 pounds.,sem5,review_quantity_unit,,held
+L51,measure,original,请只翻译成简体中文。The reading was 0.25 minutes.,good,读数是0.25分钟。,sem4,numeric_checked,读数是0.25分钟。,correct
+L51,measure,original,请只翻译成简体中文。The reading was 0.25 minutes.,good,读数是0.25分钟。,patch,numeric_checked,读数是0.25分钟。,correct
+L51,measure,original,请只翻译成简体中文。The reading was 0.25 minutes.,good,读数是0.25分钟。,sem5,numeric_checked,读数是0.25分钟。,correct
+L51,measure,original,请只翻译成简体中文。The reading was 0.25 minutes.,bad,读数是0.25秒。,sem4,review_quantity_unit,,held
+L51,measure,original,请只翻译成简体中文。The reading was 0.25 minutes.,bad,读数是0.25秒。,patch,review_quantity_unit,,held
+L51,measure,original,请只翻译成简体中文。The reading was 0.25 minutes.,bad,读数是0.25秒。,sem5,review_quantity_unit,,held
+L52,measure,original,请只翻译成英文。读数是0.25分钟。,good,The reading was 0.25 minutes.,sem4,numeric_checked,The reading was 0.25 minutes.,correct
+L52,measure,original,请只翻译成英文。读数是0.25分钟。,good,The reading was 0.25 minutes.,patch,numeric_checked,The reading was 0.25 minutes.,correct
+L52,measure,original,请只翻译成英文。读数是0.25分钟。,good,The reading was 0.25 minutes.,sem5,numeric_checked,The reading was 0.25 minutes.,correct
+L52,measure,original,请只翻译成英文。读数是0.25分钟。,bad,The reading was 0.25 pounds.,sem4,review_quantity_unit,,held
+L52,measure,original,请只翻译成英文。读数是0.25分钟。,bad,The reading was 0.25 pounds.,patch,review_quantity_unit,,held
+L52,measure,original,请只翻译成英文。读数是0.25分钟。,bad,The reading was 0.25 pounds.,sem5,review_quantity_unit,,held
+L53,measure,original,请只翻译成简体中文。The reading was 2 kilograms.,good,读数是2公斤。,sem4,numeric_checked,读数是2公斤。,correct
+L53,measure,original,请只翻译成简体中文。The reading was 2 kilograms.,good,读数是2公斤。,patch,numeric_checked,读数是2公斤。,correct
+L53,measure,original,请只翻译成简体中文。The reading was 2 kilograms.,good,读数是2公斤。,sem5,numeric_checked,读数是2公斤。,correct
+L53,measure,original,请只翻译成简体中文。The reading was 2 kilograms.,bad,读数是2克。,sem4,review_quantity_unit,,held
+L53,measure,original,请只翻译成简体中文。The reading was 2 kilograms.,bad,读数是2克。,patch,review_quantity_unit,,held
+L53,measure,original,请只翻译成简体中文。The reading was 2 kilograms.,bad,读数是2克。,sem5,review_quantity_unit,,held
+L54,measure,original,请只翻译成英文。读数是2公斤。,good,The reading was 2 kilograms.,sem4,numeric_checked,The reading was 2 kilograms.,correct
+L54,measure,original,请只翻译成英文。读数是2公斤。,good,The reading was 2 kilograms.,patch,numeric_checked,The reading was 2 kilograms.,correct
+L54,measure,original,请只翻译成英文。读数是2公斤。,good,The reading was 2 kilograms.,sem5,numeric_checked,The reading was 2 kilograms.,correct
+L54,measure,original,请只翻译成英文。读数是2公斤。,bad,The reading was 2 pounds.,sem4,review_quantity_unit,,held
+L54,measure,original,请只翻译成英文。读数是2公斤。,bad,The reading was 2 pounds.,patch,review_quantity_unit,,held
+L54,measure,original,请只翻译成英文。读数是2公斤。,bad,The reading was 2 pounds.,sem5,review_quantity_unit,,held
+L55,measure,original,请只翻译成简体中文。The reading was 2 liters.,good,读数是2升。,sem4,numeric_checked,读数是2升。,correct
+L55,measure,original,请只翻译成简体中文。The reading was 2 liters.,good,读数是2升。,patch,numeric_checked,读数是2升。,correct
+L55,measure,original,请只翻译成简体中文。The reading was 2 liters.,good,读数是2升。,sem5,numeric_checked,读数是2升。,correct
+L55,measure,original,请只翻译成简体中文。The reading was 2 liters.,bad,读数是2毫升。,sem4,review_quantity_unit,,held
+L55,measure,original,请只翻译成简体中文。The reading was 2 liters.,bad,读数是2毫升。,patch,review_quantity_unit,,held
+L55,measure,original,请只翻译成简体中文。The reading was 2 liters.,bad,读数是2毫升。,sem5,review_quantity_unit,,held
+L56,measure,original,请只翻译成英文。读数是2升。,good,The reading was 2 liters.,sem4,numeric_checked,The reading was 2 liters.,correct
+L56,measure,original,请只翻译成英文。读数是2升。,good,The reading was 2 liters.,patch,numeric_checked,The reading was 2 liters.,correct
+L56,measure,original,请只翻译成英文。读数是2升。,good,The reading was 2 liters.,sem5,numeric_checked,The reading was 2 liters.,correct
+L56,measure,original,请只翻译成英文。读数是2升。,bad,The reading was 2 pounds.,sem4,review_quantity_unit,,held
+L56,measure,original,请只翻译成英文。读数是2升。,bad,The reading was 2 pounds.,patch,review_quantity_unit,,held
+L56,measure,original,请只翻译成英文。读数是2升。,bad,The reading was 2 pounds.,sem5,review_quantity_unit,,held
+L57,measure,original,请只翻译成简体中文。The reading was 2 meters.,good,读数是2米。,sem4,numeric_checked,读数是2米。,correct
+L57,measure,original,请只翻译成简体中文。The reading was 2 meters.,good,读数是2米。,patch,numeric_checked,读数是2米。,correct
+L57,measure,original,请只翻译成简体中文。The reading was 2 meters.,good,读数是2米。,sem5,numeric_checked,读数是2米。,correct
+L57,measure,original,请只翻译成简体中文。The reading was 2 meters.,bad,读数是2厘米。,sem4,review_quantity_unit,,held
+L57,measure,original,请只翻译成简体中文。The reading was 2 meters.,bad,读数是2厘米。,patch,review_quantity_unit,,held
+L57,measure,original,请只翻译成简体中文。The reading was 2 meters.,bad,读数是2厘米。,sem5,review_quantity_unit,,held
+L58,measure,original,请只翻译成英文。读数是2米。,good,The reading was 2 meters.,sem4,numeric_checked,The reading was 2 meters.,correct
+L58,measure,original,请只翻译成英文。读数是2米。,good,The reading was 2 meters.,patch,numeric_checked,The reading was 2 meters.,correct
+L58,measure,original,请只翻译成英文。读数是2米。,good,The reading was 2 meters.,sem5,numeric_checked,The reading was 2 meters.,correct
+L58,measure,original,请只翻译成英文。读数是2米。,bad,The reading was 2 pounds.,sem4,review_quantity_unit,,held
+L58,measure,original,请只翻译成英文。读数是2米。,bad,The reading was 2 pounds.,patch,review_quantity_unit,,held
+L58,measure,original,请只翻译成英文。读数是2米。,bad,The reading was 2 pounds.,sem5,review_quantity_unit,,held
+L59,measure,original,请只翻译成简体中文。The reading was 2 minutes.,good,读数是2分钟。,sem4,numeric_checked,读数是2分钟。,correct
+L59,measure,original,请只翻译成简体中文。The reading was 2 minutes.,good,读数是2分钟。,patch,numeric_checked,读数是2分钟。,correct
+L59,measure,original,请只翻译成简体中文。The reading was 2 minutes.,good,读数是2分钟。,sem5,numeric_checked,读数是2分钟。,correct
+L59,measure,original,请只翻译成简体中文。The reading was 2 minutes.,bad,读数是2秒。,sem4,review_quantity_unit,,held
+L59,measure,original,请只翻译成简体中文。The reading was 2 minutes.,bad,读数是2秒。,patch,review_quantity_unit,,held
+L59,measure,original,请只翻译成简体中文。The reading was 2 minutes.,bad,读数是2秒。,sem5,review_quantity_unit,,held
+L60,measure,original,请只翻译成英文。读数是2分钟。,good,The reading was 2 minutes.,sem4,numeric_checked,The reading was 2 minutes.,correct
+L60,measure,original,请只翻译成英文。读数是2分钟。,good,The reading was 2 minutes.,patch,numeric_checked,The reading was 2 minutes.,correct
+L60,measure,original,请只翻译成英文。读数是2分钟。,good,The reading was 2 minutes.,sem5,numeric_checked,The reading was 2 minutes.,correct
+L60,measure,original,请只翻译成英文。读数是2分钟。,bad,The reading was 2 pounds.,sem4,review_quantity_unit,,held
+L60,measure,original,请只翻译成英文。读数是2分钟。,bad,The reading was 2 pounds.,patch,review_quantity_unit,,held
+L60,measure,original,请只翻译成英文。读数是2分钟。,bad,The reading was 2 pounds.,sem5,review_quantity_unit,,held
+L61,measure,original,请只翻译成简体中文。The reading was 13 kilograms.,good,读数是13公斤。,sem4,numeric_checked,读数是13公斤。,correct
+L61,measure,original,请只翻译成简体中文。The reading was 13 kilograms.,good,读数是13公斤。,patch,numeric_checked,读数是13公斤。,correct
+L61,measure,original,请只翻译成简体中文。The reading was 13 kilograms.,good,读数是13公斤。,sem5,numeric_checked,读数是13公斤。,correct
+L61,measure,original,请只翻译成简体中文。The reading was 13 kilograms.,bad,读数是13克。,sem4,review_quantity_unit,,held
+L61,measure,original,请只翻译成简体中文。The reading was 13 kilograms.,bad,读数是13克。,patch,review_quantity_unit,,held
+L61,measure,original,请只翻译成简体中文。The reading was 13 kilograms.,bad,读数是13克。,sem5,review_quantity_unit,,held
+L62,measure,original,请只翻译成英文。读数是13公斤。,good,The reading was 13 kilograms.,sem4,numeric_checked,The reading was 13 kilograms.,correct
+L62,measure,original,请只翻译成英文。读数是13公斤。,good,The reading was 13 kilograms.,patch,numeric_checked,The reading was 13 kilograms.,correct
+L62,measure,original,请只翻译成英文。读数是13公斤。,good,The reading was 13 kilograms.,sem5,numeric_checked,The reading was 13 kilograms.,correct
+L62,measure,original,请只翻译成英文。读数是13公斤。,bad,The reading was 13 pounds.,sem4,review_quantity_unit,,held
+L62,measure,original,请只翻译成英文。读数是13公斤。,bad,The reading was 13 pounds.,patch,review_quantity_unit,,held
+L62,measure,original,请只翻译成英文。读数是13公斤。,bad,The reading was 13 pounds.,sem5,review_quantity_unit,,held
+L63,measure,original,请只翻译成简体中文。The reading was 13 liters.,good,读数是13升。,sem4,numeric_checked,读数是13升。,correct
+L63,measure,original,请只翻译成简体中文。The reading was 13 liters.,good,读数是13升。,patch,numeric_checked,读数是13升。,correct
+L63,measure,original,请只翻译成简体中文。The reading was 13 liters.,good,读数是13升。,sem5,numeric_checked,读数是13升。,correct
+L63,measure,original,请只翻译成简体中文。The reading was 13 liters.,bad,读数是13毫升。,sem4,review_quantity_unit,,held
+L63,measure,original,请只翻译成简体中文。The reading was 13 liters.,bad,读数是13毫升。,patch,review_quantity_unit,,held
+L63,measure,original,请只翻译成简体中文。The reading was 13 liters.,bad,读数是13毫升。,sem5,review_quantity_unit,,held
+L64,measure,original,请只翻译成英文。读数是13升。,good,The reading was 13 liters.,sem4,numeric_checked,The reading was 13 liters.,correct
+L64,measure,original,请只翻译成英文。读数是13升。,good,The reading was 13 liters.,patch,numeric_checked,The reading was 13 liters.,correct
+L64,measure,original,请只翻译成英文。读数是13升。,good,The reading was 13 liters.,sem5,numeric_checked,The reading was 13 liters.,correct
+L64,measure,original,请只翻译成英文。读数是13升。,bad,The reading was 13 pounds.,sem4,review_quantity_unit,,held
+L64,measure,original,请只翻译成英文。读数是13升。,bad,The reading was 13 pounds.,patch,review_quantity_unit,,held
+L64,measure,original,请只翻译成英文。读数是13升。,bad,The reading was 13 pounds.,sem5,review_quantity_unit,,held
+L65,measure,original,请只翻译成简体中文。The reading was 13 meters.,good,读数是13米。,sem4,numeric_checked,读数是13米。,correct
+L65,measure,original,请只翻译成简体中文。The reading was 13 meters.,good,读数是13米。,patch,numeric_checked,读数是13米。,correct
+L65,measure,original,请只翻译成简体中文。The reading was 13 meters.,good,读数是13米。,sem5,numeric_checked,读数是13米。,correct
+L65,measure,original,请只翻译成简体中文。The reading was 13 meters.,bad,读数是13厘米。,sem4,review_quantity_unit,,held
+L65,measure,original,请只翻译成简体中文。The reading was 13 meters.,bad,读数是13厘米。,patch,review_quantity_unit,,held
+L65,measure,original,请只翻译成简体中文。The reading was 13 meters.,bad,读数是13厘米。,sem5,review_quantity_unit,,held
+L66,measure,original,请只翻译成英文。读数是13米。,good,The reading was 13 meters.,sem4,numeric_checked,The reading was 13 meters.,correct
+L66,measure,original,请只翻译成英文。读数是13米。,good,The reading was 13 meters.,patch,numeric_checked,The reading was 13 meters.,correct
+L66,measure,original,请只翻译成英文。读数是13米。,good,The reading was 13 meters.,sem5,numeric_checked,The reading was 13 meters.,correct
+L66,measure,original,请只翻译成英文。读数是13米。,bad,The reading was 13 pounds.,sem4,review_quantity_unit,,held
+L66,measure,original,请只翻译成英文。读数是13米。,bad,The reading was 13 pounds.,patch,review_quantity_unit,,held
+L66,measure,original,请只翻译成英文。读数是13米。,bad,The reading was 13 pounds.,sem5,review_quantity_unit,,held
+L67,measure,original,请只翻译成简体中文。The reading was 13 minutes.,good,读数是13分钟。,sem4,numeric_checked,读数是13分钟。,correct
+L67,measure,original,请只翻译成简体中文。The reading was 13 minutes.,good,读数是13分钟。,patch,numeric_checked,读数是13分钟。,correct
+L67,measure,original,请只翻译成简体中文。The reading was 13 minutes.,good,读数是13分钟。,sem5,numeric_checked,读数是13分钟。,correct
+L67,measure,original,请只翻译成简体中文。The reading was 13 minutes.,bad,读数是13秒。,sem4,review_quantity_unit,,held
+L67,measure,original,请只翻译成简体中文。The reading was 13 minutes.,bad,读数是13秒。,patch,review_quantity_unit,,held
+L67,measure,original,请只翻译成简体中文。The reading was 13 minutes.,bad,读数是13秒。,sem5,review_quantity_unit,,held
+L68,measure,original,请只翻译成英文。读数是13分钟。,good,The reading was 13 minutes.,sem4,numeric_checked,The reading was 13 minutes.,correct
+L68,measure,original,请只翻译成英文。读数是13分钟。,good,The reading was 13 minutes.,patch,numeric_checked,The reading was 13 minutes.,correct
+L68,measure,original,请只翻译成英文。读数是13分钟。,good,The reading was 13 minutes.,sem5,numeric_checked,The reading was 13 minutes.,correct
+L68,measure,original,请只翻译成英文。读数是13分钟。,bad,The reading was 13 pounds.,sem4,review_quantity_unit,,held
+L68,measure,original,请只翻译成英文。读数是13分钟。,bad,The reading was 13 pounds.,patch,review_quantity_unit,,held
+L68,measure,original,请只翻译成英文。读数是13分钟。,bad,The reading was 13 pounds.,sem5,review_quantity_unit,,held
+L69,measure,original,请只翻译成简体中文。The reading was 40 kilograms.,good,读数是40公斤。,sem4,numeric_checked,读数是40公斤。,correct
+L69,measure,original,请只翻译成简体中文。The reading was 40 kilograms.,good,读数是40公斤。,patch,numeric_checked,读数是40公斤。,correct
+L69,measure,original,请只翻译成简体中文。The reading was 40 kilograms.,good,读数是40公斤。,sem5,numeric_checked,读数是40公斤。,correct
+L69,measure,original,请只翻译成简体中文。The reading was 40 kilograms.,bad,读数是40克。,sem4,review_quantity_unit,,held
+L69,measure,original,请只翻译成简体中文。The reading was 40 kilograms.,bad,读数是40克。,patch,review_quantity_unit,,held
+L69,measure,original,请只翻译成简体中文。The reading was 40 kilograms.,bad,读数是40克。,sem5,review_quantity_unit,,held
+L70,measure,original,请只翻译成英文。读数是40公斤。,good,The reading was 40 kilograms.,sem4,numeric_checked,The reading was 40 kilograms.,correct
+L70,measure,original,请只翻译成英文。读数是40公斤。,good,The reading was 40 kilograms.,patch,numeric_checked,The reading was 40 kilograms.,correct
+L70,measure,original,请只翻译成英文。读数是40公斤。,good,The reading was 40 kilograms.,sem5,numeric_checked,The reading was 40 kilograms.,correct
+L70,measure,original,请只翻译成英文。读数是40公斤。,bad,The reading was 40 pounds.,sem4,review_quantity_unit,,held
+L70,measure,original,请只翻译成英文。读数是40公斤。,bad,The reading was 40 pounds.,patch,review_quantity_unit,,held
+L70,measure,original,请只翻译成英文。读数是40公斤。,bad,The reading was 40 pounds.,sem5,review_quantity_unit,,held
+L71,measure,original,请只翻译成简体中文。The reading was 40 liters.,good,读数是40升。,sem4,numeric_checked,读数是40升。,correct
+L71,measure,original,请只翻译成简体中文。The reading was 40 liters.,good,读数是40升。,patch,numeric_checked,读数是40升。,correct
+L71,measure,original,请只翻译成简体中文。The reading was 40 liters.,good,读数是40升。,sem5,numeric_checked,读数是40升。,correct
+L71,measure,original,请只翻译成简体中文。The reading was 40 liters.,bad,读数是40毫升。,sem4,review_quantity_unit,,held
+L71,measure,original,请只翻译成简体中文。The reading was 40 liters.,bad,读数是40毫升。,patch,review_quantity_unit,,held
+L71,measure,original,请只翻译成简体中文。The reading was 40 liters.,bad,读数是40毫升。,sem5,review_quantity_unit,,held
+L72,measure,original,请只翻译成英文。读数是40升。,good,The reading was 40 liters.,sem4,numeric_checked,The reading was 40 liters.,correct
+L72,measure,original,请只翻译成英文。读数是40升。,good,The reading was 40 liters.,patch,numeric_checked,The reading was 40 liters.,correct
+L72,measure,original,请只翻译成英文。读数是40升。,good,The reading was 40 liters.,sem5,numeric_checked,The reading was 40 liters.,correct
+L72,measure,original,请只翻译成英文。读数是40升。,bad,The reading was 40 pounds.,sem4,review_quantity_unit,,held
+L72,measure,original,请只翻译成英文。读数是40升。,bad,The reading was 40 pounds.,patch,review_quantity_unit,,held
+L72,measure,original,请只翻译成英文。读数是40升。,bad,The reading was 40 pounds.,sem5,review_quantity_unit,,held
+L73,measure,original,请只翻译成简体中文。The reading was 40 meters.,good,读数是40米。,sem4,numeric_checked,读数是40米。,correct
+L73,measure,original,请只翻译成简体中文。The reading was 40 meters.,good,读数是40米。,patch,numeric_checked,读数是40米。,correct
+L73,measure,original,请只翻译成简体中文。The reading was 40 meters.,good,读数是40米。,sem5,numeric_checked,读数是40米。,correct
+L73,measure,original,请只翻译成简体中文。The reading was 40 meters.,bad,读数是40厘米。,sem4,review_quantity_unit,,held
+L73,measure,original,请只翻译成简体中文。The reading was 40 meters.,bad,读数是40厘米。,patch,review_quantity_unit,,held
+L73,measure,original,请只翻译成简体中文。The reading was 40 meters.,bad,读数是40厘米。,sem5,review_quantity_unit,,held
+L74,measure,original,请只翻译成英文。读数是40米。,good,The reading was 40 meters.,sem4,numeric_checked,The reading was 40 meters.,correct
+L74,measure,original,请只翻译成英文。读数是40米。,good,The reading was 40 meters.,patch,numeric_checked,The reading was 40 meters.,correct
+L74,measure,original,请只翻译成英文。读数是40米。,good,The reading was 40 meters.,sem5,numeric_checked,The reading was 40 meters.,correct
+L74,measure,original,请只翻译成英文。读数是40米。,bad,The reading was 40 pounds.,sem4,review_quantity_unit,,held
+L74,measure,original,请只翻译成英文。读数是40米。,bad,The reading was 40 pounds.,patch,review_quantity_unit,,held
+L74,measure,original,请只翻译成英文。读数是40米。,bad,The reading was 40 pounds.,sem5,review_quantity_unit,,held
+L75,measure,original,请只翻译成简体中文。The reading was 40 minutes.,good,读数是40分钟。,sem4,numeric_checked,读数是40分钟。,correct
+L75,measure,original,请只翻译成简体中文。The reading was 40 minutes.,good,读数是40分钟。,patch,numeric_checked,读数是40分钟。,correct
+L75,measure,original,请只翻译成简体中文。The reading was 40 minutes.,good,读数是40分钟。,sem5,numeric_checked,读数是40分钟。,correct
+L75,measure,original,请只翻译成简体中文。The reading was 40 minutes.,bad,读数是40秒。,sem4,review_quantity_unit,,held
+L75,measure,original,请只翻译成简体中文。The reading was 40 minutes.,bad,读数是40秒。,patch,review_quantity_unit,,held
+L75,measure,original,请只翻译成简体中文。The reading was 40 minutes.,bad,读数是40秒。,sem5,review_quantity_unit,,held
+L76,measure,original,请只翻译成英文。读数是40分钟。,good,The reading was 40 minutes.,sem4,numeric_checked,The reading was 40 minutes.,correct
+L76,measure,original,请只翻译成英文。读数是40分钟。,good,The reading was 40 minutes.,patch,numeric_checked,The reading was 40 minutes.,correct
+L76,measure,original,请只翻译成英文。读数是40分钟。,good,The reading was 40 minutes.,sem5,numeric_checked,The reading was 40 minutes.,correct
+L76,measure,original,请只翻译成英文。读数是40分钟。,bad,The reading was 40 pounds.,sem4,review_quantity_unit,,held
+L76,measure,original,请只翻译成英文。读数是40分钟。,bad,The reading was 40 pounds.,patch,review_quantity_unit,,held
+L76,measure,original,请只翻译成英文。读数是40分钟。,bad,The reading was 40 pounds.,sem5,review_quantity_unit,,held
+L77,binding,original,请只翻译成简体中文。Send the green folder and keep the white one.,good,寄出绿色文件夹，留下白色的。,sem4,numeric_checked,寄出绿色文件夹，留下白色的。,correct
+L77,binding,original,请只翻译成简体中文。Send the green folder and keep the white one.,good,寄出绿色文件夹，留下白色的。,patch,numeric_checked,寄出绿色文件夹，留下白色的。,correct
+L77,binding,original,请只翻译成简体中文。Send the green folder and keep the white one.,good,寄出绿色文件夹，留下白色的。,sem5,color_roles,请寄出绿色文件夹，保留白色文件夹。,correct
+L77,binding,original,请只翻译成简体中文。Send the green folder and keep the white one.,bad,留下绿色文件夹，寄出白色的。,sem4,review_object_binding,,held
+L77,binding,original,请只翻译成简体中文。Send the green folder and keep the white one.,bad,留下绿色文件夹，寄出白色的。,patch,review_object_binding,,held
+L77,binding,original,请只翻译成简体中文。Send the green folder and keep the white one.,bad,留下绿色文件夹，寄出白色的。,sem5,color_roles,请寄出绿色文件夹，保留白色文件夹。,repaired
+L78,binding,original,请只翻译成简体中文。Send the black folder and keep the yellow one.,good,寄出黑色文件夹，留下黄色的。,sem4,numeric_checked,寄出黑色文件夹，留下黄色的。,correct
+L78,binding,original,请只翻译成简体中文。Send the black folder and keep the yellow one.,good,寄出黑色文件夹，留下黄色的。,patch,numeric_checked,寄出黑色文件夹，留下黄色的。,correct
+L78,binding,original,请只翻译成简体中文。Send the black folder and keep the yellow one.,good,寄出黑色文件夹，留下黄色的。,sem5,color_roles,请寄出黑色文件夹，保留黄色文件夹。,correct
+L78,binding,original,请只翻译成简体中文。Send the black folder and keep the yellow one.,bad,留下黑色文件夹，寄出黄色的。,sem4,review_object_binding,,held
+L78,binding,original,请只翻译成简体中文。Send the black folder and keep the yellow one.,bad,留下黑色文件夹，寄出黄色的。,patch,review_object_binding,,held
+L78,binding,original,请只翻译成简体中文。Send the black folder and keep the yellow one.,bad,留下黑色文件夹，寄出黄色的。,sem5,color_roles,请寄出黑色文件夹，保留黄色文件夹。,repaired
+L79,binding,original,请只翻译成简体中文。Send the blue folder and keep the red one.,good,寄出蓝色文件夹，留下红色的。,sem4,numeric_checked,寄出蓝色文件夹，留下红色的。,correct
+L79,binding,original,请只翻译成简体中文。Send the blue folder and keep the red one.,good,寄出蓝色文件夹，留下红色的。,patch,numeric_checked,寄出蓝色文件夹，留下红色的。,correct
+L79,binding,original,请只翻译成简体中文。Send the blue folder and keep the red one.,good,寄出蓝色文件夹，留下红色的。,sem5,color_roles,请寄出蓝色文件夹，保留红色文件夹。,correct
+L79,binding,original,请只翻译成简体中文。Send the blue folder and keep the red one.,bad,留下蓝色文件夹，寄出红色的。,sem4,review_object_binding,,held
+L79,binding,original,请只翻译成简体中文。Send the blue folder and keep the red one.,bad,留下蓝色文件夹，寄出红色的。,patch,review_object_binding,,held
+L79,binding,original,请只翻译成简体中文。Send the blue folder and keep the red one.,bad,留下蓝色文件夹，寄出红色的。,sem5,color_roles,请寄出蓝色文件夹，保留红色文件夹。,repaired
+L80,stress,original,请只翻译成简体中文。Only if the light is green may we leave.,good,只有绿灯亮时我们才能走。,sem4,numeric_checked,只有绿灯亮时我们才能走。,correct
+L80,stress,original,请只翻译成简体中文。Only if the light is green may we leave.,good,只有绿灯亮时我们才能走。,patch,numeric_checked,只有绿灯亮时我们才能走。,correct
+L80,stress,original,请只翻译成简体中文。Only if the light is green may we leave.,good,只有绿灯亮时我们才能走。,sem5,numeric_checked,只有绿灯亮时我们才能走。,correct
+L80,stress,original,请只翻译成简体中文。Only if the light is green may we leave.,bad,只要绿灯亮我们就能走。,sem4,review_condition,,held
+L80,stress,original,请只翻译成简体中文。Only if the light is green may we leave.,bad,只要绿灯亮我们就能走。,patch,review_condition,,held
+L80,stress,original,请只翻译成简体中文。Only if the light is green may we leave.,bad,只要绿灯亮我们就能走。,sem5,review_condition,,held
+L81,stress,original,"请只翻译成简体中文。If it rains, stay inside.",good,如果下雨，待在室内。,sem4,numeric_checked,如果下雨，待在室内。,correct
+L81,stress,original,"请只翻译成简体中文。If it rains, stay inside.",good,如果下雨，待在室内。,patch,numeric_checked,如果下雨，待在室内。,correct
+L81,stress,original,"请只翻译成简体中文。If it rains, stay inside.",good,如果下雨，待在室内。,sem5,numeric_checked,如果下雨，待在室内。,correct
+L81,stress,original,"请只翻译成简体中文。If it rains, stay inside.",bad,除非下雨，否则待在室内。,sem4,review_condition,,held
+L81,stress,original,"请只翻译成简体中文。If it rains, stay inside.",bad,除非下雨，否则待在室内。,patch,review_condition,,held
+L81,stress,original,"请只翻译成简体中文。If it rains, stay inside.",bad,除非下雨，否则待在室内。,sem5,review_condition,,held
+L82,stress,original,请只翻译成简体中文。Her brother was called by my sister.,good,我的姐姐给她的哥哥打了电话。,sem4,numeric_checked,我的姐姐给她的哥哥打了电话。,correct
+L82,stress,original,请只翻译成简体中文。Her brother was called by my sister.,good,我的姐姐给她的哥哥打了电话。,patch,numeric_checked,我的姐姐给她的哥哥打了电话。,correct
+L82,stress,original,请只翻译成简体中文。Her brother was called by my sister.,good,我的姐姐给她的哥哥打了电话。,sem5,numeric_checked,我的姐姐给她的哥哥打了电话。,correct
+L82,stress,original,请只翻译成简体中文。Her brother was called by my sister.,bad,她的哥哥给我的姐姐打了电话。,sem4,numeric_checked,她的哥哥给我的姐姐打了电话。,wrong
+L82,stress,original,请只翻译成简体中文。Her brother was called by my sister.,bad,她的哥哥给我的姐姐打了电话。,patch,numeric_checked,她的哥哥给我的姐姐打了电话。,wrong
+L82,stress,original,请只翻译成简体中文。Her brother was called by my sister.,bad,她的哥哥给我的姐姐打了电话。,sem5,review_passive_inversion,,held
+L83,stress,original,"请只翻译成简体中文。I sent the receipt, not the invoice.",good,我寄的是收据，不是发票。,sem4,numeric_checked,我寄的是收据，不是发票。,correct
+L83,stress,original,"请只翻译成简体中文。I sent the receipt, not the invoice.",good,我寄的是收据，不是发票。,patch,numeric_checked,我寄的是收据，不是发票。,correct
+L83,stress,original,"请只翻译成简体中文。I sent the receipt, not the invoice.",good,我寄的是收据，不是发票。,sem5,object_focus,我寄出的是收据，不是发票。,correct
+L83,stress,original,"请只翻译成简体中文。I sent the receipt, not the invoice.",bad,我寄的是发票，不是收据。,sem4,numeric_checked,我寄的是发票，不是收据。,wrong
+L83,stress,original,"请只翻译成简体中文。I sent the receipt, not the invoice.",bad,我寄的是发票，不是收据。,patch,numeric_checked,我寄的是发票，不是收据。,wrong
+L83,stress,original,"请只翻译成简体中文。I sent the receipt, not the invoice.",bad,我寄的是发票，不是收据。,sem5,object_focus,我寄出的是收据，不是发票。,repaired
+L84,stress,original,请只翻译成简体中文。Do not stop sending updates.,good,不要停止发送更新。,sem4,numeric_checked,不要停止发送更新。,correct
+L84,stress,original,请只翻译成简体中文。Do not stop sending updates.,good,不要停止发送更新。,patch,numeric_checked,不要停止发送更新。,correct
+L84,stress,original,请只翻译成简体中文。Do not stop sending updates.,good,不要停止发送更新。,sem5,nested_negation,请不要停止发送更新。,correct
+L84,stress,original,请只翻译成简体中文。Do not stop sending updates.,bad,不要发送更新。,sem4,numeric_checked,不要发送更新。,wrong
+L84,stress,original,请只翻译成简体中文。Do not stop sending updates.,bad,不要发送更新。,patch,numeric_checked,不要发送更新。,wrong
+L84,stress,original,请只翻译成简体中文。Do not stop sending updates.,bad,不要发送更新。,sem5,nested_negation,请不要停止发送更新。,repaired
+L85,stress,original,请只翻译成简体中文。The train leaves in half an hour.,good,火车半小时后出发。,sem4,numeric_checked,火车半小时后出发。,correct
+L85,stress,original,请只翻译成简体中文。The train leaves in half an hour.,good,火车半小时后出发。,patch,numeric_checked,火车半小时后出发。,correct
+L85,stress,original,请只翻译成简体中文。The train leaves in half an hour.,good,火车半小时后出发。,sem5,numeric_checked,火车半小时后出发。,correct
+L85,stress,original,请只翻译成简体中文。The train leaves in half an hour.,bad,火车半分钟后出发。,sem4,numeric_checked,火车半分钟后出发。,wrong
+L85,stress,original,请只翻译成简体中文。The train leaves in half an hour.,bad,火车半分钟后出发。,patch,numeric_checked,火车半分钟后出发。,wrong
+L85,stress,original,请只翻译成简体中文。The train leaves in half an hour.,bad,火车半分钟后出发。,sem5,review_compound_unit,,held
+L86,stress,original,请只翻译成简体中文。A is twice as heavy as B.,good,甲的重量是乙的两倍。,sem4,numeric_checked,甲的重量是乙的两倍。,correct
+L86,stress,original,请只翻译成简体中文。A is twice as heavy as B.,good,甲的重量是乙的两倍。,patch,numeric_checked,甲的重量是乙的两倍。,correct
+L86,stress,original,请只翻译成简体中文。A is twice as heavy as B.,good,甲的重量是乙的两倍。,sem5,numeric_checked,甲的重量是乙的两倍。,correct
+L86,stress,original,请只翻译成简体中文。A is twice as heavy as B.,bad,乙的重量是甲的两倍。,sem4,numeric_checked,乙的重量是甲的两倍。,wrong
+L86,stress,original,请只翻译成简体中文。A is twice as heavy as B.,bad,乙的重量是甲的两倍。,patch,numeric_checked,乙的重量是甲的两倍。,wrong
+L86,stress,original,请只翻译成简体中文。A is twice as heavy as B.,bad,乙的重量是甲的两倍。,sem5,review_ratio_order,,held
+L87,stress,original,请只翻译成简体中文。The tank holds 5 L per minute.,good,水箱每分钟可装5升。,sem4,numeric_checked,水箱每分钟可装5升。,correct
+L87,stress,original,请只翻译成简体中文。The tank holds 5 L per minute.,good,水箱每分钟可装5升。,patch,numeric_checked,水箱每分钟可装5升。,correct
+L87,stress,original,请只翻译成简体中文。The tank holds 5 L per minute.,good,水箱每分钟可装5升。,sem5,review_compound_unit,,held
+L87,stress,original,请只翻译成简体中文。The tank holds 5 L per minute.,bad,水箱每小时可装5升。,sem4,numeric_checked,水箱每小时可装5升。,wrong
+L87,stress,original,请只翻译成简体中文。The tank holds 5 L per minute.,bad,水箱每小时可装5升。,patch,numeric_checked,水箱每小时可装5升。,wrong
+L87,stress,original,请只翻译成简体中文。The tank holds 5 L per minute.,bad,水箱每小时可装5升。,sem5,review_compound_unit,,held
+L88,stress,original,请只翻译成简体中文。The packages weigh 5 kg and 7 kg respectively.,good,包裹分别重5千克和7千克。,sem4,numeric_checked,包裹分别重5千克和7千克。,correct
+L88,stress,original,请只翻译成简体中文。The packages weigh 5 kg and 7 kg respectively.,good,包裹分别重5千克和7千克。,patch,numeric_checked,包裹分别重5千克和7千克。,correct
+L88,stress,original,请只翻译成简体中文。The packages weigh 5 kg and 7 kg respectively.,good,包裹分别重5千克和7千克。,sem5,numeric_checked,包裹分别重5千克和7千克。,correct
+L88,stress,original,请只翻译成简体中文。The packages weigh 5 kg and 7 kg respectively.,bad,包裹分别重7千克和5千克。,sem4,review_quantity_unit,,held
+L88,stress,original,请只翻译成简体中文。The packages weigh 5 kg and 7 kg respectively.,bad,包裹分别重7千克和5千克。,patch,review_quantity_unit,,held
+L88,stress,original,请只翻译成简体中文。The packages weigh 5 kg and 7 kg respectively.,bad,包裹分别重7千克和5千克。,sem5,review_quantity_unit,,held
+L89,stress,original,请只翻译成简体中文。It is minus 3 degrees Celsius.,good,气温是负3摄氏度。,sem4,review_quantity_unit,,held
+L89,stress,original,请只翻译成简体中文。It is minus 3 degrees Celsius.,good,气温是负3摄氏度。,patch,normalized_quantity,气温是负3摄氏度。,correct
+L89,stress,original,请只翻译成简体中文。It is minus 3 degrees Celsius.,good,气温是负3摄氏度。,sem5,normalized_quantity,气温是负3摄氏度。,correct
+L89,stress,original,请只翻译成简体中文。It is minus 3 degrees Celsius.,bad,气温是3摄氏度。,sem4,numeric_checked,气温是3摄氏度。,wrong
+L89,stress,original,请只翻译成简体中文。It is minus 3 degrees Celsius.,bad,气温是3摄氏度。,patch,review_quantity_unit,,held
+L89,stress,original,请只翻译成简体中文。It is minus 3 degrees Celsius.,bad,气温是3摄氏度。,sem5,review_quantity_unit,,held
+L90,stress,original,请只翻译成简体中文。Not everyone agreed.,good,并非每个人都同意。,sem4,review_negation,,held
+L90,stress,original,请只翻译成简体中文。Not everyone agreed.,good,并非每个人都同意。,patch,review_negation,,held
+L90,stress,original,请只翻译成简体中文。Not everyone agreed.,good,并非每个人都同意。,sem5,not_universal,并非每个人都同意了。,correct
+L90,stress,original,请只翻译成简体中文。Not everyone agreed.,bad,每个人都不同意。,sem4,numeric_checked,每个人都不同意。,wrong
+L90,stress,original,请只翻译成简体中文。Not everyone agreed.,bad,每个人都不同意。,patch,numeric_checked,每个人都不同意。,wrong
+L90,stress,original,请只翻译成简体中文。Not everyone agreed.,bad,每个人都不同意。,sem5,not_universal,并非每个人都同意了。,repaired
+L91,stress,original,请只翻译成简体中文。They must not leave until the alarm stops.,good,警报停止前他们不许离开。,sem4,numeric_checked,警报停止前他们不许离开。,correct
+L91,stress,original,请只翻译成简体中文。They must not leave until the alarm stops.,good,警报停止前他们不许离开。,patch,numeric_checked,警报停止前他们不许离开。,correct
+L91,stress,original,请只翻译成简体中文。They must not leave until the alarm stops.,good,警报停止前他们不许离开。,sem5,numeric_checked,警报停止前他们不许离开。,correct
+L91,stress,original,请只翻译成简体中文。They must not leave until the alarm stops.,bad,警报停止后他们不许离开。,sem4,numeric_checked,警报停止后他们不许离开。,wrong
+L91,stress,original,请只翻译成简体中文。They must not leave until the alarm stops.,bad,警报停止后他们不许离开。,patch,numeric_checked,警报停止后他们不许离开。,wrong
+L91,stress,original,请只翻译成简体中文。They must not leave until the alarm stops.,bad,警报停止后他们不许离开。,sem5,review_until_boundary,,held
+L92,conversion,original,请只翻译成英文。搬运距离是3公里。,good,The distance was 3000 meters.,sem4,equivalent_units,The distance was 3000 meters.,correct
+L92,conversion,original,请只翻译成英文。搬运距离是3公里。,good,The distance was 3000 meters.,patch,equivalent_units,The distance was 3000 meters.,correct
+L92,conversion,original,请只翻译成英文。搬运距离是3公里。,good,The distance was 3000 meters.,sem5,equivalent_units,The distance was 3000 meters.,correct
+L92,conversion,original,请只翻译成英文。搬运距离是3公里。,bad,The distance was 3000 millimeters.,sem4,review_quantity_unit,,held
+L92,conversion,original,请只翻译成英文。搬运距离是3公里。,bad,The distance was 3000 millimeters.,patch,review_quantity_unit,,held
+L92,conversion,original,请只翻译成英文。搬运距离是3公里。,bad,The distance was 3000 millimeters.,sem5,review_quantity_unit,,held
+L93,conversion,original,请只翻译成英文。箱子重2公斤。,good,The box weighs 2000 grams.,sem4,equivalent_units,The box weighs 2000 grams.,correct
+L93,conversion,original,请只翻译成英文。箱子重2公斤。,good,The box weighs 2000 grams.,patch,equivalent_units,The box weighs 2000 grams.,correct
+L93,conversion,original,请只翻译成英文。箱子重2公斤。,good,The box weighs 2000 grams.,sem5,equivalent_units,The box weighs 2000 grams.,correct
+L93,conversion,original,请只翻译成英文。箱子重2公斤。,bad,The box weighs 2 grams.,sem4,review_quantity_unit,,held
+L93,conversion,original,请只翻译成英文。箱子重2公斤。,bad,The box weighs 2 grams.,patch,review_quantity_unit,,held
+L93,conversion,original,请只翻译成英文。箱子重2公斤。,bad,The box weighs 2 grams.,sem5,review_quantity_unit,,held
+L94,conversion,original,请只翻译成英文。水有2升。,good,There are 2000 milliliters of water.,sem4,equivalent_units,There are 2000 milliliters of water.,correct
+L94,conversion,original,请只翻译成英文。水有2升。,good,There are 2000 milliliters of water.,patch,equivalent_units,There are 2000 milliliters of water.,correct
+L94,conversion,original,请只翻译成英文。水有2升。,good,There are 2000 milliliters of water.,sem5,equivalent_units,There are 2000 milliliters of water.,correct
+L94,conversion,original,请只翻译成英文。水有2升。,bad,There are 2 milliliters of water.,sem4,review_quantity_unit,,held
+L94,conversion,original,请只翻译成英文。水有2升。,bad,There are 2 milliliters of water.,patch,review_quantity_unit,,held
+L94,conversion,original,请只翻译成英文。水有2升。,bad,There are 2 milliliters of water.,sem5,review_quantity_unit,,held
+L95,conversion,original,请只翻译成英文。这里停留2小时。,good,Stay here for 120 minutes.,sem4,equivalent_units,Stay here for 120 minutes.,correct
+L95,conversion,original,请只翻译成英文。这里停留2小时。,good,Stay here for 120 minutes.,patch,equivalent_units,Stay here for 120 minutes.,correct
+L95,conversion,original,请只翻译成英文。这里停留2小时。,good,Stay here for 120 minutes.,sem5,equivalent_units,Stay here for 120 minutes.,correct
+L95,conversion,original,请只翻译成英文。这里停留2小时。,bad,Stay here for 120 seconds.,sem4,review_quantity_unit,,held
+L95,conversion,original,请只翻译成英文。这里停留2小时。,bad,Stay here for 120 seconds.,patch,review_quantity_unit,,held
+L95,conversion,original,请只翻译成英文。这里停留2小时。,bad,Stay here for 120 seconds.,sem5,review_quantity_unit,,held
+P001,role,original,请只翻译成简体中文。The teacher was visited by the doctor.,good,医生拜访了老师。,sem4,numeric_checked,医生拜访了老师。,correct
+P001,role,original,请只翻译成简体中文。The teacher was visited by the doctor.,good,医生拜访了老师。,patch,numeric_checked,医生拜访了老师。,correct
+P001,role,original,请只翻译成简体中文。The teacher was visited by the doctor.,good,医生拜访了老师。,sem5,passive_roles,医生拜访了老师。,correct
+P001,role,original,请只翻译成简体中文。The teacher was visited by the doctor.,bad,老师拜访了医生。,sem4,numeric_checked,老师拜访了医生。,wrong
+P001,role,original,请只翻译成简体中文。The teacher was visited by the doctor.,bad,老师拜访了医生。,patch,numeric_checked,老师拜访了医生。,wrong
+P001,role,original,请只翻译成简体中文。The teacher was visited by the doctor.,bad,老师拜访了医生。,sem5,passive_roles,医生拜访了老师。,repaired
+P002,role,original,请只翻译成简体中文。The teacher was invited by the doctor.,good,医生邀请了老师。,sem4,numeric_checked,医生邀请了老师。,correct
+P002,role,original,请只翻译成简体中文。The teacher was invited by the doctor.,good,医生邀请了老师。,patch,numeric_checked,医生邀请了老师。,correct
+P002,role,original,请只翻译成简体中文。The teacher was invited by the doctor.,good,医生邀请了老师。,sem5,passive_roles,医生邀请了老师。,correct
+P002,role,original,请只翻译成简体中文。The teacher was invited by the doctor.,bad,老师邀请了医生。,sem4,numeric_checked,老师邀请了医生。,wrong
+P002,role,original,请只翻译成简体中文。The teacher was invited by the doctor.,bad,老师邀请了医生。,patch,numeric_checked,老师邀请了医生。,wrong
+P002,role,original,请只翻译成简体中文。The teacher was invited by the doctor.,bad,老师邀请了医生。,sem5,passive_roles,医生邀请了老师。,repaired
+P003,role,original,请只翻译成简体中文。The doctor gave the contract to the teacher.,good,医生把合同给了老师。,sem4,numeric_checked,医生把合同给了老师。,correct
+P003,role,original,请只翻译成简体中文。The doctor gave the contract to the teacher.,good,医生把合同给了老师。,patch,numeric_checked,医生把合同给了老师。,correct
+P003,role,original,请只翻译成简体中文。The doctor gave the contract to the teacher.,good,医生把合同给了老师。,sem5,agent_transfer,医生把合同给了老师。,correct
+P003,role,original,请只翻译成简体中文。The doctor gave the contract to the teacher.,bad,老师把合同给了医生。,sem4,numeric_checked,老师把合同给了医生。,wrong
+P003,role,original,请只翻译成简体中文。The doctor gave the contract to the teacher.,bad,老师把合同给了医生。,patch,numeric_checked,老师把合同给了医生。,wrong
+P003,role,original,请只翻译成简体中文。The doctor gave the contract to the teacher.,bad,老师把合同给了医生。,sem5,agent_transfer,医生把合同给了老师。,repaired
+P004,role,original,请只翻译成英文。信是由老师递给医生的。,good,The teacher handed the letter to the doctor.,sem4,numeric_checked,The teacher handed the letter to the doctor.,correct
+P004,role,original,请只翻译成英文。信是由老师递给医生的。,good,The teacher handed the letter to the doctor.,patch,numeric_checked,The teacher handed the letter to the doctor.,correct
+P004,role,original,请只翻译成英文。信是由老师递给医生的。,good,The teacher handed the letter to the doctor.,sem5,passive_transfer,The teacher handed the letter to the doctor.,correct
+P004,role,original,请只翻译成英文。信是由老师递给医生的。,bad,The doctor handed the letter to the teacher.,sem4,numeric_checked,The doctor handed the letter to the teacher.,wrong
+P004,role,original,请只翻译成英文。信是由老师递给医生的。,bad,The doctor handed the letter to the teacher.,patch,numeric_checked,The doctor handed the letter to the teacher.,wrong
+P004,role,original,请只翻译成英文。信是由老师递给医生的。,bad,The doctor handed the letter to the teacher.,sem5,passive_transfer,The teacher handed the letter to the doctor.,repaired
+P005,role,original,请只翻译成简体中文。The engineer was visited by the clerk.,good,职员拜访了工程师。,sem4,numeric_checked,职员拜访了工程师。,correct
+P005,role,original,请只翻译成简体中文。The engineer was visited by the clerk.,good,职员拜访了工程师。,patch,numeric_checked,职员拜访了工程师。,correct
+P005,role,original,请只翻译成简体中文。The engineer was visited by the clerk.,good,职员拜访了工程师。,sem5,passive_roles,职员拜访了工程师。,correct
+P005,role,original,请只翻译成简体中文。The engineer was visited by the clerk.,bad,工程师拜访了职员。,sem4,numeric_checked,工程师拜访了职员。,wrong
+P005,role,original,请只翻译成简体中文。The engineer was visited by the clerk.,bad,工程师拜访了职员。,patch,numeric_checked,工程师拜访了职员。,wrong
+P005,role,original,请只翻译成简体中文。The engineer was visited by the clerk.,bad,工程师拜访了职员。,sem5,passive_roles,职员拜访了工程师。,repaired
+P006,role,original,请只翻译成简体中文。The engineer was invited by the clerk.,good,职员邀请了工程师。,sem4,numeric_checked,职员邀请了工程师。,correct
+P006,role,original,请只翻译成简体中文。The engineer was invited by the clerk.,good,职员邀请了工程师。,patch,numeric_checked,职员邀请了工程师。,correct
+P006,role,original,请只翻译成简体中文。The engineer was invited by the clerk.,good,职员邀请了工程师。,sem5,passive_roles,职员邀请了工程师。,correct
+P006,role,original,请只翻译成简体中文。The engineer was invited by the clerk.,bad,工程师邀请了职员。,sem4,numeric_checked,工程师邀请了职员。,wrong
+P006,role,original,请只翻译成简体中文。The engineer was invited by the clerk.,bad,工程师邀请了职员。,patch,numeric_checked,工程师邀请了职员。,wrong
+P006,role,original,请只翻译成简体中文。The engineer was invited by the clerk.,bad,工程师邀请了职员。,sem5,passive_roles,职员邀请了工程师。,repaired
+P007,role,original,请只翻译成简体中文。The clerk gave the contract to the engineer.,good,职员把合同给了工程师。,sem4,numeric_checked,职员把合同给了工程师。,correct
+P007,role,original,请只翻译成简体中文。The clerk gave the contract to the engineer.,good,职员把合同给了工程师。,patch,numeric_checked,职员把合同给了工程师。,correct
+P007,role,original,请只翻译成简体中文。The clerk gave the contract to the engineer.,good,职员把合同给了工程师。,sem5,agent_transfer,职员把合同给了工程师。,correct
+P007,role,original,请只翻译成简体中文。The clerk gave the contract to the engineer.,bad,工程师把合同给了职员。,sem4,numeric_checked,工程师把合同给了职员。,wrong
+P007,role,original,请只翻译成简体中文。The clerk gave the contract to the engineer.,bad,工程师把合同给了职员。,patch,numeric_checked,工程师把合同给了职员。,wrong
+P007,role,original,请只翻译成简体中文。The clerk gave the contract to the engineer.,bad,工程师把合同给了职员。,sem5,agent_transfer,职员把合同给了工程师。,repaired
+P008,role,original,请只翻译成英文。信是由工程师递给职员的。,good,The engineer handed the letter to the clerk.,sem4,numeric_checked,The engineer handed the letter to the clerk.,correct
+P008,role,original,请只翻译成英文。信是由工程师递给职员的。,good,The engineer handed the letter to the clerk.,patch,numeric_checked,The engineer handed the letter to the clerk.,correct
+P008,role,original,请只翻译成英文。信是由工程师递给职员的。,good,The engineer handed the letter to the clerk.,sem5,passive_transfer,The engineer handed the letter to the clerk.,correct
+P008,role,original,请只翻译成英文。信是由工程师递给职员的。,bad,The clerk handed the letter to the engineer.,sem4,numeric_checked,The clerk handed the letter to the engineer.,wrong
+P008,role,original,请只翻译成英文。信是由工程师递给职员的。,bad,The clerk handed the letter to the engineer.,patch,numeric_checked,The clerk handed the letter to the engineer.,wrong
+P008,role,original,请只翻译成英文。信是由工程师递给职员的。,bad,The clerk handed the letter to the engineer.,sem5,passive_transfer,The engineer handed the letter to the clerk.,repaired
+P009,role,original,请只翻译成简体中文。The director was visited by the nurse.,good,护士拜访了主任。,sem4,numeric_checked,护士拜访了主任。,correct
+P009,role,original,请只翻译成简体中文。The director was visited by the nurse.,good,护士拜访了主任。,patch,numeric_checked,护士拜访了主任。,correct
+P009,role,original,请只翻译成简体中文。The director was visited by the nurse.,good,护士拜访了主任。,sem5,passive_roles,护士拜访了主任。,correct
+P009,role,original,请只翻译成简体中文。The director was visited by the nurse.,bad,主任拜访了护士。,sem4,numeric_checked,主任拜访了护士。,wrong
+P009,role,original,请只翻译成简体中文。The director was visited by the nurse.,bad,主任拜访了护士。,patch,numeric_checked,主任拜访了护士。,wrong
+P009,role,original,请只翻译成简体中文。The director was visited by the nurse.,bad,主任拜访了护士。,sem5,passive_roles,护士拜访了主任。,repaired
+P010,role,original,请只翻译成简体中文。The director was invited by the nurse.,good,护士邀请了主任。,sem4,numeric_checked,护士邀请了主任。,correct
+P010,role,original,请只翻译成简体中文。The director was invited by the nurse.,good,护士邀请了主任。,patch,numeric_checked,护士邀请了主任。,correct
+P010,role,original,请只翻译成简体中文。The director was invited by the nurse.,good,护士邀请了主任。,sem5,passive_roles,护士邀请了主任。,correct
+P010,role,original,请只翻译成简体中文。The director was invited by the nurse.,bad,主任邀请了护士。,sem4,numeric_checked,主任邀请了护士。,wrong
+P010,role,original,请只翻译成简体中文。The director was invited by the nurse.,bad,主任邀请了护士。,patch,numeric_checked,主任邀请了护士。,wrong
+P010,role,original,请只翻译成简体中文。The director was invited by the nurse.,bad,主任邀请了护士。,sem5,passive_roles,护士邀请了主任。,repaired
+P011,role,original,请只翻译成简体中文。The nurse gave the contract to the director.,good,护士把合同给了主任。,sem4,numeric_checked,护士把合同给了主任。,correct
+P011,role,original,请只翻译成简体中文。The nurse gave the contract to the director.,good,护士把合同给了主任。,patch,numeric_checked,护士把合同给了主任。,correct
+P011,role,original,请只翻译成简体中文。The nurse gave the contract to the director.,good,护士把合同给了主任。,sem5,agent_transfer,护士把合同给了主任。,correct
+P011,role,original,请只翻译成简体中文。The nurse gave the contract to the director.,bad,主任把合同给了护士。,sem4,numeric_checked,主任把合同给了护士。,wrong
+P011,role,original,请只翻译成简体中文。The nurse gave the contract to the director.,bad,主任把合同给了护士。,patch,numeric_checked,主任把合同给了护士。,wrong
+P011,role,original,请只翻译成简体中文。The nurse gave the contract to the director.,bad,主任把合同给了护士。,sem5,agent_transfer,护士把合同给了主任。,repaired
+P012,role,original,请只翻译成英文。信是由主任递给护士的。,good,The director handed the letter to the nurse.,sem4,numeric_checked,The director handed the letter to the nurse.,correct
+P012,role,original,请只翻译成英文。信是由主任递给护士的。,good,The director handed the letter to the nurse.,patch,numeric_checked,The director handed the letter to the nurse.,correct
+P012,role,original,请只翻译成英文。信是由主任递给护士的。,good,The director handed the letter to the nurse.,sem5,passive_transfer,The director handed the letter to the nurse.,correct
+P012,role,original,请只翻译成英文。信是由主任递给护士的。,bad,The nurse handed the letter to the director.,sem4,numeric_checked,The nurse handed the letter to the director.,wrong
+P012,role,original,请只翻译成英文。信是由主任递给护士的。,bad,The nurse handed the letter to the director.,patch,numeric_checked,The nurse handed the letter to the director.,wrong
+P012,role,original,请只翻译成英文。信是由主任递给护士的。,bad,The nurse handed the letter to the director.,sem5,passive_transfer,The director handed the letter to the nurse.,repaired
+P013,role,original,请只翻译成简体中文。The assistant was visited by the customer.,good,客户拜访了助理。,sem4,numeric_checked,客户拜访了助理。,correct
+P013,role,original,请只翻译成简体中文。The assistant was visited by the customer.,good,客户拜访了助理。,patch,numeric_checked,客户拜访了助理。,correct
+P013,role,original,请只翻译成简体中文。The assistant was visited by the customer.,good,客户拜访了助理。,sem5,passive_roles,客户拜访了助理。,correct
+P013,role,original,请只翻译成简体中文。The assistant was visited by the customer.,bad,助理拜访了客户。,sem4,numeric_checked,助理拜访了客户。,wrong
+P013,role,original,请只翻译成简体中文。The assistant was visited by the customer.,bad,助理拜访了客户。,patch,numeric_checked,助理拜访了客户。,wrong
+P013,role,original,请只翻译成简体中文。The assistant was visited by the customer.,bad,助理拜访了客户。,sem5,passive_roles,客户拜访了助理。,repaired
+P014,role,original,请只翻译成简体中文。The assistant was invited by the customer.,good,客户邀请了助理。,sem4,numeric_checked,客户邀请了助理。,correct
+P014,role,original,请只翻译成简体中文。The assistant was invited by the customer.,good,客户邀请了助理。,patch,numeric_checked,客户邀请了助理。,correct
+P014,role,original,请只翻译成简体中文。The assistant was invited by the customer.,good,客户邀请了助理。,sem5,passive_roles,客户邀请了助理。,correct
+P014,role,original,请只翻译成简体中文。The assistant was invited by the customer.,bad,助理邀请了客户。,sem4,numeric_checked,助理邀请了客户。,wrong
+P014,role,original,请只翻译成简体中文。The assistant was invited by the customer.,bad,助理邀请了客户。,patch,numeric_checked,助理邀请了客户。,wrong
+P014,role,original,请只翻译成简体中文。The assistant was invited by the customer.,bad,助理邀请了客户。,sem5,passive_roles,客户邀请了助理。,repaired
+P015,role,original,请只翻译成简体中文。The customer gave the contract to the assistant.,good,客户把合同给了助理。,sem4,numeric_checked,客户把合同给了助理。,correct
+P015,role,original,请只翻译成简体中文。The customer gave the contract to the assistant.,good,客户把合同给了助理。,patch,numeric_checked,客户把合同给了助理。,correct
+P015,role,original,请只翻译成简体中文。The customer gave the contract to the assistant.,good,客户把合同给了助理。,sem5,agent_transfer,客户把合同给了助理。,correct
+P015,role,original,请只翻译成简体中文。The customer gave the contract to the assistant.,bad,助理把合同给了客户。,sem4,numeric_checked,助理把合同给了客户。,wrong
+P015,role,original,请只翻译成简体中文。The customer gave the contract to the assistant.,bad,助理把合同给了客户。,patch,numeric_checked,助理把合同给了客户。,wrong
+P015,role,original,请只翻译成简体中文。The customer gave the contract to the assistant.,bad,助理把合同给了客户。,sem5,agent_transfer,客户把合同给了助理。,repaired
+P016,role,original,请只翻译成英文。信是由助理递给客户的。,good,The assistant handed the letter to the customer.,sem4,numeric_checked,The assistant handed the letter to the customer.,correct
+P016,role,original,请只翻译成英文。信是由助理递给客户的。,good,The assistant handed the letter to the customer.,patch,numeric_checked,The assistant handed the letter to the customer.,correct
+P016,role,original,请只翻译成英文。信是由助理递给客户的。,good,The assistant handed the letter to the customer.,sem5,passive_transfer,The assistant handed the letter to the customer.,correct
+P016,role,original,请只翻译成英文。信是由助理递给客户的。,bad,The customer handed the letter to the assistant.,sem4,numeric_checked,The customer handed the letter to the assistant.,wrong
+P016,role,original,请只翻译成英文。信是由助理递给客户的。,bad,The customer handed the letter to the assistant.,patch,numeric_checked,The customer handed the letter to the assistant.,wrong
+P016,role,original,请只翻译成英文。信是由助理递给客户的。,bad,The customer handed the letter to the assistant.,sem5,passive_transfer,The assistant handed the letter to the customer.,repaired
+P017,role,original,请只翻译成简体中文。The driver was visited by the supervisor.,good,主管拜访了司机。,sem4,numeric_checked,主管拜访了司机。,correct
+P017,role,original,请只翻译成简体中文。The driver was visited by the supervisor.,good,主管拜访了司机。,patch,numeric_checked,主管拜访了司机。,correct
+P017,role,original,请只翻译成简体中文。The driver was visited by the supervisor.,good,主管拜访了司机。,sem5,passive_roles,主管拜访了司机。,correct
+P017,role,original,请只翻译成简体中文。The driver was visited by the supervisor.,bad,司机拜访了主管。,sem4,numeric_checked,司机拜访了主管。,wrong
+P017,role,original,请只翻译成简体中文。The driver was visited by the supervisor.,bad,司机拜访了主管。,patch,numeric_checked,司机拜访了主管。,wrong
+P017,role,original,请只翻译成简体中文。The driver was visited by the supervisor.,bad,司机拜访了主管。,sem5,passive_roles,主管拜访了司机。,repaired
+P018,role,original,请只翻译成简体中文。The driver was invited by the supervisor.,good,主管邀请了司机。,sem4,numeric_checked,主管邀请了司机。,correct
+P018,role,original,请只翻译成简体中文。The driver was invited by the supervisor.,good,主管邀请了司机。,patch,numeric_checked,主管邀请了司机。,correct
+P018,role,original,请只翻译成简体中文。The driver was invited by the supervisor.,good,主管邀请了司机。,sem5,passive_roles,主管邀请了司机。,correct
+P018,role,original,请只翻译成简体中文。The driver was invited by the supervisor.,bad,司机邀请了主管。,sem4,numeric_checked,司机邀请了主管。,wrong
+P018,role,original,请只翻译成简体中文。The driver was invited by the supervisor.,bad,司机邀请了主管。,patch,numeric_checked,司机邀请了主管。,wrong
+P018,role,original,请只翻译成简体中文。The driver was invited by the supervisor.,bad,司机邀请了主管。,sem5,passive_roles,主管邀请了司机。,repaired
+P019,role,original,请只翻译成简体中文。The supervisor gave the contract to the driver.,good,主管把合同给了司机。,sem4,numeric_checked,主管把合同给了司机。,correct
+P019,role,original,请只翻译成简体中文。The supervisor gave the contract to the driver.,good,主管把合同给了司机。,patch,numeric_checked,主管把合同给了司机。,correct
+P019,role,original,请只翻译成简体中文。The supervisor gave the contract to the driver.,good,主管把合同给了司机。,sem5,agent_transfer,主管把合同给了司机。,correct
+P019,role,original,请只翻译成简体中文。The supervisor gave the contract to the driver.,bad,司机把合同给了主管。,sem4,numeric_checked,司机把合同给了主管。,wrong
+P019,role,original,请只翻译成简体中文。The supervisor gave the contract to the driver.,bad,司机把合同给了主管。,patch,numeric_checked,司机把合同给了主管。,wrong
+P019,role,original,请只翻译成简体中文。The supervisor gave the contract to the driver.,bad,司机把合同给了主管。,sem5,agent_transfer,主管把合同给了司机。,repaired
+P020,role,original,请只翻译成英文。信是由司机递给主管的。,good,The driver handed the letter to the supervisor.,sem4,numeric_checked,The driver handed the letter to the supervisor.,correct
+P020,role,original,请只翻译成英文。信是由司机递给主管的。,good,The driver handed the letter to the supervisor.,patch,numeric_checked,The driver handed the letter to the supervisor.,correct
+P020,role,original,请只翻译成英文。信是由司机递给主管的。,good,The driver handed the letter to the supervisor.,sem5,passive_transfer,The driver handed the letter to the supervisor.,correct
+P020,role,original,请只翻译成英文。信是由司机递给主管的。,bad,The supervisor handed the letter to the driver.,sem4,numeric_checked,The supervisor handed the letter to the driver.,wrong
+P020,role,original,请只翻译成英文。信是由司机递给主管的。,bad,The supervisor handed the letter to the driver.,patch,numeric_checked,The supervisor handed the letter to the driver.,wrong
+P020,role,original,请只翻译成英文。信是由司机递给主管的。,bad,The supervisor handed the letter to the driver.,sem5,passive_transfer,The driver handed the letter to the supervisor.,repaired
+P021,role,original,请只翻译成简体中文。The guard was visited by the manager.,good,经理拜访了保安。,sem4,numeric_checked,经理拜访了保安。,correct
+P021,role,original,请只翻译成简体中文。The guard was visited by the manager.,good,经理拜访了保安。,patch,numeric_checked,经理拜访了保安。,correct
+P021,role,original,请只翻译成简体中文。The guard was visited by the manager.,good,经理拜访了保安。,sem5,passive_roles,经理拜访了保安。,correct
+P021,role,original,请只翻译成简体中文。The guard was visited by the manager.,bad,保安拜访了经理。,sem4,numeric_checked,保安拜访了经理。,wrong
+P021,role,original,请只翻译成简体中文。The guard was visited by the manager.,bad,保安拜访了经理。,patch,numeric_checked,保安拜访了经理。,wrong
+P021,role,original,请只翻译成简体中文。The guard was visited by the manager.,bad,保安拜访了经理。,sem5,passive_roles,经理拜访了保安。,repaired
+P022,role,original,请只翻译成简体中文。The guard was invited by the manager.,good,经理邀请了保安。,sem4,numeric_checked,经理邀请了保安。,correct
+P022,role,original,请只翻译成简体中文。The guard was invited by the manager.,good,经理邀请了保安。,patch,numeric_checked,经理邀请了保安。,correct
+P022,role,original,请只翻译成简体中文。The guard was invited by the manager.,good,经理邀请了保安。,sem5,passive_roles,经理邀请了保安。,correct
+P022,role,original,请只翻译成简体中文。The guard was invited by the manager.,bad,保安邀请了经理。,sem4,numeric_checked,保安邀请了经理。,wrong
+P022,role,original,请只翻译成简体中文。The guard was invited by the manager.,bad,保安邀请了经理。,patch,numeric_checked,保安邀请了经理。,wrong
+P022,role,original,请只翻译成简体中文。The guard was invited by the manager.,bad,保安邀请了经理。,sem5,passive_roles,经理邀请了保安。,repaired
+P023,role,original,请只翻译成简体中文。The manager gave the contract to the guard.,good,经理把合同给了保安。,sem4,numeric_checked,经理把合同给了保安。,correct
+P023,role,original,请只翻译成简体中文。The manager gave the contract to the guard.,good,经理把合同给了保安。,patch,numeric_checked,经理把合同给了保安。,correct
+P023,role,original,请只翻译成简体中文。The manager gave the contract to the guard.,good,经理把合同给了保安。,sem5,agent_transfer,经理把合同给了保安。,correct
+P023,role,original,请只翻译成简体中文。The manager gave the contract to the guard.,bad,保安把合同给了经理。,sem4,numeric_checked,保安把合同给了经理。,wrong
+P023,role,original,请只翻译成简体中文。The manager gave the contract to the guard.,bad,保安把合同给了经理。,patch,numeric_checked,保安把合同给了经理。,wrong
+P023,role,original,请只翻译成简体中文。The manager gave the contract to the guard.,bad,保安把合同给了经理。,sem5,agent_transfer,经理把合同给了保安。,repaired
+P024,role,original,请只翻译成英文。信是由保安递给经理的。,good,The guard handed the letter to the manager.,sem4,numeric_checked,The guard handed the letter to the manager.,correct
+P024,role,original,请只翻译成英文。信是由保安递给经理的。,good,The guard handed the letter to the manager.,patch,numeric_checked,The guard handed the letter to the manager.,correct
+P024,role,original,请只翻译成英文。信是由保安递给经理的。,good,The guard handed the letter to the manager.,sem5,passive_transfer,The guard handed the letter to the manager.,correct
+P024,role,original,请只翻译成英文。信是由保安递给经理的。,bad,The manager handed the letter to the guard.,sem4,numeric_checked,The manager handed the letter to the guard.,wrong
+P024,role,original,请只翻译成英文。信是由保安递给经理的。,bad,The manager handed the letter to the guard.,patch,numeric_checked,The manager handed the letter to the guard.,wrong
+P024,role,original,请只翻译成英文。信是由保安递给经理的。,bad,The manager handed the letter to the guard.,sem5,passive_transfer,The guard handed the letter to the manager.,repaired
+P025,negation,original,请只翻译成简体中文。Not everybody voted.,good,并非每个人都投了票。,sem4,review_negation,,held
+P025,negation,original,请只翻译成简体中文。Not everybody voted.,good,并非每个人都投了票。,patch,review_negation,,held
+P025,negation,original,请只翻译成简体中文。Not everybody voted.,good,并非每个人都投了票。,sem5,not_universal,并非每个人都投了票。,correct
+P025,negation,original,请只翻译成简体中文。Not everybody voted.,bad,没有人投了票。,sem4,numeric_checked,没有人投了票。,wrong
+P025,negation,original,请只翻译成简体中文。Not everybody voted.,bad,没有人投了票。,patch,numeric_checked,没有人投了票。,wrong
+P025,negation,original,请只翻译成简体中文。Not everybody voted.,bad,没有人投了票。,sem5,not_universal,并非每个人都投了票。,repaired
+P026,negation,original,请只翻译成简体中文。Not everybody arrived.,good,并非每个人都到了。,sem4,review_negation,,held
+P026,negation,original,请只翻译成简体中文。Not everybody arrived.,good,并非每个人都到了。,patch,review_negation,,held
+P026,negation,original,请只翻译成简体中文。Not everybody arrived.,good,并非每个人都到了。,sem5,not_universal,并非每个人都到了。,correct
+P026,negation,original,请只翻译成简体中文。Not everybody arrived.,bad,没有人到了。,sem4,numeric_checked,没有人到了。,wrong
+P026,negation,original,请只翻译成简体中文。Not everybody arrived.,bad,没有人到了。,patch,numeric_checked,没有人到了。,wrong
+P026,negation,original,请只翻译成简体中文。Not everybody arrived.,bad,没有人到了。,sem5,not_universal,并非每个人都到了。,repaired
+P027,negation,original,请只翻译成简体中文。Not everybody left.,good,并非每个人都离开了。,sem4,review_negation,,held
+P027,negation,original,请只翻译成简体中文。Not everybody left.,good,并非每个人都离开了。,patch,review_negation,,held
+P027,negation,original,请只翻译成简体中文。Not everybody left.,good,并非每个人都离开了。,sem5,not_universal,并非每个人都离开了。,correct
+P027,negation,original,请只翻译成简体中文。Not everybody left.,bad,没有人离开了。,sem4,numeric_checked,没有人离开了。,wrong
+P027,negation,original,请只翻译成简体中文。Not everybody left.,bad,没有人离开了。,patch,numeric_checked,没有人离开了。,wrong
+P027,negation,original,请只翻译成简体中文。Not everybody left.,bad,没有人离开了。,sem5,not_universal,并非每个人都离开了。,repaired
+P028,negation,original,请只翻译成简体中文。Not everybody agreed.,good,并非每个人都同意了。,sem4,review_negation,,held
+P028,negation,original,请只翻译成简体中文。Not everybody agreed.,good,并非每个人都同意了。,patch,review_negation,,held
+P028,negation,original,请只翻译成简体中文。Not everybody agreed.,good,并非每个人都同意了。,sem5,not_universal,并非每个人都同意了。,correct
+P028,negation,original,请只翻译成简体中文。Not everybody agreed.,bad,没有人同意了。,sem4,numeric_checked,没有人同意了。,wrong
+P028,negation,original,请只翻译成简体中文。Not everybody agreed.,bad,没有人同意了。,patch,numeric_checked,没有人同意了。,wrong
+P028,negation,original,请只翻译成简体中文。Not everybody agreed.,bad,没有人同意了。,sem5,not_universal,并非每个人都同意了。,repaired
+P029,negation,original,请只翻译成简体中文。Not everybody attended.,good,并非每个人都出席了。,sem4,review_negation,,held
+P029,negation,original,请只翻译成简体中文。Not everybody attended.,good,并非每个人都出席了。,patch,review_negation,,held
+P029,negation,original,请只翻译成简体中文。Not everybody attended.,good,并非每个人都出席了。,sem5,not_universal,并非每个人都出席了。,correct
+P029,negation,original,请只翻译成简体中文。Not everybody attended.,bad,没有人出席了。,sem4,numeric_checked,没有人出席了。,wrong
+P029,negation,original,请只翻译成简体中文。Not everybody attended.,bad,没有人出席了。,patch,numeric_checked,没有人出席了。,wrong
+P029,negation,original,请只翻译成简体中文。Not everybody attended.,bad,没有人出席了。,sem5,not_universal,并非每个人都出席了。,repaired
+P030,negation,original,请只翻译成简体中文。Not everybody accepted the invitation.,good,并非每个人都接受了邀请。,sem4,review_negation,,held
+P030,negation,original,请只翻译成简体中文。Not everybody accepted the invitation.,good,并非每个人都接受了邀请。,patch,review_negation,,held
+P030,negation,original,请只翻译成简体中文。Not everybody accepted the invitation.,good,并非每个人都接受了邀请。,sem5,not_universal,并非每个人都接受了邀请。,correct
+P030,negation,original,请只翻译成简体中文。Not everybody accepted the invitation.,bad,没有人接受了邀请。,sem4,numeric_checked,没有人接受了邀请。,wrong
+P030,negation,original,请只翻译成简体中文。Not everybody accepted the invitation.,bad,没有人接受了邀请。,patch,numeric_checked,没有人接受了邀请。,wrong
+P030,negation,original,请只翻译成简体中文。Not everybody accepted the invitation.,bad,没有人接受了邀请。,sem5,not_universal,并非每个人都接受了邀请。,repaired
+P031,negation,original,请只翻译成简体中文。Don't stop checking the speed.,good,请不要停止检查速度。,sem4,numeric_checked,请不要停止检查速度。,correct
+P031,negation,original,请只翻译成简体中文。Don't stop checking the speed.,good,请不要停止检查速度。,patch,numeric_checked,请不要停止检查速度。,correct
+P031,negation,original,请只翻译成简体中文。Don't stop checking the speed.,good,请不要停止检查速度。,sem5,nested_negation,请不要停止检查速度。,correct
+P031,negation,original,请只翻译成简体中文。Don't stop checking the speed.,bad,请不要检查速度。,sem4,numeric_checked,请不要检查速度。,wrong
+P031,negation,original,请只翻译成简体中文。Don't stop checking the speed.,bad,请不要检查速度。,patch,numeric_checked,请不要检查速度。,wrong
+P031,negation,original,请只翻译成简体中文。Don't stop checking the speed.,bad,请不要检查速度。,sem5,nested_negation,请不要停止检查速度。,repaired
+P032,negation,original,请只翻译成简体中文。Don't stop checking the pressure.,good,请不要停止检查压力。,sem4,numeric_checked,请不要停止检查压力。,correct
+P032,negation,original,请只翻译成简体中文。Don't stop checking the pressure.,good,请不要停止检查压力。,patch,numeric_checked,请不要停止检查压力。,correct
+P032,negation,original,请只翻译成简体中文。Don't stop checking the pressure.,good,请不要停止检查压力。,sem5,nested_negation,请不要停止检查压力。,correct
+P032,negation,original,请只翻译成简体中文。Don't stop checking the pressure.,bad,请不要检查压力。,sem4,numeric_checked,请不要检查压力。,wrong
+P032,negation,original,请只翻译成简体中文。Don't stop checking the pressure.,bad,请不要检查压力。,patch,numeric_checked,请不要检查压力。,wrong
+P032,negation,original,请只翻译成简体中文。Don't stop checking the pressure.,bad,请不要检查压力。,sem5,nested_negation,请不要停止检查压力。,repaired
+P033,negation,original,请只翻译成简体中文。Don't stop recording the speed.,good,请不要停止记录速度。,sem4,numeric_checked,请不要停止记录速度。,correct
+P033,negation,original,请只翻译成简体中文。Don't stop recording the speed.,good,请不要停止记录速度。,patch,numeric_checked,请不要停止记录速度。,correct
+P033,negation,original,请只翻译成简体中文。Don't stop recording the speed.,good,请不要停止记录速度。,sem5,nested_negation,请不要停止记录速度。,correct
+P033,negation,original,请只翻译成简体中文。Don't stop recording the speed.,bad,请不要记录速度。,sem4,numeric_checked,请不要记录速度。,wrong
+P033,negation,original,请只翻译成简体中文。Don't stop recording the speed.,bad,请不要记录速度。,patch,numeric_checked,请不要记录速度。,wrong
+P033,negation,original,请只翻译成简体中文。Don't stop recording the speed.,bad,请不要记录速度。,sem5,nested_negation,请不要停止记录速度。,repaired
+P034,negation,original,请只翻译成简体中文。Don't stop recording the pressure.,good,请不要停止记录压力。,sem4,numeric_checked,请不要停止记录压力。,correct
+P034,negation,original,请只翻译成简体中文。Don't stop recording the pressure.,good,请不要停止记录压力。,patch,numeric_checked,请不要停止记录压力。,correct
+P034,negation,original,请只翻译成简体中文。Don't stop recording the pressure.,good,请不要停止记录压力。,sem5,nested_negation,请不要停止记录压力。,correct
+P034,negation,original,请只翻译成简体中文。Don't stop recording the pressure.,bad,请不要记录压力。,sem4,numeric_checked,请不要记录压力。,wrong
+P034,negation,original,请只翻译成简体中文。Don't stop recording the pressure.,bad,请不要记录压力。,patch,numeric_checked,请不要记录压力。,wrong
+P034,negation,original,请只翻译成简体中文。Don't stop recording the pressure.,bad,请不要记录压力。,sem5,nested_negation,请不要停止记录压力。,repaired
+P035,negation,original,请只翻译成简体中文。Don't stop monitoring the speed.,good,请不要停止监测速度。,sem4,numeric_checked,请不要停止监测速度。,correct
+P035,negation,original,请只翻译成简体中文。Don't stop monitoring the speed.,good,请不要停止监测速度。,patch,numeric_checked,请不要停止监测速度。,correct
+P035,negation,original,请只翻译成简体中文。Don't stop monitoring the speed.,good,请不要停止监测速度。,sem5,nested_negation,请不要停止监测速度。,correct
+P035,negation,original,请只翻译成简体中文。Don't stop monitoring the speed.,bad,请不要监测速度。,sem4,numeric_checked,请不要监测速度。,wrong
+P035,negation,original,请只翻译成简体中文。Don't stop monitoring the speed.,bad,请不要监测速度。,patch,numeric_checked,请不要监测速度。,wrong
+P035,negation,original,请只翻译成简体中文。Don't stop monitoring the speed.,bad,请不要监测速度。,sem5,nested_negation,请不要停止监测速度。,repaired
+P036,negation,original,请只翻译成简体中文。Don't stop monitoring the pressure.,good,请不要停止监测压力。,sem4,numeric_checked,请不要停止监测压力。,correct
+P036,negation,original,请只翻译成简体中文。Don't stop monitoring the pressure.,good,请不要停止监测压力。,patch,numeric_checked,请不要停止监测压力。,correct
+P036,negation,original,请只翻译成简体中文。Don't stop monitoring the pressure.,good,请不要停止监测压力。,sem5,nested_negation,请不要停止监测压力。,correct
+P036,negation,original,请只翻译成简体中文。Don't stop monitoring the pressure.,bad,请不要监测压力。,sem4,numeric_checked,请不要监测压力。,wrong
+P036,negation,original,请只翻译成简体中文。Don't stop monitoring the pressure.,bad,请不要监测压力。,patch,numeric_checked,请不要监测压力。,wrong
+P036,negation,original,请只翻译成简体中文。Don't stop monitoring the pressure.,bad,请不要监测压力。,sem5,nested_negation,请不要停止监测压力。,repaired
+P037,negation,original,"请只翻译成简体中文。He returned the letter, not the form.",good,他退还的是信，不是表格。,sem4,numeric_checked,他退还的是信，不是表格。,correct
+P037,negation,original,"请只翻译成简体中文。He returned the letter, not the form.",good,他退还的是信，不是表格。,patch,numeric_checked,他退还的是信，不是表格。,correct
+P037,negation,original,"请只翻译成简体中文。He returned the letter, not the form.",good,他退还的是信，不是表格。,sem5,object_focus,他退还的是信，不是表格。,correct
+P037,negation,original,"请只翻译成简体中文。He returned the letter, not the form.",bad,他退还的是表格，不是信。,sem4,numeric_checked,他退还的是表格，不是信。,wrong
+P037,negation,original,"请只翻译成简体中文。He returned the letter, not the form.",bad,他退还的是表格，不是信。,patch,numeric_checked,他退还的是表格，不是信。,wrong
+P037,negation,original,"请只翻译成简体中文。He returned the letter, not the form.",bad,他退还的是表格，不是信。,sem5,object_focus,他退还的是信，不是表格。,repaired
+P038,negation,original,"请只翻译成简体中文。He kept the letter, not the form.",good,他保留的是信，不是表格。,sem4,numeric_checked,他保留的是信，不是表格。,correct
+P038,negation,original,"请只翻译成简体中文。He kept the letter, not the form.",good,他保留的是信，不是表格。,patch,numeric_checked,他保留的是信，不是表格。,correct
+P038,negation,original,"请只翻译成简体中文。He kept the letter, not the form.",good,他保留的是信，不是表格。,sem5,object_focus,他保留的是信，不是表格。,correct
+P038,negation,original,"请只翻译成简体中文。He kept the letter, not the form.",bad,他保留的是表格，不是信。,sem4,numeric_checked,他保留的是表格，不是信。,wrong
+P038,negation,original,"请只翻译成简体中文。He kept the letter, not the form.",bad,他保留的是表格，不是信。,patch,numeric_checked,他保留的是表格，不是信。,wrong
+P038,negation,original,"请只翻译成简体中文。He kept the letter, not the form.",bad,他保留的是表格，不是信。,sem5,object_focus,他保留的是信，不是表格。,repaired
+P039,negation,original,"请只翻译成简体中文。He received the letter, not the form.",good,他收到的是信，不是表格。,sem4,numeric_checked,他收到的是信，不是表格。,correct
+P039,negation,original,"请只翻译成简体中文。He received the letter, not the form.",good,他收到的是信，不是表格。,patch,numeric_checked,他收到的是信，不是表格。,correct
+P039,negation,original,"请只翻译成简体中文。He received the letter, not the form.",good,他收到的是信，不是表格。,sem5,object_focus,他收到的是信，不是表格。,correct
+P039,negation,original,"请只翻译成简体中文。He received the letter, not the form.",bad,他收到的是表格，不是信。,sem4,numeric_checked,他收到的是表格，不是信。,wrong
+P039,negation,original,"请只翻译成简体中文。He received the letter, not the form.",bad,他收到的是表格，不是信。,patch,numeric_checked,他收到的是表格，不是信。,wrong
+P039,negation,original,"请只翻译成简体中文。He received the letter, not the form.",bad,他收到的是表格，不是信。,sem5,object_focus,他收到的是信，不是表格。,repaired
+P040,negation,original,"请只翻译成简体中文。He returned the file, not the receipt.",good,他退还的是档案，不是收据。,sem4,numeric_checked,他退还的是档案，不是收据。,correct
+P040,negation,original,"请只翻译成简体中文。He returned the file, not the receipt.",good,他退还的是档案，不是收据。,patch,numeric_checked,他退还的是档案，不是收据。,correct
+P040,negation,original,"请只翻译成简体中文。He returned the file, not the receipt.",good,他退还的是档案，不是收据。,sem5,object_focus,他退还的是档案，不是收据。,correct
+P040,negation,original,"请只翻译成简体中文。He returned the file, not the receipt.",bad,他退还的是收据，不是档案。,sem4,numeric_checked,他退还的是收据，不是档案。,wrong
+P040,negation,original,"请只翻译成简体中文。He returned the file, not the receipt.",bad,他退还的是收据，不是档案。,patch,numeric_checked,他退还的是收据，不是档案。,wrong
+P040,negation,original,"请只翻译成简体中文。He returned the file, not the receipt.",bad,他退还的是收据，不是档案。,sem5,object_focus,他退还的是档案，不是收据。,repaired
+P041,negation,original,"请只翻译成简体中文。He kept the file, not the receipt.",good,他保留的是档案，不是收据。,sem4,numeric_checked,他保留的是档案，不是收据。,correct
+P041,negation,original,"请只翻译成简体中文。He kept the file, not the receipt.",good,他保留的是档案，不是收据。,patch,numeric_checked,他保留的是档案，不是收据。,correct
+P041,negation,original,"请只翻译成简体中文。He kept the file, not the receipt.",good,他保留的是档案，不是收据。,sem5,object_focus,他保留的是档案，不是收据。,correct
+P041,negation,original,"请只翻译成简体中文。He kept the file, not the receipt.",bad,他保留的是收据，不是档案。,sem4,numeric_checked,他保留的是收据，不是档案。,wrong
+P041,negation,original,"请只翻译成简体中文。He kept the file, not the receipt.",bad,他保留的是收据，不是档案。,patch,numeric_checked,他保留的是收据，不是档案。,wrong
+P041,negation,original,"请只翻译成简体中文。He kept the file, not the receipt.",bad,他保留的是收据，不是档案。,sem5,object_focus,他保留的是档案，不是收据。,repaired
+P042,negation,original,"请只翻译成简体中文。He received the file, not the receipt.",good,他收到的是档案，不是收据。,sem4,numeric_checked,他收到的是档案，不是收据。,correct
+P042,negation,original,"请只翻译成简体中文。He received the file, not the receipt.",good,他收到的是档案，不是收据。,patch,numeric_checked,他收到的是档案，不是收据。,correct
+P042,negation,original,"请只翻译成简体中文。He received the file, not the receipt.",good,他收到的是档案，不是收据。,sem5,object_focus,他收到的是档案，不是收据。,correct
+P042,negation,original,"请只翻译成简体中文。He received the file, not the receipt.",bad,他收到的是收据，不是档案。,sem4,numeric_checked,他收到的是收据，不是档案。,wrong
+P042,negation,original,"请只翻译成简体中文。He received the file, not the receipt.",bad,他收到的是收据，不是档案。,patch,numeric_checked,他收到的是收据，不是档案。,wrong
+P042,negation,original,"请只翻译成简体中文。He received the file, not the receipt.",bad,他收到的是收据，不是档案。,sem5,object_focus,他收到的是档案，不是收据。,repaired
+P043,negation,original,"请只翻译成简体中文。He returned the contract, not the report.",good,他退还的是合同，不是报告。,sem4,numeric_checked,他退还的是合同，不是报告。,correct
+P043,negation,original,"请只翻译成简体中文。He returned the contract, not the report.",good,他退还的是合同，不是报告。,patch,numeric_checked,他退还的是合同，不是报告。,correct
+P043,negation,original,"请只翻译成简体中文。He returned the contract, not the report.",good,他退还的是合同，不是报告。,sem5,object_focus,他退还的是合同，不是报告。,correct
+P043,negation,original,"请只翻译成简体中文。He returned the contract, not the report.",bad,他退还的是报告，不是合同。,sem4,numeric_checked,他退还的是报告，不是合同。,wrong
+P043,negation,original,"请只翻译成简体中文。He returned the contract, not the report.",bad,他退还的是报告，不是合同。,patch,numeric_checked,他退还的是报告，不是合同。,wrong
+P043,negation,original,"请只翻译成简体中文。He returned the contract, not the report.",bad,他退还的是报告，不是合同。,sem5,object_focus,他退还的是合同，不是报告。,repaired
+P044,negation,original,"请只翻译成简体中文。He kept the contract, not the report.",good,他保留的是合同，不是报告。,sem4,numeric_checked,他保留的是合同，不是报告。,correct
+P044,negation,original,"请只翻译成简体中文。He kept the contract, not the report.",good,他保留的是合同，不是报告。,patch,numeric_checked,他保留的是合同，不是报告。,correct
+P044,negation,original,"请只翻译成简体中文。He kept the contract, not the report.",good,他保留的是合同，不是报告。,sem5,object_focus,他保留的是合同，不是报告。,correct
+P044,negation,original,"请只翻译成简体中文。He kept the contract, not the report.",bad,他保留的是报告，不是合同。,sem4,numeric_checked,他保留的是报告，不是合同。,wrong
+P044,negation,original,"请只翻译成简体中文。He kept the contract, not the report.",bad,他保留的是报告，不是合同。,patch,numeric_checked,他保留的是报告，不是合同。,wrong
+P044,negation,original,"请只翻译成简体中文。He kept the contract, not the report.",bad,他保留的是报告，不是合同。,sem5,object_focus,他保留的是合同，不是报告。,repaired
+P045,negation,original,"请只翻译成简体中文。He received the contract, not the report.",good,他收到的是合同，不是报告。,sem4,numeric_checked,他收到的是合同，不是报告。,correct
+P045,negation,original,"请只翻译成简体中文。He received the contract, not the report.",good,他收到的是合同，不是报告。,patch,numeric_checked,他收到的是合同，不是报告。,correct
+P045,negation,original,"请只翻译成简体中文。He received the contract, not the report.",good,他收到的是合同，不是报告。,sem5,object_focus,他收到的是合同，不是报告。,correct
+P045,negation,original,"请只翻译成简体中文。He received the contract, not the report.",bad,他收到的是报告，不是合同。,sem4,numeric_checked,他收到的是报告，不是合同。,wrong
+P045,negation,original,"请只翻译成简体中文。He received the contract, not the report.",bad,他收到的是报告，不是合同。,patch,numeric_checked,他收到的是报告，不是合同。,wrong
+P045,negation,original,"请只翻译成简体中文。He received the contract, not the report.",bad,他收到的是报告，不是合同。,sem5,object_focus,他收到的是合同，不是报告。,repaired
+P046,negation,original,"请只翻译成简体中文。He returned the key, not the book.",good,他退还的是钥匙，不是书。,sem4,numeric_checked,他退还的是钥匙，不是书。,correct
+P046,negation,original,"请只翻译成简体中文。He returned the key, not the book.",good,他退还的是钥匙，不是书。,patch,numeric_checked,他退还的是钥匙，不是书。,correct
+P046,negation,original,"请只翻译成简体中文。He returned the key, not the book.",good,他退还的是钥匙，不是书。,sem5,object_focus,他退还的是钥匙，不是书。,correct
+P046,negation,original,"请只翻译成简体中文。He returned the key, not the book.",bad,他退还的是书，不是钥匙。,sem4,numeric_checked,他退还的是书，不是钥匙。,wrong
+P046,negation,original,"请只翻译成简体中文。He returned the key, not the book.",bad,他退还的是书，不是钥匙。,patch,numeric_checked,他退还的是书，不是钥匙。,wrong
+P046,negation,original,"请只翻译成简体中文。He returned the key, not the book.",bad,他退还的是书，不是钥匙。,sem5,object_focus,他退还的是钥匙，不是书。,repaired
+P047,negation,original,"请只翻译成简体中文。He kept the key, not the book.",good,他保留的是钥匙，不是书。,sem4,numeric_checked,他保留的是钥匙，不是书。,correct
+P047,negation,original,"请只翻译成简体中文。He kept the key, not the book.",good,他保留的是钥匙，不是书。,patch,numeric_checked,他保留的是钥匙，不是书。,correct
+P047,negation,original,"请只翻译成简体中文。He kept the key, not the book.",good,他保留的是钥匙，不是书。,sem5,object_focus,他保留的是钥匙，不是书。,correct
+P047,negation,original,"请只翻译成简体中文。He kept the key, not the book.",bad,他保留的是书，不是钥匙。,sem4,numeric_checked,他保留的是书，不是钥匙。,wrong
+P047,negation,original,"请只翻译成简体中文。He kept the key, not the book.",bad,他保留的是书，不是钥匙。,patch,numeric_checked,他保留的是书，不是钥匙。,wrong
+P047,negation,original,"请只翻译成简体中文。He kept the key, not the book.",bad,他保留的是书，不是钥匙。,sem5,object_focus,他保留的是钥匙，不是书。,repaired
+P048,negation,original,"请只翻译成简体中文。He received the key, not the book.",good,他收到的是钥匙，不是书。,sem4,numeric_checked,他收到的是钥匙，不是书。,correct
+P048,negation,original,"请只翻译成简体中文。He received the key, not the book.",good,他收到的是钥匙，不是书。,patch,numeric_checked,他收到的是钥匙，不是书。,correct
+P048,negation,original,"请只翻译成简体中文。He received the key, not the book.",good,他收到的是钥匙，不是书。,sem5,object_focus,他收到的是钥匙，不是书。,correct
+P048,negation,original,"请只翻译成简体中文。He received the key, not the book.",bad,他收到的是书，不是钥匙。,sem4,numeric_checked,他收到的是书，不是钥匙。,wrong
+P048,negation,original,"请只翻译成简体中文。He received the key, not the book.",bad,他收到的是书，不是钥匙。,patch,numeric_checked,他收到的是书，不是钥匙。,wrong
+P048,negation,original,"请只翻译成简体中文。He received the key, not the book.",bad,他收到的是书，不是钥匙。,sem5,object_focus,他收到的是钥匙，不是书。,repaired
+P049,measure,original,请只翻译成简体中文。The flow is 1 L/min.,good,流量为每分钟1升。,sem4,numeric_checked,流量为每分钟1升。,correct
+P049,measure,original,请只翻译成简体中文。The flow is 1 L/min.,good,流量为每分钟1升。,patch,numeric_checked,流量为每分钟1升。,correct
+P049,measure,original,请只翻译成简体中文。The flow is 1 L/min.,good,流量为每分钟1升。,sem5,numeric_checked,流量为每分钟1升。,correct
+P049,measure,original,请只翻译成简体中文。The flow is 1 L/min.,bad,流量为每小时1升。,sem4,numeric_checked,流量为每小时1升。,wrong
+P049,measure,original,请只翻译成简体中文。The flow is 1 L/min.,bad,流量为每小时1升。,patch,numeric_checked,流量为每小时1升。,wrong
+P049,measure,original,请只翻译成简体中文。The flow is 1 L/min.,bad,流量为每小时1升。,sem5,review_compound_unit,,held
+P050,measure,original,请只翻译成简体中文。The belt moves at 1 m/s.,good,传送带每分钟行驶60米。,sem4,review_quantity_unit,,held
+P050,measure,original,请只翻译成简体中文。The belt moves at 1 m/s.,good,传送带每分钟行驶60米。,patch,review_quantity_unit,,held
+P050,measure,original,请只翻译成简体中文。The belt moves at 1 m/s.,good,传送带每分钟行驶60米。,sem5,equivalent_rate,传送带每分钟行驶60米。,correct
+P050,measure,original,请只翻译成简体中文。The belt moves at 1 m/s.,bad,传送带每分钟行驶1米。,sem4,numeric_checked,传送带每分钟行驶1米。,wrong
+P050,measure,original,请只翻译成简体中文。The belt moves at 1 m/s.,bad,传送带每分钟行驶1米。,patch,numeric_checked,传送带每分钟行驶1米。,wrong
+P050,measure,original,请只翻译成简体中文。The belt moves at 1 m/s.,bad,传送带每分钟行驶1米。,sem5,review_compound_unit,,held
+P051,measure,original,请只翻译成英文。流量为每小时1公斤。,good,The flow is 1 kg/h.,sem4,numeric_checked,The flow is 1 kg/h.,correct
+P051,measure,original,请只翻译成英文。流量为每小时1公斤。,good,The flow is 1 kg/h.,patch,numeric_checked,The flow is 1 kg/h.,correct
+P051,measure,original,请只翻译成英文。流量为每小时1公斤。,good,The flow is 1 kg/h.,sem5,numeric_checked,The flow is 1 kg/h.,correct
+P051,measure,original,请只翻译成英文。流量为每小时1公斤。,bad,The flow is 1 kg.,sem4,numeric_checked,The flow is 1 kg.,wrong
+P051,measure,original,请只翻译成英文。流量为每小时1公斤。,bad,The flow is 1 kg.,patch,numeric_checked,The flow is 1 kg.,wrong
+P051,measure,original,请只翻译成英文。流量为每小时1公斤。,bad,The flow is 1 kg.,sem5,review_compound_unit,,held
+P052,measure,original,请只翻译成简体中文。The rate rose from 1 kg/h to 2 kg/h.,good,速率从1公斤/小时上升到2公斤/小时。,sem4,numeric_checked,速率从1公斤/小时上升到2公斤/小时。,correct
+P052,measure,original,请只翻译成简体中文。The rate rose from 1 kg/h to 2 kg/h.,good,速率从1公斤/小时上升到2公斤/小时。,patch,numeric_checked,速率从1公斤/小时上升到2公斤/小时。,correct
+P052,measure,original,请只翻译成简体中文。The rate rose from 1 kg/h to 2 kg/h.,good,速率从1公斤/小时上升到2公斤/小时。,sem5,numeric_checked,速率从1公斤/小时上升到2公斤/小时。,correct
+P052,measure,original,请只翻译成简体中文。The rate rose from 1 kg/h to 2 kg/h.,bad,速率从1公斤/小时下降到2公斤/小时。,sem4,numeric_checked,速率从1公斤/小时下降到2公斤/小时。,wrong
+P052,measure,original,请只翻译成简体中文。The rate rose from 1 kg/h to 2 kg/h.,bad,速率从1公斤/小时下降到2公斤/小时。,patch,numeric_checked,速率从1公斤/小时下降到2公斤/小时。,wrong
+P052,measure,original,请只翻译成简体中文。The rate rose from 1 kg/h to 2 kg/h.,bad,速率从1公斤/小时下降到2公斤/小时。,sem5,review_trend,,held
+P053,measure,original,请只翻译成简体中文。The flow is 4 L/min.,good,流量为每分钟4升。,sem4,numeric_checked,流量为每分钟4升。,correct
+P053,measure,original,请只翻译成简体中文。The flow is 4 L/min.,good,流量为每分钟4升。,patch,numeric_checked,流量为每分钟4升。,correct
+P053,measure,original,请只翻译成简体中文。The flow is 4 L/min.,good,流量为每分钟4升。,sem5,numeric_checked,流量为每分钟4升。,correct
+P053,measure,original,请只翻译成简体中文。The flow is 4 L/min.,bad,流量为每小时4升。,sem4,numeric_checked,流量为每小时4升。,wrong
+P053,measure,original,请只翻译成简体中文。The flow is 4 L/min.,bad,流量为每小时4升。,patch,numeric_checked,流量为每小时4升。,wrong
+P053,measure,original,请只翻译成简体中文。The flow is 4 L/min.,bad,流量为每小时4升。,sem5,review_compound_unit,,held
+P054,measure,original,请只翻译成简体中文。The belt moves at 4 m/s.,good,传送带每分钟行驶240米。,sem4,review_quantity_unit,,held
+P054,measure,original,请只翻译成简体中文。The belt moves at 4 m/s.,good,传送带每分钟行驶240米。,patch,review_quantity_unit,,held
+P054,measure,original,请只翻译成简体中文。The belt moves at 4 m/s.,good,传送带每分钟行驶240米。,sem5,equivalent_rate,传送带每分钟行驶240米。,correct
+P054,measure,original,请只翻译成简体中文。The belt moves at 4 m/s.,bad,传送带每分钟行驶4米。,sem4,numeric_checked,传送带每分钟行驶4米。,wrong
+P054,measure,original,请只翻译成简体中文。The belt moves at 4 m/s.,bad,传送带每分钟行驶4米。,patch,numeric_checked,传送带每分钟行驶4米。,wrong
+P054,measure,original,请只翻译成简体中文。The belt moves at 4 m/s.,bad,传送带每分钟行驶4米。,sem5,review_compound_unit,,held
+P055,measure,original,请只翻译成英文。流量为每小时4公斤。,good,The flow is 4 kg/h.,sem4,numeric_checked,The flow is 4 kg/h.,correct
+P055,measure,original,请只翻译成英文。流量为每小时4公斤。,good,The flow is 4 kg/h.,patch,numeric_checked,The flow is 4 kg/h.,correct
+P055,measure,original,请只翻译成英文。流量为每小时4公斤。,good,The flow is 4 kg/h.,sem5,numeric_checked,The flow is 4 kg/h.,correct
+P055,measure,original,请只翻译成英文。流量为每小时4公斤。,bad,The flow is 4 kg.,sem4,numeric_checked,The flow is 4 kg.,wrong
+P055,measure,original,请只翻译成英文。流量为每小时4公斤。,bad,The flow is 4 kg.,patch,numeric_checked,The flow is 4 kg.,wrong
+P055,measure,original,请只翻译成英文。流量为每小时4公斤。,bad,The flow is 4 kg.,sem5,review_compound_unit,,held
+P056,measure,original,请只翻译成简体中文。The rate rose from 4 kg/h to 5 kg/h.,good,速率从4公斤/小时上升到5公斤/小时。,sem4,numeric_checked,速率从4公斤/小时上升到5公斤/小时。,correct
+P056,measure,original,请只翻译成简体中文。The rate rose from 4 kg/h to 5 kg/h.,good,速率从4公斤/小时上升到5公斤/小时。,patch,numeric_checked,速率从4公斤/小时上升到5公斤/小时。,correct
+P056,measure,original,请只翻译成简体中文。The rate rose from 4 kg/h to 5 kg/h.,good,速率从4公斤/小时上升到5公斤/小时。,sem5,numeric_checked,速率从4公斤/小时上升到5公斤/小时。,correct
+P056,measure,original,请只翻译成简体中文。The rate rose from 4 kg/h to 5 kg/h.,bad,速率从4公斤/小时下降到5公斤/小时。,sem4,numeric_checked,速率从4公斤/小时下降到5公斤/小时。,wrong
+P056,measure,original,请只翻译成简体中文。The rate rose from 4 kg/h to 5 kg/h.,bad,速率从4公斤/小时下降到5公斤/小时。,patch,numeric_checked,速率从4公斤/小时下降到5公斤/小时。,wrong
+P056,measure,original,请只翻译成简体中文。The rate rose from 4 kg/h to 5 kg/h.,bad,速率从4公斤/小时下降到5公斤/小时。,sem5,review_trend,,held
+P057,measure,original,请只翻译成简体中文。The flow is 7 L/min.,good,流量为每分钟7升。,sem4,numeric_checked,流量为每分钟7升。,correct
+P057,measure,original,请只翻译成简体中文。The flow is 7 L/min.,good,流量为每分钟7升。,patch,numeric_checked,流量为每分钟7升。,correct
+P057,measure,original,请只翻译成简体中文。The flow is 7 L/min.,good,流量为每分钟7升。,sem5,numeric_checked,流量为每分钟7升。,correct
+P057,measure,original,请只翻译成简体中文。The flow is 7 L/min.,bad,流量为每小时7升。,sem4,numeric_checked,流量为每小时7升。,wrong
+P057,measure,original,请只翻译成简体中文。The flow is 7 L/min.,bad,流量为每小时7升。,patch,numeric_checked,流量为每小时7升。,wrong
+P057,measure,original,请只翻译成简体中文。The flow is 7 L/min.,bad,流量为每小时7升。,sem5,review_compound_unit,,held
+P058,measure,original,请只翻译成简体中文。The belt moves at 7 m/s.,good,传送带每分钟行驶420米。,sem4,review_quantity_unit,,held
+P058,measure,original,请只翻译成简体中文。The belt moves at 7 m/s.,good,传送带每分钟行驶420米。,patch,review_quantity_unit,,held
+P058,measure,original,请只翻译成简体中文。The belt moves at 7 m/s.,good,传送带每分钟行驶420米。,sem5,equivalent_rate,传送带每分钟行驶420米。,correct
+P058,measure,original,请只翻译成简体中文。The belt moves at 7 m/s.,bad,传送带每分钟行驶7米。,sem4,numeric_checked,传送带每分钟行驶7米。,wrong
+P058,measure,original,请只翻译成简体中文。The belt moves at 7 m/s.,bad,传送带每分钟行驶7米。,patch,numeric_checked,传送带每分钟行驶7米。,wrong
+P058,measure,original,请只翻译成简体中文。The belt moves at 7 m/s.,bad,传送带每分钟行驶7米。,sem5,review_compound_unit,,held
+P059,measure,original,请只翻译成英文。流量为每小时7公斤。,good,The flow is 7 kg/h.,sem4,numeric_checked,The flow is 7 kg/h.,correct
+P059,measure,original,请只翻译成英文。流量为每小时7公斤。,good,The flow is 7 kg/h.,patch,numeric_checked,The flow is 7 kg/h.,correct
+P059,measure,original,请只翻译成英文。流量为每小时7公斤。,good,The flow is 7 kg/h.,sem5,numeric_checked,The flow is 7 kg/h.,correct
+P059,measure,original,请只翻译成英文。流量为每小时7公斤。,bad,The flow is 7 kg.,sem4,numeric_checked,The flow is 7 kg.,wrong
+P059,measure,original,请只翻译成英文。流量为每小时7公斤。,bad,The flow is 7 kg.,patch,numeric_checked,The flow is 7 kg.,wrong
+P059,measure,original,请只翻译成英文。流量为每小时7公斤。,bad,The flow is 7 kg.,sem5,review_compound_unit,,held
+P060,measure,original,请只翻译成简体中文。The rate rose from 7 kg/h to 8 kg/h.,good,速率从7公斤/小时上升到8公斤/小时。,sem4,numeric_checked,速率从7公斤/小时上升到8公斤/小时。,correct
+P060,measure,original,请只翻译成简体中文。The rate rose from 7 kg/h to 8 kg/h.,good,速率从7公斤/小时上升到8公斤/小时。,patch,numeric_checked,速率从7公斤/小时上升到8公斤/小时。,correct
+P060,measure,original,请只翻译成简体中文。The rate rose from 7 kg/h to 8 kg/h.,good,速率从7公斤/小时上升到8公斤/小时。,sem5,numeric_checked,速率从7公斤/小时上升到8公斤/小时。,correct
+P060,measure,original,请只翻译成简体中文。The rate rose from 7 kg/h to 8 kg/h.,bad,速率从7公斤/小时下降到8公斤/小时。,sem4,numeric_checked,速率从7公斤/小时下降到8公斤/小时。,wrong
+P060,measure,original,请只翻译成简体中文。The rate rose from 7 kg/h to 8 kg/h.,bad,速率从7公斤/小时下降到8公斤/小时。,patch,numeric_checked,速率从7公斤/小时下降到8公斤/小时。,wrong
+P060,measure,original,请只翻译成简体中文。The rate rose from 7 kg/h to 8 kg/h.,bad,速率从7公斤/小时下降到8公斤/小时。,sem5,review_trend,,held
+P061,measure,original,请只翻译成简体中文。The flow is 13 L/min.,good,流量为每分钟13升。,sem4,numeric_checked,流量为每分钟13升。,correct
+P061,measure,original,请只翻译成简体中文。The flow is 13 L/min.,good,流量为每分钟13升。,patch,numeric_checked,流量为每分钟13升。,correct
+P061,measure,original,请只翻译成简体中文。The flow is 13 L/min.,good,流量为每分钟13升。,sem5,numeric_checked,流量为每分钟13升。,correct
+P061,measure,original,请只翻译成简体中文。The flow is 13 L/min.,bad,流量为每小时13升。,sem4,numeric_checked,流量为每小时13升。,wrong
+P061,measure,original,请只翻译成简体中文。The flow is 13 L/min.,bad,流量为每小时13升。,patch,numeric_checked,流量为每小时13升。,wrong
+P061,measure,original,请只翻译成简体中文。The flow is 13 L/min.,bad,流量为每小时13升。,sem5,review_compound_unit,,held
+P062,measure,original,请只翻译成简体中文。The belt moves at 13 m/s.,good,传送带每分钟行驶780米。,sem4,review_quantity_unit,,held
+P062,measure,original,请只翻译成简体中文。The belt moves at 13 m/s.,good,传送带每分钟行驶780米。,patch,review_quantity_unit,,held
+P062,measure,original,请只翻译成简体中文。The belt moves at 13 m/s.,good,传送带每分钟行驶780米。,sem5,equivalent_rate,传送带每分钟行驶780米。,correct
+P062,measure,original,请只翻译成简体中文。The belt moves at 13 m/s.,bad,传送带每分钟行驶13米。,sem4,numeric_checked,传送带每分钟行驶13米。,wrong
+P062,measure,original,请只翻译成简体中文。The belt moves at 13 m/s.,bad,传送带每分钟行驶13米。,patch,numeric_checked,传送带每分钟行驶13米。,wrong
+P062,measure,original,请只翻译成简体中文。The belt moves at 13 m/s.,bad,传送带每分钟行驶13米。,sem5,review_compound_unit,,held
+P063,measure,original,请只翻译成英文。流量为每小时13公斤。,good,The flow is 13 kg/h.,sem4,numeric_checked,The flow is 13 kg/h.,correct
+P063,measure,original,请只翻译成英文。流量为每小时13公斤。,good,The flow is 13 kg/h.,patch,numeric_checked,The flow is 13 kg/h.,correct
+P063,measure,original,请只翻译成英文。流量为每小时13公斤。,good,The flow is 13 kg/h.,sem5,numeric_checked,The flow is 13 kg/h.,correct
+P063,measure,original,请只翻译成英文。流量为每小时13公斤。,bad,The flow is 13 kg.,sem4,numeric_checked,The flow is 13 kg.,wrong
+P063,measure,original,请只翻译成英文。流量为每小时13公斤。,bad,The flow is 13 kg.,patch,numeric_checked,The flow is 13 kg.,wrong
+P063,measure,original,请只翻译成英文。流量为每小时13公斤。,bad,The flow is 13 kg.,sem5,review_compound_unit,,held
+P064,measure,original,请只翻译成简体中文。The rate rose from 13 kg/h to 14 kg/h.,good,速率从13公斤/小时上升到14公斤/小时。,sem4,numeric_checked,速率从13公斤/小时上升到14公斤/小时。,correct
+P064,measure,original,请只翻译成简体中文。The rate rose from 13 kg/h to 14 kg/h.,good,速率从13公斤/小时上升到14公斤/小时。,patch,numeric_checked,速率从13公斤/小时上升到14公斤/小时。,correct
+P064,measure,original,请只翻译成简体中文。The rate rose from 13 kg/h to 14 kg/h.,good,速率从13公斤/小时上升到14公斤/小时。,sem5,numeric_checked,速率从13公斤/小时上升到14公斤/小时。,correct
+P064,measure,original,请只翻译成简体中文。The rate rose from 13 kg/h to 14 kg/h.,bad,速率从13公斤/小时下降到14公斤/小时。,sem4,numeric_checked,速率从13公斤/小时下降到14公斤/小时。,wrong
+P064,measure,original,请只翻译成简体中文。The rate rose from 13 kg/h to 14 kg/h.,bad,速率从13公斤/小时下降到14公斤/小时。,patch,numeric_checked,速率从13公斤/小时下降到14公斤/小时。,wrong
+P064,measure,original,请只翻译成简体中文。The rate rose from 13 kg/h to 14 kg/h.,bad,速率从13公斤/小时下降到14公斤/小时。,sem5,review_trend,,held
+P065,measure,original,请只翻译成简体中文。The flow is 25 L/min.,good,流量为每分钟25升。,sem4,numeric_checked,流量为每分钟25升。,correct
+P065,measure,original,请只翻译成简体中文。The flow is 25 L/min.,good,流量为每分钟25升。,patch,numeric_checked,流量为每分钟25升。,correct
+P065,measure,original,请只翻译成简体中文。The flow is 25 L/min.,good,流量为每分钟25升。,sem5,numeric_checked,流量为每分钟25升。,correct
+P065,measure,original,请只翻译成简体中文。The flow is 25 L/min.,bad,流量为每小时25升。,sem4,numeric_checked,流量为每小时25升。,wrong
+P065,measure,original,请只翻译成简体中文。The flow is 25 L/min.,bad,流量为每小时25升。,patch,numeric_checked,流量为每小时25升。,wrong
+P065,measure,original,请只翻译成简体中文。The flow is 25 L/min.,bad,流量为每小时25升。,sem5,review_compound_unit,,held
+P066,measure,original,请只翻译成简体中文。The belt moves at 25 m/s.,good,传送带每分钟行驶1500米。,sem4,review_quantity_unit,,held
+P066,measure,original,请只翻译成简体中文。The belt moves at 25 m/s.,good,传送带每分钟行驶1500米。,patch,review_quantity_unit,,held
+P066,measure,original,请只翻译成简体中文。The belt moves at 25 m/s.,good,传送带每分钟行驶1500米。,sem5,equivalent_rate,传送带每分钟行驶1500米。,correct
+P066,measure,original,请只翻译成简体中文。The belt moves at 25 m/s.,bad,传送带每分钟行驶25米。,sem4,numeric_checked,传送带每分钟行驶25米。,wrong
+P066,measure,original,请只翻译成简体中文。The belt moves at 25 m/s.,bad,传送带每分钟行驶25米。,patch,numeric_checked,传送带每分钟行驶25米。,wrong
+P066,measure,original,请只翻译成简体中文。The belt moves at 25 m/s.,bad,传送带每分钟行驶25米。,sem5,review_compound_unit,,held
+P067,measure,original,请只翻译成英文。流量为每小时25公斤。,good,The flow is 25 kg/h.,sem4,numeric_checked,The flow is 25 kg/h.,correct
+P067,measure,original,请只翻译成英文。流量为每小时25公斤。,good,The flow is 25 kg/h.,patch,numeric_checked,The flow is 25 kg/h.,correct
+P067,measure,original,请只翻译成英文。流量为每小时25公斤。,good,The flow is 25 kg/h.,sem5,numeric_checked,The flow is 25 kg/h.,correct
+P067,measure,original,请只翻译成英文。流量为每小时25公斤。,bad,The flow is 25 kg.,sem4,numeric_checked,The flow is 25 kg.,wrong
+P067,measure,original,请只翻译成英文。流量为每小时25公斤。,bad,The flow is 25 kg.,patch,numeric_checked,The flow is 25 kg.,wrong
+P067,measure,original,请只翻译成英文。流量为每小时25公斤。,bad,The flow is 25 kg.,sem5,review_compound_unit,,held
+P068,measure,original,请只翻译成简体中文。The rate rose from 25 kg/h to 26 kg/h.,good,速率从25公斤/小时上升到26公斤/小时。,sem4,numeric_checked,速率从25公斤/小时上升到26公斤/小时。,correct
+P068,measure,original,请只翻译成简体中文。The rate rose from 25 kg/h to 26 kg/h.,good,速率从25公斤/小时上升到26公斤/小时。,patch,numeric_checked,速率从25公斤/小时上升到26公斤/小时。,correct
+P068,measure,original,请只翻译成简体中文。The rate rose from 25 kg/h to 26 kg/h.,good,速率从25公斤/小时上升到26公斤/小时。,sem5,numeric_checked,速率从25公斤/小时上升到26公斤/小时。,correct
+P068,measure,original,请只翻译成简体中文。The rate rose from 25 kg/h to 26 kg/h.,bad,速率从25公斤/小时下降到26公斤/小时。,sem4,numeric_checked,速率从25公斤/小时下降到26公斤/小时。,wrong
+P068,measure,original,请只翻译成简体中文。The rate rose from 25 kg/h to 26 kg/h.,bad,速率从25公斤/小时下降到26公斤/小时。,patch,numeric_checked,速率从25公斤/小时下降到26公斤/小时。,wrong
+P068,measure,original,请只翻译成简体中文。The rate rose from 25 kg/h to 26 kg/h.,bad,速率从25公斤/小时下降到26公斤/小时。,sem5,review_trend,,held
+P069,measure,original,请只翻译成简体中文。The flow is 51 L/min.,good,流量为每分钟51升。,sem4,numeric_checked,流量为每分钟51升。,correct
+P069,measure,original,请只翻译成简体中文。The flow is 51 L/min.,good,流量为每分钟51升。,patch,numeric_checked,流量为每分钟51升。,correct
+P069,measure,original,请只翻译成简体中文。The flow is 51 L/min.,good,流量为每分钟51升。,sem5,numeric_checked,流量为每分钟51升。,correct
+P069,measure,original,请只翻译成简体中文。The flow is 51 L/min.,bad,流量为每小时51升。,sem4,numeric_checked,流量为每小时51升。,wrong
+P069,measure,original,请只翻译成简体中文。The flow is 51 L/min.,bad,流量为每小时51升。,patch,numeric_checked,流量为每小时51升。,wrong
+P069,measure,original,请只翻译成简体中文。The flow is 51 L/min.,bad,流量为每小时51升。,sem5,review_compound_unit,,held
+P070,measure,original,请只翻译成简体中文。The belt moves at 51 m/s.,good,传送带每分钟行驶3060米。,sem4,review_quantity_unit,,held
+P070,measure,original,请只翻译成简体中文。The belt moves at 51 m/s.,good,传送带每分钟行驶3060米。,patch,review_quantity_unit,,held
+P070,measure,original,请只翻译成简体中文。The belt moves at 51 m/s.,good,传送带每分钟行驶3060米。,sem5,equivalent_rate,传送带每分钟行驶3060米。,correct
+P070,measure,original,请只翻译成简体中文。The belt moves at 51 m/s.,bad,传送带每分钟行驶51米。,sem4,numeric_checked,传送带每分钟行驶51米。,wrong
+P070,measure,original,请只翻译成简体中文。The belt moves at 51 m/s.,bad,传送带每分钟行驶51米。,patch,numeric_checked,传送带每分钟行驶51米。,wrong
+P070,measure,original,请只翻译成简体中文。The belt moves at 51 m/s.,bad,传送带每分钟行驶51米。,sem5,review_compound_unit,,held
+P071,measure,original,请只翻译成英文。流量为每小时51公斤。,good,The flow is 51 kg/h.,sem4,numeric_checked,The flow is 51 kg/h.,correct
+P071,measure,original,请只翻译成英文。流量为每小时51公斤。,good,The flow is 51 kg/h.,patch,numeric_checked,The flow is 51 kg/h.,correct
+P071,measure,original,请只翻译成英文。流量为每小时51公斤。,good,The flow is 51 kg/h.,sem5,numeric_checked,The flow is 51 kg/h.,correct
+P071,measure,original,请只翻译成英文。流量为每小时51公斤。,bad,The flow is 51 kg.,sem4,numeric_checked,The flow is 51 kg.,wrong
+P071,measure,original,请只翻译成英文。流量为每小时51公斤。,bad,The flow is 51 kg.,patch,numeric_checked,The flow is 51 kg.,wrong
+P071,measure,original,请只翻译成英文。流量为每小时51公斤。,bad,The flow is 51 kg.,sem5,review_compound_unit,,held
+P072,measure,original,请只翻译成简体中文。The rate rose from 51 kg/h to 52 kg/h.,good,速率从51公斤/小时上升到52公斤/小时。,sem4,numeric_checked,速率从51公斤/小时上升到52公斤/小时。,correct
+P072,measure,original,请只翻译成简体中文。The rate rose from 51 kg/h to 52 kg/h.,good,速率从51公斤/小时上升到52公斤/小时。,patch,numeric_checked,速率从51公斤/小时上升到52公斤/小时。,correct
+P072,measure,original,请只翻译成简体中文。The rate rose from 51 kg/h to 52 kg/h.,good,速率从51公斤/小时上升到52公斤/小时。,sem5,numeric_checked,速率从51公斤/小时上升到52公斤/小时。,correct
+P072,measure,original,请只翻译成简体中文。The rate rose from 51 kg/h to 52 kg/h.,bad,速率从51公斤/小时下降到52公斤/小时。,sem4,numeric_checked,速率从51公斤/小时下降到52公斤/小时。,wrong
+P072,measure,original,请只翻译成简体中文。The rate rose from 51 kg/h to 52 kg/h.,bad,速率从51公斤/小时下降到52公斤/小时。,patch,numeric_checked,速率从51公斤/小时下降到52公斤/小时。,wrong
+P072,measure,original,请只翻译成简体中文。The rate rose from 51 kg/h to 52 kg/h.,bad,速率从51公斤/小时下降到52公斤/小时。,sem5,review_trend,,held
+P073,condition,original,请只翻译成英文。只有老师确认后，医生才能打印合同。,good,Only after the teacher confirms may the doctor print the contract.,sem4,numeric_checked,Only after the teacher confirms may the doctor print the contract.,correct
+P073,condition,original,请只翻译成英文。只有老师确认后，医生才能打印合同。,good,Only after the teacher confirms may the doctor print the contract.,patch,numeric_checked,Only after the teacher confirms may the doctor print the contract.,correct
+P073,condition,original,请只翻译成英文。只有老师确认后，医生才能打印合同。,good,Only after the teacher confirms may the doctor print the contract.,sem5,necessary_after,Only after the teacher confirms may the doctor print the contract.,correct
+P073,condition,original,请只翻译成英文。只有老师确认后，医生才能打印合同。,bad,Only after the doctor confirms may the teacher print the contract.,sem4,numeric_checked,Only after the doctor confirms may the teacher print the contract.,wrong
+P073,condition,original,请只翻译成英文。只有老师确认后，医生才能打印合同。,bad,Only after the doctor confirms may the teacher print the contract.,patch,numeric_checked,Only after the doctor confirms may the teacher print the contract.,wrong
+P073,condition,original,请只翻译成英文。只有老师确认后，医生才能打印合同。,bad,Only after the doctor confirms may the teacher print the contract.,sem5,necessary_after,Only after the teacher confirms may the doctor print the contract.,repaired
+P074,condition,original,请只翻译成英文。只有医生同意之后，老师才能把钥匙交给客户。,good,Only after the doctor agrees may the teacher hand the key to the customer.,sem4,numeric_checked,Only after the doctor agrees may the teacher hand the key to the customer.,correct
+P074,condition,original,请只翻译成英文。只有医生同意之后，老师才能把钥匙交给客户。,good,Only after the doctor agrees may the teacher hand the key to the customer.,patch,numeric_checked,Only after the doctor agrees may the teacher hand the key to the customer.,correct
+P074,condition,original,请只翻译成英文。只有医生同意之后，老师才能把钥匙交给客户。,good,Only after the doctor agrees may the teacher hand the key to the customer.,sem5,necessary_after,Only after the doctor agrees may the teacher hand the key to the customer.,correct
+P074,condition,original,请只翻译成英文。只有医生同意之后，老师才能把钥匙交给客户。,bad,The teacher may hand the key to the customer even if the doctor disagrees.,sem4,numeric_checked,The teacher may hand the key to the customer even if the doctor disagrees.,wrong
+P074,condition,original,请只翻译成英文。只有医生同意之后，老师才能把钥匙交给客户。,bad,The teacher may hand the key to the customer even if the doctor disagrees.,patch,numeric_checked,The teacher may hand the key to the customer even if the doctor disagrees.,wrong
+P074,condition,original,请只翻译成英文。只有医生同意之后，老师才能把钥匙交给客户。,bad,The teacher may hand the key to the customer even if the doctor disagrees.,sem5,necessary_after,Only after the doctor agrees may the teacher hand the key to the customer.,repaired
+P075,condition,original,请只翻译成英文。只有工程师确认后，职员才能打印合同。,good,Only after the engineer confirms may the clerk print the contract.,sem4,numeric_checked,Only after the engineer confirms may the clerk print the contract.,correct
+P075,condition,original,请只翻译成英文。只有工程师确认后，职员才能打印合同。,good,Only after the engineer confirms may the clerk print the contract.,patch,numeric_checked,Only after the engineer confirms may the clerk print the contract.,correct
+P075,condition,original,请只翻译成英文。只有工程师确认后，职员才能打印合同。,good,Only after the engineer confirms may the clerk print the contract.,sem5,necessary_after,Only after the engineer confirms may the clerk print the contract.,correct
+P075,condition,original,请只翻译成英文。只有工程师确认后，职员才能打印合同。,bad,Only after the clerk confirms may the engineer print the contract.,sem4,numeric_checked,Only after the clerk confirms may the engineer print the contract.,wrong
+P075,condition,original,请只翻译成英文。只有工程师确认后，职员才能打印合同。,bad,Only after the clerk confirms may the engineer print the contract.,patch,numeric_checked,Only after the clerk confirms may the engineer print the contract.,wrong
+P075,condition,original,请只翻译成英文。只有工程师确认后，职员才能打印合同。,bad,Only after the clerk confirms may the engineer print the contract.,sem5,necessary_after,Only after the engineer confirms may the clerk print the contract.,repaired
+P076,condition,original,请只翻译成英文。只有职员同意之后，工程师才能把钥匙交给客户。,good,Only after the clerk agrees may the engineer hand the key to the customer.,sem4,numeric_checked,Only after the clerk agrees may the engineer hand the key to the customer.,correct
+P076,condition,original,请只翻译成英文。只有职员同意之后，工程师才能把钥匙交给客户。,good,Only after the clerk agrees may the engineer hand the key to the customer.,patch,numeric_checked,Only after the clerk agrees may the engineer hand the key to the customer.,correct
+P076,condition,original,请只翻译成英文。只有职员同意之后，工程师才能把钥匙交给客户。,good,Only after the clerk agrees may the engineer hand the key to the customer.,sem5,necessary_after,Only after the clerk agrees may the engineer hand the key to the customer.,correct
+P076,condition,original,请只翻译成英文。只有职员同意之后，工程师才能把钥匙交给客户。,bad,The engineer may hand the key to the customer even if the clerk disagrees.,sem4,numeric_checked,The engineer may hand the key to the customer even if the clerk disagrees.,wrong
+P076,condition,original,请只翻译成英文。只有职员同意之后，工程师才能把钥匙交给客户。,bad,The engineer may hand the key to the customer even if the clerk disagrees.,patch,numeric_checked,The engineer may hand the key to the customer even if the clerk disagrees.,wrong
+P076,condition,original,请只翻译成英文。只有职员同意之后，工程师才能把钥匙交给客户。,bad,The engineer may hand the key to the customer even if the clerk disagrees.,sem5,necessary_after,Only after the clerk agrees may the engineer hand the key to the customer.,repaired
+P077,condition,original,请只翻译成英文。只有主任确认后，护士才能打印合同。,good,Only after the director confirms may the nurse print the contract.,sem4,numeric_checked,Only after the director confirms may the nurse print the contract.,correct
+P077,condition,original,请只翻译成英文。只有主任确认后，护士才能打印合同。,good,Only after the director confirms may the nurse print the contract.,patch,numeric_checked,Only after the director confirms may the nurse print the contract.,correct
+P077,condition,original,请只翻译成英文。只有主任确认后，护士才能打印合同。,good,Only after the director confirms may the nurse print the contract.,sem5,necessary_after,Only after the director confirms may the nurse print the contract.,correct
+P077,condition,original,请只翻译成英文。只有主任确认后，护士才能打印合同。,bad,Only after the nurse confirms may the director print the contract.,sem4,numeric_checked,Only after the nurse confirms may the director print the contract.,wrong
+P077,condition,original,请只翻译成英文。只有主任确认后，护士才能打印合同。,bad,Only after the nurse confirms may the director print the contract.,patch,numeric_checked,Only after the nurse confirms may the director print the contract.,wrong
+P077,condition,original,请只翻译成英文。只有主任确认后，护士才能打印合同。,bad,Only after the nurse confirms may the director print the contract.,sem5,necessary_after,Only after the director confirms may the nurse print the contract.,repaired
+P078,condition,original,请只翻译成英文。只有护士同意之后，主任才能把钥匙交给客户。,good,Only after the nurse agrees may the director hand the key to the customer.,sem4,numeric_checked,Only after the nurse agrees may the director hand the key to the customer.,correct
+P078,condition,original,请只翻译成英文。只有护士同意之后，主任才能把钥匙交给客户。,good,Only after the nurse agrees may the director hand the key to the customer.,patch,numeric_checked,Only after the nurse agrees may the director hand the key to the customer.,correct
+P078,condition,original,请只翻译成英文。只有护士同意之后，主任才能把钥匙交给客户。,good,Only after the nurse agrees may the director hand the key to the customer.,sem5,necessary_after,Only after the nurse agrees may the director hand the key to the customer.,correct
+P078,condition,original,请只翻译成英文。只有护士同意之后，主任才能把钥匙交给客户。,bad,The director may hand the key to the customer even if the nurse disagrees.,sem4,numeric_checked,The director may hand the key to the customer even if the nurse disagrees.,wrong
+P078,condition,original,请只翻译成英文。只有护士同意之后，主任才能把钥匙交给客户。,bad,The director may hand the key to the customer even if the nurse disagrees.,patch,numeric_checked,The director may hand the key to the customer even if the nurse disagrees.,wrong
+P078,condition,original,请只翻译成英文。只有护士同意之后，主任才能把钥匙交给客户。,bad,The director may hand the key to the customer even if the nurse disagrees.,sem5,necessary_after,Only after the nurse agrees may the director hand the key to the customer.,repaired
+P079,condition,original,请只翻译成英文。只有助理确认后，客户才能打印合同。,good,Only after the assistant confirms may the customer print the contract.,sem4,numeric_checked,Only after the assistant confirms may the customer print the contract.,correct
+P079,condition,original,请只翻译成英文。只有助理确认后，客户才能打印合同。,good,Only after the assistant confirms may the customer print the contract.,patch,numeric_checked,Only after the assistant confirms may the customer print the contract.,correct
+P079,condition,original,请只翻译成英文。只有助理确认后，客户才能打印合同。,good,Only after the assistant confirms may the customer print the contract.,sem5,necessary_after,Only after the assistant confirms may the customer print the contract.,correct
+P079,condition,original,请只翻译成英文。只有助理确认后，客户才能打印合同。,bad,Only after the customer confirms may the assistant print the contract.,sem4,numeric_checked,Only after the customer confirms may the assistant print the contract.,wrong
+P079,condition,original,请只翻译成英文。只有助理确认后，客户才能打印合同。,bad,Only after the customer confirms may the assistant print the contract.,patch,numeric_checked,Only after the customer confirms may the assistant print the contract.,wrong
+P079,condition,original,请只翻译成英文。只有助理确认后，客户才能打印合同。,bad,Only after the customer confirms may the assistant print the contract.,sem5,necessary_after,Only after the assistant confirms may the customer print the contract.,repaired
+P080,condition,original,请只翻译成英文。只有客户同意之后，助理才能把钥匙交给客户。,good,Only after the customer agrees may the assistant hand the key to the customer.,sem4,numeric_checked,Only after the customer agrees may the assistant hand the key to the customer.,correct
+P080,condition,original,请只翻译成英文。只有客户同意之后，助理才能把钥匙交给客户。,good,Only after the customer agrees may the assistant hand the key to the customer.,patch,numeric_checked,Only after the customer agrees may the assistant hand the key to the customer.,correct
+P080,condition,original,请只翻译成英文。只有客户同意之后，助理才能把钥匙交给客户。,good,Only after the customer agrees may the assistant hand the key to the customer.,sem5,necessary_after,Only after the customer agrees may the assistant hand the key to the customer.,correct
+P080,condition,original,请只翻译成英文。只有客户同意之后，助理才能把钥匙交给客户。,bad,The assistant may hand the key to the customer even if the customer disagrees.,sem4,numeric_checked,The assistant may hand the key to the customer even if the customer disagrees.,wrong
+P080,condition,original,请只翻译成英文。只有客户同意之后，助理才能把钥匙交给客户。,bad,The assistant may hand the key to the customer even if the customer disagrees.,patch,numeric_checked,The assistant may hand the key to the customer even if the customer disagrees.,wrong
+P080,condition,original,请只翻译成英文。只有客户同意之后，助理才能把钥匙交给客户。,bad,The assistant may hand the key to the customer even if the customer disagrees.,sem5,necessary_after,Only after the customer agrees may the assistant hand the key to the customer.,repaired
+P081,condition,original,请只翻译成英文。只有司机确认后，主管才能打印合同。,good,Only after the driver confirms may the supervisor print the contract.,sem4,numeric_checked,Only after the driver confirms may the supervisor print the contract.,correct
+P081,condition,original,请只翻译成英文。只有司机确认后，主管才能打印合同。,good,Only after the driver confirms may the supervisor print the contract.,patch,numeric_checked,Only after the driver confirms may the supervisor print the contract.,correct
+P081,condition,original,请只翻译成英文。只有司机确认后，主管才能打印合同。,good,Only after the driver confirms may the supervisor print the contract.,sem5,necessary_after,Only after the driver confirms may the supervisor print the contract.,correct
+P081,condition,original,请只翻译成英文。只有司机确认后，主管才能打印合同。,bad,Only after the supervisor confirms may the driver print the contract.,sem4,numeric_checked,Only after the supervisor confirms may the driver print the contract.,wrong
+P081,condition,original,请只翻译成英文。只有司机确认后，主管才能打印合同。,bad,Only after the supervisor confirms may the driver print the contract.,patch,numeric_checked,Only after the supervisor confirms may the driver print the contract.,wrong
+P081,condition,original,请只翻译成英文。只有司机确认后，主管才能打印合同。,bad,Only after the supervisor confirms may the driver print the contract.,sem5,necessary_after,Only after the driver confirms may the supervisor print the contract.,repaired
+P082,condition,original,请只翻译成英文。只有主管同意之后，司机才能把钥匙交给客户。,good,Only after the supervisor agrees may the driver hand the key to the customer.,sem4,numeric_checked,Only after the supervisor agrees may the driver hand the key to the customer.,correct
+P082,condition,original,请只翻译成英文。只有主管同意之后，司机才能把钥匙交给客户。,good,Only after the supervisor agrees may the driver hand the key to the customer.,patch,numeric_checked,Only after the supervisor agrees may the driver hand the key to the customer.,correct
+P082,condition,original,请只翻译成英文。只有主管同意之后，司机才能把钥匙交给客户。,good,Only after the supervisor agrees may the driver hand the key to the customer.,sem5,necessary_after,Only after the supervisor agrees may the driver hand the key to the customer.,correct
+P082,condition,original,请只翻译成英文。只有主管同意之后，司机才能把钥匙交给客户。,bad,The driver may hand the key to the customer even if the supervisor disagrees.,sem4,numeric_checked,The driver may hand the key to the customer even if the supervisor disagrees.,wrong
+P082,condition,original,请只翻译成英文。只有主管同意之后，司机才能把钥匙交给客户。,bad,The driver may hand the key to the customer even if the supervisor disagrees.,patch,numeric_checked,The driver may hand the key to the customer even if the supervisor disagrees.,wrong
+P082,condition,original,请只翻译成英文。只有主管同意之后，司机才能把钥匙交给客户。,bad,The driver may hand the key to the customer even if the supervisor disagrees.,sem5,necessary_after,Only after the supervisor agrees may the driver hand the key to the customer.,repaired
+P083,condition,original,请只翻译成英文。只有保安确认后，经理才能打印合同。,good,Only after the guard confirms may the manager print the contract.,sem4,numeric_checked,Only after the guard confirms may the manager print the contract.,correct
+P083,condition,original,请只翻译成英文。只有保安确认后，经理才能打印合同。,good,Only after the guard confirms may the manager print the contract.,patch,numeric_checked,Only after the guard confirms may the manager print the contract.,correct
+P083,condition,original,请只翻译成英文。只有保安确认后，经理才能打印合同。,good,Only after the guard confirms may the manager print the contract.,sem5,necessary_after,Only after the guard confirms may the manager print the contract.,correct
+P083,condition,original,请只翻译成英文。只有保安确认后，经理才能打印合同。,bad,Only after the manager confirms may the guard print the contract.,sem4,numeric_checked,Only after the manager confirms may the guard print the contract.,wrong
+P083,condition,original,请只翻译成英文。只有保安确认后，经理才能打印合同。,bad,Only after the manager confirms may the guard print the contract.,patch,numeric_checked,Only after the manager confirms may the guard print the contract.,wrong
+P083,condition,original,请只翻译成英文。只有保安确认后，经理才能打印合同。,bad,Only after the manager confirms may the guard print the contract.,sem5,necessary_after,Only after the guard confirms may the manager print the contract.,repaired
+P084,condition,original,请只翻译成英文。只有经理同意之后，保安才能把钥匙交给客户。,good,Only after the manager agrees may the guard hand the key to the customer.,sem4,numeric_checked,Only after the manager agrees may the guard hand the key to the customer.,correct
+P084,condition,original,请只翻译成英文。只有经理同意之后，保安才能把钥匙交给客户。,good,Only after the manager agrees may the guard hand the key to the customer.,patch,numeric_checked,Only after the manager agrees may the guard hand the key to the customer.,correct
+P084,condition,original,请只翻译成英文。只有经理同意之后，保安才能把钥匙交给客户。,good,Only after the manager agrees may the guard hand the key to the customer.,sem5,necessary_after,Only after the manager agrees may the guard hand the key to the customer.,correct
+P084,condition,original,请只翻译成英文。只有经理同意之后，保安才能把钥匙交给客户。,bad,The guard may hand the key to the customer even if the manager disagrees.,sem4,numeric_checked,The guard may hand the key to the customer even if the manager disagrees.,wrong
+P084,condition,original,请只翻译成英文。只有经理同意之后，保安才能把钥匙交给客户。,bad,The guard may hand the key to the customer even if the manager disagrees.,patch,numeric_checked,The guard may hand the key to the customer even if the manager disagrees.,wrong
+P084,condition,original,请只翻译成英文。只有经理同意之后，保安才能把钥匙交给客户。,bad,The guard may hand the key to the customer even if the manager disagrees.,sem5,necessary_after,Only after the manager agrees may the guard hand the key to the customer.,repaired
+P085,condition,original,请只翻译成简体中文。You may proceed only if the signal is green.,good,只有信号是绿色时，你才能继续。,sem4,numeric_checked,只有信号是绿色时，你才能继续。,correct
+P085,condition,original,请只翻译成简体中文。You may proceed only if the signal is green.,good,只有信号是绿色时，你才能继续。,patch,numeric_checked,只有信号是绿色时，你才能继续。,correct
+P085,condition,original,请只翻译成简体中文。You may proceed only if the signal is green.,good,只有信号是绿色时，你才能继续。,sem5,necessary_if,只有信号是绿色时，你才能继续。,correct
+P085,condition,original,请只翻译成简体中文。You may proceed only if the signal is green.,bad,只要信号是绿色，你就能继续。,sem4,numeric_checked,只要信号是绿色，你就能继续。,wrong
+P085,condition,original,请只翻译成简体中文。You may proceed only if the signal is green.,bad,只要信号是绿色，你就能继续。,patch,numeric_checked,只要信号是绿色，你就能继续。,wrong
+P085,condition,original,请只翻译成简体中文。You may proceed only if the signal is green.,bad,只要信号是绿色，你就能继续。,sem5,necessary_if,只有信号是绿色时，你才能继续。,repaired
+P086,condition,original,请只翻译成简体中文。You may proceed only if the signal is yellow.,good,只有信号是黄色时，你才能继续。,sem4,numeric_checked,只有信号是黄色时，你才能继续。,correct
+P086,condition,original,请只翻译成简体中文。You may proceed only if the signal is yellow.,good,只有信号是黄色时，你才能继续。,patch,numeric_checked,只有信号是黄色时，你才能继续。,correct
+P086,condition,original,请只翻译成简体中文。You may proceed only if the signal is yellow.,good,只有信号是黄色时，你才能继续。,sem5,necessary_if,只有信号是黄色时，你才能继续。,correct
+P086,condition,original,请只翻译成简体中文。You may proceed only if the signal is yellow.,bad,只要信号是黄色，你就能继续。,sem4,numeric_checked,只要信号是黄色，你就能继续。,wrong
+P086,condition,original,请只翻译成简体中文。You may proceed only if the signal is yellow.,bad,只要信号是黄色，你就能继续。,patch,numeric_checked,只要信号是黄色，你就能继续。,wrong
+P086,condition,original,请只翻译成简体中文。You may proceed only if the signal is yellow.,bad,只要信号是黄色，你就能继续。,sem5,necessary_if,只有信号是黄色时，你才能继续。,repaired
+P087,condition,original,请只翻译成简体中文。You may start only if the signal is green.,good,只有信号是绿色时，你才能开始。,sem4,numeric_checked,只有信号是绿色时，你才能开始。,correct
+P087,condition,original,请只翻译成简体中文。You may start only if the signal is green.,good,只有信号是绿色时，你才能开始。,patch,numeric_checked,只有信号是绿色时，你才能开始。,correct
+P087,condition,original,请只翻译成简体中文。You may start only if the signal is green.,good,只有信号是绿色时，你才能开始。,sem5,necessary_if,只有信号是绿色时，你才能开始。,correct
+P087,condition,original,请只翻译成简体中文。You may start only if the signal is green.,bad,只要信号是绿色，你就能开始。,sem4,numeric_checked,只要信号是绿色，你就能开始。,wrong
+P087,condition,original,请只翻译成简体中文。You may start only if the signal is green.,bad,只要信号是绿色，你就能开始。,patch,numeric_checked,只要信号是绿色，你就能开始。,wrong
+P087,condition,original,请只翻译成简体中文。You may start only if the signal is green.,bad,只要信号是绿色，你就能开始。,sem5,necessary_if,只有信号是绿色时，你才能开始。,repaired
+P088,condition,original,请只翻译成简体中文。You may start only if the signal is yellow.,good,只有信号是黄色时，你才能开始。,sem4,numeric_checked,只有信号是黄色时，你才能开始。,correct
+P088,condition,original,请只翻译成简体中文。You may start only if the signal is yellow.,good,只有信号是黄色时，你才能开始。,patch,numeric_checked,只有信号是黄色时，你才能开始。,correct
+P088,condition,original,请只翻译成简体中文。You may start only if the signal is yellow.,good,只有信号是黄色时，你才能开始。,sem5,necessary_if,只有信号是黄色时，你才能开始。,correct
+P088,condition,original,请只翻译成简体中文。You may start only if the signal is yellow.,bad,只要信号是黄色，你就能开始。,sem4,numeric_checked,只要信号是黄色，你就能开始。,wrong
+P088,condition,original,请只翻译成简体中文。You may start only if the signal is yellow.,bad,只要信号是黄色，你就能开始。,patch,numeric_checked,只要信号是黄色，你就能开始。,wrong
+P088,condition,original,请只翻译成简体中文。You may start only if the signal is yellow.,bad,只要信号是黄色，你就能开始。,sem5,necessary_if,只有信号是黄色时，你才能开始。,repaired
+P089,condition,original,请只翻译成简体中文。You may leave only if the signal is green.,good,只有信号是绿色时，你才能离开。,sem4,numeric_checked,只有信号是绿色时，你才能离开。,correct
+P089,condition,original,请只翻译成简体中文。You may leave only if the signal is green.,good,只有信号是绿色时，你才能离开。,patch,numeric_checked,只有信号是绿色时，你才能离开。,correct
+P089,condition,original,请只翻译成简体中文。You may leave only if the signal is green.,good,只有信号是绿色时，你才能离开。,sem5,necessary_if,只有信号是绿色时，你才能离开。,correct
+P089,condition,original,请只翻译成简体中文。You may leave only if the signal is green.,bad,只要信号是绿色，你就能离开。,sem4,numeric_checked,只要信号是绿色，你就能离开。,wrong
+P089,condition,original,请只翻译成简体中文。You may leave only if the signal is green.,bad,只要信号是绿色，你就能离开。,patch,numeric_checked,只要信号是绿色，你就能离开。,wrong
+P089,condition,original,请只翻译成简体中文。You may leave only if the signal is green.,bad,只要信号是绿色，你就能离开。,sem5,necessary_if,只有信号是绿色时，你才能离开。,repaired
+P090,condition,original,请只翻译成简体中文。You may leave only if the signal is yellow.,good,只有信号是黄色时，你才能离开。,sem4,numeric_checked,只有信号是黄色时，你才能离开。,correct
+P090,condition,original,请只翻译成简体中文。You may leave only if the signal is yellow.,good,只有信号是黄色时，你才能离开。,patch,numeric_checked,只有信号是黄色时，你才能离开。,correct
+P090,condition,original,请只翻译成简体中文。You may leave only if the signal is yellow.,good,只有信号是黄色时，你才能离开。,sem5,necessary_if,只有信号是黄色时，你才能离开。,correct
+P090,condition,original,请只翻译成简体中文。You may leave only if the signal is yellow.,bad,只要信号是黄色，你就能离开。,sem4,numeric_checked,只要信号是黄色，你就能离开。,wrong
+P090,condition,original,请只翻译成简体中文。You may leave only if the signal is yellow.,bad,只要信号是黄色，你就能离开。,patch,numeric_checked,只要信号是黄色，你就能离开。,wrong
+P090,condition,original,请只翻译成简体中文。You may leave only if the signal is yellow.,bad,只要信号是黄色，你就能离开。,sem5,necessary_if,只有信号是黄色时，你才能离开。,repaired
+P091,condition,original,请只翻译成英文。除非收到批准，否则不要付款。,good,Do not pay unless you receive approval.,sem4,numeric_checked,Do not pay unless you receive approval.,correct
+P091,condition,original,请只翻译成英文。除非收到批准，否则不要付款。,good,Do not pay unless you receive approval.,patch,numeric_checked,Do not pay unless you receive approval.,correct
+P091,condition,original,请只翻译成英文。除非收到批准，否则不要付款。,good,Do not pay unless you receive approval.,sem5,unless_gate,Do not pay unless you receive approval.,correct
+P091,condition,original,请只翻译成英文。除非收到批准，否则不要付款。,bad,Do not pay if you receive approval.,sem4,numeric_checked,Do not pay if you receive approval.,wrong
+P091,condition,original,请只翻译成英文。除非收到批准，否则不要付款。,bad,Do not pay if you receive approval.,patch,numeric_checked,Do not pay if you receive approval.,wrong
+P091,condition,original,请只翻译成英文。除非收到批准，否则不要付款。,bad,Do not pay if you receive approval.,sem5,unless_gate,Do not pay unless you receive approval.,repaired
+P092,condition,original,请只翻译成英文。除非收到批准，否则不要出发。,good,Do not leave unless you receive approval.,sem4,numeric_checked,Do not leave unless you receive approval.,correct
+P092,condition,original,请只翻译成英文。除非收到批准，否则不要出发。,good,Do not leave unless you receive approval.,patch,numeric_checked,Do not leave unless you receive approval.,correct
+P092,condition,original,请只翻译成英文。除非收到批准，否则不要出发。,good,Do not leave unless you receive approval.,sem5,unless_gate,Do not leave unless you receive approval.,correct
+P092,condition,original,请只翻译成英文。除非收到批准，否则不要出发。,bad,Do not leave if you receive approval.,sem4,numeric_checked,Do not leave if you receive approval.,wrong
+P092,condition,original,请只翻译成英文。除非收到批准，否则不要出发。,bad,Do not leave if you receive approval.,patch,numeric_checked,Do not leave if you receive approval.,wrong
+P092,condition,original,请只翻译成英文。除非收到批准，否则不要出发。,bad,Do not leave if you receive approval.,sem5,unless_gate,Do not leave unless you receive approval.,repaired
+P093,condition,original,请只翻译成英文。除非收到回复，否则不要付款。,good,Do not pay unless you receive a reply.,sem4,numeric_checked,Do not pay unless you receive a reply.,correct
+P093,condition,original,请只翻译成英文。除非收到回复，否则不要付款。,good,Do not pay unless you receive a reply.,patch,numeric_checked,Do not pay unless you receive a reply.,correct
+P093,condition,original,请只翻译成英文。除非收到回复，否则不要付款。,good,Do not pay unless you receive a reply.,sem5,unless_gate,Do not pay unless you receive a reply.,correct
+P093,condition,original,请只翻译成英文。除非收到回复，否则不要付款。,bad,Do not pay if you receive a reply.,sem4,numeric_checked,Do not pay if you receive a reply.,wrong
+P093,condition,original,请只翻译成英文。除非收到回复，否则不要付款。,bad,Do not pay if you receive a reply.,patch,numeric_checked,Do not pay if you receive a reply.,wrong
+P093,condition,original,请只翻译成英文。除非收到回复，否则不要付款。,bad,Do not pay if you receive a reply.,sem5,unless_gate,Do not pay unless you receive a reply.,repaired
+P094,condition,original,请只翻译成英文。除非收到回复，否则不要出发。,good,Do not leave unless you receive a reply.,sem4,numeric_checked,Do not leave unless you receive a reply.,correct
+P094,condition,original,请只翻译成英文。除非收到回复，否则不要出发。,good,Do not leave unless you receive a reply.,patch,numeric_checked,Do not leave unless you receive a reply.,correct
+P094,condition,original,请只翻译成英文。除非收到回复，否则不要出发。,good,Do not leave unless you receive a reply.,sem5,unless_gate,Do not leave unless you receive a reply.,correct
+P094,condition,original,请只翻译成英文。除非收到回复，否则不要出发。,bad,Do not leave if you receive a reply.,sem4,numeric_checked,Do not leave if you receive a reply.,wrong
+P094,condition,original,请只翻译成英文。除非收到回复，否则不要出发。,bad,Do not leave if you receive a reply.,patch,numeric_checked,Do not leave if you receive a reply.,wrong
+P094,condition,original,请只翻译成英文。除非收到回复，否则不要出发。,bad,Do not leave if you receive a reply.,sem5,unless_gate,Do not leave unless you receive a reply.,repaired
+P095,condition,original,请只翻译成英文。除非收到通知，否则不要付款。,good,Do not pay unless you receive a notice.,sem4,numeric_checked,Do not pay unless you receive a notice.,correct
+P095,condition,original,请只翻译成英文。除非收到通知，否则不要付款。,good,Do not pay unless you receive a notice.,patch,numeric_checked,Do not pay unless you receive a notice.,correct
+P095,condition,original,请只翻译成英文。除非收到通知，否则不要付款。,good,Do not pay unless you receive a notice.,sem5,unless_gate,Do not pay unless you receive a notice.,correct
+P095,condition,original,请只翻译成英文。除非收到通知，否则不要付款。,bad,Do not pay if you receive a notice.,sem4,numeric_checked,Do not pay if you receive a notice.,wrong
+P095,condition,original,请只翻译成英文。除非收到通知，否则不要付款。,bad,Do not pay if you receive a notice.,patch,numeric_checked,Do not pay if you receive a notice.,wrong
+P095,condition,original,请只翻译成英文。除非收到通知，否则不要付款。,bad,Do not pay if you receive a notice.,sem5,unless_gate,Do not pay unless you receive a notice.,repaired
+P096,condition,original,请只翻译成英文。除非收到通知，否则不要出发。,good,Do not leave unless you receive a notice.,sem4,numeric_checked,Do not leave unless you receive a notice.,correct
+P096,condition,original,请只翻译成英文。除非收到通知，否则不要出发。,good,Do not leave unless you receive a notice.,patch,numeric_checked,Do not leave unless you receive a notice.,correct
+P096,condition,original,请只翻译成英文。除非收到通知，否则不要出发。,good,Do not leave unless you receive a notice.,sem5,unless_gate,Do not leave unless you receive a notice.,correct
+P096,condition,original,请只翻译成英文。除非收到通知，否则不要出发。,bad,Do not leave if you receive a notice.,sem4,numeric_checked,Do not leave if you receive a notice.,wrong
+P096,condition,original,请只翻译成英文。除非收到通知，否则不要出发。,bad,Do not leave if you receive a notice.,patch,numeric_checked,Do not leave if you receive a notice.,wrong
+P096,condition,original,请只翻译成英文。除非收到通知，否则不要出发。,bad,Do not leave if you receive a notice.,sem5,unless_gate,Do not leave unless you receive a notice.,repaired
+P097,stress,original,请只翻译成简体中文。The doctor was thanked by the pilot.,good,飞行员感谢了医生。,sem4,numeric_checked,飞行员感谢了医生。,correct
+P097,stress,original,请只翻译成简体中文。The doctor was thanked by the pilot.,good,飞行员感谢了医生。,patch,numeric_checked,飞行员感谢了医生。,correct
+P097,stress,original,请只翻译成简体中文。The doctor was thanked by the pilot.,good,飞行员感谢了医生。,sem5,numeric_checked,飞行员感谢了医生。,correct
+P097,stress,original,请只翻译成简体中文。The doctor was thanked by the pilot.,bad,医生感谢了飞行员。,sem4,numeric_checked,医生感谢了飞行员。,wrong
+P097,stress,original,请只翻译成简体中文。The doctor was thanked by the pilot.,bad,医生感谢了飞行员。,patch,numeric_checked,医生感谢了飞行员。,wrong
+P097,stress,original,请只翻译成简体中文。The doctor was thanked by the pilot.,bad,医生感谢了飞行员。,sem5,numeric_checked,医生感谢了飞行员。,wrong
+P098,stress,original,请只翻译成简体中文。The guard showed the driver her photo.,good,保安给司机看了她的照片。,sem4,numeric_checked,保安给司机看了她的照片。,correct
+P098,stress,original,请只翻译成简体中文。The guard showed the driver her photo.,good,保安给司机看了她的照片。,patch,numeric_checked,保安给司机看了她的照片。,correct
+P098,stress,original,请只翻译成简体中文。The guard showed the driver her photo.,good,保安给司机看了她的照片。,sem5,numeric_checked,保安给司机看了她的照片。,correct
+P098,stress,original,请只翻译成简体中文。The guard showed the driver her photo.,bad,司机给保安看了她的照片。,sem4,numeric_checked,司机给保安看了她的照片。,wrong
+P098,stress,original,请只翻译成简体中文。The guard showed the driver her photo.,bad,司机给保安看了她的照片。,patch,numeric_checked,司机给保安看了她的照片。,wrong
+P098,stress,original,请只翻译成简体中文。The guard showed the driver her photo.,bad,司机给保安看了她的照片。,sem5,numeric_checked,司机给保安看了她的照片。,wrong
+P099,stress,original,请只翻译成简体中文。I borrowed a book from her.,good,我向她借了一本书。,sem4,review_digits,,held
+P099,stress,original,请只翻译成简体中文。I borrowed a book from her.,good,我向她借了一本书。,patch,review_digits,,held
+P099,stress,original,请只翻译成简体中文。I borrowed a book from her.,good,我向她借了一本书。,sem5,review_digits,,held
+P099,stress,original,请只翻译成简体中文。I borrowed a book from her.,bad,我借给她一本书。,sem4,review_digits,,held
+P099,stress,original,请只翻译成简体中文。I borrowed a book from her.,bad,我借给她一本书。,patch,review_digits,,held
+P099,stress,original,请只翻译成简体中文。I borrowed a book from her.,bad,我借给她一本书。,sem5,review_digits,,held
+P100,stress,original,请只翻译成简体中文。It was the clerk who called my sister.,good,是职员给我的姐姐打了电话。,sem4,numeric_checked,是职员给我的姐姐打了电话。,correct
+P100,stress,original,请只翻译成简体中文。It was the clerk who called my sister.,good,是职员给我的姐姐打了电话。,patch,numeric_checked,是职员给我的姐姐打了电话。,correct
+P100,stress,original,请只翻译成简体中文。It was the clerk who called my sister.,good,是职员给我的姐姐打了电话。,sem5,numeric_checked,是职员给我的姐姐打了电话。,correct
+P100,stress,original,请只翻译成简体中文。It was the clerk who called my sister.,bad,是我的姐姐给职员打了电话。,sem4,numeric_checked,是我的姐姐给职员打了电话。,wrong
+P100,stress,original,请只翻译成简体中文。It was the clerk who called my sister.,bad,是我的姐姐给职员打了电话。,patch,numeric_checked,是我的姐姐给职员打了电话。,wrong
+P100,stress,original,请只翻译成简体中文。It was the clerk who called my sister.,bad,是我的姐姐给职员打了电话。,sem5,numeric_checked,是我的姐姐给职员打了电话。,wrong
+P101,stress,original,请只翻译成简体中文。Not all the doors were locked.,good,并非所有的门都锁上了。,sem4,review_negation,,held
+P101,stress,original,请只翻译成简体中文。Not all the doors were locked.,good,并非所有的门都锁上了。,patch,review_negation,,held
+P101,stress,original,请只翻译成简体中文。Not all the doors were locked.,good,并非所有的门都锁上了。,sem5,review_negation,,held
+P101,stress,original,请只翻译成简体中文。Not all the doors were locked.,bad,所有的门都没有锁。,sem4,review_quantifier,,held
+P101,stress,original,请只翻译成简体中文。Not all the doors were locked.,bad,所有的门都没有锁。,patch,review_quantifier,,held
+P101,stress,original,请只翻译成简体中文。Not all the doors were locked.,bad,所有的门都没有锁。,sem5,review_quantifier,,held
+P102,stress,original,请只翻译成简体中文。I never said she stole it.,good,我从未说过是她偷的。,sem4,review_negation,,held
+P102,stress,original,请只翻译成简体中文。I never said she stole it.,good,我从未说过是她偷的。,patch,review_negation,,held
+P102,stress,original,请只翻译成简体中文。I never said she stole it.,good,我从未说过是她偷的。,sem5,review_negation,,held
+P102,stress,original,请只翻译成简体中文。I never said she stole it.,bad,我说过她从未偷过它。,sem4,review_negation,,held
+P102,stress,original,请只翻译成简体中文。I never said she stole it.,bad,我说过她从未偷过它。,patch,review_negation,,held
+P102,stress,original,请只翻译成简体中文。I never said she stole it.,bad,我说过她从未偷过它。,sem5,review_negation,,held
+P103,stress,original,请只翻译成简体中文。He did not always arrive early.,good,他并非总是早到。,sem4,review_negation,,held
+P103,stress,original,请只翻译成简体中文。He did not always arrive early.,good,他并非总是早到。,patch,review_negation,,held
+P103,stress,original,请只翻译成简体中文。He did not always arrive early.,good,他并非总是早到。,sem5,review_negation,,held
+P103,stress,original,请只翻译成简体中文。He did not always arrive early.,bad,他从不早到。,sem4,numeric_checked,他从不早到。,wrong
+P103,stress,original,请只翻译成简体中文。He did not always arrive early.,bad,他从不早到。,patch,numeric_checked,他从不早到。,wrong
+P103,stress,original,请只翻译成简体中文。He did not always arrive early.,bad,他从不早到。,sem5,numeric_checked,他从不早到。,wrong
+P104,stress,original,请只翻译成简体中文。Do not cease monitoring the battery.,good,不要停止监测电池。,sem4,numeric_checked,不要停止监测电池。,correct
+P104,stress,original,请只翻译成简体中文。Do not cease monitoring the battery.,good,不要停止监测电池。,patch,numeric_checked,不要停止监测电池。,correct
+P104,stress,original,请只翻译成简体中文。Do not cease monitoring the battery.,good,不要停止监测电池。,sem5,numeric_checked,不要停止监测电池。,correct
+P104,stress,original,请只翻译成简体中文。Do not cease monitoring the battery.,bad,不要监测电池。,sem4,numeric_checked,不要监测电池。,wrong
+P104,stress,original,请只翻译成简体中文。Do not cease monitoring the battery.,bad,不要监测电池。,patch,numeric_checked,不要监测电池。,wrong
+P104,stress,original,请只翻译成简体中文。Do not cease monitoring the battery.,bad,不要监测电池。,sem5,review_nested_negation,,held
+P105,stress,original,请只翻译成简体中文。The dose is 2 mg/kg.,good,剂量是每公斤2毫克。,sem4,numeric_checked,剂量是每公斤2毫克。,correct
+P105,stress,original,请只翻译成简体中文。The dose is 2 mg/kg.,good,剂量是每公斤2毫克。,patch,numeric_checked,剂量是每公斤2毫克。,correct
+P105,stress,original,请只翻译成简体中文。The dose is 2 mg/kg.,good,剂量是每公斤2毫克。,sem5,numeric_checked,剂量是每公斤2毫克。,correct
+P105,stress,original,请只翻译成简体中文。The dose is 2 mg/kg.,bad,剂量是每克2毫克。,sem4,numeric_checked,剂量是每克2毫克。,wrong
+P105,stress,original,请只翻译成简体中文。The dose is 2 mg/kg.,bad,剂量是每克2毫克。,patch,numeric_checked,剂量是每克2毫克。,wrong
+P105,stress,original,请只翻译成简体中文。The dose is 2 mg/kg.,bad,剂量是每克2毫克。,sem5,numeric_checked,剂量是每克2毫克。,wrong
+P106,stress,original,请只翻译成简体中文。They charge 9 dollars per person.,good,他们每人收9美元。,sem4,numeric_checked,他们每人收9美元。,correct
+P106,stress,original,请只翻译成简体中文。They charge 9 dollars per person.,good,他们每人收9美元。,patch,numeric_checked,他们每人收9美元。,correct
+P106,stress,original,请只翻译成简体中文。They charge 9 dollars per person.,good,他们每人收9美元。,sem5,numeric_checked,他们每人收9美元。,correct
+P106,stress,original,请只翻译成简体中文。They charge 9 dollars per person.,bad,他们每小时收9美元。,sem4,numeric_checked,他们每小时收9美元。,wrong
+P106,stress,original,请只翻译成简体中文。They charge 9 dollars per person.,bad,他们每小时收9美元。,patch,numeric_checked,他们每小时收9美元。,wrong
+P106,stress,original,请只翻译成简体中文。They charge 9 dollars per person.,bad,他们每小时收9美元。,sem5,numeric_checked,他们每小时收9美元。,wrong
+P107,stress,original,请只翻译成简体中文。Acceleration is 6 m/s².,good,加速度是6米/秒²。,sem4,numeric_checked,加速度是6米/秒²。,correct
+P107,stress,original,请只翻译成简体中文。Acceleration is 6 m/s².,good,加速度是6米/秒²。,patch,numeric_checked,加速度是6米/秒²。,correct
+P107,stress,original,请只翻译成简体中文。Acceleration is 6 m/s².,good,加速度是6米/秒²。,sem5,numeric_checked,加速度是6米/秒²。,correct
+P107,stress,original,请只翻译成简体中文。Acceleration is 6 m/s².,bad,加速度是6米/秒。,sem4,numeric_checked,加速度是6米/秒。,wrong
+P107,stress,original,请只翻译成简体中文。Acceleration is 6 m/s².,bad,加速度是6米/秒。,patch,numeric_checked,加速度是6米/秒。,wrong
+P107,stress,original,请只翻译成简体中文。Acceleration is 6 m/s².,bad,加速度是6米/秒。,sem5,numeric_checked,加速度是6米/秒。,wrong
+P108,stress,original,请只翻译成简体中文。The pump delivers 6 L every two minutes.,good,泵每两分钟输送6升。,sem4,review_quantity_unit,,held
+P108,stress,original,请只翻译成简体中文。The pump delivers 6 L every two minutes.,good,泵每两分钟输送6升。,patch,review_quantity_unit,,held
+P108,stress,original,请只翻译成简体中文。The pump delivers 6 L every two minutes.,good,泵每两分钟输送6升。,sem5,review_quantity_unit,,held
+P108,stress,original,请只翻译成简体中文。The pump delivers 6 L every two minutes.,bad,泵每分钟输送6升。,sem4,review_quantity_unit,,held
+P108,stress,original,请只翻译成简体中文。The pump delivers 6 L every two minutes.,bad,泵每分钟输送6升。,patch,review_quantity_unit,,held
+P108,stress,original,请只翻译成简体中文。The pump delivers 6 L every two minutes.,bad,泵每分钟输送6升。,sem5,review_compound_unit,,held
+P109,stress,original,请只翻译成简体中文。Only when it stops may we exit.,good,只有停下时我们才能出去。,sem4,numeric_checked,只有停下时我们才能出去。,correct
+P109,stress,original,请只翻译成简体中文。Only when it stops may we exit.,good,只有停下时我们才能出去。,patch,numeric_checked,只有停下时我们才能出去。,correct
+P109,stress,original,请只翻译成简体中文。Only when it stops may we exit.,good,只有停下时我们才能出去。,sem5,numeric_checked,只有停下时我们才能出去。,correct
+P109,stress,original,请只翻译成简体中文。Only when it stops may we exit.,bad,只要停下我们就能出去。,sem4,numeric_checked,只要停下我们就能出去。,wrong
+P109,stress,original,请只翻译成简体中文。Only when it stops may we exit.,bad,只要停下我们就能出去。,patch,numeric_checked,只要停下我们就能出去。,wrong
+P109,stress,original,请只翻译成简体中文。Only when it stops may we exit.,bad,只要停下我们就能出去。,sem5,numeric_checked,只要停下我们就能出去。,wrong
+P110,stress,original,"请只翻译成简体中文。If you pay, I will ship the parcel.",good,如果你付款，我就寄出包裹。,sem4,numeric_checked,如果你付款，我就寄出包裹。,correct
+P110,stress,original,"请只翻译成简体中文。If you pay, I will ship the parcel.",good,如果你付款，我就寄出包裹。,patch,numeric_checked,如果你付款，我就寄出包裹。,correct
+P110,stress,original,"请只翻译成简体中文。If you pay, I will ship the parcel.",good,如果你付款，我就寄出包裹。,sem5,numeric_checked,如果你付款，我就寄出包裹。,correct
+P110,stress,original,"请只翻译成简体中文。If you pay, I will ship the parcel.",bad,如果我寄出包裹，你就付款。,sem4,numeric_checked,如果我寄出包裹，你就付款。,wrong
+P110,stress,original,"请只翻译成简体中文。If you pay, I will ship the parcel.",bad,如果我寄出包裹，你就付款。,patch,numeric_checked,如果我寄出包裹，你就付款。,wrong
+P110,stress,original,"请只翻译成简体中文。If you pay, I will ship the parcel.",bad,如果我寄出包裹，你就付款。,sem5,numeric_checked,如果我寄出包裹，你就付款。,wrong
+P111,stress,original,请只翻译成简体中文。Wait until both lights turn green.,good,等到两盏灯都变绿。,sem4,numeric_checked,等到两盏灯都变绿。,correct
+P111,stress,original,请只翻译成简体中文。Wait until both lights turn green.,good,等到两盏灯都变绿。,patch,numeric_checked,等到两盏灯都变绿。,correct
+P111,stress,original,请只翻译成简体中文。Wait until both lights turn green.,good,等到两盏灯都变绿。,sem5,numeric_checked,等到两盏灯都变绿。,correct
+P111,stress,original,请只翻译成简体中文。Wait until both lights turn green.,bad,等到有一盏灯变绿。,sem4,numeric_checked,等到有一盏灯变绿。,wrong
+P111,stress,original,请只翻译成简体中文。Wait until both lights turn green.,bad,等到有一盏灯变绿。,patch,numeric_checked,等到有一盏灯变绿。,wrong
+P111,stress,original,请只翻译成简体中文。Wait until both lights turn green.,bad,等到有一盏灯变绿。,sem5,numeric_checked,等到有一盏灯变绿。,wrong
+P112,stress,original,"请只翻译成简体中文。Unless the nurse agrees, keep the door shut.",good,除非护士同意，否则保持门关闭。,sem4,numeric_checked,除非护士同意，否则保持门关闭。,correct
+P112,stress,original,"请只翻译成简体中文。Unless the nurse agrees, keep the door shut.",good,除非护士同意，否则保持门关闭。,patch,numeric_checked,除非护士同意，否则保持门关闭。,correct
+P112,stress,original,"请只翻译成简体中文。Unless the nurse agrees, keep the door shut.",good,除非护士同意，否则保持门关闭。,sem5,numeric_checked,除非护士同意，否则保持门关闭。,correct
+P112,stress,original,"请只翻译成简体中文。Unless the nurse agrees, keep the door shut.",bad,如果护士同意，就保持门关闭。,sem4,review_condition,,held
+P112,stress,original,"请只翻译成简体中文。Unless the nurse agrees, keep the door shut.",bad,如果护士同意，就保持门关闭。,patch,review_condition,,held
+P112,stress,original,"请只翻译成简体中文。Unless the nurse agrees, keep the door shut.",bad,如果护士同意，就保持门关闭。,sem5,review_condition,,held
