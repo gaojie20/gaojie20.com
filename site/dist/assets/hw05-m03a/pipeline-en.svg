@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="650" viewBox="0 0 1120 650" role="img"><title>What is missing on the path to the UNISOC NPU?</title><rect width="100%" height="100%" fill="#f3f4ef"/>
+<marker id="a18272a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#18272a"/></marker>
+<marker id="a006d69" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#006d69"/></marker>
+<marker id="aad420f" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#ad420f"/></marker>
+<marker id="a586568" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#586568"/></marker>
+<text x="33" y="40" fill="#586568" font-size="16" font-weight="500" font-family="monospace" text-anchor="start">HW-05  /  M03-A    +    FIG. 02</text>
+<text x="1087" y="40" fill="#586568" font-size="16" font-weight="500" font-family="monospace" text-anchor="end">GAOJIE20 LAB     2027.01.02</text>
+<text x="33" y="90" fill="#18272a" font-size="31" font-weight="700" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="start">What is missing on the path to the UNISOC NPU?</text>
+<text x="34" y="141" fill="#18272a" font-size="19" font-weight="700" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="start">GENERAL GRAPHS   /   MEIG TOOLCHAIN</text>
+<rect x="34" y="161" width="240" height="98" rx="7" fill="white" stroke="#006d69" stroke-width="2"/>
+<text x="154.0" y="201" fill="#006d69" font-size="21" font-weight="700" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="middle">ONNX / TFLite</text>
+<text x="154.0" y="233" fill="#18272a" font-size="17" font-weight="450" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="middle">Optional quantization</text>
+<rect x="305" y="161" width="240" height="98" rx="7" fill="white" stroke="#006d69" stroke-width="2"/>
+<text x="425.0" y="201" fill="#006d69" font-size="21" font-weight="700" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="middle">model_convertor</text>
+<text x="425.0" y="233" fill="#18272a" font-size="17" font-weight="450" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="middle">Linux x86-64</text>
+<path d="M274 210 h29" stroke="#006d69" stroke-width="2.6" fill="none" marker-end="url(#a006d69)"/>
+<rect x="576" y="161" width="240" height="98" rx="7" fill="white" stroke="#006d69" stroke-width="2"/>
+<text x="696.0" y="201" fill="#006d69" font-size="21" font-weight="700" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="middle">UniAI IR / Native</text>
+<text x="696.0" y="233" fill="#18272a" font-size="17" font-weight="450" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="middle">.uir  /  .unm</text>
+<path d="M545 210 h29" stroke="#006d69" stroke-width="2.6" fill="none" marker-end="url(#a006d69)"/>
+<rect x="847" y="161" width="240" height="98" rx="7" fill="white" stroke="#ad420f" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="967.0" y="201" fill="#ad420f" font-size="21" font-weight="700" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="middle">IUniAI</text>
+<text x="967.0" y="233" fill="#18272a" font-size="17" font-weight="450" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="middle">Matched runtime</text>
+<path d="M816 210 h29" stroke="#ad420f" stroke-width="2.6" fill="none" stroke-dasharray="7 7" marker-end="url(#aad420f)"/>
+<text x="34" y="355" fill="#18272a" font-size="19" font-weight="700" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="start">LANGUAGE MODELS   /   DOCUMENTED IN 3.1.0</text>
+<rect x="34" y="375" width="240" height="98" rx="7" fill="white" stroke="#006d69" stroke-width="2"/>
+<text x="154.0" y="415" fill="#006d69" font-size="21" font-weight="700" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="middle">Qwen · HF</text>
+<text x="154.0" y="447" fill="#18272a" font-size="17" font-weight="450" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="middle">Weights + calibration</text>
+<rect x="305" y="375" width="240" height="98" rx="7" fill="white" stroke="#006d69" stroke-width="2"/>
+<text x="425.0" y="415" fill="#006d69" font-size="21" font-weight="700" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="middle">UniQuant 3.1.0</text>
+<text x="425.0" y="447" fill="#18272a" font-size="17" font-weight="450" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="middle">0.5B example</text>
+<path d="M274 424 h29" stroke="#006d69" stroke-width="2.6" fill="none" marker-end="url(#a006d69)"/>
+<rect x="576" y="375" width="240" height="98" rx="7" fill="white" stroke="#006d69" stroke-width="2"/>
+<text x="696.0" y="415" fill="#006d69" font-size="21" font-weight="700" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="middle">model_f16.unillm</text>
+<text x="696.0" y="447" fill="#18272a" font-size="17" font-weight="450" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="middle">+ quantization JSON</text>
+<path d="M545 424 h29" stroke="#006d69" stroke-width="2.6" fill="none" marker-end="url(#a006d69)"/>
+<rect x="847" y="375" width="240" height="98" rx="7" fill="white" stroke="#ad420f" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="967.0" y="415" fill="#ad420f" font-size="21" font-weight="700" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="middle">LLMSDK</text>
+<text x="967.0" y="447" fill="#18272a" font-size="17" font-weight="450" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="middle">Missing toolchain</text>
+<path d="M816 424 h29" stroke="#ad420f" stroke-width="2.6" fill="none" stroke-dasharray="7 7" marker-end="url(#aad420f)"/>
+<text x="34" y="297" fill="#586568" font-size="19" font-weight="500" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="start">Probe imports resolved with MeiG: 5/5. Only 1/5 matched the WW64 library.</text>
+<text x="34" y="513" fill="#586568" font-size="19" font-weight="500" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="start">The file pair feeds LLMSDK. A working MAG1 deployment artifact is still unverified.</text>
+<path d="M34 550 H1084" stroke="#18272a" stroke-width="2.6" fill="none"/>
+<text x="34" y="591" fill="#ad420f" font-size="18" font-weight="600" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="start">Dashed edges mark unresolved steps. Conversion follows the docs. We did not run UniQuant.</text>
+<text x="34" y="624" fill="#586568" font-size="17" font-weight="500" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="start">The local Q4_K_M GGUF runs through llama.cpp in Fig. 01.</text>
+</svg>

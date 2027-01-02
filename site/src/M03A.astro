@@ -1,0 +1,173 @@
+---
+import PlatformNav from './PlatformNav.astro';
+import M03Cases from './M03Cases.astro';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const {en,url,t,slug}=Astro.props;
+const base='./assets/hw05-m03a/', files='./assets/files/hw05-m03a';
+const load=part=>JSON.parse(readFileSync('public/'+files.slice(2)+part+'.json','utf8'));
+const data=load(''),sdk=load('-sdk'),comp=data.comparison;
+const pics=data.png_sha256;
+const svg=id=>base+id+(en?'-en':'')+'.svg';
+const nav=[['compare',t('逐题对照','Answers')],['chart',t('CPU 与 Vulkan','CPU vs Vulkan')],['paths',t('应用架构','Architecture')],['shots',t('实机过程','Device tests')],['sdk',t('美格 SDK','MeiG SDK')],['next',t('下一步','Next')],['data',t('数据','Data')]];
+const six=data.rows.slice(-6);
+const avg=a=>a.reduce((s,r)=>s+Number(r.ui_final_set_ms),0)/a.length;
+const gpu=avg(six.slice(1,3)),cpu=avg(six.slice(4)),factor=(gpu/cpu).toFixed(2);
+const sec=ms=>(ms/1000).toFixed(3);
+const samples=Object.keys(pics).filter(k=>/^\d/.test(k)).sort();
+if(data.rows.length!==40||Object.keys(pics).length!==49||samples.length!==24||[comp.B,comp.A].some(v=>v.observed!==12||v.objective_pass!==4)||six.some(r=>r.prompt!==six[0].prompt||r.output!==six[0].output)||factor!=='4.28'||sdk.firmware.undefined.length!==4)throw Error('M03-A data changed');
+for(const [key,hash] of Object.entries(pics))if(createHash('sha256').update(readFileSync('public/'+base.slice(2)+key)).digest('hex')!==hash)throw Error(key);
+const download=[
+ ['.csv',t('40 条观察记录 · 标明取消和释放','40 observations including cancel and release')],
+ ['-fixed.csv',t('12 题 × 两条路径 · 逐条输入、回答与时延','24 inputs, outputs and timings')],
+ ['-vulkan.csv',t('同包切换后端 · 六次测量','Six same-app backend trials')],
+ ['.json',t('原图摘要、应用与模型校验、图形内存与判分','Image and build hashes, memory and scoring')],
+ ['-sdk.json',t('美格文件摘要与两组链接结果','MeiG digests and both linker results')]];
+const captions=t([
+ '首次启动。未导入 GGUF，不能开始生成。','从文件选择器读入本地文件，计算 SHA-256。','校验通过。只有指定的 1,117,320,736 字节模型会被接受。','首次准备模型，取消按钮可用。','首次返回 453441。校验和准备占 7.542 秒，全程 10.044 秒。','新编号 984007，模型常驻，全程 2.900 秒。',
+ '提交 597884 约 0.72 秒后取消，客户端允许重试。','原题重试，2.736 秒完成，保留 597884。','已释放模型，磁盘文件保留。下方仍是旧结果，不重复计数。','重新加载后正确返回 348923，全程 9.519 秒。','结束应用进程再启动，未重新导入，173849 正确，全程 11.354 秒。','标准题库。两条路径使用相同输入和系统消息。',
+ '对照版选用 EDGE_ONLY。顶部 GGUF 说明只针对独立路径。','FIH 首次返回 714099，全程 27.484 秒，包含服务调用开销。','请求 178353 后约 1.5 秒取消，未核实服务端停算时间。','同题重试成功，3.839 秒完成。','在实验版请求 GPU 计算 8 层。','首次 Vulkan0 结果，首字 17.373 秒，完成 26.814 秒。','首次结果后的第二张截图，不另计一次。','常驻 Vulkan 第一次，完成 12.209 秒。','常驻 Vulkan 第二次，完成 12.201 秒。','同一进程切换 CPU，须重新准备模型，完成 11.320 秒。','常驻 CPU 第一次，完成 2.692 秒。','常驻 CPU 第二次，完成 3.007 秒。'
+],[
+ 'First launch. Generation is disabled until import.','Reading a local file and computing SHA-256.','Only the pinned 1,117,320,736-byte file passed validation.','Initial preparation with cancellation available.','Order 453441. Preparation took 7.542 s of 10.044 s.','Order 984007. Warm run in 2.900 s.',
+ 'Canceled order 597884 about 0.72 s after submission.','Same prompt retried in 2.736 s with 597884 intact.','Released the model, retaining the file. Previous metrics are still visible.','Reloaded and returned 348923 in 9.519 s.','App process restarted without reimport. Order 173849 took 11.354 s.','The same test bank and system message fed both paths.',
+ 'EDGE_ONLY selected. The GGUF heading describes only the independent path.','First FIH response, order 714099 in 27.484 s including service calls.','Client canceled after about 1.5 s. Server shutdown time unknown.','Same prompt retried in 3.839 s.','Requesting eight GPU layers.','First Vulkan0 result. First text at 17.373 s, final at 26.814 s.','Second frame of the same completed request.','Warm Vulkan run 1 in 12.209 s.','Warm Vulkan run 2 in 12.201 s.','Switch to CPU in the same process. Preparation and output took 11.320 s.','Warm CPU run 1 in 2.692 s.','Warm CPU run 2 in 3.007 s.'
+]);
+const panels=[[0,6,t('导入与首次生成','Import and first response')],[6,12,t('取消、重载与重启','Cancel, reload and restart')],[12,16,t('FIH 调用与重试','FIH service and retry')],[16,24,t('Vulkan 与 CPU 切换','Switching Vulkan and CPU')]];
+const stats=[
+ [t('首字 · 全部 12 题','First text · 12 tasks'),comp.B.first_median_ms,comp.A.first_median_ms],
+ [t('完成 · 全部 12 题','Final text · 12 tasks'),comp.B.final_median_ms,comp.A.final_median_ms],
+ [t('完成 · 双方答对的 4 道客观题','Final text · 4 shared passes'),comp.paired_medians.B.final_ms,comp.paired_medians.A.final_ms]];
+---
+<div class="wrap">
+<PlatformNav {en} {url} {slug}/>
+<article class="appStudy m3">
+<div class="eyebrow"><i class="stripe"></i> HW-05 <span></span> M03-A　/　MAG1　·　2027-01-02</div>
+<div class="m3lead">
+ <div>
+ <h1>{t('不调用 FIH，MAG1 能独立运行 Qwen 吗？','Can MAG1 run Qwen without FIH?')}</h1>
+ <p class="magAppintro">{t('可以。我们把 Qwen2.5 1.5B 导入自己开发的 Android 应用，用手机 CPU 生成中文回答。结束应用进程、重新打开，模型仍能使用。','Yes. We imported Qwen2.5 1.5B into our Android app, generated Chinese responses on the phone’s CPU and repeated the test after restarting the app process.')}</p>
+ <p>{t('但速度和答案要分开看。同一句“请不要提前到”，独立版保留了原意，FIH 却要求至少早到五分钟。','Speed tells only part of the story. Given “please do not arrive early,” local Qwen kept the instruction. FIH asked for arrival at least five minutes early.')}</p>
+ <a class="m3jump" href="#compare">{t('查看 12 道题的原始回答','Compare all 12 responses')} ↓</a>
+ </div>
+ <div class="m3phones">{[['B',t('独立 CPU','Local CPU')],['A','FIH']].map(([key,title])=><a class="m3zoom" data-photo data-description={title+' · T01 · '+comp[key].cases.T01.output} href={base+key+'-T01.png'}><b>{title} ↗</b><img fetchpriority="high" width="1080" height="2388" alt={title+t(' 的会议时间译文',' meeting translation')} src={base+key+'-T01.png'}/></a>)}</div>
+</div>
+<p class="m3notice">{t('实机 MA1 · MAG1WW60-1 · Android 15。测试期间 USB 保持连接，网络未关闭。独立版未申请网络权限，也未打包 FIH 客户端。拔线断网验收和自有大模型 NPU 执行仍待验证。','MA1 · MAG1WW60-1 · Android 15. USB stayed connected and networking was left on. The standalone app requests no network permission and includes no FIH client. Unplugged offline operation and custom LLM inference on the NPU remain unverified.')}</p>
+<nav aria-label={t('专题目录','Contents')}>{nav.map(([id,title],i)=><a href={'#'+id}><b>0{i+1}</b>{title}</a>)}</nav>
+<section id="compare">
+ <h2><span>01</span>{t('同一道题，两个引擎怎么答？','One prompt, two answers')}</h2>
+ <p>{t('先跑独立版，再用对照版手选 FIH 的 EDGE_ONLY。两组各做一次编号翻译，再按同一顺序提交 12 道固定题。下方保留模型原文，包括多余的代码围栏、说明和错误。选题可换看两张实机图。','We tested the standalone app first, then selected FIH EDGE_ONLY in the comparison app. Each path translated an order number before receiving the same 12 prompts in the same order. Choose a task to see unedited responses, including errors and extra formatting.')}</p>
+ <M03Cases {data} {t}/>
+ <h3>{t('先看到文字，还是先拿到正确答案？','First text versus a correct final answer')}</h3>
+ <div class="magApptableBox"><table class="m3metrics"><thead><tr><th>{t('界面计时中位数','Median UI time')}</th><th>CPU · ms</th><th>FIH · ms</th></tr></thead><tbody>{stats.map(values=><tr>{values.map(x=><td>{x}</td>)}</tr>)}</tbody></table></div>
+ <p>{t('两边的客观题都是 4/6。取件码、目的房间和两道信息不足题都答对了，两道 JSON 都没通过。评分程序直接解析原始输出，核对字段名、类型和值。另六道翻译只逐项复核，不合并为准确率。','Both scored 4/6 on objective tasks. Each got the code, room and both missing-information tasks right. Both failed the two JSON requests. The scorer parses raw output and checks exact keys, types and values. We reviewed the six translations separately.')}</p>
+ <p>{t('FIH 的首字通常更早。全部题目中，独立版完成时间的中位数更短，部分原因可从 FIH 在 JSON 题中生成的额外内容看出。只看双方都答对的四道短题，FIH 的完成中位数反而低了 181.5 毫秒。样本小，顺序固定，不能据此判定哪个引擎普遍更快。','FIH usually showed text sooner. Local Qwen finished sooner at the median across all tasks, where FIH sometimes produced lengthy JSON commentary. On the four objective tasks both passed, FIH finished 181.5 ms sooner at the median. A small fixed-order run cannot establish an overall winner.')}</p>
+ <p class="m3fine">{t('首字和完成从点击生成起算，分别到主线程首次写入非空文字和写入最终结果。没有测量屏幕实际呈现时刻。两条路径的权重、模板、解码参数和服务驻留状态可能不同，FIH 回调次数不能当作 token 数。','Times start at submission and end at the first nonempty or final text update on the UI thread. Display latency is unmeasured. Weights, templates, decoding and service residency can differ. FIH callback counts are not token counts.')}</p>
+</section>
+<section id="chart">
+ <h2><span>02</span>{t('同一个 APK，切换 CPU 与 Vulkan','CPU and Vulkan inside the same app')}</h2>
+ <p>{t('换用不含 FIH 的 Vulkan 实验版。在同一进程内先选 Vulkan0，再选 CPU。模型、提示词和订单号 633272 保持不变。六次均输入 58 个 token，输出 11 个 token，译文都是“我的订单号是633272。”','In a separate FIH-free build we selected Vulkan0, then CPU, in the same process. The model, prompt and order number 633272 stayed fixed. All six runs used 58 input tokens and 11 output tokens and returned the same Chinese translation.')}</p>
+ <figure class="m3bars">
+  <div class="m3barhead"><div><small>{t('两次常驻推理的平均完成时间','Mean completion · two warm runs')}</small><strong>{factor}×</strong></div><p>{t('这句短译文，Vulkan 用时是 CPU 的 4.28 倍。','For this short translation, Vulkan took 4.28 times as long as CPU.')}</p></div>
+  {[[cpu,'CPU'],[gpu,'Vulkan0']].map(([v,name],i)=><div class:list={['m3bar',i===1&&'vk']}><b>{name}</b><div><i style={'width:'+Number(v)*100/14000+'%'}></i></div><strong>{(Number(v)/1000).toFixed(4).replace(/0$/,'')} s</strong></div>)}
+  <figcaption>{t('从零起算 · 全长 14 秒 · 不含首次准备','Zero baseline · 14-second scale · initial loads excluded')}</figcaption>
+ </figure>
+ <div class="magApptableBox" tabindex="0"><table class="m3metrics"><thead><tr>{t(['请求 / 原图','准备 ms','首字 ms','完成 ms','PSS MiB'],['Run / image','Prep ms','First ms','Final ms','PSS MiB']).map(h=><th>{h}</th>)}</tr></thead><tbody>
+ {six.map((r,i)=><tr><td><a href={base+r.screenshot} data-photo data-description={r.backend+' · '+r.load+' · '+sec(r.ui_final_set_ms)+' s'}>{r.backend} · {i%3===0?t('加载','Load'):t('常驻','Warm')+' '+i%3} ↗</a></td><td>{r.prepare_ms}</td><td>{r.ui_first_set_ms}</td><td>{r.ui_final_set_ms}</td><td>{(r.app_pss_kib/1024).toFixed(1)}</td></tr>)}
+ </tbody></table></div>
+ <p>{t('Vulkan 请求把 8 层交给 GPU。两次常驻推理结束后，系统记录的 Graphics 均为 1,106,752 KiB。切回 CPU 后均为 19,292 KiB。应用报告 Vulkan0，图形内存也有明显变化，但没有逐层跟踪，不能确认实际在 GPU 上跑了几层。','The app requested eight GPU layers. Graphics memory measured after both warm Vulkan runs was 1,106,752 KiB, falling to 19,292 KiB after switching to CPU. The app reported Vulkan0. Without a per-layer trace we cannot verify the exact offload count.')}</p>
+ <p class="m3fine">{t('准备时间已包含在界面等待内。PSS 为应用进程完成时采样，无法代表峰值或整机内存。Vulkan 的首次加载发生在进程启动后，CPU 的加载发生在切换后。顺序未随机，未测功耗，每个后端仅两次常驻样本。','Preparation is included in UI time. App PSS at completion is neither peak nor system memory. Vulkan loaded first. CPU reloaded after the switch. Order was fixed, energy was unmeasured and each backend had only two warm samples.')}</p>
+</section>
+<section id="paths">
+ <h2><span>03</span>{t('三款应用，谁决定加载哪份模型？','Three builds, two ways to load a model')}</h2>
+ <figure class="magAppschematic"><a data-photo data-description={t('图 01 · 自主管理 GGUF 与调用 FIH 服务','Fig. 01 · Local GGUF and firmware service')} href={svg('runtime')}><img src={svg('runtime')} width="1120" height="612" loading="lazy" alt={t('独立版经 JNI 调用 llama.cpp。对照版经 Binder 请求 FIH。','JNI calls llama.cpp, while the service path uses Binder and FIH.')}/></a><figcaption>FIG. 01　/　{t('应用调用路径','Application paths')} <a href={svg('runtime')} download>SVG ↓</a></figcaption></figure>
+ <div class="magApppaths"><div><h3>A　FIH · EDGE_ONLY</h3><p>{t('对照版通过自写 Binder 客户端调用固件的 LlmService。测试时没有给这个包导入 GGUF。页面顶部的 Q4_K_M 提示属于可选的本地引擎，固件服务自行管理预置模型。','A custom Binder client requests LlmService. We did not import a GGUF into this build. Its Q4_K_M label refers to the optional local path. The firmware service manages its own model.')}</p></div>
+ <div><h3>B　llama.cpp · Q4_K_M</h3><p>{t('我们开发了模型导入、校验、JNI、流式输出、取消与释放。底层采用开源 llama.cpp 和 Qwen2.5-1.5B-Instruct。CPU 使用 3 个线程，调用线程实测掩码 112 对应核 4、5、6。第三个 APK 增加 Vulkan 插件。','We built import, validation, JNI, streaming, cancellation and release around llama.cpp and Qwen2.5-1.5B-Instruct. CPU inference requested three threads. Mask 112 covers cores 4–6 for the calling thread. The third build adds Vulkan.')}</p></div></div>
+ <p>{t('两条路径都能返回文字。这次独立的是文本推理应用，尚未替代语音识别，也没有在展锐 NPU 上运行自己的大模型。此前独立 NNAPI 测试使用的是小型分类网络。','The local app handles text. Speech replacement and custom LLM inference on the UNISOC NPU are still open. Earlier independent NNAPI tests used a small classifier.')}</p>
+ <a href={url('hw05-npu-app')}>{t('回看自训分类网络与 372 次 NNAPI 调用','Earlier classifier and 372 NNAPI calls')} ↗</a>
+</section>
+<section id="shots">
+ <h2><span>04</span>{t('从导入到重启，逐步核对实机画面','From import to process restart')}</h2>
+ <p>{t('49 张原始截图中，25 张对应上方 12 道题。FIH 的 X04 因回答较长分两屏记录。其余 24 张在下方按操作分组。点击图片可放大并翻看同组记录。','Of 49 screenshots, 25 accompany the 12 tasks above. FIH task X04 spans two screens. The remaining 24 show the steps below. Open an image to browse its group.')}</p>
+ {panels.map(([a,b,title],i)=><details class="m3details" open={i===0}><summary>{title}　/　{Number(b)-Number(a)}</summary><div class="m3gallery">{samples.slice(Number(a),Number(b)).map((file,j)=><figure><a href={base+file} data-photo data-description={captions[Number(a)+j]}><img src={base+file} alt={captions[Number(a)+j]} width="1080" height="2388" loading="lazy"/></a><figcaption>{captions[Number(a)+j]}</figcaption></figure>)}</div></details>)}
+ <p>{t('桌面回归还发现，编号作为句外附注时容易被遗漏。18 条合成输入中有 13 条完整保留数字，5 次漏号都来自天气句首尾的独立编号。应用在编号翻译样例中提示差异，保留原文，不自动补号。','Desktop regression revealed a different failure. Only 13 of 18 synthetic translations retained every digit group. All five omissions involved standalone codes before or after a weather sentence. The app flags a mismatch on the order preset and leaves the response unchanged.')}</p>
+</section>
+<section id="sdk">
+ <h2><span>05</span>{t('美格 SDK 能直接配 MAG1 固件吗？','Can the MeiG SDK link to MAG1 firmware?')}</h2>
+ <p>{t('我们从美格智能下载三份展锐资料，解开嵌套归档后得到 564 条索引记录，含重复文件。逐项计算摘要，检查 43 个 ELF、29 个 ONNX、8 个 UIR、4 个 UNM 和 103 页 PDF。以下结论限于实际取得的文件。','We unpacked three UNISOC downloads from MeiG and indexed 564 entries including duplicates and nested archives. We checked digests, 43 ELF objects, 29 ONNX files, eight UIR and four UNM entries, plus 103 PDF pages. Findings apply only to the retrieved files.')}</p>
+ <div class="m3packages">{Object.entries(sdk.archives).map(([name,item],i)=><div>
+ <div><b>{name}</b><small>{t('网页标注','Listed')} {['3.2 GB','8.2 GB','26 MB'][i]}　/　{t('实收','Received')} {item.bytes.toLocaleString('en-US')} B</small></div>
+ <span>{t(['工具链指南、YOLOv8n、转换器和 UniQuant 3.0.0。','NeuralPower_A13、Android ARM64 库，以及 UniQuant 3.1.0 的 cp39 和 cp310 两套归档。','Paddle Lite 与 TFLite 部署指南，Paddle 示例平台为 UMS9620。'],['Guide, YOLOv8n, converter and UniQuant 3.0.0.','NeuralPower_A13, Android ARM64 libraries and two UniQuant 3.1.0 archives for cp39 and cp310.','Paddle Lite and TFLite guides. The Paddle example uses UMS9620.'])[i]}</span>
+ </div>)}</div>
+ <p class="m3fine">{t('网页标注和实收大小不同，原因未明。未运行厂商工具或固件程序。','The listed and received sizes differ for unknown reasons. We did not execute vendor tools or firmware code.')}</p>
+ <h3>{t('硬件配置一致，换库后四个方法无法解析','Matching hardware configuration, four unresolved methods')}</h3>
+ <p>{t('WW64 固件样本和美格包的 NPU 配置文件摘要不同，但解析后 14 个字段全部一致。两边都是 AURA，BVNC 为 28.3.7500.1502，配置标称 1 GHz、16 个卷积块、512 KiB 片上内存。这些是配置值，实机运行频率未测。','The two NPU configuration files have different hashes but identical values across 14 top-level keys. Both specify AURA, BVNC 28.3.7500.1502, 1 GHz, 16 convolution blocks and 512 KiB on-chip. These are settings, not measured clocks.')}</p>
+ <p>{t('用同一份自写 C++ 探针、美格 IUniAI.hpp 和 Android NDK r28c，固定 ARM64、API 30 和严格链接检查，只更换 libuniai.so 来源。美格同包的五项引用都能解析。换用 WW64 的库，只有 Create(bool) 匹配，整个链接失败。','With a fixed C++ probe, MeiG IUniAI.hpp and NDK r28c targeting ARM64 API 30, we changed only the source of libuniai.so. All five imports resolved with the MeiG library. Only Create(bool) matched WW64 and the strict link failed.')}</p>
+ <div class="magApptableBox" tabindex="0"><table><thead><tr><th>{t('检查项','Check')}</th><th>MeiG</th><th>MAG1 WW64</th></tr></thead><tbody>
+ {Object.entries(sdk.bytes_by_library).map(([name,pair])=><tr><td>{name}</td>{pair.map(size=><td>{size.toLocaleString('en-US')} B</td>)}</tr>)}
+ <tr><td>{t('IUniAI 指定前缀导出符号','IUniAI prefix exports')}</td><td>13</td><td>3</td></tr>
+ <tr><td>{t('探针匹配数','Probe matches')}</td><td>5 / 5</td><td>1 / 5</td></tr>
+ {['Create(bool)','GetSupportBackendId','LoadNetwork','NetworkCompile','DestroyNetwork'].map((name,i)=><tr><td>{name}</td><td>{t('匹配','Match')}</td><td class:list={{miss:i>0}}>{i===0?t('匹配','Match'):t('未解析','Unresolved')}</td></tr>)}
+ </tbody></table></div>
+ <p class="m3notice">{t('手机实际运行 WW60-1。WW64 只作离线静态样本，SHA-256 与旧审计相同，历史 CRC16 计算值 92d9 与记录值 78e2 不符。文件大小相同不能证明版本相同。链接失败说明这组接口无法直接混用，不能由此推断芯片缺少这些能力。','The phone ran WW60-1. WW64 was an offline sample only. Its SHA-256 matched the prior audit but a CRC16 discrepancy remains (92d9 versus 78e2). Equal library sizes cannot establish binary identity. The failed link is specific to this interface pairing.')}</p>
+ <h3>{t('同样叫 .unillm，文件能直接部署吗？','Does a .unillm extension imply a deployable model?')}</h3>
+ <figure class="magAppschematic"><a data-photo data-description={t('图 02 · UniAI 普通图与 UniLLM 工具链','Fig. 02 · UniAI graphs and the UniLLM toolchain')} href={svg('pipeline')}><img src={svg('pipeline')} width="1120" height="650" loading="lazy" alt={t('普通图导出 UIR 或 UNM，大模型量化还需要 LLMSDK。','Ordinary graphs export UIR or UNM. LLM quantization needs a further LLMSDK step.')}/></a><figcaption>FIG. 02　/　{t('模型转换与部署缺口','Conversion and deployment gaps')} <a href={svg('pipeline')} download>SVG ↓</a></figcaption></figure>
+ <p>{t('普通网络由 model_convertor 把 ONNX 或 TFLite 转成 .uir 或 .unm。包内原生示例允许 NPU、CPU 两个后端，成功运行本身不足以确认 NPU 执行。这个示例也没有演示自有大模型的部署。','For ordinary networks model_convertor converts ONNX or TFLite to .uir or .unm. The native sample allows both NPU and CPU, so a successful run alone cannot establish NPU execution. It does not demonstrate custom LLM deployment.')}</p>
+ <p>{t('UniQuant 3.0.0 文档列出 model_f16.gguf 和 model_quant_params.json。3.1.0 把前者改成 model_f16.unillm，仍要求把这一对文件提供给 LLMSDK。两套 3.1.0 归档中，.unillm 只在中英文说明和量化扩展里命中。未找到可确认的完整部署转换器，无法据后缀认定它能替代固件中的 Qwen2.5-1.5B-a16w8-feo.unillm。','UniQuant 3.0.0 documents model_f16.gguf and model_quant_params.json. Version 3.1.0 switches to model_f16.unillm but still sends the pair to LLMSDK. The extension appeared in readmes and quantization modules. We could not identify the final deployment converter or establish compatibility with the firmware’s Qwen2.5-1.5B-a16w8-feo.unillm.')}</p>
+ <p>{t('量化示例用的是 Qwen2.5 0.5B，激活 s16、权重 s8。我们用 1.5B 官方分词器准备了 8 类、256 条合成输入，逐条检查 1024 长度的 input_ids 与 attention_mask，共 512 个 NPY，256 条均可还原。有效 token 只占 6.03%，还需要长文本。这里验证了输入格式，未生成量化权重。','The example uses Qwen2.5 0.5B with s16 activations and s8 weights. Using the 1.5B tokenizer, all 256 synthetic prompts across eight categories round-tripped through 512 input_ids and attention_mask arrays of length 1,024. Only 6.03% of positions were active. Longer samples are needed. We checked input formatting without generating quantized weights.')}</p>
+</section>
+<section id="next">
+ <h2><span>06</span>{t('下一轮，怎样才算通过？','What would count as a pass?')}</h2>
+ <ol class="m3steps">
+ {[
+ [t('断网、拔线后重启','Restart unplugged and offline'),t('固定 APK 和模型摘要，记录网络状态。重启后再生成新编号，检查中文、原号、取消重试及损坏模型拒绝。FIH 单独核查服务联网和取消行为。','Pin the app and model digests. Record network state, restart and generate a fresh code. Check the Chinese output, digits, cancellation, retry and rejection of corrupt files. Test FIH service connectivity separately.')],
+ [t('先约束答案，再比较速度','Constrain outputs before benchmarking'),t('验证 JSON 语法、字段来源、数字、否定和时间关系。正式实验分两次会话，每次两条路径各答 12 题，交换先后并反转题序，共 48 次。翻译盲评，只比较双方都正确的配对。','Validate JSON, field provenance, numbers, negation and timing. Run two sessions of 12 tasks per engine, reversing engine and question order for 48 trials. Blind-review translations and compare jointly correct pairs.')],
+ [t('调整 GPU 分层与持续负载','Vary GPU layers and sustained load'),t('先以 CPU 为基线，再改变下放层数和输入长度，取得实际分层记录。交换顺序做持续测试，报告峰值内存、温度、每次正确任务的能耗和失败数。','Use CPU as the baseline, vary layer count and input length, and capture actual placement. Reverse order during sustained tests. Report peak memory, temperature, energy per correct task and failures.')],
+ [t('补齐展锐部署链','Obtain the matching UNISOC tools'),t('向美格或展锐确认 WW60-1 对应的头文件、运行库、普通 APK 授权及 LLMSDK。先用小图做 NPU 单选与 CPU 对照，再用不同于预置模型的权重验证导出、指定路径加载、生成和硬件活动。','Request matched WW60-1 headers, runtime, app licensing and LLMSDK from MeiG or UNISOC. Compare an NPU-only small graph with CPU, then verify export, custom-path loading, generation and hardware activity with distinct weights.')]
+ ].map(([title,body],i)=><li><b>0{i+1}</b><div><strong>{title}</strong><p>{body}</p></div></li>)}
+ </ol>
+</section>
+<section id="data">
+ <h2><span>07</span>{t('数据下载与复核','Data and reproducibility')}</h2>
+ <p>{t('40 条界面观察记录包括 37 次生成完成、2 次取消、1 次释放。释放界面残留的旧结果已从数据表排除。截图按文件名与 JSON 中的 SHA-256 对应。所有时延以毫秒记录。未公开厂商二进制、固件、模型权重、私有源码和设备序列号。','The 40 observations include 37 completed responses, two cancellations and one release. Stale text shown after release is excluded from the data. Match image names to the SHA-256 list. Times are in ms. Vendor binaries, firmware, weights, private code and serial numbers are excluded.')}</p>
+ <div class="appFiles">{download.map(([suffix,name])=><a href={files+suffix} download><span>{name}</span><b>{suffix.endsWith('csv')?'CSV':'JSON'} ↓</b></a>)}</div>
+ <h3>{t('材料与版本','Sources and versions')}</h3>
+ <div class="m3refs">{[
+ ['https://meiglink.com/mind/docs/',t('美格智能 · 展锐下载','MeiG · UNISOC downloads')],
+ ['https://meiglink.com/mind/doc/Unisoc/展锐_UniAi_工具链指南/',t('美格 · UniAI 工具链','MeiG · UniAI guide')],
+ ['https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0','llama.cpp v1.3.0'],
+ ['https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/tree/91cad51170dc346986eccefdc2dd33a9da36ead9','Qwen2.5 1.5B · GGUF'],
+ ['https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/tree/989aa7980e4cf806f80c7fef2b1adb7bc71aa306','Qwen2.5 1.5B · Tokenizer'],
+ ['https://github.com/gaojie20/gaojie20.com/tree/main/tools/hw05-m03a',t('复核工具 · GitHub','Verification · GitHub')]
+ ].map(([link,label])=><a href={link}>{label} ↗</a>)}</div>
+ <p><a href={url('hw05')}>← {t('返回 HW-05 研究总览','Back to HW-05')}</a></p>
+</section>
+<dialog class="m3viewer" aria-labelledby="m3caption">
+ <div class="m3controls"><button type="button" data-move="-1" aria-label={t('上一张','Previous')}>←</button><span class="m3num"></span><button type="button" data-move="1" aria-label={t('下一张','Next')}>→</button><a target="_blank" rel="noopener">{t('原图','Original')} ↗</a><button type="button" data-close autofocus>{t('关闭','Close')} ×</button></div>
+ <img alt=""/><div id="m3caption" aria-live="polite"></div>
+</dialog>
+</article></div>
+<script is:inline>
+(()=>{
+ const dlg=document.querySelector('.m3viewer'), img=dlg.querySelector('img');
+ let group=[],at=0;
+ function render(delta){
+    at=(at+delta+group.length)%group.length;
+    const link=group[at];
+    img.src=link.href;img.alt=link.dataset.description;
+    dlg.querySelector('a').href=link.href;
+    dlg.querySelector('#m3caption').textContent=img.alt;
+    dlg.querySelector('.m3num').textContent=(at+1)+' / '+group.length;
+    dlg.querySelectorAll('[data-move]').forEach(btn=>btn.hidden=group.length===1);
+ }
+ document.querySelectorAll('[data-photo]').forEach(link=>link.addEventListener('click',e=>{
+   if(!dlg.showModal||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+   e.preventDefault();
+   group=[...link.closest('.m3answer,.m3phones,.m3gallery,.magApptableBox,.magAppschematic').querySelectorAll('[data-photo]')];
+   at=group.indexOf(link);render(0);dlg.showModal();
+ }));
+ dlg.querySelectorAll('[data-move]').forEach(btn=>btn.addEventListener('click',()=>render(Number(btn.dataset.move))));
+ dlg.querySelector('[data-close]').onclick=()=>dlg.close();
+ dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();render(e.key==='ArrowRight'?1:-1)}});
+ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+})();
+</script>

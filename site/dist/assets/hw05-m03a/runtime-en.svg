@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="612" viewBox="0 0 1120 612" role="img"><title>Who loads the model for each prompt?</title><rect width="100%" height="100%" fill="#f3f4ef"/>
+<marker id="a18272a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#18272a"/></marker>
+<marker id="a006d69" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#006d69"/></marker>
+<marker id="aad420f" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#ad420f"/></marker>
+<marker id="a586568" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#586568"/></marker>
+<text x="33" y="40" fill="#586568" font-size="16" font-weight="500" font-family="monospace" text-anchor="start">HW-05  /  M03-A    +    FIG. 01</text>
+<text x="1087" y="40" fill="#586568" font-size="16" font-weight="500" font-family="monospace" text-anchor="end">GAOJIE20 LAB     2027.01.02</text>
+<text x="33" y="90" fill="#18272a" font-size="31" font-weight="700" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="start">Who loads the model for each prompt?</text>
+<text x="35" y="145" fill="#006d69" font-size="18" font-weight="700" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="start">LOCAL APP   /   IMPORTED GGUF</text>
+<text x="855" y="145" fill="#586568" font-size="16" font-weight="500" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="end">USB CONNECTED  /  NETWORK UNCHANGED</text>
+<rect x="34" y="247" width="206" height="98" rx="7" fill="white" stroke="#18272a" stroke-width="2"/>
+<text x="137.0" y="287" fill="#18272a" font-size="21" font-weight="700" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="middle">Same prompt</text>
+<text x="137.0" y="319" fill="#18272a" font-size="17" font-weight="450" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="middle">12 tasks × 2</text>
+<path d="M240 296 H267 V218 H302" stroke="#006d69" stroke-width="2.6" fill="none" marker-end="url(#a006d69)"/>
+<path d="M240 296 H267 V464 H302" stroke="#ad420f" stroke-width="2.6" fill="none" marker-end="url(#aad420f)"/>
+<rect x="304" y="169" width="250" height="98" rx="7" fill="white" stroke="#006d69" stroke-width="2"/>
+<text x="429.0" y="209" fill="#006d69" font-size="21" font-weight="700" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="middle">Android + JNI</text>
+<text x="429.0" y="241" fill="#18272a" font-size="17" font-weight="450" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="middle">Local hash check</text>
+<rect x="606" y="169" width="250" height="98" rx="7" fill="white" stroke="#006d69" stroke-width="2"/>
+<text x="731.0" y="209" fill="#006d69" font-size="21" font-weight="700" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="middle">llama.cpp</text>
+<text x="731.0" y="241" fill="#18272a" font-size="17" font-weight="450" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="middle">Qwen2.5 1.5B · Q4_K_M</text>
+<path d="M554 218 H604" stroke="#006d69" stroke-width="2.6" fill="none" marker-end="url(#a006d69)"/>
+<path d="M856 218 H883 V181 H906" stroke="#006d69" stroke-width="2.6" fill="none" marker-end="url(#a006d69)"/>
+<path d="M883 218 V302 H906" stroke="#006d69" stroke-width="2.6" fill="none" marker-end="url(#a006d69)"/>
+<rect x="908" y="133" width="178" height="98" rx="7" fill="white" stroke="#006d69" stroke-width="2"/>
+<text x="997.0" y="173" fill="#006d69" font-size="21" font-weight="700" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="middle">CPU</text>
+<text x="997.0" y="205" fill="#18272a" font-size="17" font-weight="450" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="middle">3 threads</text>
+<rect x="908" y="253" width="178" height="98" rx="7" fill="white" stroke="#006d69" stroke-width="2"/>
+<text x="997.0" y="293" fill="#006d69" font-size="21" font-weight="700" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="middle">Vulkan0</text>
+<text x="997.0" y="325" fill="#18272a" font-size="17" font-weight="450" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="middle">8 requested</text>
+<text x="304" y="307" fill="#006d69" font-size="17" font-weight="500" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="start">B  /  CPU ran the 12 tasks. A separate build compared backends.</text>
+<text x="304" y="385" fill="#ad420f" font-size="18" font-weight="700" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="start">FIRMWARE SERVICE   /   TEXT REQUEST</text>
+<rect x="304" y="415" width="250" height="98" rx="7" fill="white" stroke="#ad420f" stroke-width="2"/>
+<text x="429.0" y="455" fill="#ad420f" font-size="21" font-weight="700" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="middle">Comparison APK</text>
+<text x="429.0" y="487" fill="#18272a" font-size="17" font-weight="450" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="middle">Binder · EDGE_ONLY</text>
+<rect x="606" y="415" width="250" height="98" rx="7" fill="white" stroke="#ad420f" stroke-width="2"/>
+<text x="731.0" y="455" fill="#ad420f" font-size="21" font-weight="700" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="middle">FIH LlmService</text>
+<text x="731.0" y="487" fill="#18272a" font-size="17" font-weight="450" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="middle">Service loads weights</text>
+<rect x="908" y="415" width="178" height="98" rx="7" fill="white" stroke="#ad420f" stroke-width="2"/>
+<text x="997.0" y="455" fill="#ad420f" font-size="21" font-weight="700" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="middle">UniLLM</text>
+<text x="997.0" y="487" fill="#18272a" font-size="17" font-weight="450" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="middle">Built-in model</text>
+<path d="M554 464 H604" stroke="#ad420f" stroke-width="2.6" fill="none" marker-end="url(#aad420f)"/>
+<path d="M856 464 H906" stroke="#ad420f" stroke-width="2.6" fill="none" marker-end="url(#aad420f)"/>
+<text x="304" y="551" fill="#ad420f" font-size="17" font-weight="500" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="start">A  /  We measured client callbacks without tracing individual operators.</text>
+<text x="34" y="588" fill="#586568" font-size="17" font-weight="500" font-family="IBM Plex Sans, Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="start">TIMING    From pressing Generate to first and final UI text updates.</text>
+</svg>

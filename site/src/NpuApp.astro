@@ -128,6 +128,7 @@ const downloads=[
   <p>{t('下载逐窗口数据，按 window 关联每轮编译和计算结果。JSON 保留每核计数、起止时间及已采集的 APK 和 PNG 的 SHA-256。每个窗口将八核结束值求和，减去八核起始值之和，再与 calls 比较。FIH 链路仅记整个窗口的中断。','Join window and round files by window. The JSON retains per-core counts, timestamps and available SHA-256 values for apps and screenshots. Subtract the sum of eight start values from the end sum and compare with calls. FIH counts cover the entire window.')}</p>
   <div class="appFiles">{downloads.map(([suffix,label])=><a href={prefix+suffix} download><span>{label}</span><b>{suffix.split('.').at(-1).toUpperCase()} ↓</b></a>)}</div>
   <p class="magAppfine">{t('公开数据按字段导出，移除设备标识与无关日志。计时仅保存每轮中位数，没有逐次时延分布。未发布固件、厂商库、模型权重或应用安装包。','Published fields omit identifying and unrelated logs. Only round medians were recorded, so individual latency distributions are unavailable. Firmware, vendor libraries, model weights and install packages are excluded.')}</p>
+  <p class="magApprelated"><a href={url('hw05-m03a')}>{t('后续实测 · 自主运行 Qwen 与 FIH 逐题对照','Next · Local Qwen and FIH on 12 prompts')} →</a></p>
   <p class="magApprelated"><a href={url('hw05')}>← {t('返回 HW-05 总览','HW-05 overview')}</a>　<a href={url('hw05-uniai')}>{t('同名项目 · 文档问答','Separate project · document QA')} ↗</a></p>
  </section>
 </article>

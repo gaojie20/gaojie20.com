@@ -1,0 +1,111 @@
+{
+  "archives": {
+    "UniAi_guidance.zip": {
+      "bytes": 135566256,
+      "sha256": "b08fd334c9bcc1d46688a45f256e60cd3d4f69021fde5d79ac85aa63038d9512",
+      "url": "https://www.meiglink.cn:55900/Unisoc/tools/UniAi_guidance.zip"
+    },
+    "106881__aisdkV3.0.7z": {
+      "bytes": 237764448,
+      "sha256": "c902dd0108a0f91430782553375330d684860bb2e4133e6afa614fee18e9da12",
+      "url": "https://www.meiglink.cn:55900/Unisoc/tools/106881__aisdkV3.0.7z"
+    },
+    "tflite_and_paddle.zip": {
+      "bytes": 1533893,
+      "sha256": "0b8a5f0a0a138a8bcf2e1de93732870d37b0e49adc5e7cf4c8b38b1013a02b4b",
+      "url": "https://www.meiglink.cn:55900/Unisoc/tools/tflite_and_paddle.zip"
+    }
+  },
+  "calibration": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "config": {
+      "model_type": "qwen2",
+      "num_hidden_layers": 28,
+      "hidden_size": 1536,
+      "num_attention_heads": 12,
+      "num_key_value_heads": 2,
+      "vocab_size": 151936,
+      "torch_dtype": "bfloat16"
+    },
+    "numpy": "2.3.5",
+    "tokenizers": "0.21.4",
+    "pad_id": 151643,
+    "samples": 256,
+    "patterns": 8,
+    "shape_per_file": [
+      1024
+    ],
+    "dtype": "int64",
+    "tokens_min": 24,
+    "tokens_max": 543,
+    "tokens_median": 31.0,
+    "active_fraction": 0.060321807861328125,
+    "roundtrip": "256/256",
+    "sha256": "49b98df106ffcd259b53cf190d0d4c86d7edb9476aa47ae8792522eec0f96d6c",
+    "vendor_quantizer_ran": false
+  },
+  "meig": {
+    "link": "PASS",
+    "executed": false,
+    "ndk": "28.2.13676358",
+    "api": 30,
+    "imports": [
+      "unisoc::IUniAI::LoadNetwork(char const*, int&, unisoc::ModelType&)",
+      "unisoc::IUniAI::DestroyNetwork(int)",
+      "unisoc::IUniAI::NetworkCompile(int&, unisoc::ModelType, std::__ndk1::vector<unisoc::UniAIBackends, std::__ndk1::allocator<unisoc::UniAIBackends>> const&, bool, char const*)",
+      "unisoc::IUniAI::GetSupportBackendId()",
+      "unisoc::IUniAI::Create(bool)"
+    ]
+  },
+  "firmware": {
+    "scope": "WW64 static only, prior PAC CRC mismatch. No execution.",
+    "sdk_target": {
+      "sha256": "d7f270e59c6ed22935dae741967dbc7213a250931d54d9d93c2d350fbd16e7aa",
+      "arch_name": "AURA",
+      "bvnc": [
+        28,
+        3,
+        7500,
+        1502
+      ],
+      "clock_frequency": 1000000000.0,
+      "conv_blocks": 16,
+      "onchip_mem_size": 524288
+    },
+    "ww64_targets": {
+      "etc/npu_img_hwconfig.json": {
+        "sha256": "a2d4099807a4d0e8f7c4b77e464d53e55e47a057e5e33a21fa3889b94439cb46",
+        "arch_name": "AURA",
+        "bvnc": [
+          28,
+          3,
+          7500,
+          1502
+        ],
+        "clock_frequency": 1000000000.0,
+        "conv_blocks": 16,
+        "onchip_mem_size": 524288
+      }
+    },
+    "parsed_config_equal": true,
+    "target_keys_compared": 14,
+    "cross_link": "FAIL",
+    "undefined": [
+      "unisoc::IUniAI::GetSupportBackendId()",
+      "unisoc::IUniAI::LoadNetwork(char const*, int&, unisoc::ModelType&)",
+      "unisoc::IUniAI::NetworkCompile(int&, unisoc::ModelType, std::__ndk1::vector<unisoc::UniAIBackends, std::__ndk1::allocator<unisoc::UniAIBackends>> const&, bool, char const*)",
+      "unisoc::IUniAI::DestroyNetwork(int)"
+    ]
+  },
+  "bytes_by_library": {
+    "libuniai.so": [
+      40128304,
+      38616624
+    ],
+    "unisoc_NPU_backend.so": [
+      432176,
+      350256
+    ]
+  }
+}

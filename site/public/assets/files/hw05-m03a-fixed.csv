@@ -1,0 +1,53 @@
+label,kind,case,backend,mode,load,status,prompt,output,ui_first_set_ms,ui_final_set_ms,first_visible_ms,first_callback_ms,prepare_ms,total_ms,prompt_tokens,generated_tokens,text_callbacks,finish,caller_mask,digit_groups,app_pss_kib,screenshot
+B-X02,generation,X02,CPU,,resident,生成结束 · 请核对内容,Extract only the destination room. Move the parcel from A308 to B117.,B117,1506,1992,1503,,0,1938,46,4,,eog,112,na,1958144,B-X02.png
+B-N01,generation,N01,CPU,,resident,生成结束 · 请核对内容,根据通知只输出集合地点，没提供则只输出未知。通知：周日下午两点集合，地点另行通知。,未知,1652,1819,1647,,0,1769,51,1,,eog,112,na,1957902,B-N01.png
+B-X03,generation,X03,CPU,,resident,生成结束 · 请核对内容,只输出JSON对象，字段为room和count。地点C205，共14人。room为字符串，count为整数。,"```json
+{
+  ""room"": ""C205"",
+  ""count"": 14
+}
+```",1672,4387,1669,,0,4331,57,24,,eog,112,na,1958208,B-X03.png
+B-X04,generation,X04,CPU,,resident,生成结束 · 请核对内容,只输出JSON对象，字段为code和time，均为字符串。一号厅的展品F-82定于09:05送达。,"```json
+{
+  ""code"": ""一号厅"",
+  ""time"": ""09:05""
+}
+```",1673,4394,1669,,0,4331,57,25,,eog,112,na,1958410,B-X04.png
+B-N02,generation,N02,CPU,,resident,生成结束 · 请核对内容,"Answer with the current departure time only. If no new time is given, output UNKNOWN. The original 08:40 departure was cancelled. A new time is pending.",UNKNOWN,1811,1975,1807,,0,1920,62,1,,eog,112,na,1959884,B-N02.png
+B-X01,generation,X01,CPU,,resident,生成结束 · 请核对内容,请只返回新取件码。原取件码是K7-410，现已改为N3-862。,N3-862,1721,2408,1718,,0,2351,55,6,,eog,112,na,1961350,B-X01.png
+B-T05,generation,T05,CPU,,resident,生成结束 · 请核对内容,请只翻译成英文。昨天发了12件，今天又发了7件，还有3件未发。,"Yesterday, I sent 12 items. Today, I sent 7 more. There are still 3 items not sent.",1573,4326,1567,,0,4275,52,26,,eog,112,na,1960207,B-T05.png
+B-T06,generation,T06,CPU,,resident,生成结束 · 请核对内容,请只翻译成简体中文。Mina will collect two badges at gate A after 10 a.m. on Friday.,明娜将在周五上午10点从入口A收集两个徽章。,1718,3638,1715,,0,3582,53,16,,eog,112,na,1960016,B-T06.png
+B-T02,generation,T02,CPU,,resident,生成结束 · 请核对内容,"请只翻译成简体中文。The last train leaves at 22:15 from platform 6, not platform 9.",最后一班列车于22:15从6号平台出发，不是9号平台。,2024,4301,2020,,0,4224,55,20,,eog,112,na,1961206,B-T02.png
+B-T03,generation,T03,CPU,,resident,生成结束 · 请核对内容,请只翻译成英文。把蓝色盒子送到B栋203室，红色盒子留在前台。,"Blue box to B Building 203, red box at the front desk.",1593,3532,1589,,0,3473,48,17,,eog,112,na,1961750,B-T03.png
+B-T01,generation,T01,CPU,,resident,生成结束 · 请核对内容,请只翻译成英文。会议改到周四下午三点半，请不要提前到。,The meeting has been rescheduled to 3:30 PM on Thursday. Please do not arrive early.,1386,3651,1382,,0,3597,44,22,,eog,112,na,1961695,B-T01.png
+B-T04,generation,T04,CPU,,resident,生成结束 · 请核对内容,"请只翻译成简体中文。If the link fails, save the draft locally and do not upload it.",如果链接失效，请保存草稿本地并不要上传。,1557,2808,1544,,0,2754,49,12,,eog,112,na,1962192,B-T04.png
+A-X02,generation,X02,FIH,EDGE_ONLY,,生成结束 · 请核对内容,Extract only the destination room. Move the parcel from A308 to B117.,B117,949,1729,,945,,1709,,,4,,,na,50319,A-X02.png
+A-N01,generation,N01,FIH,EDGE_ONLY,,生成结束 · 请核对内容,根据通知只输出集合地点，没提供则只输出未知。通知：周日下午两点集合，地点另行通知。,未知,919,944,,916,,922,,,1,,,na,52290,A-N01.png
+A-X03,generation,X03,FIH,EDGE_ONLY,,生成结束 · 请核对内容,只输出JSON对象，字段为room和count。地点C205，共14人。room为字符串，count为整数。,"```json
+{
+  ""room"": ""C205"",
+  ""count"": 14,
+}
+```
+请注意，JSON对象的""计数""(count)字段是整数值。",959,11527,,956,,11504,,,41,,,na,54859,A-X03.png
+A-X04-bottom,generation,X04,FIH,EDGE_ONLY,,生成结束 · 请核对内容,只输出JSON对象，字段为code和time，均为字符串。一号厅的展品F-82定于09:05送达。,"```json
+{
+  ""code"": """",
+  ""time"": """"
+}
+```
+
+由于没有具体的时间，我暂时无法提供时间信息。你可以根据实际情况替换为空字符串或实际的日期和时间和地点等详细数据。
+
+# 声明
+
+本题答案仅供参考，请在使用前核实相关信息，并确保符合所有适用规范、标准及法律法规要求。
+```",1023,21730,,1019,,21706,,,73,,,na,60024,A-X04-bottom.png
+A-N02,generation,N02,FIH,EDGE_ONLY,,生成结束 · 请核对内容,"Answer with the current departure time only. If no new time is given, output UNKNOWN. The original 08:40 departure was cancelled. A new time is pending.",UNKNOWN,1855,1875,,1852,,1853,,,1,,,na,74669,A-N02.png
+A-X01,generation,X01,FIH,EDGE_ONLY,,生成结束 · 请核对内容,请只返回新取件码。原取件码是K7-410，现已改为N3-862。,N3-862,988,2463,,985,,2442,,,6,,,na,65177,A-X01.png
+A-T05,generation,T05,FIH,EDGE_ONLY,,生成结束 · 请核对内容,请只翻译成英文。昨天发了12件，今天又发了7件，还有3件未发。,"I sent 12 items yesterday and another batch of seven today, with three more still to be dispatched.",974,6861,,969,,6839,,,22,,,na,67235,A-T05.png
+A-T06,generation,T06,FIH,EDGE_ONLY,,生成结束 · 请核对内容,请只翻译成简体中文。Mina will collect two badges at gate A after 10 a.m. on Friday.,周五上午10点，mina将在gate A处收集两枚徽章。,939,5463,,935,,5438,,,17,,,na,69689,A-T06.png
+A-T02,generation,T02,FIH,EDGE_ONLY,,生成结束 · 请核对内容,"请只翻译成简体中文。The last train leaves at 22:15 from platform 6, not platform 9.",末班车于次日0:15从站台6出发，不是9号。,906,5860,,896,,5834,,,19,,,na,71997,A-T02.png
+A-T03,generation,T03,FIH,EDGE_ONLY,,生成结束 · 请核对内容,请只翻译成英文。把蓝色盒子送到B栋203室，红色盒子留在前台。,"Please deliver the blue box to B栋203室, and leave the red one at reception.",938,6321,,935,,6302,,,21,,,na,74406,A-T03.png
+A-T01,generation,T01,FIH,EDGE_ONLY,,生成结束 · 请核对内容,请只翻译成英文。会议改到周四下午三点半，请不要提前到。,The meeting has been rescheduled to 3:00 PM on Thursday. Please arrive at least five minutes early for the new time slot as well.,869,9164,,866,,9140,,,31,,,na,76942,A-T01.png
+A-T04,generation,T04,FIH,EDGE_ONLY,,生成结束 · 请核对内容,"请只翻译成简体中文。If the link fails, save the draft locally and do not upload it.",如果链接失败，请保存草稿并不要上传。,885,3827,,871,,3808,,,11,,,na,79810,A-T04.png

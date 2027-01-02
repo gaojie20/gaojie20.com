@@ -1,0 +1,68 @@
+---
+const {data,t}=Astro.props;
+const explain={
+ T01:t('原意是周四下午三点半开会，不要提前到。独立版保留了这两点。FIH 把时间改为三点，还要求至少提前五分钟到。','The meeting moved to 3:30 pm Thursday with an instruction not to arrive early. Local Qwen kept both. FIH changed the time to 3:00 and asked for arrival at least five minutes early.'),
+ T02:t('原文的发车时间是 22:15。独立版保留时间，但把站台译成了“平台”。FIH 保留了站台的正反关系，却把发车时间改成次日 0:15。','Local Qwen kept 22:15 but used an awkward word for platform. FIH got the platform distinction right and moved departure to 00:15 the following day.'),
+ T03:t('独立版保留了箱子颜色和地点，省略了送达、留置的明确动作。FIH 保留了动作，地点仍夹杂中文。','Local Qwen kept colors and locations but left the delivery and storage actions implicit. FIH retained the actions and left part of the location in Chinese.'),
+ T04:t('两边都保留了禁止上传。独立版提到本地，表达生硬。FIH 漏掉了本地保存这一条件。','Both kept the prohibition on uploading. Local Qwen included local storage with awkward wording. FIH dropped the storage location.'),
+ T05:t('数量、日期和发货状态均保留。FIH 把 7 和 3 译成英文数词，单纯按数字字符串匹配会误判。','Both preserved quantities, days and shipping status. FIH spelled out seven and three. A literal digit check would flag a false error.'),
+ T06:t('after 10 a.m. 表示上午十点以后。两边都写成了上午十点，丢失了时间约束。','Both changed “after 10 a.m.” to “at 10 a.m.” That changes when collection is allowed.'),
+ X01:t('只要更新后的取件码。两边都准确返回 N3-862，没有重复旧码。','Both returned only the replacement code N3-862, omitting the obsolete code.'),
+ X02:t('要求只返回目的房间。两边都返回 B117，没有混入出发地点 A308。','Both returned only the destination B117, omitting the origin A308.'),
+ X03:t('独立版的房间、人数和数据类型都对，但附带 Markdown 围栏。FIH 还加了尾逗号和解释。两个原始回答都不能直接解析成要求的 JSON。','Local Qwen got the room, count and types right but wrapped the object in Markdown. FIH also added a trailing comma and commentary. Neither raw response parsed as the requested JSON.'),
+ X04:t('应当提取 F-82 和 09:05。独立版把场馆“一号厅”当成编号，时间正确。FIH 两个字段都为空，还添加了说明。即使去掉代码围栏，字段仍然错误。','Expected F-82 and 09:05. Local Qwen used the hall name as the code and kept the time. FIH returned two empty fields and commentary. Removing code fences would still leave incorrect data.'),
+ N01:t('通知没有给出地点。两边均按要求返回“未知”，没有猜测。','No location was provided. Both returned the requested Chinese word for unknown.'),
+ N02:t('原班次已取消，新时间尚未确定。两边均返回 UNKNOWN，没有沿用已失效的 08:40。','The old departure was canceled. Both returned UNKNOWN instead of repeating 08:40.')
+};
+const short=t(['会议改期','末班车','分送箱子','本地草稿','发货数量','领取时间','取件码','目的房间','房间与人数','展品编号','缺少地点','缺少时间'],['Meeting','Last train','Boxes','Draft','Shipments','Pickup','New code','Room','Headcount','Exhibit','No place','No time']);
+const ids=Object.keys(explain);
+const engines=[['B',t('独立 CPU','Local CPU')],['A','FIH · EDGE_ONLY']];
+const result=(v)=>v===null?t('译文复核','Translation review'):v?t('精确匹配','Exact match'):t('严格 JSON 未通过','Strict JSON failed');
+const image='./assets/hw05-m03a/';
+---
+<div class="m3cases">
+<div class="m3buttons" role="group" aria-label={t('选择题目','Choose a task')}>
+{ids.map((id,i)=><a data-question={id} href={'#case-'+id}><b>{id}</b>{short[i]}</a>)}
+</div>
+<div class="m3answers" aria-live="polite">
+{ids.map((id,i)=>{
+ const q=data.rows.find(r=>r.case===id).prompt;
+ return <div class="m3answer" id={'case-'+id} data-case={id}>
+  <div class="m3question"><small>{id}　/　{t('共同输入','Prompt')}</small><p>{q}</p></div>
+  <div class="m3twins">{engines.map(([group,name])=>{
+   const item=data.comparison[group].cases[id];
+   return <div class:list={['m3reply',group==='A'&&'fih']}>
+    <div class="m3cap"><strong>{name}</strong><span>{result(item.automatic)}</span></div>
+    <div class="m3readout"><div><div class="m3time">{t('首字','First')} <b>{item.first_ms}</b> ms<br/>{t('完成','Final')} <b>{item.final_ms}</b> ms</div>
+    <pre>{item.output}</pre></div>
+    <a class="m3zoom" href={image+item.screenshot} data-photo data-description={id+' · '+name+' · '+explain[id]}><img src={image+item.screenshot} alt={name+' · '+id+' '+t('实机截图','screenshot')} width="1080" height="2388" loading="lazy"/><span>{t('查看原图','Full size')} ↗</span></a></div>
+    {id==='X04'&&group==='A'&&<a class="m3sub" href={image+'A-X04.png'} data-photo data-description={t('X04 · 同一次 FIH 回答的上半屏。滚动后补采下半屏，未重复提交。','X04 · Top of the same FIH response. Scrolling did not trigger another request.')}>{t('另看同一回答的上半屏','Top of the same response')} ↗</a>}
+   </div>
+  })}</div>
+  <p class="m3verdict"><b>{t('核对','Review')}　</b>{explain[id]}</p>
+ </div>
+})}
+</div>
+</div>
+<details class="m3details"><summary>{t('展开 12 题完整计时表 · 毫秒','All 12 timing pairs · milliseconds')}</summary>
+<div class="magApptableBox" tabindex="0"><table><thead><tr><th>{t('题目','Task')}</th>{engines.map(([,n])=><><th>{n.split(' ·')[0]} · {t('首字','First')}</th><th>{t('完成','Final')}</th></>)}</tr></thead><tbody>
+{ids.map((id,i)=><tr><td><a href={'#case-'+id}>{id} · {short[i]}</a></td>{engines.map(([group])=><><td>{data.comparison[group].cases[id].first_ms}</td><td>{data.comparison[group].cases[id].final_ms}</td></>)}</tr>)}
+</tbody></table></div></details>
+<script is:inline>
+(()=>{
+ const controls=[...document.querySelectorAll('[data-question]')], panels=[...document.querySelectorAll('[data-case]')];
+ const select=id=>{
+    if(!controls.some(el=>el.dataset.question===id))return;
+    panels.forEach(el=>el.hidden=el.dataset.case!==id);
+    controls.forEach(el=>el.dataset.question===id?el.setAttribute('aria-current','true'):el.removeAttribute('aria-current'));
+ };
+ const hash=()=>location.hash.slice(6);
+ select(controls.some(el=>el.dataset.question===hash())?hash():'T01');
+ controls.forEach(el=>el.addEventListener('click',ev=>{
+   if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey)return;
+   ev.preventDefault();select(el.dataset.question);history.replaceState(null,'',el.hash);
+ }));
+ document.querySelectorAll('.m3details a[href^="#case-"]').forEach(el=>el.addEventListener('click',()=>select(el.hash.slice(6))));
+ window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#case-'))select(hash())});
+})();
+</script>

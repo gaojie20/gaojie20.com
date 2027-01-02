@@ -10,10 +10,10 @@ import progress from './hw05-progress.json';
 const {en,url,t}=Astro.props;
 const rows=timeline(en,url,t),latest=rows[0];
 const measures=[
- ['12',t('轮','rounds'),t('独立应用主实验','Standalone test')],
- ['372',t('次','calls'),t('NNAPI 计算含预热','Calls with warm-ups')],
- ['372',t('次',''),t('VHA 中断增量','VHA interrupt delta')],
- ['30/30','',t('每轮分类正确数','Correct per round')]
+ ['12',t('题',' tasks'),t('双引擎同题对照','Matched prompts')],
+ ['49',t('张',''),t('实机截图','Device screenshots')],
+ ['2.85',t('秒',' s'),t('CPU 常驻均值','Warm CPU mean')],
+ ['12.21',t('秒',' s'),t('Vulkan 常驻均值','Warm Vulkan mean')]
 ];
 const resources=[
  ['MAGNE.AI','MAG1 · '+t('AI 架构','AI architecture'),'https://www.magne.ai/en/ai.html'],
@@ -30,14 +30,14 @@ const resources=[
   <div class="lead">
    <div class="eyebrow"><i class="stripe"></i> HW-05 <span></span> {t('当前研究','ACTIVE STUDY')} · {latest.phase}</div>
    <h1 id="headline">MAGNE.AI MAG1<br/><mark>{t('移动端异构推理研究','Heterogeneous inference')}</mark></h1>
-   <p>{t('从 CPU 绑核、GPU 卸载到 NPU 推理。最新实验用两个普通应用，分别测试内置 FIH 服务和自主训练的数字分类网络。','From CPU affinity and GPU offload to NPU inference. Two Android apps now test built-in FIH services and a classifier trained in the lab.')}</p>
+   <p>{t('在 MAG1 上独立运行 Qwen，和 FIH 逐题对照。用实机截图核对回答，在同一应用比较 CPU 与 Vulkan，再从美格 SDK 追查展锐 NPU 的模型部署条件。','Run Qwen independently on MAG1, check its answers against FIH, compare CPU and Vulkan in one app, and investigate UNISOC deployment with the MeiG SDK.')}</p>
    <div class="actions"><a class="btn hot" href={latest.href}>{t('最新实测','Latest test')} <I name="arrow" size={16}/></a>{[['reports',t('阶段报告','Reports')],['measurements',t('实验数据','Data')]].map(([id,label],i)=><a class:list={['btn','line']} href={'#'+id}>{label}<I name="down" size={16}/></a>)}</div>
   </div>
   <figure class="heroArt"><button class="zoom" aria-label={t('放大 MAG1 六面视图','Enlarge six views of MAG1')}><img src="./assets/mag1-white.png" width="2314" height="1724" fetchpriority="high" alt={t('白色 MAGNE.AI MAG1 六面视图','Six views of the white MAGNE.AI MAG1')}/><span><I name="expand" size={17}/></span></button>
   <figcaption><b>FIG. 01</b><i></i> HW-05 &nbsp;/&nbsp; MAGNE.AI MAG1</figcaption></figure>
  </section>
  <div class="rule"></div>
- <div class="metrics" aria-label="NPU · APK">{measures.map(([v,unit,label])=><a href={url('hw05-npu-app')+'#chart'}><strong>{v}<small>{unit}</small></strong><span>{label}</span></a>)}</div>
+ <div class="metrics" aria-label="M03-A">{measures.map(([v,unit,label])=><a href={url('hw05-m03a')+'#chart'}><strong>{v}<small>{unit}</small></strong><span>{label}</span></a>)}</div>
  <div class="finding"><b>{t('阶段结论','Finding')} · {latest.phase}</b>
   <p>{latest.review?latest.review[en?'en':'zh'][4]:(en?latest.english:latest.zh)[2]}</p>
   <a class="jump" href={latest.href}>{t('最新报告','Latest report')} <I name="arrow"/></a>
@@ -51,10 +51,10 @@ const resources=[
   </div>
   <div class="magPlan">{protocol(t).map(([title,question,method,criterion],i)=>{
    const key='M0'+(i+1),record=rows.find(s=>s.phase===key&&s.review);
-   const status=key==='M03'?t('已测分类网络','Classifier tested'):record?record.review.status[en?1:0]:progress.plan[key]?t('计划项已勾选','Task checked'):t('计划中','Planned');
+   const status=key==='M03'?t('已测独立应用','App tested'):record?record.review.status[en?1:0]:progress.plan[key]?t('计划项已勾选','Task checked'):t('计划中','Planned');
    return <details class="study" id={'plan-'+key}><summary><b>{key}</b><strong>{title}</strong><small>{status}</small><span></span></summary>
     <div class="brief">{[[t('目标','Aim'),question],[t('方法','Method'),method],[t('判据','Criterion'),criterion]].map(([label,body])=><section><h3>{label}</h3><p>{body}</p></section>)}
-    {key==='M03'&&<a class="jump" href={latest.href}>{t('独立应用实测','Standalone test')} →</a>}
+    {key==='M03'&&<a class="jump" href={url('hw05-m03a')}>{t('独立应用实测','Standalone test')} →</a>}
     {record&&<a class="jump" href={'#'+record.id}>{t('查看复核','Read review')} ↓</a>}</div>
    </details>
   })}</div>

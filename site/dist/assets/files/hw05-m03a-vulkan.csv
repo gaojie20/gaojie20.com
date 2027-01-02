@@ -1,0 +1,13 @@
+label,kind,case,backend,mode,load,status,prompt,output,ui_first_set_ms,ui_final_set_ms,first_visible_ms,first_callback_ms,prepare_ms,total_ms,prompt_tokens,generated_tokens,text_callbacks,finish,caller_mask,digit_groups,app_pss_kib,screenshot
+18-vk-cold,generation,custom,Vulkan0,,cold,生成结束 · 请核对内容,"Translate the following sentence into simplified Chinese. Preserve every digit. Return the translation only.
+My order number is 633272.",我的订单号是633272。,17373,26814,11046,,6318,26784,58,11,,eog,112,match,1436029,18-vk-cold.png
+19-vk-warm,generation,custom,Vulkan0,,resident,生成结束 · 请核对内容,"Translate the following sentence into simplified Chinese. Preserve every digit. Return the translation only.
+My order number is 633272.",我的订单号是633272。,5043,12209,5039,,0,12181,58,11,,eog,112,match,1436402,19-vk-warm.png
+20-vk-warm,generation,custom,Vulkan0,,resident,生成结束 · 请核对内容,"Translate the following sentence into simplified Chinese. Preserve every digit. Return the translation only.
+My order number is 633272.",我的订单号是633272。,5004,12201,5001,,0,12172,58,11,,eog,112,match,1436670,20-vk-warm.png
+21-cpu-same,generation,custom,CPU,,cold,生成结束 · 请核对内容,"Translate the following sentence into simplified Chinese. Preserve every digit. Return the translation only.
+My order number is 633272.",我的订单号是633272。,10051,11320,1306,,8741,11237,58,11,,eog,112,match,2015610,21-cpu-same.png
+22-cpu-warm,generation,custom,CPU,,resident,生成结束 · 请核对内容,"Translate the following sentence into simplified Chinese. Preserve every digit. Return the translation only.
+My order number is 633272.",我的订单号是633272。,1456,2692,1452,,0,2596,58,11,,eog,112,match,2016324,22-cpu-warm.png
+23-cpu-warm,generation,custom,CPU,,resident,生成结束 · 请核对内容,"Translate the following sentence into simplified Chinese. Preserve every digit. Return the translation only.
+My order number is 633272.",我的订单号是633272。,1621,3007,1614,,0,2918,58,11,,eog,112,match,2016302,23-cpu-warm.png
