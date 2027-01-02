@@ -19,7 +19,7 @@ const sub=active===0?phases:topics.filter(([,g])=>g===active);
  </div>
  <small>{t('研究记录截至','RECORDS THROUGH')} {Astro.props.through??(q?'2026-12-31':'2027-01-02')}</small>
 </div>
-{mobile&&sub.length>1&&<div class="hwTopics" role="navigation" aria-label={t('实验入口','Experiments')}>
+{mobile&&sub.length>1&&<div class="hwTopics" style={sub.length===7?'grid-template-columns:repeat(4,1fr)':undefined} role="navigation" aria-label={t('实验入口','Experiments')}>
  {sub.map(([key,,code,cn,eng])=><a href={dest(url,key)} aria-label={code?code+' · '+t(cn,eng):undefined} aria-current={slug==='hw05-'+key?'page':undefined}>
  {code&&<b>{code}</b>}<span class:list={{detail:code}}>{t(cn,eng)}</span></a>)}
 </div>}

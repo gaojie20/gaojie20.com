@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="790" viewBox="0 0 1120 790" role="img" aria-labelledby="title desc">
+<title id="title">MAG1 的两条推理路径</title><desc id="desc">左侧应用通过 FIH 调用内置模型，右侧应用通过 NNAPI 自选展锐 NPU。下方虚线标记尚未验证的大模型导出流程。</desc>
+<rect width="1120" height="790" fill="#f7f7f4"/>
+<style>text{font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif}.mono{font-family:Consolas,"Liberation Mono",monospace}</style>
+<text x="36" y="40" font-size="19" font-weight="700" fill="#1a2229" text-anchor="start" class="mono">HW-05    /    MAG1    +    UNISOC T9100</text>
+<text x="1084" y="40" font-size="18" font-weight="500" fill="#555d61" text-anchor="end" class="mono">MA1   ·   WW60-1   /   2027.01.02</text>
+<rect x="36" y="66" width="506" height="58" rx="5" fill="#b34514" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="289" y="104" font-size="26" font-weight="700" fill="white" text-anchor="middle" class="txt">A   复用 FIH 服务</text>
+<rect x="36" y="139" width="506" height="80" rx="5" fill="white" stroke="#d1d6d3" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="289" y="172" font-size="25" font-weight="700" fill="#b34514" text-anchor="middle" class="txt">语音与翻译应用</text>
+<text x="289" y="200" font-size="19" font-weight="500" fill="#374348" text-anchor="middle" class="txt">自写 AAR  ·  合成音频输入</text>
+<path d="M289 221v22m-6 -6 6 6 6 -6" fill="none" stroke="#b34514" stroke-width="2.6"/>
+<rect x="36" y="246" width="506" height="80" rx="5" fill="white" stroke="#d1d6d3" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="289" y="279" font-size="25" font-weight="700" fill="#b34514" text-anchor="middle" class="txt">AsrService  →  LlmService</text>
+<text x="289" y="307" font-size="19" font-weight="500" fill="#374348" text-anchor="middle" class="txt">由应用串联  ·  Binder  /  EDGE_ONLY</text>
+<path d="M289 328v22m-6 -6 6 6 6 -6" fill="none" stroke="#b34514" stroke-width="2.6"/>
+<rect x="36" y="353" width="506" height="80" rx="5" fill="white" stroke="#d1d6d3" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="289" y="386" font-size="25" font-weight="700" fill="#b34514" text-anchor="middle" class="txt">Qwen2.5-1.5B  ·  A16W8</text>
+<text x="289" y="414" font-size="19" font-weight="500" fill="#374348" text-anchor="middle" class="txt">服务端指定 .unillm 模型</text>
+<path d="M289 435v22m-6 -6 6 6 6 -6" fill="none" stroke="#b34514" stroke-width="2.6"/>
+<rect x="36" y="460" width="506" height="80" rx="5" fill="white" stroke="#d1d6d3" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="289" y="493" font-size="25" font-weight="700" fill="#b34514" text-anchor="middle" class="txt">FIH JNI  →  UniLLM</text>
+<text x="289" y="521" font-size="19" font-weight="500" fill="#374348" text-anchor="middle" class="txt">libfih-llm-uni.so  →  libunillmai.so</text>
+<path d="M289 542v22m-6 -6 6 6 6 -6" fill="none" stroke="#b34514" stroke-width="2.6"/>
+<rect x="578" y="66" width="506" height="58" rx="5" fill="#006d69" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="831" y="104" font-size="26" font-weight="700" fill="white" text-anchor="middle" class="txt">B   运行自训模型</text>
+<rect x="578" y="139" width="506" height="80" rx="5" fill="white" stroke="#d1d6d3" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="831" y="172" font-size="25" font-weight="700" fill="#006d69" text-anchor="middle" class="txt">独立 Android 应用</text>
+<text x="831" y="200" font-size="19" font-weight="500" fill="#374348" text-anchor="middle" class="txt">无 FIH 客户端  ·  无私有推理库</text>
+<path d="M831 221v22m-6 -6 6 6 6 -6" fill="none" stroke="#006d69" stroke-width="2.6"/>
+<rect x="578" y="246" width="506" height="80" rx="5" fill="white" stroke="#d1d6d3" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="831" y="279" font-size="25" font-weight="700" fill="#006d69" text-anchor="middle" class="txt">数字分类网络  ·  64 → 32 → 10</text>
+<text x="831" y="307" font-size="19" font-weight="500" fill="#374348" text-anchor="middle" class="txt">INT8 / UINT8   ·   FC + ReLU  →  FC</text>
+<path d="M831 328v22m-6 -6 6 6 6 -6" fill="none" stroke="#006d69" stroke-width="2.6"/>
+<rect x="578" y="353" width="506" height="80" rx="5" fill="white" stroke="#d1d6d3" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="831" y="386" font-size="25" font-weight="700" fill="#006d69" text-anchor="middle" class="txt">Android NNAPI</text>
+<text x="831" y="414" font-size="19" font-weight="500" fill="#374348" text-anchor="middle" class="txt">检查两项运算  ·  限定单一设备</text>
+<path d="M831 435v22m-6 -6 6 6 6 -6" fill="none" stroke="#006d69" stroke-width="2.6"/>
+<rect x="578" y="460" width="506" height="80" rx="5" fill="white" stroke="#d1d6d3" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="831" y="493" font-size="25" font-weight="700" fill="#006d69" text-anchor="middle" class="txt">unisoc-npu</text>
+<text x="831" y="521" font-size="19" font-weight="500" fill="#374348" text-anchor="middle" class="txt">指定加速器  ·  整图编译与执行</text>
+<path d="M831 542v22m-6 -6 6 6 6 -6" fill="none" stroke="#006d69" stroke-width="2.6"/>
+<rect x="36" y="568" width="1048" height="92" rx="5" fill="#1a2229" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="560" y="606" font-size="26" font-weight="700" fill="white" text-anchor="middle" class="txt">展锐驱动与 NPU 硬件   /   AX3596</text>
+<text x="560" y="638" font-size="19" font-weight="500" fill="#dce6e7" text-anchor="middle" class="txt">左侧仅标示文本推理路径，语音识别后端未单独测量</text>
+<rect x="36" y="686" width="1048" height="76" rx="5" fill="none" stroke="#727b7e" stroke-width="1.5" stroke-dasharray="7 6"/>
+<text x="560" y="717" font-size="22" font-weight="700" fill="#1a2229" text-anchor="middle" class="txt">待验证   /   自有大语言模型权重 → 专用转换器 → .unillm → 独立加载</text>
+<text x="560" y="745" font-size="18" font-weight="500" fill="#555d61" text-anchor="middle" class="txt">尚未取得适配此机型的导出器与完整开发接口</text>
+</svg>

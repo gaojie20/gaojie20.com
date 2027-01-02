@@ -27,7 +27,10 @@ const notes=[
  ['Why do driver counts come in multiples of 84?','Vary input and decode lengths and check 45 requests against SDK logs, including block boundaries.','Each 64-token input block and each decoded token accounted for 84 jobs. All 45 predictions matched the 20,412 completions across five sessions.','Check how timing triples relate to named NNA operators.' ]],
  ['m02e','M02-E','2027-01-02',
  ['三项任务对应哪些 NPU 算子？','核对实际加载的 UniLLM 库，按调用栈和驱动计数独立复核。','952 组三项依次对应注意力块、矩阵乘法和前馈网络块。快速采样中 1,079 个区间相符，11 个未决，2 个不一致。','分开测量前馈网络的计算、权重流量与主机等待。'],
- ['Which NPU operators run in each triple?','Check the loaded UniLLM library and compare stack samples with driver counts.','All 952 triples followed attention, matrix multiplication and feed-forward order. Of 1,092 intervals, 1,079 agreed, 11 were undecided and two differed.','Separate feed-forward compute, weight traffic and host waits.']]
+ ['Which NPU operators run in each triple?','Check the loaded UniLLM library and compare stack samples with driver counts.','All 952 triples followed attention, matrix multiplication and feed-forward order. Of 1,092 intervals, 1,079 agreed, 11 were undecided and two differed.','Separate feed-forward compute, weight traffic and host waits.']],
+ ['npu-app','NPU · APK','2027-01-02',
+ ['MAG1 能脱离 FIH 服务运行自训模型吗？','对比普通应用调用内置语音与翻译服务和独立应用经 NNAPI 提交两层量化分类网络的过程。','独立应用向 unisoc-npu 提交 372 次计算，VHA 中断增加 372 次，三个仅枚举设备的对照窗口均为零。另一应用通过 FIH 完成了语音识别和翻译。','在同一 APK 中切换两套自有权重，比较 CPU 与 NPU 的延迟及能耗。'],
+ ['Can MAG1 run a custom model without FIH services?','Compare a client of the built-in speech and text services with a standalone two-layer NNAPI classifier.','372 calls to unisoc-npu matched 372 VHA interrupts. Three enumeration controls recorded zero. A separate app used FIH to transcribe and translate speech.','Switch between two weight files in one APK and benchmark latency and energy against CPU.']]
 ];
 
 export function timeline(en,url,t){

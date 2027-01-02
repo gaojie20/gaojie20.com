@@ -10,10 +10,10 @@ import progress from './hw05-progress.json';
 const {en,url,t}=Astro.props;
 const rows=timeline(en,url,t),latest=rows[0];
 const measures=[
- ['15',t('次','runs'),t('端侧文本请求','On-device requests')],
- ['952',t('组','sets'),t('三项执行序列','Operator triples')],
- ['1,092',t('个',''),t('快速采样区间','Fast intervals')],
- ['98.81','%',t('区间一致率','Interval agreement')]
+ ['12',t('轮','rounds'),t('独立应用主实验','Standalone test')],
+ ['372',t('次','calls'),t('NNAPI 计算含预热','Calls with warm-ups')],
+ ['372',t('次',''),t('VHA 中断增量','VHA interrupt delta')],
+ ['30/30','',t('每轮分类正确数','Correct per round')]
 ];
 const resources=[
  ['MAGNE.AI','MAG1 · '+t('AI 架构','AI architecture'),'https://www.magne.ai/en/ai.html'],
@@ -30,14 +30,14 @@ const resources=[
   <div class="lead">
    <div class="eyebrow"><i class="stripe"></i> HW-05 <span></span> {t('当前研究','ACTIVE STUDY')} · {latest.phase}</div>
    <h1 id="headline">MAGNE.AI MAG1<br/><mark>{t('移动端异构推理研究','Heterogeneous inference')}</mark></h1>
-   <p>{t('比较 CPU 绑核与 GPU 卸载对首字延迟和总耗时的影响，并检验内置 Qwen2.5 1.5B A16W8 生成文本时，NPU 是否参与计算。','How do CPU affinity and GPU offload affect first-token and total latency on one MAG1? We also test whether the NPU participates when the built-in Qwen2.5 1.5B A16W8 model generates text.')}</p>
-   <div class="actions">{[['reports',t('阶段报告','Reports')],['plan',t('研究计划','Protocol')],['measurements',t('实验数据','Data')]].map(([id,label],i)=><a class:list={['btn',i===0?'hot':'line']} href={'#'+id}>{label}<I name="down" size={16}/></a>)}</div>
+   <p>{t('从 CPU 绑核、GPU 卸载到 NPU 推理。最新实验用两个普通应用，分别测试内置 FIH 服务和自主训练的数字分类网络。','From CPU affinity and GPU offload to NPU inference. Two Android apps now test built-in FIH services and a classifier trained in the lab.')}</p>
+   <div class="actions"><a class="btn hot" href={latest.href}>{t('最新实测','Latest test')} <I name="arrow" size={16}/></a>{[['reports',t('阶段报告','Reports')],['measurements',t('实验数据','Data')]].map(([id,label],i)=><a class:list={['btn','line']} href={'#'+id}>{label}<I name="down" size={16}/></a>)}</div>
   </div>
   <figure class="heroArt"><button class="zoom" aria-label={t('放大 MAG1 六面视图','Enlarge six views of MAG1')}><img src="./assets/mag1-white.png" width="2314" height="1724" fetchpriority="high" alt={t('白色 MAGNE.AI MAG1 六面视图','Six views of the white MAGNE.AI MAG1')}/><span><I name="expand" size={17}/></span></button>
   <figcaption><b>FIG. 01</b><i></i> HW-05 &nbsp;/&nbsp; MAGNE.AI MAG1</figcaption></figure>
  </section>
  <div class="rule"></div>
- <div class="metrics" aria-label="M02-E">{measures.map(([v,unit,label])=><a href={url('hw05-m02e')+'#chart'}><strong>{v}<small>{unit}</small></strong><span>{label}</span></a>)}</div>
+ <div class="metrics" aria-label="NPU · APK">{measures.map(([v,unit,label])=><a href={url('hw05-npu-app')+'#chart'}><strong>{v}<small>{unit}</small></strong><span>{label}</span></a>)}</div>
  <div class="finding"><b>{t('阶段结论','Finding')} · {latest.phase}</b>
   <p>{latest.review?latest.review[en?'en':'zh'][4]:(en?latest.english:latest.zh)[2]}</p>
   <a class="jump" href={latest.href}>{t('最新报告','Latest report')} <I name="arrow"/></a>
@@ -51,9 +51,10 @@ const resources=[
   </div>
   <div class="magPlan">{protocol(t).map(([title,question,method,criterion],i)=>{
    const key='M0'+(i+1),record=rows.find(s=>s.phase===key&&s.review);
-   const status=record?record.review.status[en?1:0]:progress.plan[key]?t('计划项已勾选','Task checked'):t('计划中','Planned');
+   const status=key==='M03'?t('已测分类网络','Classifier tested'):record?record.review.status[en?1:0]:progress.plan[key]?t('计划项已勾选','Task checked'):t('计划中','Planned');
    return <details class="study" id={'plan-'+key}><summary><b>{key}</b><strong>{title}</strong><small>{status}</small><span></span></summary>
     <div class="brief">{[[t('目标','Aim'),question],[t('方法','Method'),method],[t('判据','Criterion'),criterion]].map(([label,body])=><section><h3>{label}</h3><p>{body}</p></section>)}
+    {key==='M03'&&<a class="jump" href={latest.href}>{t('独立应用实测','Standalone test')} →</a>}
     {record&&<a class="jump" href={'#'+record.id}>{t('查看复核','Read review')} ↓</a>}</div>
    </details>
   })}</div>

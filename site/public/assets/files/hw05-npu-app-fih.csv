@@ -1,0 +1,5 @@
+window,mode,start_utc8,end_utc8,asr_ms,llm_ms,source,input_to_llm,output,vha_before,vha_after,vha_delta
+pretest-08,fih,2027-01-02T10:57:20.664966,2027-01-02T10:57:27.096732,916,4113,asr,the weather is sunny today,今天天气晴朗,50333,50753,420
+pretest-09,llm,2027-01-02T10:59:39.820589,2027-01-02T11:00:00.291121,,19171,text,the weather is sunny today,今天天气晴朗,51125,51629,504
+pretest-10,fih,2027-01-02T11:00:00.292118,2027-01-02T11:00:03.486069,120,1624,asr,the weather is sunny today,今天天气晴朗,51629,52049,420
+screens-04,fih,2027-01-02T11:02:31.036426,2027-01-02T11:02:44.725529,916,9796,asr,the weather is sunny today,今天天气晴朗,52142,52646,504

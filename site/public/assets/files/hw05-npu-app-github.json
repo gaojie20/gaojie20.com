@@ -1,0 +1,152 @@
+[
+  {
+    "query": "libuniai.so",
+    "urls": [
+      "https://github.com/openharmony/device_soc_unisoc/blob/73bdcc31b7dc64772a3f89fc434989ac49066c4c/doc/FaceNet.md",
+      "https://github.com/eclipse-oniro-mirrors/device_soc_unisoc/blob/441ee2112ec6f659a9c5b47e130375579be856a0/doc/FaceNet.md",
+      "https://github.com/openharmony/device_soc_unisoc/blob/73bdcc31b7dc64772a3f89fc434989ac49066c4c/doc/FaceNet_EN.md",
+      "https://github.com/eclipse-oniro-mirrors/device_soc_unisoc/blob/441ee2112ec6f659a9c5b47e130375579be856a0/doc/FaceNet_EN.md",
+      "https://github.com/XTENSEI/android_device_nubia_Z2577_lineage/blob/ad973252452772a50732d04f253bc7af4a68a0fb/proprietary-files.txt",
+      "https://github.com/eclipse-oniro-mirrors/device_soc_unisoc/blob/441ee2112ec6f659a9c5b47e130375579be856a0/p7885/hardware/npu/BUILD.gn",
+      "https://github.com/A2OH/westlake-harness/blob/3829db4f5533e0ad154f5dd4fa4abd37efe79a13/benchmark/2026-09-18-oh-board/oh-board-libraries.txt",
+      "https://github.com/eclipse-oniro-mirrors/device_soc_unisoc/blob/441ee2112ec6f659a9c5b47e130375579be856a0/p7885/hardware/npu/core/.gitattributes"
+    ],
+    "error": false
+  },
+  {
+    "query": "unisoc_NPU_backend",
+    "urls": [
+      "https://github.com/openharmony/device_soc_unisoc/blob/73bdcc31b7dc64772a3f89fc434989ac49066c4c/doc/FaceNet.md",
+      "https://github.com/eclipse-oniro-mirrors/device_soc_unisoc/blob/441ee2112ec6f659a9c5b47e130375579be856a0/doc/FaceNet.md",
+      "https://github.com/openharmony/device_soc_unisoc/blob/73bdcc31b7dc64772a3f89fc434989ac49066c4c/doc/FaceNet_EN.md",
+      "https://github.com/eclipse-oniro-mirrors/device_soc_unisoc/blob/441ee2112ec6f659a9c5b47e130375579be856a0/doc/FaceNet_EN.md",
+      "https://github.com/eclipse-oniro-mirrors/device_soc_unisoc/blob/441ee2112ec6f659a9c5b47e130375579be856a0/p7885/hardware/npu/BUILD.gn",
+      "https://github.com/openharmony/device_soc_unisoc/blob/73bdcc31b7dc64772a3f89fc434989ac49066c4c/p7885/hardware/npu/BUILD.gn",
+      "https://github.com/A2OH/westlake-harness/blob/3829db4f5533e0ad154f5dd4fa4abd37efe79a13/benchmark/2026-09-18-oh-board/oh-board-libraries.txt"
+    ],
+    "error": false
+  },
+  {
+    "query": "IUniAI.h",
+    "urls": [
+      "https://github.com/eclipse-oniro-mirrors/device_soc_unisoc/blob/441ee2112ec6f659a9c5b47e130375579be856a0/p7885/hardware/npu/nnrt/include/prepared_model_impl_2_0.h",
+      "https://github.com/eclipse-oniro-mirrors/device_soc_unisoc/blob/441ee2112ec6f659a9c5b47e130375579be856a0/p7885/hardware/npu/nnrt/nnrt_device_vdi_impl.cpp",
+      "https://github.com/openharmony/device_soc_unisoc/blob/73bdcc31b7dc64772a3f89fc434989ac49066c4c/p7885/hardware/npu/nnrt/include/prepared_model_impl_2_0.h",
+      "https://github.com/openharmony/device_soc_unisoc/blob/73bdcc31b7dc64772a3f89fc434989ac49066c4c/p7885/hardware/npu/nnrt/nnrt_device_vdi_impl.cpp"
+    ],
+    "error": false
+  },
+  {
+    "query": "uniai_testbench",
+    "urls": [],
+    "error": false
+  },
+  {
+    "query": "libunillmai",
+    "urls": [],
+    "error": false
+  },
+  {
+    "query": "unisoc_llm",
+    "urls": [],
+    "error": false
+  },
+  {
+    "query": "UniAILLMImpl",
+    "urls": [],
+    "error": false
+  },
+  {
+    "query": "unillm_sdk",
+    "urls": [],
+    "error": false
+  },
+  {
+    "query": "unillm.h",
+    "urls": [
+      "https://github.com/unifyai/unillm/blob/5f430b57e24d0032e835515f579596ff004d1da4/tests/test_transient_retry.py",
+      "https://github.com/unifyai/unillm/blob/5f430b57e24d0032e835515f579596ff004d1da4/tests/test_clients/test_stream_transport.py"
+    ],
+    "error": false
+  },
+  {
+    "query": "UniAILLM",
+    "urls": [
+      "https://github.com/nuwax-ai/nuwax-mobile/blob/6290db19e7ccf7498092975964596d9cfdf302f1/uni_modules/uni-ai-x/types.uts",
+      "https://github.com/nuwax-ai/nuwax-mobile/blob/6290db19e7ccf7498092975964596d9cfdf302f1/uni_modules/uni-ai-x/sdk/index.uts",
+      "https://github.com/nuwax-ai/nuwax-mobile/blob/6290db19e7ccf7498092975964596d9cfdf302f1/uni_modules/uni-ai-x/sdk/requestAiWorker.uts",
+      "https://github.com/nuwax-ai/nuwax-mobile/blob/6290db19e7ccf7498092975964596d9cfdf302f1/uni_modules/uni-ai-x/config.uts",
+      "https://github.com/nuwax-ai/nuwax-mobile/blob/6290db19e7ccf7498092975964596d9cfdf302f1/uni_modules/uni-ai-x/components/input-tool-bar.uvue"
+    ],
+    "error": false
+  },
+  {
+    "query": "libfih-llm-uni",
+    "urls": [],
+    "error": false
+  },
+  {
+    "query": "com.fih.ai.llm",
+    "urls": [],
+    "error": false
+  },
+  {
+    "query": "Qwen2.5-1.5B-a16w8-feo.unillm",
+    "urls": [],
+    "error": false
+  },
+  {
+    "query": "libimgdnn.so",
+    "urls": [
+      "https://github.com/powervr-graphics/Native_SDK/blob/eadb2b7a7a5fc2432ead5ee64c6155e11764370c/include/DynamicIMGDNN.h",
+      "https://github.com/codeplaysoftware/TensorOpt/blob/281a817001cd34ea29f2f1b3d00e7675b290e140/src/backends/imgdnn/imgdnn_network_binary_symbols.cpp",
+      "https://github.com/revyos/docs/blob/4cda456cd138e52fb30bb8fda7b2dc1fc4ed6f8f/docs/npu/lpi4a/env.mdx",
+      "https://github.com/xueshenan/unisoc-linux-layer/blob/d38b563388afc97dfcd67533d70055ee3ba92bfa/meta-unisoc/recipes-kernel/npu/imgtec-lib.bb",
+      "https://github.com/xueshenan/unisoc-linux-layer/blob/d38b563388afc97dfcd67533d70055ee3ba92bfa/meta-unisoc/recipes-multimedia/gpu/rogue-um.bb",
+      "https://github.com/beebucketjosh/paddle-lite/blob/fec57de88cfea34c1d5b1984850088d4a1b81132/lite/api/CMakeLists.txt",
+      "https://github.com/shadowwu1/paddlelite-1/blob/db070aba90cc45ad763b5e4fa51c6da45b1c9031/docs/demo_guides/imagination_nna.md",
+      "https://github.com/mouseos/android_device_benesse_a04br3/blob/13c39c4c11be21e6be1bb8298a400a9e3a5c9a3c/proprietary-files.txt"
+    ],
+    "error": false
+  },
+  {
+    "query": "unisoc-npu",
+    "urls": [
+      "https://github.com/herizon1054/opview-tw/blob/233ecf6e3d9a1104440e5283613e83d3e41077f2/android/app/src/main/kotlin/org/dragonpilot/opview/ObjectDetector.kt",
+      "https://github.com/XTENSEI/android_device_nubia_Z2577_lineage/blob/ad973252452772a50732d04f253bc7af4a68a0fb/sepolicy/vendor/service_contexts",
+      "https://github.com/rtyutechstudio/android_device_ZTE_P720S16-twrp/blob/343a4c2385ccf9e1a0a3eb3ff6e1985c0798e0fd/recovery/root/vendor/etc/vintf/manifest.xml"
+    ],
+    "error": false
+  },
+  {
+    "query": "UniQuant unisoc",
+    "urls": [],
+    "error": false
+  },
+  {
+    "query": "ANeuralNetworksCompilation_createForDevices",
+    "urls": [
+      "https://github.com/tensorflow/tensorflow/blob/1be6c903e8e5d59355c205b3631ba504268921da/tensorflow/lite/nnapi/NeuralNetworksShim.h",
+      "https://github.com/google-ai-edge/LiteRT/blob/7400c9a4646cf9a876e678ae36e47f0266661ae8/tflite/nnapi/NeuralNetworksShim.h",
+      "https://github.com/tensorflow/tensorflow/blob/1be6c903e8e5d59355c205b3631ba504268921da/tensorflow/lite/nnapi/nnapi_handler.h",
+      "https://github.com/tensorflow/tensorflow/blob/1be6c903e8e5d59355c205b3631ba504268921da/tensorflow/lite/nnapi/nnapi_implementation.cc",
+      "https://github.com/tensorflow/tensorflow/blob/1be6c903e8e5d59355c205b3631ba504268921da/tensorflow/lite/nnapi/nnapi_implementation.h",
+      "https://github.com/tensorflow/tensorflow/blob/1be6c903e8e5d59355c205b3631ba504268921da/tensorflow/lite/nnapi/NeuralNetworksTypes.h",
+      "https://github.com/tensorflow/tensorflow/blob/1be6c903e8e5d59355c205b3631ba504268921da/tensorflow/lite/delegates/nnapi/nnapi_delegate.cc",
+      "https://github.com/pytorch/pytorch/blob/8de082dd0fe72d7420f8938d34bb86758b424610/aten/src/ATen/nnapi/codegen.py"
+    ],
+    "error": false
+  },
+  {
+    "query": "imagination_nna",
+    "scope": "PaddlePaddle/Paddle-Lite",
+    "urls": [
+      "https://github.com/PaddlePaddle/Paddle-Lite/blob/8c07d68f8508b722b903f366dc6a84efb2e086ef/docs/demo_guides/imagination_nna.md",
+      "https://github.com/PaddlePaddle/Paddle-Lite/blob/8c07d68f8508b722b903f366dc6a84efb2e086ef/docs/source_compile/include/multi_device_support/nnadapter_support_imagination_nna.rst",
+      "https://github.com/PaddlePaddle/Paddle-Lite/blob/8c07d68f8508b722b903f366dc6a84efb2e086ef/lite/backends/nnadapter/nnadapter/src/driver/imagination_nna/engine.h",
+      "https://github.com/PaddlePaddle/Paddle-Lite/blob/8c07d68f8508b722b903f366dc6a84efb2e086ef/lite/backends/nnadapter/nnadapter/src/driver/imagination_nna/utility.h",
+      "https://github.com/PaddlePaddle/Paddle-Lite/blob/8c07d68f8508b722b903f366dc6a84efb2e086ef/lite/backends/nnadapter/nnadapter/src/driver/imagination_nna/driver.cc",
+      "https://github.com/PaddlePaddle/Paddle-Lite/blob/8c07d68f8508b722b903f366dc6a84efb2e086ef/lite/backends/nnadapter/nnadapter/src/driver/imagination_nna/utility.cc"
+    ]
+  }
+]

@@ -12,6 +12,7 @@ export const topics = [
  ['m02c',2,'M02-C','A16W8','A16W8'],
  ['m02d',2,'M02-D','84 次任务','84 jobs'],
  ['m02e',2,'M02-E','归因','Attribution'],
+ ['npu-app',2,'APK','自训模型','Custom model'],
  ['npu-freq',2,'','频率','Clocks'],
  ['npu-ops',2,'','算子','Operators'],
  ['npu',2,'','规格','Specs'],
@@ -28,6 +29,7 @@ export function datasets(t){
  ['m02c',t('A16W8 生成时段','A16W8 text generation'),t('首次文字回调 · NPU 完成计数','First text callback · NPU job count'),[['m02c',t('请求','Requests')],['m02c-trace',t('采样','Trace')]]],
  ['m02d',t('84 次任务的计数公式','The 84-job formula'),t('45 次请求 · 三项周期','45 requests · Timing triples'),[['m02d',t('请求','Requests')],['m02d-jobs',t('逐项','Timings')]]],
  ['m02e',t('三项任务的算子归因','Mapping jobs to operators'),t('952 组三项 · 1,092 个区间','952 triples · 1,092 intervals'),[['m02e',t('请求','Requests')],['m02e-jobs',t('计时','Timings')],['m02e-vote',t('区间','Intervals')]]],
+ ['npu-app',t('自训模型与 FIH 服务','Custom model and FIH services'),t('9 个窗口 · 12 轮推理 · 4 次翻译','9 windows · 12 rounds · 4 translations'),[['npu-app',t('窗口','Windows')],['npu-app-rounds',t('逐轮','Rounds')],['npu-app-fih','FIH']]],
  ['npu-freq',t('AX3596 频率与驻留时间','AX3596 frequency and residency'),t('六轮 · 936 次运算','Six rounds · 936 calls'),[['npu-freq',t('汇总','Summary')],['npu-freq-calls',t('调用','Calls')],['npu-freq-samples',t('采样','Samples')],['npu-freq-states',t('驻留','States')]]],
  ['npu-ops',t('UniLLM 算子核对','UniLLM operator inspection'),t('三个 NNA 算子名','Three NNA operator names'),[['npu-ops',t('算子','Operators')]]],
  ['uniai',t('UniAI 应用评估','UniAI application review'),t('14 个仓库 · 六项本地检查','14 repositories · Six local checks'),[['uniai-checks',t('检查','Checks')]]]

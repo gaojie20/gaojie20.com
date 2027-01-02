@@ -1,0 +1,134 @@
+---
+import PlatformNav from './PlatformNav.astro';
+import {readFileSync} from 'node:fs';
+const {en,url,t,slug}=Astro.props;
+const prefix='./assets/files/hw05-npu-app';
+const load=(suffix)=>JSON.parse(readFileSync('public/'+prefix.slice(2)+suffix+'.json','utf8'));
+const {windows}=load(''), queries=load('-github');
+const main=windows.filter(w=>w.window.startsWith('main-'));
+const fih=windows.filter(w=>w.llm_ms);
+const imgs=windows.filter(w=>w.image);
+const sum=v=>v.reduce((a,b)=>a+b,0);
+if(main.length!==9||sum(main.map(w=>w.calls))!==372||main.some(w=>w.calls!==w.vha_delta||sum(w.vha_per_cpu_after)-sum(w.vha_per_cpu_before)!==w.calls)||fih.length!==4||imgs.length!==4||queries.length!==18)throw Error("HW05 data mismatch");
+const diagram='./assets/hw05-app/architecture'+(en?'-en':'')+'.svg';
+const nav=[['paths',t('架构','Architecture')],['firmware',t('固件','Firmware')],['chart',t('实测','Tests')],['shots',t('截图','Screens')],['github','GitHub'],['next',t('下一步','Next')],['data',t('原始数据','Data')]];
+const shotNames=[t('有符号 INT8','Signed INT8'),t('无符号 UINT8','Unsigned UINT8'),t('设备枚举','Device list'),t('语音与翻译','Speech and translation')];
+const captions=['30/30 · 3.690 ms','30/30 · 2.3605 ms','unisoc-npu · FL 1000008','916 ms + 9,796 ms'];
+const gh='https://github.com/openharmony/device_soc_unisoc/blob/73bdcc31b7dc64772a3f89fc434989ac49066c4c/';
+const npu=gh+'p7885/hardware/npu/';
+const paddle=queries.at(-1).urls;
+const hit=(part)=>queries.flatMap(q=>q.urls).find(u=>u.includes(part));
+const refs=[
+ ['OpenHarmony / device_soc_unisoc',[[npu+'include/IUniAI.h','IUniAI.h'],[npu+'nnrt/nnrt_device_vdi_impl.cpp','NNRT'],[npu+'BUILD.gn','BUILD.gn'],[gh+'doc/FaceNet.md','FaceNet']],
+ t('找到展锐自己的 IUniAI 接口、IR 和原生模型类型。适配层可同时选 NPU 与 CPU，核心 libuniai.so 和 NPU 后端以预编译库接入。FaceNet 的 .unm 示例面向 P7885，无法据此重建 MA1 编译器。','IUniAI exposes IR and native models. The adapter can select NPU and CPU together. The core runtime and NPU backend are prebuilt. The .unm FaceNet example targets P7885 and does not provide a compiler for MA1.')],
+ ['PaddlePaddle / Paddle-Lite',[[paddle[0],t('部署文档','Guide')],[paddle[4],'driver.cc'],[paddle[1],t('构建依赖','Dependencies')]],t('NNAdapter 把模型交给 Imagination NNA。官方案例为展锐 T7510、Roc1 和 Ubuntu 18.04，需要 IMG DNN SDK。可参考算子映射，尚缺本机适用的 Android DDK。','NNAdapter targets Imagination NNA on a UNISOC T7510 Roc1 board running Ubuntu 18.04. Operator mapping is useful, but the port needs a compatible Android DDK.')],
+ ['PowerVR / TensorOpt / Linux',[[hit('powervr-graphics'),'DynamicIMGDNN.h'],[hit('codeplaysoftware'),'TensorOpt'],[hit('imgtec-lib.bb'),'imgtec-lib.bb']],t('对照动态加载、不同 DDK 的缺失符号和标注 CLOSED 的打包配方。看到同名库仍需核对版本和 ABI。','Dynamic loading, missing symbols across DDK versions and a CLOSED package recipe make ABI and version checks necessary.')],
+ ['Android / LiteRT / TensorFlow',[[hit('nnapi_delegate.cc')+'#L4714','NNAPI delegate'],[hit('google-ai-edge/LiteRT'),'LiteRT shim'],['https://github.com/android/neural-networks-samples','Android samples']],t('定位指定设备的编译入口。我们直接用 NDK 构图，减少框架自动分图对判断的影响。','The delegate uses device-specific compilation. We built the graph with the NDK to avoid framework partitioning as a confounder.')],
+ ['Android devices / opview-tw',[[hit('proprietary-files.txt')+'#L623','Nubia Z2577'],[hit('opview-tw')+'#L129','ObjectDetector.kt']],t('其他设备的依赖表出现 libuniai.so，检测应用的候选表出现 unisoc-npu。两项都只提供检索线索，设备能力由 MA1 自己的实测确认。','An Android device list contains libuniai.so and a detector lists unisoc-npu. Both are leads. The MA1 device query established availability here.')],
+ [t('同名项目排查','Namesakes'),[['https://github.com/uniai-lab/uniai','uniai-lab'],['https://github.com/local-llm-net/unillm','local-llm-net'],[hit('unifyai/unillm'),'unifyai'],[hit('nuwax-mobile'),'nuwax']],t('名称、Python 测试或 UTS 类型命中，未匹配本机模型格式与原生接口。此前的 UniAI 文档问答研究属于另一项目。','Matches in project names, Python tests and UTS types did not establish any match with the native interface and model format. The earlier document QA study covers another project.')]];
+const downloads=[
+ ['.csv',t('主实验 · 9 个窗口','Main test · 9 windows')],
+ ['-rounds.csv',t('逐轮 · 编译、耗时与误差','12 rounds · compilation, time and error')],
+ ['-controls.csv',t('预试、空闲与截图复测','Pretests, idle and screenshot runs')],
+ ['-fih.csv',t('FIH · 四次翻译','FIH · four translations')],
+ ['.json',t('逐核计数、测量字段与图片摘要','Per-core counters, results and hashes')],
+ ['-github.json',t('GitHub · 18 组查询及返回链接','GitHub · 18 searches and result links')]];
+---
+<div class="wrap">
+<PlatformNav {en} {url} {slug}/>
+<article class="appStudy">
+ <div class="eyebrow"><i class="stripe"></i> HW-05 <span></span> MAG1 / NPU · 2027-01-02</div>
+ <h1>{t('不调用 FIH 服务，MAG1 能运行自训模型吗？','Can MAG1 run a custom model without FIH services?')}</h1>
+ <p class="magAppintro">{t('可以。我们把一个自训数字分类网络装进普通 Android 应用，只向 unisoc-npu 提交计算。12 轮共 372 次调用，VHA 中断也增加了 372 次。另一款应用通过 FIH 服务完成了英文语音识别和中文翻译。','Yes. An Android app sent a lab-trained digit classifier only to unisoc-npu. Across 12 rounds, 372 calls matched 372 VHA interrupts. A second app used FIH services to transcribe English speech and translate it into Chinese.')}</p>
+ <nav aria-label={t('本文目录','In this report')}>{nav.map(([id,name],i)=><a href={'#'+id}><b>0{i+1}</b>{name}</a>)}</nav>
+ <section id="paths">
+  <h2><span>01</span>{t('两款应用，两条推理路径','Two apps, two inference paths')}</h2>
+  <p>{t('前一阶段追踪了内置 Qwen 的算子顺序。这次我们换了一个问题。应用能否自己决定模型权重和输入，再让 NPU 执行整张图？架构图把模型选择权标在两条路径上。','Earlier work traced operators inside the built-in Qwen model. This time we asked whether an app could choose its own weights and inputs, then submit the full graph to the NPU.')}</p>
+  <figure class="magAppschematic"><a href={diagram} target="_blank" rel="noopener"><img src={diagram} width="1120" height="790" fetchpriority="high" alt={t('左路经 Binder 和 FIH 调用预装 Qwen，右路由自训模型经 NNAPI 指定展锐 NPU。自有大模型导出待验证。','FIH selects Qwen through Binder. The custom graph targets the NPU via NNAPI. Custom LLM export remains open.')}/></a>
+   <figcaption><span>FIG. 01 &nbsp; / &nbsp; {t('点击放大 · 文字推理与分类的调用关系','Open full size · text and classification paths')}</span><a href={diagram} download>{t('下载架构图','Download diagram')} ↓ SVG</a></figcaption>
+  </figure>
+  <div class="magApppaths">
+   <div><h3>{t('A　复用固件模型','A　Using firmware services')}</h3><p>{t('应用把音频交给 AsrService，再把识别结果交给 LlmService。系统服务决定加载哪个模型。语音后端没有单独测量。','The app passes audio to AsrService and sends its transcript to LlmService. The service chooses the model. We did not isolate the speech backend.')}</p></div>
+   <div><h3>{t('B　自己控制权重','B　Controlling the weights')}</h3><p>{t('独立 APK 只打包自写的 libprobe.so，动态依赖 NNAPI 和基础系统库。它没有 FIH 客户端，仍需厂商驱动。此次模型权重编入了 APK。','The standalone APK ships only libprobe.so, linked to NNAPI and base system libraries. It needs the vendor driver and contains no FIH client. We compiled weights into the APK.')}</p></div>
+  </div>
+  <p class="magApprelated"><a href={url('hw05-m02b')}>{t('此前的单投影实验','Earlier projection test')} · M02-B ↗</a>　<a href={url('hw05-m02e')}>{t('内置模型的算子归因','Built-in model attribution')} · M02-E ↗</a></p>
+ </section>
+ <section id="firmware">
+  <h2><span>02</span>{t('能从固件里分离出 FIH SDK 吗？','What can we recover from the firmware?')}</h2>
+  <p>{t('我们从助手中定位到客户端接口，按协议重写了兼容 AAR，并通过普通应用验证了三个功能。检查范围内没有找到可独立交付的官方 AI SDK、原始 AIDL、模型转换器或完整开发工程。','We identified the client interfaces and wrote a compatible AAR. An Android app exercised three functions. The inspected material yielded no standalone official AI SDK, original AIDL, model converter or complete development project.')}</p>
+  <h3>{t('先区分两个版本','Separate the firmware versions')}</h3>
+  <p>{t('实机是 MA1，Android 15 userdebug，MAG1WW60-1，助手版本 15.00001.22。另有 WW64 PAC 仅供只读分析。它此前的内容 CRC16 计算值为 92d9，记录值为 78e2，差异原因未确定。本次没有刷机。','The MA1 ran Android 15 userdebug, MAG1WW60-1, assistant 15.00001.22. A separate WW64 PAC had an unresolved payload CRC16 discrepancy (92d9 computed, 78e2 recorded). We inspected it read-only and did not flash it.')}</p>
+  <ol>
+   <li>{t('按路径筛查 WW64 的 7 个逻辑分区，共 10,602 个普通文件。检查 system 与 product 的 217 个 APK/JAR，再检查 system_ext 的 42 个。未遍历所有可能的嵌套格式。','We screened 10,602 files in seven WW64 partitions by path. We examined 217 APK/JAR files in system and product and 42 more in system_ext. Nested format coverage was limited.')}</li>
+   <li>{t('三个 FIH 框架包 fih-feature.jar、fih-framework.jar、fih-services.jar 分别有 1、3、44 个类。最后一个包含系统工具管理。目标接口集中在 AiVoiceAssistant.apk，助手中共有 263 个 com.fih.ai 类定义，含内部类。','The three FIH framework JARs (feature, framework, services) define 1, 3 and 44 classes. The last includes system tool management. The target interfaces appeared in AiVoiceAssistant.apk, which has 263 com.fih.ai definitions including nested classes.')}</li>
+   <li>{t('LlmRequest 公开消息、工具、流式开关和执行偏好四项。内部 EdgeUniLlm.init 虽接收路径，RequestManager 在本机版本中选择了 Qwen2.5-1.5B-a16w8-feo.unillm。EDGE_ONLY 不能用来换权重。','LlmRequest carries messages, tools, streaming and execution preference. The internal EdgeUniLlm.init accepts a path, but RequestManager selects Qwen2.5-1.5B-a16w8-feo.unillm on this build. EDGE_ONLY cannot replace weights.')}</li>
+  </ol>
+  <h3>{t('从 FIH 到展锐的证据','Evidence linking FIH to UNISOC')}</h3>
+  <p>{t('libfih-llm-uni.so 依赖 libunillmai.so，导入 unisoc_llm::UniAILLM 的 Create 和 Destroy。助手自带的运行库为 1,991,784 字节，vendor 同名库为 2,648,416 字节。M02-E 追踪到的是助手副本，不能假定两者可以互换。','libfih-llm-uni.so depends on libunillmai.so and imports Create and Destroy from unisoc_llm::UniAILLM. The assistant bundles 1,991,784 bytes, while the vendor copy is 2,648,416 bytes. M02-E traced the assistant copy. Interchangeability is unverified.')}</p>
+  <p>{t('实机 uniai_testbench 报告 UniAI 1.0.48。历史测试中，通用工具接受 .uir 和 .unm，拒绝直接输入 .tflite 和 .unillm。两版所查公共库清单都未列出 libuniai.so 和 libunillmai.so。第三方应用能否直接加载还取决于','On-device uniai_testbench reported UniAI 1.0.48. Earlier checks accepted .uir and .unm but rejected direct .tflite and .unillm input. The public lists inspected on both builds omitted libuniai.so and libunillmai.so. App access also depends on ')}<a href="https://source.android.com/docs/core/permissions/namespaces_libraries">{t('Android 原生库命名空间','Android native library namespaces')}</a>{t('。','.')}</p>
+ </section>
+ <section id="chart">
+  <h2><span>03</span>{t('怎样确定 NPU 参与了计算？','Did the NPU take part?')}</h2>
+  <p>{t('先确认设备，再查图覆盖，最后改变计算量。若只有界面显示 PASS，仍无法排除选错设备或其他进程同时占用 NPU。','We checked device selection and graph coverage, then varied the workload. A PASS label alone cannot rule out routing errors or concurrent work by other processes.')}</p>
+  <h3>{t('训练与数值参考','Training and reference outputs')}</h3>
+  <p>{t('用 NumPy 生成带噪声的 8 × 8 七段数字。1,600 个样本训练两层全连接网络，400 个留出样本在电脑量化参考中全部正确。手机另用固定 30 个样本，每个输出 10 个分类分数。重复用同一组输入检验稳定性，不能外推到真实手写数字。','We trained two fully connected layers on 1,600 noisy 8 × 8 seven-segment digits. The NumPy quantized reference classified 400 held-out cases correctly. We used a further 30 fixed inputs on the phone with ten scores per input. Repetition tests stability. It cannot establish handwriting accuracy.')}</p>
+  <h3>{t('只允许指定设备','Restricting execution to one device')}</h3>
+  <p>{t('系统返回 armnn-gpu、unisoc-npu、xtensa-xtensa 和 nnapi-reference。应用按名称及加速器类型选择 unisoc-npu，查询 FC + ReLU 与 FC 两项运算的支持状态，使用 createForDevices 指定单一设备。设备不匹配或任一运算不支持时停止。','Android listed armnn-gpu, unisoc-npu, xtensa-xtensa and nnapi-reference. We selected unisoc-npu by name and accelerator type and checked support for FC + ReLU and FC. We passed only this device to createForDevices and stopped on a missing device or unsupported operation.')} <a href="https://developer.android.com/ndk/guides/neuralnetworks">NNAPI ↗</a></p>
+  <h3>{t('改变调用次数，保留零负载对照','Workload changes and zero controls')}</h3>
+  <p>{t('每轮预热 1 次，计分 30 次。按 1、2、3 轮改变每个窗口的计算量。电脑经 ADB 只读采集 /proc/interrupts 的 vha 行，对 8 个 CPU 核对应的计数求和，窗口结束值减开始值。','Each round has one warm-up and 30 scored calls. We varied each window from one to three rounds. Via ADB we read the vha row in /proc/interrupts, summed the eight CPU columns and subtracted the start total from the end total.')}</p>
+  <figure class="magAppbars">
+   <figcaption><strong>{t('计算调用与 VHA 中断','Calls and VHA interrupts')}</strong><span>{t('按采集顺序 · 主实验','Main test · capture order')}</span></figcaption>
+   <div class="magApplegend"><span>{t('计算次数','Calls')}</span><span>{t('中断增量','IRQ delta')}</span></div>
+   {main.map(w=><div class="magAppbar"><b>{w.start_utc8.slice(11,19)}</b><span>{w.mode==='devices'?t('仅枚举','List only'):w.mode.toUpperCase()}</span><div><i style={'width:'+w.calls/93*100+'%'}></i><i style={'width:'+w.vha_delta/93*100+'%'}></i></div><strong>{w.calls} / {w.vha_delta}</strong></div>)}
+   <p>{t('9 个窗口 · 12 轮 · 12 次预热 + 360 次计分。全局计数从 50,753 增至 51,125。','9 windows · 12 rounds · 12 warm-ups + 360 scored calls. Global count rose from 50,753 to 51,125.')}</p>
+  </figure>
+  <p>{t('六个计算窗口逐一相符，三个仅枚举窗口的增量均为零。12 轮均答对 30 个样本，3,600 个分类分数与参考的最大误差为 1 个量化单位。INT8 零点为 0，UINT8 为 128。','The six active windows matched individually. All three enumeration controls had zero increments. Each round classified all 30 inputs correctly. The largest error across 3,600 scores was one quantization step. Zero points were 0 for INT8 and 128 for UINT8.')}</p>
+  <details><summary>{t('查看 12 轮编译与计算耗时','Inspect all 12 rounds')}</summary>
+   <div class="magApptableBox"><table><thead><tr>{[t('窗口 / 轮','Window / run'),t('量化','Type'),t('编译','Compile')+' (ms)',t('计算中位数','Median')+' (µs)',t('最大误差','Max error')+' (LSB)'].map(c=><th>{c}</th>)}</tr></thead>
+   <tbody>{main.flatMap(w=>w.results).map(r=><tr><td>{r.window.slice(-2)} / {r.run}</td><td>{r.mode.toUpperCase()}</td><td>{r.compile_ms}</td><td>{r.median_us}</td><td>{r.max_error_lsb}</td></tr>)}</tbody></table></div>
+  </details>
+  <p>{t('两种编码各有六个轮内中位数，再取中位数分别为 2.377 和 2.3225 ms。只计同步 compute，未包含应用启动、建图、编译与执行对象创建。预试的 124 次、截图复测的 62 次及此前调频实验的 936 次均另计。','The median of six round medians was 2.377 ms for INT8 and 2.3225 ms for UINT8. Timing covers synchronous compute only, excluding app launch, graph creation, compilation and execution setup. The 124 preliminary calls, 62 screenshot calls and 936 earlier frequency-test calls are separate.')}</p>
+  <aside>{t('可以确认这张自训小网络有 NPU 参与。中断计数覆盖全机，无法排除驱动内部 CPU 辅助，也不能由此推算 TOPS、节电比例或完整大模型的执行位置。','The evidence supports NPU participation in this classifier. Device-wide interrupts cannot exclude CPU assistance inside the driver or establish peak throughput, energy savings or placement of an entire LLM.')}</aside>
+  <h3>{t('另一款普通应用怎样调用 FIH','A second Android app uses FIH')}</h3>
+  <p>{t('应用无需麦克风或网络权限。languages() 返回 zh-CN 和 en-US。recognizeEnglish() 读取内置 16 kHz 单声道 float32 合成英文音频，按 2,048 字节补齐后交给语音服务。generate() 把返回文本交给 EDGE_ONLY 文本服务。连接、调用和等待回调均计入耗时。','The app requests neither microphone nor network permissions. languages() returned zh-CN and en-US. recognizeEnglish() supplied a padded 16 kHz mono float32 synthetic audio file in 2,048-byte blocks. generate() passed the transcript to the text service with EDGE_ONLY. Times include binding and callbacks.')}</p>
+  <div class="magApptranslation" lang="en">the weather is sunny today <span>→</span> <b lang="zh-CN">今天天气晴朗</b></div>
+  <div class="magApptableBox"><table><thead><tr>{['UTC+8',t('输入','Input'),'ASR (ms)','LLM (ms)','Δ VHA'].map(c=><th>{c}</th>)}</tr></thead>
+  <tbody>{fih.map(w=><tr><td>{w.start_utc8.slice(11,19)}</td><td>{w.mode==='llm'?t('直接给文本','Text only'):w.image?t('语音 · 截图','Speech · screen'):t('语音','Speech')}</td><td>{w.asr_ms||'—'}</td><td>{w.llm_ms.toLocaleString('en-US')}</td><td>{w.vha_delta}</td></tr>)}</tbody></table></div>
+  <p>{t('三次语音识别得到相同句子，四次翻译均返回上方译文。单独输入英文的一次耗时 19.171 秒。当前无法确定波动来自模型驻留、温度还是其他因素。系统服务运行在独立进程，没有断网对照。不能把整个窗口的中断归给 ASR，也不能声称已实现纯离线实时翻译。','All three transcriptions matched and all four translations returned the sentence above. The text-only run took 19.171 seconds. Model residency, temperature and other possible causes remain untested. The service runs separately. We did not isolate network access or ASR interrupts, so offline and real-time behavior remain open.')}</p>
+ </section>
+ <section id="shots">
+  <h2><span>04</span>{t('手机上的复测画面','On-device retests')}</h2>
+  <p>{t('11:01 至 11:02 在同一台解锁的 MA1 上重新运行，由 Android screencap 保存。点开可查看 1080 × 2388 原图。界面上的耗时属于截图这一次。主实验没有混入这些结果。','We reran the apps on the same unlocked MA1 at 11:01–11:02 UTC+8. Open any original 1080 × 2388 Android screencap. These timings belong to the retests and are excluded from the main experiment.')}</p>
+  <div class="magAppshots">{imgs.map((w,i)=><figure><a href={'./assets/'+w.image} target="_blank" rel="noopener"><img width="1080" height="2388" loading="lazy" src={'./assets/'+w.image} alt={shotNames[i]+' · MA1 · '+captions[i]}/><strong>{shotNames[i]} ↗</strong></a><figcaption>{captions[i]}</figcaption></figure>)}</div>
+  <p class="magAppfine">{t('一次采集因前台窗口名称格式不同而中止，未保存图片，未纳入主实验。截图后已卸载临时测试包。','One capture attempt stopped on a foreground-window name mismatch. No image was saved and it was excluded from the main experiment. Temporary apps were removed after capture.')}</p>
+ </section>
+ <section id="github">
+  <h2><span>05</span>{t('GitHub 上找到了什么？','What did GitHub reveal?')}</h2>
+  <p>{t('按库名、类名、模型名和设备名检索，阅读接口、构建文件与示例。没有把下列仓库逐个编译上机。手机执行的是我们编写的测试器、独立 APK、FIH 兼容客户端及系统自带的版本查询。','We searched by library, class, model and device names, then read interface definitions, builds and examples. We did not port these repositories to MA1. On-device work used our test harness, standalone app, FIH client and the installed version query.')}</p>
+  <div class="magApprepos">{refs.map(([name,links,body])=><div><h3>{name}</h3><p>{body}</p><div>{links.map(([href,text])=><a href={href}>{text} ↗</a>)}</div></div>)}</div>
+  <details><summary>{t('展开 18 组 GitHub 查询与文件链接','Explore 18 GitHub searches and matching files')}</summary>
+  <p>{t('数字为本次保留的返回条数。前 17 组每组最多 8 条，最后一组在 Paddle-Lite 中最多 6 条。镜像和同名结果都保留。空结果只表示这次检索没有命中。','Counts reflect the saved results. The first 17 queries returned up to eight files each. The final search was limited to six in Paddle-Lite. Mirrors and namesakes are retained. A zero shows only that this search had no hits.')}</p>
+  {queries.map(q=><details class="magAppquery"><summary>{q.query} · {q.urls.length}</summary>{q.urls.length?q.urls.map(link=><a href={link}>{link.replace('https://github.com/','').replace(/\/blob\/[0-9a-f]{40}/,'')} ↗</a>):<p>{t('未返回匹配文件','No matching files returned')}</p>}</details>)}
+  </details>
+  <h3>{t('工具链还缺什么？','Which tools are still missing?')}</h3>
+  <p><a href="https://meiglink.com/mind/docs/">{t('美格智能下载目录','MeiG’s download index')}</a>{t('列出 UniAi_guidance.zip（3.2 GB）、ai_sdk_V3.0.7z（8.2 GB）和 tflite_and_paddle.zip（26 MB）。',' lists UniAi_guidance.zip (3.2 GB), ai_sdk_V3.0.7z (8.2 GB) and tflite_and_paddle.zip (26 MB). ')}<a href="https://meiglink.com/mind/doc/Unisoc/展锐_AI_SDK_使用教程/">{t('转换教程','Conversion guide')}</a>{t('及',' and ')}<a href="https://meiglink.com/mind/doc/Unisoc/展锐_NPU_AI推理示例项目/">{t('部署示例','deployment example')}</a>{t('展示了用 UniQuant 和 model_convertor 把 ONNX 转成 INT8 .uir 的路线。未下载大型 SDK，版本、许可和普通应用可用性均待核实。尚未找到可核验的 T9100 自有 .unillm 导出工具。',' describe the ONNX → UniQuant → model_convertor → INT8 .uir route. The large SDKs were not downloaded. Matching versions, licensing and Android app access remain open. We found no verified T9100 exporter for custom .unillm files.')}</p>
+ </section>
+ <section id="next">
+  <h2><span>06</span>{t('下一次实机试验要验证什么？','What should the next test establish?')}</h2>
+  <p class="magAppintro">{t('先让同一个 APK 不经重新编译就能更换两套权重，再比较相同任务的 CPU 与 NPU 能耗。','Switch two weight files in the same APK without rebuilding it, then compare CPU and NPU energy on the same task.')}</p>
+  <ol>
+   <li>{t('模型自主更新。把权重从 C++ 数组改成应用私有文件，构造两套对同一输入输出不同的模型。分别和 CPU 参考比对，并保留整图支持检查和零负载对照。','Model updates. Move weights into app-private files. Create two models with different expected outputs on the same inputs. Compare each to CPU references and retain coverage and idle checks.')}</li>
+   <li>{t('业务与能耗。用不同音频、不同文本分别测冷启动与预热。对同一模型做至少三次独立启动，每组至少 100 次推理。用外部功耗仪控制屏幕、USB 供电和温度，报告 p50、p95、每次有效任务净能耗。','Workloads and energy. Separate cold and warm speech and text trials. Compare at least three launches with 100 inferences per group. Control screen, USB power and temperature. Report p50, p95 and incremental energy per successful task using an external meter.')}</li>
+   <li>{t('展锐工具链。核对 Android 15、UniAI 1.0.48 与 NNA DDK 3.14 的转换器和许可。分别验证测试台与普通应用加载 .uir。','UNISOC tooling. Match the converter and licensing to Android 15, UniAI 1.0.48 and NNA DDK 3.14. Test .uir in the testbench and in an ordinary app separately. ')}<a href="https://developer.android.com/ndk/guides/neuralnetworks/migration-guide">{t('Android 15 已弃用 NNAPI','Android 15 deprecated NNAPI')}</a>{t('，产品需要保留后端替换能力。',', so production needs a replaceable backend.')}</li>
+   <li>{t('自有大模型。先测 RMSNorm、RoPE、注意力、MLP 与 KV 缓存，再验证独立权重导出、加载、首 token、持续解码与内存占用。小网络通过不能替代完整模型验收。','Custom LLM. Measure RMSNorm, RoPE, attention, MLP and KV cache, then verify weight export, loading, first token, steady decoding and memory. Full-model validation remains separate.')}</li>
+  </ol>
+ </section>
+ <section id="data">
+  <h2><span>07</span>{t('原始测量数据与复核方法','Measurements and verification')}</h2>
+  <p>{t('下载逐窗口数据，按 window 关联每轮编译和计算结果。JSON 保留每核计数、起止时间及已采集的 APK 和 PNG 的 SHA-256。每个窗口将八核结束值求和，减去八核起始值之和，再与 calls 比较。FIH 链路仅记整个窗口的中断。','Join window and round files by window. The JSON retains per-core counts, timestamps and available SHA-256 values for apps and screenshots. Subtract the sum of eight start values from the end sum and compare with calls. FIH counts cover the entire window.')}</p>
+  <div class="appFiles">{downloads.map(([suffix,label])=><a href={prefix+suffix} download><span>{label}</span><b>{suffix.split('.').at(-1).toUpperCase()} ↓</b></a>)}</div>
+  <p class="magAppfine">{t('公开数据按字段导出，移除设备标识与无关日志。计时仅保存每轮中位数，没有逐次时延分布。未发布固件、厂商库、模型权重或应用安装包。','Published fields omit identifying and unrelated logs. Only round medians were recorded, so individual latency distributions are unavailable. Firmware, vendor libraries, model weights and install packages are excluded.')}</p>
+  <p class="magApprelated"><a href={url('hw05')}>← {t('返回 HW-05 总览','HW-05 overview')}</a>　<a href={url('hw05-uniai')}>{t('同名项目 · 文档问答','Separate project · document QA')} ↗</a></p>
+ </section>
+</article>
+</div>
