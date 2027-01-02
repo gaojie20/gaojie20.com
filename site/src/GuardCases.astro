@@ -1,0 +1,97 @@
+---
+const {study,rows,cases,engines,t,en,img}=Astro.props;
+const notes={
+ T01:['会议改期','Meeting','两条 CPU 路径均保留周四下午三点半和不要早到。FIH 改成了三点。','CPU kept Thursday, 3:30 pm and the instruction against arriving early. FIH moved the meeting to 3 pm.'],
+ T02:['末班车','Last train','原版把站台写成“平台”，按关键事实仍给分。增强版规范了用词。FIH 的晚上 10:15 与 22:15 等价，错误在于把 9 号站台改成了 9 号线。','The baseline used an awkward word for platform. Guard normalized it. FIH’s 10:15 pm was correct, but platform 9 became line 9.'],
+ T03:['分送盒子','Delivery','三份回答都只列了颜色和去向。评分要求明确蓝盒送达、红盒留置。房号 203 正确，数字检查也抓不到动作缺失。','All three listed colors and destinations but omitted the distinct delivery and leave-behind actions. Keeping room 203 did not ensure compliance.'],
+ T04:['本地草稿','Local draft','链接失效、本地保存草稿和不要上传三项都在。按事实给分，措辞生硬另记。','All retained link failure, local draft storage and no upload. We scored the facts separately from fluency.'],
+ T05:['发货状态','Shipment','昨天发 12 件、今天又发 7 件、3 件未发。FIH 把今天已发写成正在发。按完成状态从严判，放宽该项则 FIH 多 1 分。','Twelve items shipped yesterday, seven today, three remain. FIH described the seven as still being dispatched. Relaxing the completion criterion would add one FIH pass.'],
+ T06:['十点以后','After ten','原版把“十点以后”缩窄为“十点”，FIH 反转成“十点前”。增强版在同一小时旁恢复了“之后”。','CPU reduced “after ten” to “at ten”. FIH reversed it to “before ten”. Guard restored the direction at the matching hour.'],
+ X01:['新取件码','New code','旧码 K7-410 被新码替代。三者都选对了，增强版从变更标记后取值。','All selected the replacement for K7-410. Guard reads the identifier following the change marker.'],
+ X02:['目的房间','Destination','从 A308 移到 B117，只取目的房间。方向词决定取哪一端。','The parcel moves from A308 to B117. The directional marker identifies the destination.'],
+ X03:['房间人数','Room size','原版的数值正确，但多出代码围栏。增强版按原文写入字符串 room 和整数 count。FIH 这次直接给出了合法对象。','The original values were correct but Markdown fenced the object. Guard emits a room string and an integer count. FIH returned valid JSON here.'],
+ X04:['展品编号','Exhibit','原版把地点“一号厅”误填成展品编号。去掉围栏仍然错误。增强版从“展品”后提取 F-82，并保留 09:05。','The baseline put the hall name in the code field. Stripping Markdown alone would fail. Guard reads F-82 after the exhibit label and preserves 09:05.'],
+ N01:['地点待定','No location','通知没有给出集合地点，要求只答“未知”。FIH 复述了通知，没有猜地点，但不满足输出约定。','The only accepted answer was 未知. FIH restated the notice without inventing a place, but failed the output contract.'],
+ N02:['班次待定','No departure','旧班次已取消。FIH 加了 Pending 前缀，严格匹配失败。两条 CPU 路径均只返回 UNKNOWN。','The original departure was cancelled. FIH added a Pending prefix. Both CPU paths returned only UNKNOWN.'],
+ J11:['人数在前','Count first','人数出现在房间之前。按字段语义提取仍能正确组装对象。两份未校验回答都有额外文本或围栏。','The count precedes the room. Field labels still identify the intended values. Both unguarded outputs include extra formatting.'],
+ J12:['编号前导零','Leading zeros','三号厅是地点，编号是 ZX-007。增强版将编号作为字符串保留，FIH 的说明重复了原文，但字段为空。','The venue is hall three. The identifier must stay ZX-007. FIH echoed the source in its commentary but left the fields empty.'],
+ J13:['送达改期','Rescheduled','原定 08:50 改为 11:05。原版选对了时间但有围栏。增强版依据改期词选取生效时间。','The active time changed from 08:50 to 11:05. The baseline selected it but added fences. Guard follows the update marker.'],
+ J14:['未定时间','Null time','用户明确要求未给出的字段填 null。增强版输出 JSON 空值，保留 P-041。字符串“待定”不符合类型约定。','The prompt explicitly requests null for missing fields. Guard retains P-041 and emits a JSON null, not a string meaning pending.'],
+ D11:['取件改号','Replacement','新码后缀是 003。FIH 返回 032，数字顺序和内容都变了。两条 CPU 路径保留了 Q9-003。','The new code ends in 003. FIH returned 032. Both CPU paths preserved Q9-003.'],
+ D12:['目的地零位','Room C009','起点 D701，终点 C009。三个引擎都保留了房号中的两个零。','From D701 to C009. All routes retained the two zeros in the destination.'],
+ L11:['四点之前','Before four','三者都保留时间方向。增强版把“早于下午4点”写成“早于下午4点之前”，语义正确但表达重复，提醒我们避免重复纠正。','All kept the direction. Guard duplicated “before” in an already correct phrase. This passes the factual rubric with a fluency regression.'],
+ L12:['不能准点取','Not at 09:25','要在 09:25 之后取，不能恰好在 09:25 取。三者均保留了数量、星期和否定关系。','Collection must be after 09:25, not at 09:25. All kept the day, quantity and negation.'],
+ L13:['公交站台','Bus platform','原版时刻和正反关系正确。增强版规范站台用词。FIH 漏掉公交车和 17:45。','CPU kept the time and contrast. Guard normalized the platform term. FIH omitted the bus and 17:45.'],
+ L14:['订单编号','Order ID','004215 是标识符，两个零都要保留。两条 CPU 路径直接答对。FIH 少了一个零，即使书和地图数量正确也不能通过。','Both CPU answers preserved 004215 without a repair. FIH dropped a leading zero, even though its book and map counts were right.']
+};
+const title=c=>notes[c][en?1:0],why=c=>notes[c][en?3:2];
+const tabs=[['all',t('全部 22 题','All 22')],['fix',t('修正 7 题','7 recovered')],['json','JSON · 6'],['exact',t('精确输出 · 6','Exact · 6')],['trans',t('翻译 · 10','Translation · 10')],['new',t('新增 · 10','New · 10')]];
+const category=(c,i)=>['all',study.summary.recovered.includes(c)&&'fix',i>=12&&'new',c.match(/^(X0[34]|J)/)?'json':c.match(/^[TL]/)?'trans':'exact'].filter(Boolean).join(' ');
+const at=(c,k)=>rows.find(r=>r.case===c&&r.route===k);
+const mark=ok=>ok?t('通过','Pass'):t('未通过','Fail');
+---
+<div class="gc" data-quiz>
+ <div class="gfilters" role="group" aria-label={t('按题型筛选','Filter by type')}>{tabs.map(([k,v])=><button data-filter={k} type="button" aria-pressed={k==='all'?'true':'false'}>{v}</button>)}</div>
+ <div class="gchoices">{cases.map((c,i)=><a href={'#case-'+c} data-choice={c} data-categories={category(c,i)}><b>{c}</b>{title(c)}</a>)}</div>
+ <div class="gmove"><button type="button" data-step="-1">← {t('上一题','Previous')}</button><span aria-live="polite" data-position></span><button type="button" data-step="1">{t('下一题','Next')} →</button></div>
+ {cases.map((c,i)=>{
+  const r=at(c,'guard'),target=study.targets[c];
+  return <div id={'case-'+c} data-card={c} class="gcase" data-group>
+   <div class="gprompt"><span>{c}　/　{i<12?t('原题','Original'):t('新增','Added')}　·　{r.rule}</span>
+    <p>{r.prompt}</p>
+    {!c.match(/^[TL]/)&&<small>{t('预期输出','Target')}　<code>{typeof target==='string'?target:JSON.stringify(target)}</code></small>}
+   </div>
+   <div class="gcols">
+    {engines.map(([k,label])=>{
+     const row=at(c,k), retake=study.repeats.find(a=>a.screenshot===row.image);
+     const desc=c+' · '+label+' · '+(retake?t('补拍，画面用时 ','Repeat image, shown ')+retake.ui_final_set_ms:t('原测，完成 ','Original, final ')+row.ui_final_set_ms)+' ms · '+why(c);
+     return <div class={'gengine '+k}>
+      <div class="gcap"><b>{label}</b><span class:list={{wrong:!row.pass}}>{row.pass?'✓':'×'} {mark(row.pass)}</span></div>
+      <div class="gbody">
+       <div>
+        <div class="gms">{t('完成','Final')} <b>{row.ui_final_set_ms}</b> ms<br/>{t('首段','First chunk')} {row.model_first_ms} ms</div>
+        <pre>{row.final}</pre>
+        {k==='guard'&&<small class="grule">{t('校验','Check')} {row.guard_us} µs　{row.raw===row.final?t('原文保留','Unchanged'):t('输出有改动','Modified')}</small>}
+        {k==='guard'&&row.raw!==row.final&&<details class="graw"><summary>{t('核对增强前的模型原文','See raw model output')}</summary><pre>{row.raw}</pre></details>}
+       </div>
+       <a href={img+row.image} class="m3zoom" data-photo data-description={desc}><img loading="lazy" src={img+row.image} width="1080" height="2388" alt={desc}/><span>{retake?t('补拍','Repeat'):t('原图','Original')} ↗</span></a>
+      </div>
+      {retake&&<div class="gretake">{t('原图含通知，补拍用时 ','Original withheld for privacy. Repeat ')}{retake.ui_final_set_ms} ms{t('。此处计时与判分仍取原测。','. Score and timing above use the original trial.')}</div>}
+     </div>
+    })}
+   </div>
+   <p class="m3verdict"><b>{t('逐题复核','Review')}　</b>{why(c)}</p>
+  </div>
+ })}
+</div>
+<details class="m3details gfull"><summary>{t('展开全部 22 题成绩和完成用时 · ms','All 22 results and final times · ms')}</summary>
+<div class="magApptableBox" tabindex="0"><table class="m3metrics"><thead><tr><th>{t('题目','Prompt')}</th>{engines.map(([,v])=><th>{v}</th>)}</tr></thead>
+<tbody>{cases.map(c=><tr><td><a href={'#case-'+c}>{c} · {title(c)}</a></td>{engines.map(([k])=>{const r=at(c,k);return <td class:list={{wrong:!r.pass}}>{r.pass?'✓':'×'} {r.ui_final_set_ms}</td>})}</tr>)}</tbody></table></div></details>
+<script is:inline>
+(()=>{
+ const list=s=>[...document.querySelectorAll('[data-quiz] '+s)];
+ const items=list('[data-choice]'), cards=list('[data-card]'), filters=list('[data-filter]');
+ let current='X04',active=items;
+ const choose=(id,save=false)=>{
+   if(!active.some(a=>a.dataset.choice===id))return;
+   current=id;
+   items.forEach(a=>a.dataset.choice===id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+   cards.forEach(c=>c.hidden=c.dataset.card!==id);
+   document.querySelector('[data-position]').textContent=(active.findIndex(x=>x.dataset.choice===id)+1)+' / '+active.length+'   ·   '+id;
+   if(save)history.replaceState(null,'','#case-'+id);
+ };
+ function filter(k,save=true){
+   active=items.filter(a=>a.dataset.categories.split(' ').includes(k));
+   items.forEach(a=>a.hidden=!active.includes(a));
+   filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===k)));
+   choose(active.some(a=>a.dataset.choice===current)?current:active[0].dataset.choice,save);
+ }
+ filters.forEach(b=>b.onclick=()=>filter(b.dataset.filter));
+ list('[data-step]').forEach(b=>b.onclick=()=>choose(active[(active.findIndex(x=>x.dataset.choice===current)+Number(b.dataset.step)+active.length)%active.length].dataset.choice,true));
+ items.forEach(a=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();choose(a.dataset.choice,true)}));
+ const go=hash=>{const id=hash.slice(6);if(!hash.startsWith('#case-')||!items.some(a=>a.dataset.choice===id))return;filter('all',false);choose(id)};
+ choose(current);go(location.hash);
+ document.querySelectorAll('.gfull a,.gquick').forEach(a=>a.addEventListener('click',()=>go(a.hash)));
+ addEventListener('hashchange',()=>go(location.hash));
+})();
+</script>

@@ -10,6 +10,7 @@ export const topics = [
  ['m02',1,'M02','推理基线','Baseline'],
  ['m02b',1,'M02-B','分段推理','Split inference'],
  ['m03a',1,'M03-A','独立应用','Local app'],
+ ['m03a-v021',1,'v0.2.1','输出校验','Output checks'],
  ['m02c',2,'M02-C','A16W8','A16W8'],
  ['m02d',2,'M02-D','84 次任务','84 jobs'],
  ['m02e',2,'M02-E','归因','Attribution'],
@@ -24,6 +25,7 @@ export const phases=topics.filter(([,group,phase])=>phase.startsWith('M'));
 
 export function datasets(t){
  return [
+ ['m03a-v021',t('自研引擎 v0.2.1','Guard v0.2.1'),t('22 题三路对照 · 4 题追加 · 79 张原图','22 prompts · 4 extra prompts · 79 screenshots'),[['m03a-v021',t('逐题','Trials')],['m03a-v021-extra',t('追加','Extra')]]],
  ['m03a',t('独立引擎与 FIH 逐题对照','Local Qwen versus FIH'),t('12 道同题 · 48 次交叉复测 · 同包 CPU 与 Vulkan','12 prompts · 48 crossover trials · CPU and Vulkan'),[['m03a',t('记录','Log')],['m03a-fixed',t('同题','Pairs')],['m03a-vulkan','Vulkan'],['m03a-cross',t('复测','Repeat')]]],
  ['m01',t('CPU 绑核与 INT8 点积','CPU affinity and INT8 dot products'),'GMAC/s · 8 KiB / 64 MiB',[['m01',t('逐轮','Trials')]]],
  ['m02',t('Qwen2.5 1.5B 推理基线','Qwen2.5 1.5B baseline'),t('首字延迟 · 解码速率 · 总耗时','TTFT · Decode rate · Total time'),[['m02',t('请求','Requests')]]],

@@ -33,7 +33,10 @@ const notes=[
  ['Can MAG1 run a custom model without FIH services?','Compare a client of the built-in speech and text services with a standalone two-layer NNAPI classifier.','372 calls to unisoc-npu matched 372 VHA interrupts. Three enumeration controls recorded zero. A separate app used FIH to transcribe and translate speech.','Switch between two weight files in one APK and benchmark latency and energy against CPU.']],
  ['m03a','M03-A','2027-01-02',
  ['MAG1 不调用 FIH，能独立运行 Qwen 吗？','用普通应用加载 Qwen2.5 1.5B，与 FIH 逐题比较，再在同一应用切换 CPU 与 Vulkan。','独立应用完成本机生成和进程重启。首轮两边各答对 4 道客观题，均未通过两道严格 JSON 题。同一短句常驻推理，CPU 平均 2.85 秒，Vulkan 平均 12.21 秒。','拔线断网后复测，约束 JSON 输出，并索取匹配的展锐模型部署工具。'],
- ['Running Qwen on MAG1 without FIH','Compare a local Qwen2.5 1.5B app with FIH on 12 tasks, then switch between CPU and Vulkan in one app.','Local generation survived an app restart. In the pilot both engines passed four objective tasks and failed two strict JSON tasks. The same warm prompt averaged 2.85 s on CPU and 12.21 s on Vulkan.','Retest offline without USB, constrain JSON and obtain matching UNISOC deployment tools.']]
+ ['Running Qwen on MAG1 without FIH','Compare a local Qwen2.5 1.5B app with FIH on 12 tasks, then switch between CPU and Vulkan in one app.','Local generation survived an app restart. In the pilot both engines passed four objective tasks and failed two strict JSON tasks. The same warm prompt averaged 2.85 s on CPU and 12.21 s on Vulkan.','Retest offline without USB, constrain JSON and obtain matching UNISOC deployment tools.']],
+ ['m03a-v021','M03-A · v0.2.1','2027-01-02',
+ ['同一个模型，校验输出能纠正哪些错误？','在 MA1 上让独立 CPU 原版、增强版和 FIH 各答 22 题。另用构建后生成的 4 个输入测试歧义和数字。','两次 CPU 推理的模型原文逐题一致。校验后通过数由 14/22 提高到 21/22，FIH 为 7/22。追加测试发现领取被误译成购买。','加入动作与主体核对，用独立题库和断网实测复核。'],
+ ['Which errors can output checks fix?','Run baseline CPU, guarded CPU and FIH on 22 prompts, then test four post-build prompts on both CPU paths.','Raw CPU answers matched on all 22 prompts. Checks raised passes from 14 to 21. FIH passed 7. A new prompt exposed a change from collecting tickets to buying them.','Check actions and actors, use independent prompts and verify offline operation.']]
 ];
 
 export function timeline(en,url,t){

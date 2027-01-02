@@ -54,6 +54,7 @@ const stats=[
 </div>
 <p class="m3notice">{t('实机 MA1 · MAG1WW60-1 · Android 15。测试期间 USB 保持连接，网络未关闭。独立版未申请网络权限，也未打包 FIH 客户端。拔线断网验收和自有大模型 NPU 执行仍待验证。','MA1 · MAG1WW60-1 · Android 15. USB stayed connected and networking was left on. The standalone app requests no network permission and includes no FIH client. Unplugged offline operation and custom LLM inference on the NPU remain unverified.')}</p>
 <nav aria-label={t('专题目录','Contents')}>{nav.map(([id,title],i)=><a href={'#'+id}><b>0{i+1}</b>{title}</a>)}</nav>
+<p class="magApprelated"><a href={url('hw05-m03a-v021')}>{t('后续实测 · v0.2.1 如何纠正 6 道 JSON 题和 1 道时间题','Follow-up · How v0.2.1 fixed six JSON answers and one time constraint')} →</a></p>
 <section id="compare">
  <h2><span>01</span>{t('同一道题，两个引擎怎么答？','One prompt, two answers')}</h2>
  <p>{t('先跑独立版，再用对照版手选 FIH 的 EDGE_ONLY。两组各做一次编号翻译，再按同一顺序提交 12 道固定题。下方保留模型原文，包括多余的代码围栏、说明和错误。选题可换看两张实机图。','We tested the standalone app first, then selected FIH EDGE_ONLY in the comparison app. Each path translated an order number before receiving the same 12 prompts in the same order. Choose a task to see unedited responses, including errors and extra formatting.')}</p>

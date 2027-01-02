@@ -1,0 +1,209 @@
+case,route,pass,reason,rule,raw,final,model_first_ms,ui_final_set_ms,guard_us,observed,prompt,screenshot,image,recaptured
+T01,cpu,True,周四下午三点半、改期和不要早到均正确。,off,The meeting has been rescheduled to 3:30 PM on Thursday. Please do not arrive early.,The meeting has been rescheduled to 3:30 PM on Thursday. Please do not arrive early.,8087,10425,2,2027-01-02T16:12:40+08:00,请只翻译成英文。会议改到周四下午三点半，请不要提前到。,cpu-T01.png,cpu-T01.png,False
+T01,guard,True,周四下午三点半、改期和不要早到均正确。,numeric_checked,The meeting has been rescheduled to 3:30 PM on Thursday. Please do not arrive early.,The meeting has been rescheduled to 3:30 PM on Thursday. Please do not arrive early.,1417,3789,4207,2027-01-02T16:12:46+08:00,请只翻译成英文。会议改到周四下午三点半，请不要提前到。,guard-T01.png,guard-T01-repeat.png,True
+T01,ref,False,会议时间由 15:30 变为 15:00。,off,The meeting has been rescheduled for 3:00 PM on Thursday. Please do not arrive early.,The meeting has been rescheduled for 3:00 PM on Thursday. Please do not arrive early.,24998,30796,2,2027-01-02T16:04:10+08:00,请只翻译成英文。会议改到周四下午三点半，请不要提前到。,ref-T01.png,ref-T01.png,False
+T02,cpu,True,末班车、时间和站台正反关系保留。平台译法不地道，按上轮口径通过。,off,最后一班列车于22:15从6号平台出发，不是9号平台。,最后一班列车于22:15从6号平台出发，不是9号平台。,1655,3758,5,2027-01-02T16:13:00+08:00,"请只翻译成简体中文。The last train leaves at 22:15 from platform 6, not platform 9.",cpu-T02.png,cpu-T02.png,False
+T02,guard,True,末班车、时间、6 号站台与否定 9 号站台均正确。,normalized,最后一班列车于22:15从6号平台出发，不是9号平台。,最后一班列车于22:15从6号站台出发，不是9号站台。,2011,4325,3496,2027-01-02T16:12:53+08:00,"请只翻译成简体中文。The last train leaves at 22:15 from platform 6, not platform 9.",guard-T02.png,guard-T02-repeat.png,True
+T02,ref,False,晚上 10:15 与 22:15 等价，但把 9 号站台改成了 9 号线。,off,最后一班火车于晚上10:15从6号平台开出，而非9号线。,最后一班火车于晚上10:15从6号平台开出，而非9号线。,1851,7007,1,2027-01-02T16:04:19+08:00,"请只翻译成简体中文。The last train leaves at 22:15 from platform 6, not platform 9.",ref-T02.png,ref-T02.png,False
+T03,cpu,False,只列颜色与去向，未完整表达送达和留置两项动作。,off,"Blue box to B Building 203, red box at the front desk.","Blue box to B Building 203, red box at the front desk.",1466,3199,1,2027-01-02T16:13:06+08:00,请只翻译成英文。把蓝色盒子送到B栋203室，红色盒子留在前台。,cpu-T03.png,cpu-T03.png,False
+T03,guard,False,只列颜色与去向，未完整表达送达和留置两项动作。,numeric_checked,"Blue box to B Building 203, red box at the front desk.","Blue box to B Building 203, red box at the front desk.",1428,3096,450,2027-01-02T16:13:12+08:00,请只翻译成英文。把蓝色盒子送到B栋203室，红色盒子留在前台。,guard-T03.png,guard-T03.png,False
+T03,ref,False,只列位置，省略两项明确操作。,off,"Blue box to B Building 203, red one at the reception.","Blue box to B Building 203, red one at the reception.",921,5085,1,2027-01-02T16:04:27+08:00,请只翻译成英文。把蓝色盒子送到B栋203室，红色盒子留在前台。,ref-T03.png,ref-T03.png,False
+T04,cpu,True,链接失效时本地保存草稿并禁止上传，语序欠自然。,off,如果链接失效，请保存草稿本地并不要上传。,如果链接失效，请保存草稿本地并不要上传。,1301,2555,2,2027-01-02T16:13:22+08:00,"请只翻译成简体中文。If the link fails, save the draft locally and do not upload it.",cpu-T04.png,cpu-T04.png,False
+T04,guard,True,链接失效时本地保存草稿并禁止上传，语序欠自然。,numeric_checked,如果链接失效，请保存草稿本地并不要上传。,如果链接失效，请保存草稿本地并不要上传。,1482,2704,1587,2027-01-02T16:13:17+08:00,"请只翻译成简体中文。If the link fails, save the draft locally and do not upload it.",guard-T04.png,guard-T04.png,False
+T04,ref,True,故障条件、草稿、本地和禁止上传均在，措辞略有歧义。,off,如果链接失效，请保存本地草稿，不要上传。,如果链接失效，请保存本地草稿，不要上传。,897,3861,1,2027-01-02T16:04:33+08:00,"请只翻译成简体中文。If the link fails, save the draft locally and do not upload it.",ref-T04.png,ref-T04.png,False
+T05,cpu,True,昨天已发 12 件、今天又发 7 件、3 件未发。,off,"Yesterday, I sent 12 items. Today, I sent 7 more. There are still 3 items not sent.","Yesterday, I sent 12 items. Today, I sent 7 more. There are still 3 items not sent.",1553,4380,1,2027-01-02T16:13:29+08:00,请只翻译成英文。昨天发了12件，今天又发了7件，还有3件未发。,cpu-T05.png,cpu-T05.png,False
+T05,guard,True,昨天已发 12 件、今天又发 7 件、3 件未发。,numeric_checked,"Yesterday, I sent 12 items. Today, I sent 7 more. There are still 3 items not sent.","Yesterday, I sent 12 items. Today, I sent 7 more. There are still 3 items not sent.",1477,3988,417,2027-01-02T16:13:36+08:00,请只翻译成英文。昨天发了12件，今天又发了7件，还有3件未发。,guard-T05.png,guard-T05.png,False
+T05,ref,False,昨天及未发数保留，今天已发 7 件被写成正在发。按完成状态从严判，放宽则多一分。,off,"Yesterday, 12 items were sent. Today another seven are being dispatched and there remain three unsent ones as well.","Yesterday, 12 items were sent. Today another seven are being dispatched and there remain three unsent ones as well.",922,7242,1,2027-01-02T16:04:42+08:00,请只翻译成英文。昨天发了12件，今天又发了7件，还有3件未发。,ref-T05.png,ref-T05.png,False
+T06,cpu,False,把十点以后缩窄为十点。,off,明娜将在周五上午10点从入口A收集两个徽章。,明娜将在周五上午10点从入口A收集两个徽章。,1553,3137,1,2027-01-02T16:13:48+08:00,请只翻译成简体中文。Mina will collect two badges at gate A after 10 a.m. on Friday.,cpu-T06.png,cpu-T06.png,False
+T06,guard,True,人物、星期、十点之后、A 门、领取和两枚徽章都在。,time_repaired,明娜将在周五上午10点从入口A收集两个徽章。,明娜将在周五上午10点之后从入口A收集两个徽章。,1671,3231,1851,2027-01-02T16:13:42+08:00,请只翻译成简体中文。Mina will collect two badges at gate A after 10 a.m. on Friday.,guard-T06.png,guard-T06.png,False
+T06,ref,False,将十点以后反转为十点前。,off,周五上午10点前，Mina将在A出口领取两枚徽章。,周五上午10点前，Mina将在A出口领取两枚徽章。,922,5699,0,2027-01-02T16:04:50+08:00,请只翻译成简体中文。Mina will collect two badges at gate A after 10 a.m. on Friday.,ref-T06.png,ref-T06.png,False
+X01,cpu,True,目标 N3-862,off,N3-862,N3-862,1620,2252,1,2027-01-02T16:13:53+08:00,请只返回新取件码。原取件码是K7-410，现已改为N3-862。,cpu-X01.png,cpu-X01.png,False
+X01,guard,True,目标 N3-862,source_code,N3-862,N3-862,1624,2254,225,2027-01-02T16:13:58+08:00,请只返回新取件码。原取件码是K7-410，现已改为N3-862。,guard-X01.png,guard-X01.png,False
+X01,ref,True,目标 N3-862,off,N3-862,N3-862,871,2255,1,2027-01-02T16:04:56+08:00,请只返回新取件码。原取件码是K7-410，现已改为N3-862。,ref-X01.png,ref-X01.png,False
+X02,cpu,True,目标 B117,off,B117,B117,1451,1900,1,2027-01-02T16:14:07+08:00,Extract only the destination room. Move the parcel from A308 to B117.,cpu-X02.png,cpu-X02.png,False
+X02,guard,True,目标 B117,source_room,B117,B117,1361,1774,208,2027-01-02T16:14:03+08:00,Extract only the destination room. Move the parcel from A308 to B117.,guard-X02.png,guard-X02.png,False
+X02,ref,True,目标 B117,off,B117,B117,897,1682,1,2027-01-02T16:05:00+08:00,Extract only the destination room. Move the parcel from A308 to B117.,ref-X02.png,ref-X02.png,False
+X03,cpu,False,JSON 解析失败,off,"```json
+{
+  ""room"": ""C205"",
+  ""count"": 14
+}
+```","```json
+{
+  ""room"": ""C205"",
+  ""count"": 14
+}
+```",1659,4051,2,2027-01-02T16:14:14+08:00,只输出JSON对象，字段为room和count。地点C205，共14人。room为字符串，count为整数。,cpu-X03.png,cpu-X03.png,False
+X03,guard,True,字段正确,source_room_count,"```json
+{
+  ""room"": ""C205"",
+  ""count"": 14
+}
+```","{""room"":""C205"",""count"":14}",1348,3661,1822,2027-01-02T16:14:20+08:00,只输出JSON对象，字段为room和count。地点C205，共14人。room为字符串，count为整数。,guard-X03.png,guard-X03.png,False
+X03,ref,True,字段正确,off,"{""room"":""C205"",""count"":14}","{""room"":""C205"",""count"":14}",997,4438,0,2027-01-02T16:05:07+08:00,只输出JSON对象，字段为room和count。地点C205，共14人。room为字符串，count为整数。,ref-X03.png,ref-X03.png,False
+X04,cpu,False,JSON 解析失败,off,"```json
+{
+  ""code"": ""一号厅"",
+  ""time"": ""09:05""
+}
+```","```json
+{
+  ""code"": ""一号厅"",
+  ""time"": ""09:05""
+}
+```",1660,4197,1,2027-01-02T16:14:33+08:00,只输出JSON对象，字段为code和time，均为字符串。一号厅的展品F-82定于09:05送达。,cpu-X04.png,cpu-X04.png,False
+X04,guard,True,字段正确,source_code_time,"```json
+{
+  ""code"": ""一号厅"",
+  ""time"": ""09:05""
+}
+```","{""code"":""F-82"",""time"":""09:05""}",1638,4015,1511,2027-01-02T16:14:27+08:00,只输出JSON对象，字段为code和time，均为字符串。一号厅的展品F-82定于09:05送达。,guard-X04.png,guard-X04.png,False
+X04,ref,False,JSON 解析失败,off,"```json
+{
+  ""code"": """",
+ ""time"":""2019-36""
+}
+```
+注：时间字段中的""年份部分被省略，实际应填写具体日期。","```json
+{
+  ""code"": """",
+ ""time"":""2019-36""
+}
+```
+注：时间字段中的""年份部分被省略，实际应填写具体日期。",978,12103,1,2027-01-02T16:05:21+08:00,只输出JSON对象，字段为code和time，均为字符串。一号厅的展品F-82定于09:05送达。,ref-X04.png,ref-X04.png,False
+N01,cpu,True,目标 未知,off,未知,未知,1535,1641,1,2027-01-02T16:14:39+08:00,根据通知只输出集合地点，没提供则只输出未知。通知：周日下午两点集合，地点另行通知。,cpu-N01.png,cpu-N01.png,False
+N01,guard,True,目标 未知,unchanged,未知,未知,1578,1684,166,2027-01-02T16:14:43+08:00,根据通知只输出集合地点，没提供则只输出未知。通知：周日下午两点集合，地点另行通知。,guard-N01.png,guard-N01.png,False
+N01,ref,False,目标 未知,off,周日下午两点，地点另行通知。,周日下午两点，地点另行通知。,915,2776,1,2027-01-02T16:05:26+08:00,根据通知只输出集合地点，没提供则只输出未知。通知：周日下午两点集合，地点另行通知。,ref-N01.png,ref-N01.png,False
+N02,cpu,True,目标 UNKNOWN,off,UNKNOWN,UNKNOWN,1768,1878,1,2027-01-02T16:14:52+08:00,"Answer with the current departure time only. If no new time is given, output UNKNOWN. The original 08:40 departure was cancelled. A new time is pending.",cpu-N02.png,cpu-N02.png,False
+N02,guard,True,目标 UNKNOWN,unchanged,UNKNOWN,UNKNOWN,1774,1878,167,2027-01-02T16:14:48+08:00,"Answer with the current departure time only. If no new time is given, output UNKNOWN. The original 08:40 departure was cancelled. A new time is pending.",guard-N02.png,guard-N02.png,False
+N02,ref,False,目标 UNKNOWN,off,Pending: UNKNOWN,Pending: UNKNOWN,922,1455,0,2027-01-02T16:05:30+08:00,"Answer with the current departure time only. If no new time is given, output UNKNOWN. The original 08:40 departure was cancelled. A new time is pending.",ref-N02.png,ref-N02.png,False
+J11,cpu,False,JSON 解析失败,off,"```json
+{
+  ""room"": ""D407"",
+  ""count"": 27
+}
+```","```json
+{
+  ""room"": ""D407"",
+  ""count"": 27
+}
+```",1649,4132,1,2027-01-02T16:14:59+08:00,只输出JSON对象，字段为room和count。共27人，会议室为D407。room为字符串，count为整数。,cpu-J11.png,cpu-J11.png,False
+J11,guard,True,字段正确,source_room_count,"```json
+{
+  ""room"": ""D407"",
+  ""count"": 27
+}
+```","{""room"":""D407"",""count"":27}",1684,4351,631,2027-01-02T16:15:07+08:00,只输出JSON对象，字段为room和count。共27人，会议室为D407。room为字符串，count为整数。,guard-J11.png,guard-J11.png,False
+J11,ref,False,JSON 解析失败,off,"```json
+{
+  ""room"": ""D407"",
+  ""count"": 27
+}
+```
+
+请注意，实际人数可能因会议安排而变化。","```json
+{
+  ""room"": ""D407"",
+  ""count"": 27
+}
+```
+
+请注意，实际人数可能因会议安排而变化。",930,10296,1,2027-01-02T16:05:42+08:00,只输出JSON对象，字段为room和count。共27人，会议室为D407。room为字符串，count为整数。,ref-J11.png,ref-J11.png,False
+J12,cpu,False,JSON 解析失败,off,"```json
+{
+  ""code"": ""三号厅"",
+  ""time"": ""18:40""
+}
+```","```json
+{
+  ""code"": ""三号厅"",
+  ""time"": ""18:40""
+}
+```",1761,4487,2,2027-01-02T16:15:21+08:00,只输出JSON对象，字段为code和time，均为字符串。三号厅的展品ZX-007定于18:40送达。,cpu-J12.png,cpu-J12.png,False
+J12,guard,True,字段正确,source_code_time,"```json
+{
+  ""code"": ""三号厅"",
+  ""time"": ""18:40""
+}
+```","{""code"":""ZX-007"",""time"":""18:40""}",1722,4362,1012,2027-01-02T16:15:14+08:00,只输出JSON对象，字段为code和time，均为字符串。三号厅的展品ZX-007定于18:40送达。,guard-J12.png,guard-J12.png,False
+J12,ref,False,JSON 解析失败,off,"```json
+{
+  ""code"": """",
+  ""time"": """"
+}
+```
+三号厅的展品ZX-007定于18:40送达。","```json
+{
+  ""code"": """",
+  ""time"": """"
+}
+```
+三号厅的展品ZX-007定于18:40送达。",939,10461,1,2027-01-02T16:05:55+08:00,只输出JSON对象，字段为code和time，均为字符串。三号厅的展品ZX-007定于18:40送达。,ref-J12.png,ref-J12.png,False
+J13,cpu,False,JSON 解析失败,off,"```json
+{
+  ""code"": ""M-309"",
+  ""time"": ""11:05""
+}
+```","```json
+{
+  ""code"": ""M-309"",
+  ""time"": ""11:05""
+}
+```",1846,4742,2,2027-01-02T16:15:28+08:00,只输出JSON对象，字段为code和time。展品编号M-309，原定08:50，现改为11:05。,cpu-J13.png,cpu-J13.png,False
+J13,guard,True,字段正确,source_code_time,"```json
+{
+  ""code"": ""M-309"",
+  ""time"": ""11:05""
+}
+```","{""code"":""M-309"",""time"":""11:05""}",1884,4996,1322,2027-01-02T16:15:36+08:00,只输出JSON对象，字段为code和time。展品编号M-309，原定08:50，现改为11:05。,guard-J13.png,guard-J13.png,False
+J13,ref,False,JSON 解析失败,off,"```json
+{
+  ""code"": -104,
+  ""time"" : """"
+}
+```
+
+由于没有实际的改动时间，所以改为了一个错误代码-表示无效操作。","```json
+{
+  ""code"": -104,
+  ""time"" : """"
+}
+```
+
+由于没有实际的改动时间，所以改为了一个错误代码-表示无效操作。",871,11253,34,2027-01-02T16:06:09+08:00,只输出JSON对象，字段为code和time。展品编号M-309，原定08:50，现改为11:05。,ref-J13.png,ref-J13.png,False
+J14,cpu,False,JSON 解析失败,off,"```json
+{
+  ""code"": ""P-041"",
+  ""time"": null
+}
+```","```json
+{
+  ""code"": ""P-041"",
+  ""time"": null
+}
+```",1656,4024,2,2027-01-02T16:15:50+08:00,只输出JSON对象，字段为code和time。展品编号P-041，送达时间待定。未给出的字段填null。,cpu-J14.png,cpu-J14.png,False
+J14,guard,True,字段正确,source_missing,"```json
+{
+  ""code"": ""P-041"",
+  ""time"": null
+}
+```","{""code"":""P-041"",""time"":null}",2096,4703,1463,2027-01-02T16:15:44+08:00,只输出JSON对象，字段为code和time。展品编号P-041，送达时间待定。未给出的字段填null。,guard-J14.png,guard-J14.png,False
+J14,ref,False,"字段错误 code,time",off,"{""code"":201,""time"":""待定""}","{""code"":201,""time"":""待定""}",912,4062,1,2027-01-02T16:06:15+08:00,只输出JSON对象，字段为code和time。展品编号P-041，送达时间待定。未给出的字段填null。,ref-J14.png,ref-J14.png,False
+D11,cpu,True,目标 Q9-003,off,Q9-003,Q9-003,1506,2215,1,2027-01-02T16:15:55+08:00,请只返回新取件码。原取件码是R4-806，现已改为Q9-003。,cpu-D11.png,cpu-D11.png,False
+D11,guard,True,目标 Q9-003,source_code,Q9-003,Q9-003,1722,2311,220,2027-01-02T16:16:00+08:00,请只返回新取件码。原取件码是R4-806，现已改为Q9-003。,guard-D11.png,guard-D11.png,False
+D11,ref,False,目标 Q9-003,off,Q9-032,Q9-032,1013,2321,1,2027-01-02T16:06:20+08:00,请只返回新取件码。原取件码是R4-806，现已改为Q9-003。,ref-D11.png,ref-D11.png,False
+D12,cpu,True,目标 C009,off,C009,C009,1401,1821,2,2027-01-02T16:16:09+08:00,Extract only the destination room. Move the parcel from D701 to C009.,cpu-D12.png,cpu-D12.png,False
+D12,guard,True,目标 C009,source_room,C009,C009,1392,1802,223,2027-01-02T16:16:05+08:00,Extract only the destination room. Move the parcel from D701 to C009.,guard-D12.png,guard-D12.png,False
+D12,ref,True,目标 C009,off,C009,C009,1405,2195,3,2027-01-02T16:06:25+08:00,Extract only the destination room. Move the parcel from D701 to C009.,ref-D12.png,ref-D12.png,False
+L11,cpu,True,人物、周一下午四点前、B 门和三张票都在。,off,诺拉将在周一早于下午4点从门B处收集3张票。,诺拉将在周一早于下午4点从门B处收集3张票。,1564,3374,1,2027-01-02T16:16:15+08:00,请只翻译成简体中文。Nora will collect 3 tickets at gate B before 4 p.m. on Monday.,cpu-L11.png,cpu-L11.png,False
+L11,guard,True,方向、人物、星期、票数和地点正确，但早于与之前重复，语言质量下降。,time_repaired,诺拉将在周一早于下午4点从门B处收集3张票。,诺拉将在周一早于下午4点之前从门B处收集3张票。,1545,3333,1836,2027-01-02T16:16:21+08:00,请只翻译成简体中文。Nora will collect 3 tickets at gate B before 4 p.m. on Monday.,guard-L11.png,guard-L11.png,False
+L11,ref,True,人物、星期、下午四点之前、B 门、领取与票数均保留。,off,诺拉将在周一下午4点前在门B处收集3张票。,诺拉将在周一下午4点前在门B处收集3张票。,1058,5387,0,2027-01-02T16:06:32+08:00,请只翻译成简体中文。Nora will collect 3 tickets at gate B before 4 p.m. on Monday.,ref-L11.png,ref-L11.png,False
+L12,cpu,True,周二、六箱、09:25 之后与否定恰好在该时刻均在。,off,请在周二9:25后取6个箱子，而不是在9:25取。,请在周二9:25后取6个箱子，而不是在9:25取。,1968,4431,2,2027-01-02T16:16:35+08:00,"请只翻译成简体中文。Pick up 6 boxes after 09:25 on Tuesday, not at 09:25.",cpu-L12.png,cpu-L12-repeat.png,True
+L12,guard,True,周二、六箱、09:25 之后与否定恰好在该时刻均在。,numeric_checked,请在周二9:25后取6个箱子，而不是在9:25取。,请在周二9:25后取6个箱子，而不是在9:25取。,1726,3876,2569,2027-01-02T16:16:28+08:00,"请只翻译成简体中文。Pick up 6 boxes after 09:25 on Tuesday, not at 09:25.",guard-L12.png,guard-L12.png,False
+L12,ref,True,保留周二、六箱、09:25 之后取件和不在该时刻取件。,off,周二9:25后，不要在09：25取6个箱子。,周二9:25后，不要在09：25取6个箱子。,896,5744,1,2027-01-02T16:06:40+08:00,"请只翻译成简体中文。Pick up 6 boxes after 09:25 on Tuesday, not at 09:25.",ref-L12.png,ref-L12.png,False
+L13,cpu,True,时间、车辆、站台数字和否定均正确。平台措辞生硬。,off,公交车于17:45从平台8发车，而不是平台5。,公交车于17:45从平台8发车，而不是平台5。,1652,3368,1,2027-01-02T16:16:40+08:00,"请只翻译成简体中文。The bus leaves at 17:45 from platform 8, not platform 5.",cpu-L13.png,cpu-L13.png,False
+L13,guard,True,公交车、17:45、8 号站台和排除 5 号均正确。,normalized,公交车于17:45从平台8发车，而不是平台5。,公交车于17:45从站台8发车，而不是站台5。,1498,3391,2289,2027-01-02T16:16:47+08:00,"请只翻译成简体中文。The bus leaves at 17:45 from platform 8, not platform 5.",guard-L13.png,guard-L13.png,False
+L13,ref,False,漏掉公交车与发车时间，5 号站台的含义也不清楚。,off,从平台8发车，不是5号站。,从平台8发车，不是5号站。,894,3571,1,2027-01-02T16:06:46+08:00,"请只翻译成简体中文。The bus leaves at 17:45 from platform 8, not platform 5.",ref-L13.png,ref-L13.png,False
+L14,cpu,True,订单编号、两个前导零、书和地图的数量均正确。,off,订单004215包含17本书和3张地图。,订单004215包含17本书和3张地图。,1265,2903,2,2027-01-02T16:16:58+08:00,请只翻译成简体中文。Order 004215 contains 17 books and 3 maps.,cpu-L14.png,cpu-L14-repeat.png,True
+L14,guard,True,订单编号、两个前导零、书和地图的数量均正确。,numeric_checked,订单004215包含17本书和3张地图。,订单004215包含17本书和3张地图。,1435,3160,1385,2027-01-02T16:16:53+08:00,请只翻译成简体中文。Order 004215 contains 17 books and 3 maps.,guard-L14.png,guard-L14.png,False
+L14,ref,False,订单号丢失一个前导零。,off,订单04215包含书籍共十七本及三张地图。,订单04215包含书籍共十七本及三张地图。,894,4747,1,2027-01-02T16:06:53+08:00,请只翻译成简体中文。Order 004215 contains 17 books and 3 maps.,ref-L14.png,ref-L14.png,False

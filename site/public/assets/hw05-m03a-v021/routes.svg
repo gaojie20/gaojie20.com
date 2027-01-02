@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 726" width="1200" height="726" role="img"><title>相同输入经过三条推理路径</title>
+<rect width="1200" height="726" fill="#fcfbf6"/>
+<defs>
+<marker id="m17292b" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#17292b"/></marker>
+<marker id="m006861" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#006861"/></marker>
+<marker id="maa4318" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#aa4318"/></marker>
+<marker id="m50615e" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#50615e"/></marker>
+</defs>
+<text x="38" y="42" font-family="Consolas,monospace" font-size="17" font-weight="600" text-anchor="start" fill="#006861">HW-05   /   M03-A     0.2.1</text>
+<text x="925" y="42" font-family="Consolas,monospace" font-size="17" font-weight="500" text-anchor="start" fill="#50615e">MA1    ·    MAG1WW60-1</text>
+<text x="38" y="93" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="34" font-weight="700" text-anchor="start" fill="#17292b">相同输入经过三条推理路径</text>
+<path d="M38 119H1162 M38 610H1162" stroke="#c1c8c1"/>
+<text x="285" y="160" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#17292b">独立 APK   /   同一模型分别运行两次</text>
+<rect x="38" y="213" width="178" height="115" fill="#f2f1e9" stroke="#17292b" stroke-width="1.6" rx="7"/>
+<text x="127.0" y="262.5" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#17292b">输入题面</text>
+<text x="127.0" y="292.5" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">22 个输入</text>
+<path d="M216 270H280" stroke="#17292b" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#m17292b)"/>
+<rect x="284" y="213" width="254" height="115" fill="#f2f1e9" stroke="#17292b" stroke-width="1.6" rx="7"/>
+<text x="411.0" y="247.5" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#17292b">Qwen2.5 1.5B</text>
+<text x="411.0" y="277.5" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">llama.cpp · Q4_K_M</text>
+<text x="411.0" y="307.5" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">CPU · 3 线程</text>
+<path d="M538 252H957" stroke="#17292b" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#m17292b)"/>
+<text x="575" y="238" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#17292b">原版   /   流式显示</text>
+<rect x="962" y="202" width="199" height="98" fill="#f2f1e9" stroke="#17292b" stroke-width="1.6" rx="7"/>
+<text x="1061.5" y="243.0" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#17292b">原版输出</text>
+<text x="1061.5" y="273.0" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">模型原文</text>
+<path d="M538 299H572V388H619" stroke="#006861" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#m006861)"/>
+<text x="584" y="327" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#006861">增强版   /   生成结束后校验</text>
+<path d="M128 328V445H619" stroke="#006861" stroke-width="2.3" fill="none" stroke-dasharray="7 5" marker-end="url(#m006861)"/>
+<text x="221" y="428" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#006861">读取原始输入，核对字段和时间</text>
+<rect x="624" y="351" width="282" height="132" fill="#ddf2ea" stroke="#006861" stroke-width="1.6" rx="7"/>
+<text x="765.0" y="394.0" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#006861">Guard.java</text>
+<text x="765.0" y="424.0" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">从原文取值 · 构造 JSON</text>
+<text x="765.0" y="454.0" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">核对时间、否定、数字</text>
+<path d="M906 416H957" stroke="#006861" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#m006861)"/>
+<rect x="962" y="351" width="199" height="132" fill="#ddf2ea" stroke="#006861" stroke-width="1.6" rx="7"/>
+<text x="1061.5" y="394.0" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#006861">增强版输出</text>
+<text x="1061.5" y="424.0" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">保留或纠正</text>
+<text x="1061.5" y="454.0" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">冲突时转复核</text>
+<path d="M68 328V553H280" stroke="#aa4318" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#maa4318)"/>
+<rect x="284" y="510" width="254" height="86" fill="#faece2" stroke="#aa4318" stroke-width="1.6" rx="7"/>
+<text x="411.0" y="545.0" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#aa4318">FIH 对照 APK</text>
+<text x="411.0" y="575.0" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">EDGE_ONLY</text>
+<path d="M538 553H619" stroke="#aa4318" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#maa4318)"/>
+<rect x="624" y="510" width="282" height="86" fill="#faece2" stroke="#aa4318" stroke-width="1.6" rx="7"/>
+<text x="765.0" y="545.0" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#aa4318">LlmService</text>
+<text x="765.0" y="575.0" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">固件管理模型</text>
+<path d="M906 553H957" stroke="#aa4318" stroke-width="2.3" fill="none" stroke-dasharray="none" marker-end="url(#maa4318)"/>
+<rect x="962" y="510" width="199" height="86" fill="#faece2" stroke="#aa4318" stroke-width="1.6" rx="7"/>
+<text x="1061.5" y="545.0" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#aa4318">FIH 输出</text>
+<text x="1061.5" y="575.0" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#50615e">不经过 Guard</text>
+<text x="38" y="653" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#17292b">电脑端复核</text>
+<text x="218" y="652" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="19" font-weight="500" text-anchor="start" fill="#17292b">按运行记录核对原答、最终答案和手机截图。预期答案只留在评测端。</text>
+<text x="218" y="687" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="500" text-anchor="start" fill="#50615e">实线表示推理与输出，虚线表示从题面读取约束。</text>
+</svg>

@@ -2,7 +2,7 @@
 import Home from '../Home.astro';
 import {studies} from '../studies.mjs';
 export function getStaticPaths(){
- return ['qwen',...studies.map(s=>s.id),'notes','archive','lab','rigs','about','media','methods','001','002','003','004','005','hw03','hw04','hw05','hw05-m02','hw05-m02b','hw05-npu','hw05-npu-freq','hw05-npu-ops','hw05-uniai','hw05-m02c','hw05-m02d','hw05-m02e','hw05-npu-app','hw05-m03a'].flatMap(slug=>[false,true].map(en=>({params:{path:slug+(en?'-en':'')},props:{en,slug}})));
+ return ['qwen',...studies.map(s=>s.id),'notes','archive','lab','rigs','about','media','methods','001','002','003','004','005','hw03','hw04','hw05','hw05-m02','hw05-m02b','hw05-npu','hw05-npu-freq','hw05-npu-ops','hw05-uniai','hw05-m02c','hw05-m02d','hw05-m02e','hw05-npu-app','hw05-m03a','hw05-m03a-v021'].flatMap(slug=>[false,true].map(en=>({params:{path:slug+(en?'-en':'')},props:{en,slug}})));
 }
 ---
 <Home {...Astro.props}/>

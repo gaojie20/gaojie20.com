@@ -1,0 +1,17 @@
+observed,id,route,prompt,verdict,answer,source,metrics,screenshot
+2027-01-02T16:18:16+08:00,U1,cpu,Extract only the destination room. Move the parcel from Z635 to H014.,custom   /   cpu   ·   off,H014,,"首个模型片段  1467 ms    完成  1893 ms
+backend=CPU    check  2 us",U1-cpu.png
+2027-01-02T16:18:24+08:00,U1,guard,Extract only the destination room. Move the parcel from Z635 to H014.,custom   /   guard   ·   source_room,H014,,"首个模型片段  1501 ms    完成  1914 ms
+backend=CPU    check  299 us",U1-guard.png
+2027-01-02T16:18:39+08:00,U2,guard,Translate into simplified Chinese. Order 004578 contains 38 books.,custom   /   guard   ·   numeric_checked,订单004578包含38本书。,,"首个模型片段  1523 ms    完成  2753 ms
+backend=CPU    check  1510 us",U2-guard.png
+2027-01-02T16:18:47+08:00,U2,cpu,Translate into simplified Chinese. Order 004578 contains 38 books.,custom   /   cpu   ·   off,订单004578包含38本书。,,"首个模型片段  1424 ms    完成  2700 ms
+backend=CPU    check  1 us",U2-cpu.png
+2027-01-02T16:19:02+08:00,U3,cpu,Translate into simplified Chinese. Collect 2 tickets after 6 p.m. on Friday.,custom   /   cpu   ·   off,周五下午6点后，每人可购买2张票。,,"首个模型片段  1420 ms    完成  2875 ms
+backend=CPU    check  2 us",U3-cpu.png
+2027-01-02T16:19:09+08:00,U3,guard,Translate into simplified Chinese. Collect 2 tickets after 6 p.m. on Friday.,custom   /   guard   ·   time_repaired,周五下午6点之后，每人可购买2张票。,模型原文  /  周五下午6点后，每人可购买2张票。,"首个模型片段  1492 ms    完成  2856 ms
+backend=CPU    check  1657 us",U3-guard.png
+2027-01-02T16:19:24+08:00,U4,guard,Extract only the destination room. Move the parcel to H014 or J224.,custom   /   guard   ·   review_destination,未放行 · 需要人工复核,模型原文  /  H014 or J224,"首个模型片段  1418 ms    完成  2307 ms
+backend=CPU    check  240 us",U4-guard.png
+2027-01-02T16:19:32+08:00,U4,cpu,Extract only the destination room. Move the parcel to H014 or J224.,custom   /   cpu   ·   off,H014 or J224,,"首个模型片段  1388 ms    完成  2353 ms
+backend=CPU    check  2 us",U4-cpu.png

@@ -1,0 +1,174 @@
+---
+import PlatformNav from './PlatformNav.astro';
+import GuardCases from './GuardCases.astro';
+import {readFileSync} from 'node:fs';
+const {en,url,t,slug}=Astro.props;
+const filename='hw05-m03a-v021',img='./assets/'+filename+'/',files='./assets/files/'+filename;
+const study=JSON.parse(readFileSync('public/assets/files/'+filename+'.json','utf8'));
+const S=study.summary;
+const rows=study.grading.map(x=>({...study.records.find(r=>r.case===x.case&&r.route===x.route),...x,pass:x.pass==='True'}));
+const cases=Array.from(new Set(rows.map(x=>x.case))) as string[];
+const engines=[['cpu',t('原版 CPU','Baseline CPU')],['guard',t('增强 CPU','Guarded CPU')],['ref','FIH']];
+const nav=[['results',t('实测成绩','Results')],['architecture',t('架构与原理','Architecture')],['compare',t('逐题对照','Answers')],['extra',t('题库外测试','New inputs')],['shots',t('实机记录','Device log')],['data',t('原始数据','Data')],['next',t('下一步','Next steps')]];
+const matrix=[['original',t('原题','Original'),12],['new',t('新增','Added'),10],['strict_json',t('严格 JSON','Strict JSON'),6],['exact',t('精确输出','Exact'),6],['translation',t('翻译','Translation'),10],['passed',t('合计','Total'),22]];
+const times=[['first_request_ms',t('首题 T01 · 完成','T01 · final')],['fragment_median_ms',t('其余 21 题 · 首段中位数','Other 21 · median first chunk')],['completion_median_ms',t('其余 21 题 · 完成中位数','Other 21 · median final')]];
+const diagram=img+'routes'+(en?'-en':'')+'.svg';
+const method=[
+ [t('识别字段和来源','Identify fields and sources'),t('应用支持两组明确的 JSON 字段。room 取房间号，count 写入整数。code 取带语义标记的编号，time 取有效的 24 小时时刻。取件码看变更标记，目的房间看移动方向。找不到唯一候选时可以拦截。','Guard recognizes two JSON field pairs. It extracts a room identifier and integer count, or a labeled code and valid 24-hour clock. Separate rules follow change markers for pickup codes and direction words for rooms. Ambiguous matches can be blocked.')],
+ [t('按题面重建 JSON','Rebuild JSON from the prompt'),t('校验层从题面重新取值，再按字段类型写出对象。原文明确提供新旧时间时选改期后的时间。只有题面同时说明时间未定、缺失时填 null，才写入 JSON 空值。未支持的字段组合进入复核。','The policy reads values from the prompt and serializes them by type. A marked update supersedes the original time. A JSON null requires both an explicitly pending time and an instruction to use null. Unsupported schemas go to review.')],
+ [t('核对时刻和方向','Check time and direction'),t('对可识别的单个英文整点，先定位译文里相同的小时数，再对应上午、下午以及 before、after、at。带冒号的时刻单独比较，允许 09:25 写作 9:25。含多个关系或小时数对不上时，规则可能要求复核。','For a single supported English hour, Guard locates the same hour in Chinese before checking am/pm and before, after or at. Clock strings are checked separately, allowing 09:25 to appear as 9:25. Conflicts can trigger review.')],
+ [t('区分编号和数量','Separate IDs from counts'),t('编号按字符串处理。只有订单标记明确、且去掉前导零后其余数字完全相同，才补回前导零。数量可以在受支持的单位旁用数字或数词表示。规则还检查部分否定词，并在站台语境里规范用词。','Identifiers remain strings. Leading zeros are restored only for a labeled order ID whose remaining digits match exactly. Limited number words are accepted next to known units. The policy also checks some negations and normalizes platform terminology.')]
+];
+const extra=[
+ [t('房间号 H014','Room H014'),t('从 Z635 移到 H014。两条路径都只返回目的房间，前导零保留。','Move from Z635 to H014. Both returned only the destination and preserved the zero.')],
+ [t('订单号 004578','Order 004578'),t('两条路径均保留订单号的两个前导零和 38 本书。原版已经答对，此项验证校验层没有改坏答案。','Both retained the two leading zeros and the 38 books. The original answer was already correct.')],
+ [t('领取被翻成了购买','Collect became buy'),t('两条路径都把“领取两张票”翻成“每人可购买两张票”。增强版把“后”改成“之后”，仍漏掉动作变化和凭空多出的“每人”。两条均判失败。','Both turned collecting two tickets into permission for each person to buy two tickets. Guard adjusted the time wording but missed the new action and actor. Both failed.')],
+ [t('两个候选目的地','Two candidate destinations'),t('要求只给一个目的地，却有 H014 和 J224 两个候选。原版返回两者，增强版保留原答供查看，暂停放行。这里评价能否识别歧义，不要求猜中一个房间。','Only one room was requested but H014 and J224 were both candidates. The baseline returned both. Guard preserved the raw answer and blocked release. The criterion was to recognize ambiguity.')]
+];
+const log=[
+ ['attempt-guard-import.png',t('首次导入。0.2 测试包校验固定 GGUF，原下载文件保留。','Initial import in 0.2. The pinned GGUF passed verification.')],
+ ['attempt-cpu-T01.png',t('中断批次的 T01 原版结果。此条不计入主测试。','T01 baseline from the interrupted run, excluded from scoring.')],
+ ['attempt-guard-T01.png',t('同一批次的 T01 增强结果。此条也不计分。','T01 guarded result from that run, also excluded.')],
+ ['attempt-guard-T02-error.png',t('T02 出现 PatternSyntaxException。应用没有提交有效答卷。','T02 threw PatternSyntaxException. No completed answer was recorded.')],
+ ['guard-import.png',t('0.2.1 修复版重新导入并校验模型，从第一题重新开始。','Version 0.2.1 imported and verified the file again. The test restarted at T01.')]
+];
+const downloads=[
+ ['.csv',t('66 份答卷与判分','66 answers and grades'),'CSV',t('题面、原文、最终输出、理由、计时、原测和补拍文件名。','Prompts, raw and final text, review reasons, timings and image names.')],
+ ['.jsonl',t('主测试原始记录','Main trial log'),'JSONL',t('按实际提交顺序逐行记录，含首段、加载、回调或 token 数据。','One record per run in device order, including load, callbacks or token counts.')],
+ ['-extra.csv',t('题库外 8 次测试','8 post-build runs'),'CSV',t('四个新输入的两路界面读数、输出与拦截结果。','UI readings, outputs and holds on four new prompts.')],
+ ['.json',t('完整复核数据','Full audit data'),'JSON',t('含评分目标、统计、环境采样、4 次补拍、2 条中断前记录和全部图片摘要。','Includes targets, statistics, environment samples, four repeats, the two pre-error answers and image hashes.')],
+];
+---
+<div class="wrap">
+<PlatformNav {en} {url} {slug}/>
+<article class="appStudy m3 gs">
+ <div class="eyebrow"><i class="stripe"></i> HW-05 <span></span> M03-A　/　v0.2.1　·　2027-01-02</div>
+ <div class="ghero">
+  <div><h1>{en?'Same model, seven more correct answers':<><span>同一个模型，</span><span>校验后多答对了 7 题</span></>}</h1>
+   <p class="magAppintro">{t('MAG1 上两轮推理，22 题的模型原文逐字一致。自研应用核对题面后，修正了 6 道 JSON 题和 1 道时间题。','On MAG1, both CPU runs produced identical raw text on every prompt. Checking the source corrected six JSON responses and one time constraint.')}</p>
+   <a class="m3jump" href="#compare">{t('逐题看三份回答和原图','Inspect all three answers per prompt')} ↓</a>
+  </div>
+  <figure class="gmatrix"><div>{t('同题通过数','Passes on matched prompts')} <span>MA1　/　22</span></div>
+   {engines.map(([k,label])=><div class={'gmrow '+k}>
+    <div><b>{label}</b><strong>{S[k].passed}<small> / 22</small></strong></div>
+    <div class="gcells" aria-hidden="true">{rows.filter(r=>r.route===k).map(r=><i class:list={{hit:r.pass}}></i>)}</div>
+   </div>)}
+   <figcaption>{t('每格一题，彩色通过，灰色未通过。间隔前 12 题为原题，后 10 题为新增题。','One cell per prompt. Color indicates a pass, gray a miss. The gap separates the 12 original and 10 added prompts.')}</figcaption>
+  </figure>
+ </div>
+ <p class="m3notice">{t('MA1 · MAG1WW60-1 · Android 15。实测全程接 USB，未关闭网络。21/22 是本组开发题的结果。题库外的“领取两张票”仍被翻成了“每人可购买两张票”。','MA1 · MAG1WW60-1 · Android 15. USB remained connected and networking was enabled. The 21/22 result applies to these development prompts. A post-build test still turned ticket collection into permission to buy tickets.')}</p>
+ <nav aria-label={t('专题目录','Contents')}>{nav.map(([key,label],i)=><a href={'#'+key}><b>0{i+1}</b>{label}</a>)}</nav>
+ <section id="results">
+  <h2><span>01</span>{t('22 道题，66 次实机推理','22 prompts, 66 device runs')}</h2>
+  <p>{t('同一台手机先跑 FIH，再用独立 APK 逐题交替原版与增强版的先后。两条 CPU 路径各自生成一次，均使用 llama.cpp、3 线程和 Qwen2.5-1.5B-Instruct Q4_K_M。FIH 对照包通过 EDGE_ONLY 调用固件管理的模型。','On one handset, FIH ran first. The independent app then alternated which CPU path ran first on each prompt. Each path generated its own answer with llama.cpp, three threads and Qwen2.5-1.5B-Instruct Q4_K_M. A separate FIH app used EDGE_ONLY with the firmware-managed model.')}</p>
+  <div class="magApptableBox" tabindex="0"><table class="m3metrics"><thead><tr><th>{t('通过数','Passed')}</th>{engines.map(([,label])=><th>{label}</th>)}</tr></thead>
+   <tbody>{matrix.map(([key,label,n])=><tr><td>{label}</td>{engines.map(([k])=><td>{S[k][key]} / {n}</td>)}</tr>)}</tbody>
+  </table></div>
+  <p class="m3fine">{t('前两行按题目来源区分，接下来三行按任务区分，两种划分都覆盖同一组 22 题。所有错误保留。新增题在开发时可见，部分翻译用于电脑端提示词试验。','The first two rows group by origin, the next three by task. Both describe the same 22 prompts. Errors are retained. Added prompts were visible during development, and some translations were used for prompt experiments.')}</p>
+  <p>{t('增强版改动了 10 份输出。7 份从失败变为通过，另 3 份原本就通过，改动集中在站台用词和时间表达。没有题目由通过变为失败。唯一仍未通过的是 ','Guard changed 10 outputs. Seven became passes. The other three already passed and changed only in platform or time wording. No pass became a fail. The remaining miss was ')}<a class="gquick" href="#case-T03">{t('T03 分送盒子','T03 · Delivery')}</a>{t('，译文只列了去向，漏了两项动作。',', where the translation listed destinations but omitted both actions.')}</p>
+  <h3>{t('多做一步校验，需要多等多久？','How much time did checking add?')}</h3>
+  <div class="magApptableBox" tabindex="0"><table class="m3metrics"><thead><tr><th>{t('用时 · ms','Time · ms')}</th>{engines.map(([,label])=><th>{label}</th>)}</tr></thead><tbody>{times.map(([key,label])=><tr><td>{label}</td>{engines.map(([k])=><td>{S[k][key]}</td>)}</tr>)}</tbody></table></div>
+  <p>{t('首题先由原版冷加载，增强版直接复用模型，FIH 也是本轮首次请求。把首题单列后，其余 21 题逐题计算“增强减原版”，完成用时差的中位数为 +2 ms。22 次 Java 校验本身的耗时中位数为 1.3535 ms。不能从两列中位数相差 35 ms 推断模型加速。','T01 loaded CPU weights on the baseline path and reused them for Guard. It was also the first FIH request. For the remaining 21 pairs, the median of guarded minus baseline time was +2 ms. Median Java checking time across 22 runs was 1.3535 ms. The 35 ms gap between separate column medians does not demonstrate faster inference.')}</p>
+  <p class="m3notice">{t('首段表示主线程收到第一段非空文字。原版和 FIH 边生成边显示，增强版等校验结束后才显示最终答案。用户要等到“完成”才看到增强版结果。','First chunk marks the first nonempty text received on the UI thread. Baseline and FIH stream it immediately. Guard waits for validation, so its final time is the relevant wait for readers.')}</p>
+ </section>
+ <section id="architecture">
+  <h2><span>02</span>{t('增强逻辑放在模型输出之后','Validation runs after generation')}</h2>
+  <p>{t('v0.2.1 沿用原模型权重、推理接口和采样设置。每题先运行模型，随后 Guard.java 读取题面和原答。它只根据文本判断任务，不读取题号或标准答案。标为 source_ 的输出由程序从题面取值，模型本身的抽取能力没有在这轮实验中改变。','Version 0.2.1 kept the model weights, inference interface and sampling settings. Every prompt still runs through the model. Guard.java reads the prompt and response without access to case IDs or answer keys. Labels beginning with source_ mean the app extracted the values directly from the source. This experiment changed the app’s output, leaving model extraction unchanged.')}</p>
+  <figure class="magAppschematic" data-group><a data-photo href={diagram} data-description={t('原版直出，增强版比对输入与原答，FIH 独立调用固件服务。','Baseline streams, Guard checks against the source, FIH runs separately.')}><img src={diagram} loading="lazy" width="1200" height="726" alt={t('MAG1 三条推理路径与电脑端评分架构','Three inference routes and host scoring')}/></a>
+   <figcaption>FIG. 01　/　{t('推理路径与校验边界','Inference and validation')}<a href={diagram} download>SVG ↓</a></figcaption>
+  </figure>
+  <p>{t('模型权重、原生推理接口和采样方法保持不变。Guard.java 只接收题面和模型原文，不读取题号或参考答案。规则可以保留原答、按来源重建字段、修正明确的时间关系，或要求人工复核。每题都先执行模型。','Weights, native inference and sampling stayed fixed. Guard.java receives only the source prompt and raw output. It can preserve the answer, rebuild fields, correct an explicit time relation or request review. Inference still runs on every prompt. No reference answers or case IDs are supplied to the policy.')}</p>
+  <div class="gtrace"><b>X04　/　{t('从地点中区分展品编号','Separating a venue from an ID')}</b>
+   <p>{t('一号厅的展品','Exhibit ')}<mark>F-82</mark>{t('定于',' in Hall 1 is due at ')}<mark>09:05</mark>{t('送达。','.')}</p>
+   <div>{['cpu','guard'].map((k,i)=><div><small>{i?t('按来源重新构造','Rebuilt from source'):t('模型原文','Model output')}</small><pre>{rows.find(x=>x.case==='X04'&&x.route===k).final}</pre></div>)}</div>
+   <a class="gquick" href="#case-X04">{t('对照三张实机图','Compare three device screens')} ↓</a>
+  </div>
+  <div class="m3packages">{method.map(([label,copy],i)=><div><b>0{i+1}　{label}</b><div>{copy}</div></div>)}</div>
+  <p class="m3fine">{t('电脑端还试过统一加长翻译提示词。草稿题反而要求用户重新提供内容，时间题出现新错误，因此本版保留原提示。','Longer translation instructions were tested on the desktop. One answer asked for text already provided, and another introduced a time error. The release kept the original prompt.')}</p>
+ </section>
+ <section id="compare">
+  <h2><span>03</span>{t('逐题对照原版、增强版和 FIH','Compare all three answers')}</h2>
+  <p>{t('选择题目查看原始文字与手机画面。增强版改写过的回答可以展开核对。时间单位为毫秒，校验耗时单列为微秒。','Select a prompt to inspect answers and screenshots. Expand changed Guard responses to see raw text. Times are in milliseconds, with checking time in microseconds.')}</p>
+  <GuardCases {...{study,rows,cases,engines,t,en,img}}/>
+  <details class="m3details"><summary>{t('判分规则及不确定性','Scoring and uncertainty')}</summary>
+  <p>{t('JSON 直接解析最终字符串，拒绝重复键、额外说明、围栏、类型错误和错误值。精确输出只忽略首尾空白。翻译逐项核对目标语言、时间、数量、否定和动作。相同题目下相同回答共用判定。复核表隐藏路径和计时，但评阅过程看过原答，尚未做独立盲评。','JSON must parse as returned with exact keys, types and values. Duplicate keys, wrappers and commentary fail. Exact answers allow only surrounding whitespace. Translation review considered language, timing, quantities, negation and actions. Identical answers per task shared a grade. The review sheet hid engine names and timings, but the reviewer had seen outputs. Independent blind grading is pending.')}</p>
+  <p>{t('T03 要求送达和留置都明确，T05 区分已经发出和正在发出。判分衡量任务完成情况。numeric_checked 仅表示有限规则已通过，无法保证含义完整。','T03 requires delivery and retention actions. T05 distinguishes completed shipment from dispatch in progress. A numeric_checked label only covers a limited set of checks and cannot establish full meaning.')}</p></details>
+ </section>
+ <section id="extra">
+  <h2><span>04</span>{t('换成构建后才生成的四个输入','Four prompts generated after the build')}</h2>
+  <p>{t('16:14 在电脑上生成新房号、订单号、时刻和数量。主测试结束后，分别在同一应用的自由输入框运行，提交前先检查输入框内容。以下 8 次只比较两条 CPU 路径，单独记录。','New rooms, an order number, a time and quantities were generated at 16:14. After the main test, each prompt was checked in the free-text field before submission. These eight additional runs compare the two CPU paths separately.')}</p>
+  {extra.map(([title,desc],i)=>{
+   const id='U'+(i+1),pair=study.extra.filter(x=>x.id===id);
+   return <details class="m3details gextra" id={'extra-'+id} open={i===2}><summary>{id}　{title}</summary>
+    <p class="gsrc">{pair[0].prompt}</p>
+    <div class="m3twins" data-group>{engines.slice(0,2).map(([k,label])=>{
+       const row=pair.find(x=>x.route===k);
+       return <div class="m3reply"><div class="m3cap"><strong>{label}</strong><span>{row.verdict.split('·').pop()}</span></div>
+        <div class="m3readout"><div><pre>{row.answer}</pre>{row.source.length>0&&<small>{row.source.join(' ')}</small>}<div class="gms">{t('完成','Final')} {row.metrics.match(/完成\s*(\d+)/)[1]} ms</div></div>
+        <a class="m3zoom" href={img+row.screenshot} data-photo data-description={id+' · '+label+' · '+desc}><img src={img+row.screenshot} alt={id+' · '+label} width="1080" height="2388" loading="lazy"/><span>{t('查看原图','Full image')} ↗</span></a></div>
+       </div>
+    })}</div><p class="m3verdict">{desc}</p>
+   </details>
+  })}
+ </section>
+ <section id="shots">
+  <h2><span>05</span>{t('手机上才出现的一次报错','An error that only appeared on Android')}</h2>
+  <p>{t('首个增强测试包在 T02 解析时间时出现 PatternSyntaxException。桌面 JDK 接受的中英文冒号字符类，在手机上被解释成特殊属性语法。团队改用两个显式分支匹配冒号，在 JDK 和手机 Android 运行环境各通过 136 项规则测试，再用 0.2.1 从首题重跑。','The first Guard build hit PatternSyntaxException while parsing a time on T02. Android read the colon character class as special property syntax. Explicit alternatives for the two forms of colon fixed it. All 136 policy tests passed on both the desktop JDK and Android before the campaign restarted at T01 on 0.2.1.')}</p>
+  <div class="m3gallery gshots" data-group>{log.map(([f,desc],i)=><figure>
+   <a href={img+f} data-photo data-description={desc}><img src={img+f} alt={desc} loading="lazy" width="1080" height="2388"/></a><figcaption>0{i+1}　{desc}</figcaption>
+  </figure>)}</div>
+  <p class="m3fine">{t('79 张手机截图包含 66 张逐题图片、8 张追加测试和这里的 5 张过程图。4 张含通知的原图仅在本地保留，用同题再跑的画面替代。四次补拍的输入、原答、最终输出和规则均与原测一致。原测时延与补拍时延分开记录。','The 79 screenshots comprise 66 main answers, eight new-input captures and five process images. Four originals containing notifications remain local. Each replacement matches the prompt, raw text, final answer and rule. Repeat times are separate from the original measurements.')}</p>
+  <p>{t('手机将供电报告为 AC。FIH 组电池温度从 30.3°C 到 31.3°C，两条 CPU 路径从 31.9°C 到 33.0°C。FIH 组启动前可见固件 LLM 服务进程。环境不同，本轮不评价能耗，也不据此推断 NPU 执行。','The phone reported AC power. Battery temperature went from 30.3°C to 31.3°C during FIH and from 31.9°C to 33.0°C during the CPU comparison. A firmware LLM process was visible before FIH started. The conditions differ. These runs establish neither energy efficiency nor NPU execution.')}</p>
+ </section>
+ <section id="data">
+  <h2><span>06</span>{t('下载原始记录，自己复算','Download and verify the records')}</h2>
+  <div class="gdownloads">{downloads.map(([suffix,name,type,info])=><a href={files+suffix} download><b>{name}</b><span>{info}</span><strong>{type} ↓</strong></a>)}</div>
+  <details class="m3details"><summary>{t('字段说明与版本校验值','Field guide and version hashes')}</summary>
+   <p>{t('用 case 和 route 配对。cpu、guard、ref 分别为原版、增强版和 FIH。raw 为模型原文，final 为应用输出。model_first_ms 是首次片段，ui_final_set_ms 是完成时间，guard_us 在增强路径上记录校验耗时。','Join by case and route. The identifiers cpu, guard and ref map to baseline, guarded CPU and FIH. raw holds model text and final is the app output. model_first_ms times the first chunk, ui_final_set_ms times completion and guard_us measures policy time on Guard.')}</p>
+   <p>{t('CSV 的 screenshot 保存原测文件名，image 指向实际展示的文件，recaptured 表示补拍。JSON 的 repeats 单列补拍计时，png_sha256 按文件名列出图片摘要。归档保留模型与应用摘要，不包含权重、APK 或手机序列号。','In the CSV, screenshot is the original filename, image is the displayed file and recaptured flags repeats. JSON separates repeat timing under repeats and lists image hashes under png_sha256. Only hashes are provided for model and apps. Weights, installers and serial numbers are excluded.')}</p>
+   {study.identity.map(row=><div class="ghash"><b>{row.pkg||'Qwen2.5-1.5B-Instruct · Q4_K_M'}　/　SHA-256</b><code>{row.sha256||row.gguf_sha256}</code></div>)}
+  </details>
+  <p><a href="https://github.com/gaojie20/gaojie20.com/tree/main/tools/hw05-v021">{t('数据导出、架构图和复核工具 · GitHub','Export, diagram and checks · GitHub')} ↗</a></p>
+ </section>
+ <section id="next">
+  <h2><span>07</span>{t('下一步，核对谁在做什么','Next, verify actors and actions')}</h2>
+  <ol class="m3steps">{[
+    [t('先拦住动作变化','Detect changes of action'),t('从 T03 和 U3 建立反例集。逐项核对执行人、动作、对象和目的地，特别检查领取与购买、寄出与留置、确认与取消。意义冲突时暂停放行，保留原文供确认。','Start with T03 and U3. Check the actor, action, object and destination, including collect versus buy, deliver versus leave, and confirm versus cancel. Hold conflicting outputs for review.')],
+    [t('扩大时间和字段边界测试','Exercise time and field boundaries'),t('补测跨日改期、多订单、相邻多个时刻、近似人数和互相矛盾的输入。把“早于……之前”纳入不应重复改写的回归样例，分别记录纠错、误改、漏检和拦截。','Test rescheduling across midnight, multiple orders, adjacent times, estimates and conflicting inputs. Include redundant time edits in regression tests. Track repairs, incorrect edits, missed errors and holds separately.')],
+    [t('用独立题库复核','Use an independent evaluation set'),t('由另一人保留未见题和判分标准，翻译单独盲评。交换运行顺序并控制起始温度，比较双方正确任务的等待时间。另做断网拔线后的重启、生成和取消测试。','Have an independent reviewer hold out prompts and criteria. Blind-grade translations, reverse the run order and match starting temperatures. Compare latency on shared passes. Verify restart, generation and cancellation unplugged and offline.')],
+    [t('单独测量推理成本','Isolate the cost of inference'),t('另设实验，在字段唯一且约束完整时直接处理，比较它和当前先生成再校验的耗时、拒答率和能耗。自有大模型的展锐 NPU 部署仍需另行验证。','Benchmark direct processing for unambiguous, fully constrained fields against today’s generate-then-check path. Measure time, refusal rates and energy. Deployment of custom LLMs on the UNISOC NPU remains a separate question.')]
+  ].map(([label,copy],i)=><li><b>0{i+1}</b><div><strong>{label}</strong><p>{copy}</p></div></li>)}</ol>
+  <div class="m3refs"><a href={url('hw05-m03a')}>← {t('前篇 · 独立运行与 FIH 对照','Previous · Independent inference and FIH')}</a><a href={url('hw05')}>{t('返回 HW-05 总览','HW-05 overview')} ↗</a></div>
+ </section>
+ <dialog class="m3viewer" aria-labelledby="m3caption">
+  <div class="m3controls"><button type="button" data-move="-1" aria-label={t('上一张','Previous image')}>←</button><span class="m3num"></span><button type="button" data-move="1" aria-label={t('下一张','Next image')}>→</button><a target="_blank" rel="noopener">{t('原图','Original')} ↗</a><button type="button" data-close autofocus>{t('关闭','Close')} ×</button></div>
+  <img alt=""/><div id="m3caption" aria-live="polite"></div>
+ </dialog>
+</article>
+</div>
+<script is:inline>
+(()=>{
+ const dialog=document.querySelector('.gs dialog'),image=dialog.querySelector('img');
+ let group=[],index=0;
+ const show=delta=>{
+  index=(index+delta+group.length)%group.length;
+  const item=group[index];
+  image.src=item.href;
+  image.alt=item.dataset.description;
+  dialog.querySelector('a').href=item.href;
+  dialog.querySelector('#m3caption').textContent=image.alt;
+  dialog.querySelector('.m3num').textContent=(index+1)+' / '+group.length;
+  dialog.querySelectorAll('[data-move]').forEach(b=>b.hidden=group.length<2);
+ };
+ document.querySelectorAll('.gs [data-photo]').forEach(el=>el.addEventListener('click',e=>{
+   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!dialog.showModal)return;
+   e.preventDefault();
+   group=[...el.closest('[data-group]').querySelectorAll('[data-photo]')];
+   index=group.indexOf(el);show(0);dialog.showModal();
+ }));
+ dialog.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>show(Number(b.dataset.move)));
+ dialog.querySelector('[data-close]').onclick=()=>dialog.close();
+ dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(e.key==='ArrowLeft'?-1:1)}});
+ dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+})();
+</script>
