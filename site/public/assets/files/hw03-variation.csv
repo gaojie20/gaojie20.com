@@ -1,0 +1,5 @@
+condition,first,second,score14_same,score15_same,score49_same,q14_pick_changes,q14_set_changes,q15_first_count,bytes8,selected8,ffn_relative,ffn_cosine,shared_experts,half_l1,tv_norm,margin_change,net_change,attn_change,ffn_change,shared_change,routed_change
+C100,L01,L05,1,1,1,0,0,-1,0,0,0,1,6,0,0,0,0,0,0,0,0
+C010,L02,L06,1,1,1,0,0,-1,0,0,0,1,6,0,0,0,0,0,0,0,0
+C101,L03,L07,1,1,1,0,0,-1,0,0,0,1,6,0,0,0,0,0,0,0,0
+C011,L04,L08,1,1,1,0,0,-1,0,0,0,1.0000000000000002,6,0,0,0,0,0,0,0,0

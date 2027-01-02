@@ -1,0 +1,115 @@
+---
+import {readFileSync} from 'node:fs';
+const {en,solo}=Astro.props;
+const t=(cn,eng)=>en?eng:cn;
+const file='assets/files/hw03-interleave.csv';
+const layerfile='assets/files/hw03-variation.csv';
+function read(path){
+ const [head,...data]=readFileSync('public/'+path,'utf8').trim().split(/\r?\n/);
+ return data.map(row=>{const vals=row.split(',');return Object.fromEntries(head.split(',').map((k,i)=>[k,vals[i]]))});
+}
+const runs=read(file), layers=read(layerfile);
+const fmt=(v)=>(Number(v)>0?'+':'')+Number(v).toFixed(4);
+const floor=Math.min(...runs.map(r=>+r.min_free_mib));
+const correct=runs.reduce((s,r)=>s+Number(r.correct),0);
+const moves=runs.reduce((s,r)=>s+Number(r.move_messages),0);
+const labels=['100','101','010','011'];
+const pairs=labels.map(code=>{
+ const data=runs.filter(x=>x.condition==='C'+code);
+ const d=layers.find(x=>x.condition==='C'+code);
+ if(data.length!==2||!d||data[0].run!==d.first||data[1].run!==d.second||Math.abs(data[1].margin-data[0].margin-d.margin_change)>1e-6||Math.abs(+d.attn_change + +d.ffn_change-d.net_change)>1e-6)throw Error('Repeat check');
+ const r=data[0];
+ return {code,data,d,steps:{attn_change:r.attention-r.prev_attention,shared_change:r.shared-r.prev_shared,routed_change:r.routed-r.prev_routed,ffn_change:r.ffn-r.prev_ffn,net_change:r.net-(+r.prev_attention + +r.prev_ffn)}};
+});
+const parts=[['attn_change',t('注意力','Attention')],['shared_change',t('共享专家','Shared expert')],['routed_change',t('路由专家','Routed experts')],['ffn_change',t('前馈合计','FFN total')],['net_change',t('整层变化','Layer change')]];
+const max=Math.max(1e-8,...pairs.flatMap(v=>parts.map(([k])=>Math.abs(+v.steps[k]))));
+if(runs.length!==8||layers.length!==4||floor<600)throw Error('Run check');
+const exact=layers.filter(d=>+d.score49_same).length;
+---
+<div id="interleave" role="region" aria-labelledby="interleave-title">
+ <div class="hqmeta">H2 · {t('交错复测','Interleaved repeats')} · 2027.01.02</div>
+ <h3 id="interleave-title">{t('相同输入再跑一次，分数和路由还一样吗？','Do scores and routing repeat on identical input?')}</h3>
+ <div class="hqcount"><strong>{correct} / 8</strong><span>{t('末题答对','Final answers correct')}</span><strong>{exact} / 4</strong><span>{t('末题全词表分数完全一致','Pairs with identical final score vectors')}</span></div>
+ <p>{t('四个条件在第 14、15、49 次请求的全词表分数都能逐项复现。但和上次研究比较，100 的第 37 层路由专家读出从 −1.5025 变为 +0.1388。101 没变。题号后移对这一层的净贡献因此从 +0.4802 转为 −1.4850，而最终答案仍然正确。','All four conditions repeated exactly on the recorded scores. Compared with the preceding study, the routed expert contribution at layer 37 for 100 moved from −1.5025 to +0.1388. Condition 101 stayed unchanged. The net effect of moving the label at this layer shifted from +0.4802 to −1.4850. Both answers remained correct.')}</p>
+ <p>{t('按 100 → 010 → 101 → 011 的顺序跑两轮，每次都启动新进程。100 和 101 只换题号，010 和 011 只换答案作为对照。末位 0 表示题号在原位，1 表示题号行后移。每次前 48 题相同，384 次均答对。','Each block ran 100 → 010 → 101 → 011 in fresh processes. Conditions 100 and 101 replace the label only. Controls 010 and 011 replace the answer only. A final 1 moves the label line and 0 leaves it in place. All 384 earlier answers were correct.')}</p>
+ <table><caption>{t('同一条件两次的末题分差','Final margin in each repeat')}</caption>
+ <thead><tr><th>{t('条件','Code')}</th><th>{t('第一轮','Run 1')}</th><th>{t('第二轮','Run 2')}</th><th>{t('变化','Change')}</th></tr></thead>
+ <tbody>{pairs.map(({code,data,d})=><tr class="irpair"><th scope="row">{code}</th>{data.map(x=><td><strong>{fmt(x.margin)}</strong></td>)}<td><strong>{fmt(d.margin_change)}</strong></td></tr>)}</tbody>
+ </table>
+ <div class="hqorder">{t('分差为生成首个 token 前正确答案减题号的分数。变化为第二轮减第一轮。','Margin is the answer score minus the label score before the first token. Change is run 2 minus run 1.')}</div>
+ <h4>{t('逐段核对两轮记录','Compare the recorded stages')}</h4>
+ <label class="cvpick">{t('选择条件','Condition')}<select>{pairs.map(({code},i)=><option value={i}>{code}</option>)}</select></label>
+ <div aria-live="polite">{pairs.map(({code,d,steps},i)=><div class="cvview" hidden={i!==0}>
+  <div class="irgrid">{['14','15','49'].map(q=><div><span>{t('请求 ','Request ')+q}</span><b class:list={{irdiff:!+d['score'+q+'_same']}}>{+d['score'+q+'_same']?t('分数相同','Identical'):t('分数不同','Different')}</b></div>)}</div>
+  <p>{t('末题第 8 层压缩缓存相差 '+d.bytes8+' 字节。第 37 层前馈输入变化 '+(100*+d.ffn_relative).toFixed(2)+'%，六个路由专家重合 '+d.shared_experts+' 个，归一化权重总变差为 '+Number(d.tv_norm).toFixed(5)+'。','On the final request, '+d.bytes8+' bytes differ in layer 8 compressed memory. The relative change in layer 37 FFN input is '+(100*+d.ffn_relative).toFixed(2)+'%. The runs share '+d.shared_experts+' of six routed experts. Normalized total variation is '+Number(d.tv_norm).toFixed(5)+'.')}</p>
+  <div class="cvplot">
+    <h5>{t('第 37 层 · 本轮第一次减上次研究的读数','Layer 37 · first repeat minus previous study')}</h5>
+    {parts.map(([k,title],j)=><div class:list={['cvline',{focus:j===4}]}><span>{title}</span><span class="cvaxis" aria-hidden="true"><i style={{width:Math.abs(+steps[k])*50/max+'%',left:50+Math.min(0,+steps[k])*50/max+'%',background:+steps[k]<0?'#a54321':'#24604d'}}></i></span><strong>{fmt(steps[k])}</strong></div>)}
+  </div>
+ </div>)}</div>
+ <p class="hqfine">{t('上方三项对照本轮两次全词表分数，条形图对照本轮第一次与上次研究，向右有利于答案。前馈合计包括共享专家和路由专家，注意力加前馈为整层贡献。总变差在两侧各自归一化后计算，0 表示权重分布一致。','The badges compare the full score vectors across the two repeats. The plot compares the first repeat with the preceding study. Right favors the answer. The FFN includes both shared and routed experts. Attention and the FFN together make up the layer. Total variation is calculated after normalizing each distribution. Zero means the distributions match.')}</p>
+ <h4>{t('第 14 次请求，差异最早出现在哪里？','Where did request 14 first diverge?')}</h4>
+ <p>{t('把本轮和此前三次研究的 32 个进程与本轮首组对齐，进入第 14 次请求时专家槽位一致。全词表分数不同的 5 个进程，最早都在第二个窗口更新缓存后看到第 31 或 33 层槽位变化。第三个窗口先出现显存命中差异，再看到第 38 或 39 层的专家选择差异。其余 27 个进程没有这组差异。','Across 32 processes from four studies, expert slots matched at entry to request 14. Compared with the first repeat, five processes had different score vectors. Their first recorded slot difference was at layer 31 or 33 after the second window’s cache update. In the third window, GPU residency differed before expert picks changed at layer 38 or 39. The other 27 processes showed none of these differences.')}</p>
+ <p class="hqfine">{t('每个条件本轮只重复两次，固定顺序仍可能影响结果。9,226 个初始 GPU 专家，32 MiB 临时区，最低空闲 '+floor+' MiB。这组事后观察不能证明因果。仅在恢复期新增 3 次 Replay，Qwen 已恢复并复验。','Two measurements per condition cannot rule out order effects. Initial placement was 9,226 GPU experts with 32 MiB workspace. Minimum free memory was '+floor+' MiB. The association is observational. Three Replay increments occurred during recovery only. Qwen was restored and retested.')}</p>
+ <div class="hqlinks"><a href={'./'+file} download>{t('八次实测','Eight runs')} ↓ CSV</a><a href={'./'+layerfile} download>{t('四组重复差异','Repeat comparisons')} ↓ CSV</a>{!solo&&<a href={'./study-direct'+(en?'-en':'')+'.html#interleave'}>{t('本节固定链接','Link to this section')} ↗</a>}</div>
+</div>
+<script is:inline>
+(()=>{
+ const el=document.getElementById('interleave');
+ const sel=el.querySelector('select');
+ function draw(){el.querySelectorAll('.cvview').forEach((view,i)=>view.hidden=i!==sel.selectedIndex)}
+ sel.addEventListener('change',draw);
+ draw();
+})();
+</script>
+<style is:inline>
+#interleave{display:block;width:100%;margin:2.5rem 0 1.5rem;padding-top:1.1rem;scroll-margin-top:5rem;text-align:left;color:var(--ink);border-top:2px solid var(--ink);overflow-wrap:anywhere}
+#interleave .hqmeta,#interleave .hqorder,#interleave .hqlinks{font:500 12px/1.65 var(--mono);color:var(--gray)}
+#interleave h3{margin:.65rem 0 1rem;font-size:clamp(21px,2.2vw,30px);line-height:1.24;letter-spacing:-.025em;text-wrap:balance}
+#interleave p{font-size:15px;line-height:1.7;margin:1rem 0;max-width:none}
+#interleave .hqcount{display:grid;grid-template-columns:auto 1fr auto 1fr;align-items:center;gap:4px 12px;padding:16px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+#interleave .hqcount strong{font:600 clamp(18px,2vw,25px)/1.3 var(--mono);letter-spacing:-.04em}
+#interleave .hqcount span{font-size:13px;color:var(--gray)}
+#interleave table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:14px;line-height:1.35}
+#interleave caption{font-size:14px;font-weight:600;text-align:left;padding:1rem 0 .55rem}
+#interleave th,#interleave td{padding:9px 6px;text-align:center;border-bottom:1px solid #15181942;white-space:normal}
+#interleave thead th{font-weight:500;color:var(--gray);font-size:12px;border-top:1px solid #15181942}
+#interleave th:first-child{text-align:left;width:12%;padding-left:0}
+#interleave td span,#interleave tbody th span{display:block;margin:2px 0;font:500 12px/1.4 var(--mono);color:var(--gray)}
+#interleave td.hqbad{background:#ff521510}
+#interleave .hqbad strong{color:#a42a00}
+#interleave .hqorder{margin-top:9px;font-size:11px}
+#interleave p.hqfine{color:var(--gray);font-size:13px}
+#interleave .hqlinks{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;color:var(--ink)}
+#interleave .hqlinks a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:620px){#interleave .hqcount{grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:auto auto;align-items:start}#interleave .hqcount span,#interleave table{font-size:12px}#interleave th,#interleave td{padding:8px 3px}#interleave td span{font-size:10px}#interleave thead th{font-size:11px}}
+
+
+#interleave table th:first-child{width:32%}
+#interleave table td strong{font-family:var(--mono)}
+#interleave h4{font-size:17px;line-height:1.45;margin:1.25rem 0 .5rem}
+
+#interleave table th:first-child{width:24%}
+#interleave td strong{font-size:clamp(10px,2.45vw,14px);letter-spacing:-.035em}
+#interleave .cvpick{display:flex;align-items:center;gap:12px;font-size:14px}
+#interleave select{font:inherit;border:1px solid currentColor;background:transparent;color:inherit;padding:6px 15px;border-radius:4px}
+#interleave .cvview[hidden]{display:none}
+#interleave .cvplot{padding:8px 10px 12px;background:#33594709;border-top:1px solid #20232030}
+#interleave .cvplot h5{font-size:14px;margin:4px 0 10px}
+#interleave .cvline{display:grid;grid-template-columns:6.6em minmax(0,1fr) 5.5em;align-items:center;gap:7px;min-height:26px;font-size:13px}
+#interleave .cvline strong{text-align:right;font:600 13px var(--mono)}
+#interleave .cvaxis{display:block;position:relative;height:26px;background:linear-gradient(to right,transparent calc(50% - .5px),#646460 50%,transparent calc(50% + .5px))}
+#interleave .cvaxis i{position:absolute;top:7px;height:12px}
+@media(max-width:465px){#interleave .cvline,#interleave .cvline strong{font-size:11px}#interleave .cvplot{padding:5px}#interleave th,#interleave td{padding:7px 1px}#interleave td strong{font-size:10px}}
+#interleave .cvline.focus{background:#4c604c0d;font-weight:700}
+#interleave .nbpanes{display:grid;grid-template-columns:1fr;gap:9px}
+#interleave .cvline{grid-template-columns:minmax(7.8em,22%) minmax(0,1fr) 5.5em}
+#interleave .cvline>span:first-child{line-height:1.3}
+#interleave td span{font-size:clamp(10px,2.2vw,12px)}
+@media(max-width:380px){#interleave td span{font-size:9px}}
+#interleave .irgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:1rem}
+#interleave .irgrid div{padding:.7em .4em;border-top:1px solid currentColor;background:#24604d09;text-align:center;font-size:clamp(11px,2.8vw,14px)}
+#interleave .irgrid b{display:block;color:#24604d}
+#interleave .irgrid b.irdiff{color:#a54321}
+#interleave table th:first-child{width:18%}
+</style>
