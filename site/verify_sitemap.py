@@ -27,7 +27,7 @@ for item in tree:
 
 expected = set()
 for f in root.rglob('*.html'):
-    if re.fullmatch(r'google[0-9a-f]+\.html|404\.html|500\.html', f.name):
+    if re.fullmatch(r'google[0-9a-f]+\.html|baidu_verify_codeva-[A-Za-z0-9]+\.html|404\.html|500\.html', f.name):
         continue
     head = f.read_text(encoding='utf8').split('</head>',1)[0]
     if re.search(r'<meta [^>]*name="(?:robots|googlebot)"[^>]*content="[^"]*\b(?:noindex|none)\b',head,re.I):
