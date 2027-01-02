@@ -1,0 +1,125 @@
+---
+import {readFileSync} from 'node:fs';
+const {en,solo}=Astro.props;
+const t=(cn,eng)=>en?eng:cn;
+const file='assets/files/hw03-near-study.csv';
+const layerfile='assets/files/hw03-near-pairs.csv';
+function read(path){
+ const [head,...data]=readFileSync('public/'+path,'utf8').trim().split(/\r?\n/);
+ return data.map(row=>{const vals=row.split(',');return Object.fromEntries(head.split(',').map((k,i)=>[k,vals[i]]))});
+}
+const runs=read(file), layers=read(layerfile);
+
+
+
+const tally='assets/files/hw03-decodes.csv';
+const counts=read(tally);
+const modes=['N0','S0','N1','S1'];
+const byMode=modes.map(x=>runs.filter(r=>r.mode===x));
+const views=['1','3'].map(q=>[9,20,22,31,34].map(l=>{
+ const rows=counts.filter(r=>r.q===q&&+r.layer===l);
+ const gaps=rows.map(r=>Number(r.gap)*1000);
+ if(rows.length!==8||gaps.some(v=>!Number.isFinite(v)))throw Error('decode');
+ return {l,min:Math.min(...gaps),max:Math.max(...gaps),old:+rows[0].replaced59};
+}));
+const label=r=>r.min.toFixed(3)===r.max.toFixed(3)?r.min.toFixed(3):r.min.toFixed(3)+'–'+r.max.toFixed(3);
+const peak=Math.max(...views.flat().map(r=>r.max));
+const floor=Math.min(...runs.map(r=>Number(r.min_free_mib)));
+if(runs.length!==8||layers.length!==12||counts.length!==80||floor<600||byMode.some(b=>b.length!==2||b[0].group15!==b[1].group15))throw Error('Near study');
+---
+<div id="near-study" role="region" aria-labelledby="near-title">
+ <div class="hqmeta">H2 · Flow · {t('近同票排序','Near ties')} · 2027.01.02</div>
+ <h3 id="near-title">{t('只看当前计数，能否稳定计算顺序？','Can current counts alone keep the order stable?')}</h3>
+ <p>{t('两轮对照中，原始排序会随两处计数变化切换分数。新规则只看当前次数，两种计数条件都得到相同的 129,280 个候选分数。它保留的是同票时的结果，和原始排序在相差一次时的结果不同。八组共 392 次回答全部正确。','In both rounds, applying two count changes shifted the scores under the original order. Using only current counts, the new rule produced identical vectors of 129,280 scores across the two conditions. It kept the tied result, which differs from the original one-count-gap result. All 392 answers were correct.')}</p>
+ <h4>{t('第六名和第七名差多少？','How close was seventh place to the cutoff?')}</h4>
+ <p>{t('每层选六位专家。两份旧记录里，第 1 次解码在第 9 层只换了名次，到第 20 层才换人。第 3 次解码在第 22 层首次换人。我们在新运行中采集了五层的候选分数。','Each layer picks six experts. Two earlier traces first differed in order at layer 9 on decode 1. The first change in membership was at layer 20 for decode 1 and layer 22 for decode 3. We captured candidate scores at five layers in the new runs.')}</p>
+ <label class="cvpick">{t('选择解码次序','Choose a decode')}<select>{[1,3].map((q,i)=><option value={i}>{t('第 '+q+' 次','Decode '+q)}</option>)}</select></label>
+ <div aria-live="polite">
+ {views.map((rows,i)=><div class="cvview" hidden={i!==0}>
+ <div class="rk-label">{t('本轮八组的第六名减第七名，数值放大 1,000 倍。橙色为旧记录中曾换人的层。','Sixth minus seventh across eight runs, multiplied by 1,000. Orange marks layers where the earlier traces differed in membership.')}</div>
+ <div class="rk-chart">
+ {rows.map(r=><div class="rk-line">
+ <span>{t('层 ','L')}{r.l}{r.old?' *':''}</span>
+ <div><i aria-hidden="true" style={'left:0;width:'+100*r.max/peak+'%;background:'+(r.old?'#9e472a':'#24604d')}></i></div>
+ <strong>{label(r)}</strong>
+ </div>)}
+ </div>
+ <p class="hqfine">{i?t('第 22 层的分差约 0.00288。第 34 层的目标专家八组都排第五。虽然这一层的分差有所波动，入选名单保持一致。','The layer 22 gap was about 0.00288. At layer 34 the target ranked fifth in every run. The gap varied there, but the selected experts stayed the same.'):t('第 20 层换到第七名的专家距入选线约 0.00235。到第 31 层，旧记录中排第六的目标专家本轮排第七，距入选线约 0.01487。','At layer 20, the expert now in seventh place missed the cutoff by about 0.00235. At layer 31, the target that previously ranked sixth now ranked seventh, about 0.01487 below the cutoff.')}</p>
+ </div>)}
+ </div>
+ <p class="hqfine">{t('星号按旧记录标注。旧记录只保存入选名单，无法确定当时的候选分差。','An asterisk marks a historical change in membership. The earlier traces kept only the selected experts, so the original gaps are unknown.')}</p>
+ <h4>{t('只调整独立的两位专家','Reordering isolated pairs')}</h4>
+ <p>{t('保留预取顺序。其余流式专家按选择次数从多到少排列。若相邻两位只差一次或同票，且和两边其他专家都相差至少两次，就让编号小的排在前面。只在第 15 次请求的第 31 和 34 层使用这条规则。','We kept the prefetch order and sorted the remaining streamed experts by descending count. When two neighbors were tied or one count apart, with a gap of at least two on either side where present, the lower ID went first. This rule applied only at layers 31 and 34 of request 15.')}</p>
+ <p class="hqfine">{t('N 为原始排序，S 为新规则。0 用实际计数，1 在副本中各调整一次，使两对专家同票。A 表示小编号在前，B 表示大编号在前。','N uses the original order and S the new rule. 0 uses live counts. 1 changes one count per layer in a copy to create two ties. A puts the lower ID first and B puts the higher ID first.')}</p>
+ <table class="scores">
+ <caption>{t('第 15 次请求，正序与逆序','Request 15, forward and reverse runs')}</caption>
+ <thead><tr><th scope="col">{t('组合','Mode')}</th><th scope="col">{t('顺序','Order')}</th><th scope="col">{t('最高分','Top score')}</th><th scope="col">{t('预填充','Prefill')} (ms)</th></tr></thead>
+ <tbody>{byMode.map(([a,b])=><tr class="irpair"><th scope="row">{a.mode}</th><td>{a.order31+a.order34}</td><td><strong>{Number(a.top15).toFixed(4)}</strong></td><td>{a.prefill_ms} / {b.prefill_ms}</td></tr>)}</tbody>
+ </table>
+ <p class="hqfine">{t('每种组合的两次完整分数相同。顺序从左到右对应第 31 和 34 层。','Both runs of each mode produced identical full score vectors. The order column lists layers 31 and 34 from left to right.')}</p>
+ <p>{t('计数相差一次时，新规则在两层共移动 8 个槽位。改为同票后，相对原始排序仍有 4 个槽位不同，分数相同。逆序对照另有第 38 层的 34 个槽位发生变化，对应专家在这次请求中都没有入选。两轮没有显示稳定的速度收益。','The rule moved eight slots across the two layers with a one-count gap. With ties it moved four slots relative to the default, with identical scores. The reverse comparison also differed in 34 slots at layer 38. None of those experts were selected on this request. The two rounds showed no consistent speed gain.')}</p>
+ <p class="hqfine">{t('条件 100，阈值 96，临时区 32 MiB。每种组合两次，规则经过本例筛选，只验证了这两处计数扰动。四卡最低采样空闲 693 MiB，最长采样间隔 4.918 秒。Qwen 已恢复并复验，生产设置保持不变。','Condition 100, threshold 96, workspace 32 MiB. Two runs per mode. The rule was selected on this case and tested on these two changes. Sampled free memory reached a low of 693 MiB across four GPUs. Longest sampling gap 4.918 s. Qwen was restored and retested. Production settings were unchanged.')}</p>
+ <div class="hqlinks"><a href={'./'+tally} download>{t('解码分差','Decode gaps')} ↓ CSV</a><a href={'./'+file} download>{t('实测','Runs')} ↓ CSV</a><a href={'./'+layerfile} download>{t('配对','Pairs')} ↓ CSV</a>{!solo&&<a href={'./study-direct'+(en?'-en':'')+'.html#near-study'}>{t('本节固定链接','Link to this section')} ↗</a>}</div>
+</div>
+<script is:inline>
+(()=>{
+ const el=document.getElementById('near-study');
+ const sel=el.querySelector('select');
+ function draw(){el.querySelectorAll('.cvview').forEach((view,i)=>view.hidden=i!==sel.selectedIndex)}
+ sel.addEventListener('change',draw);
+ draw();
+})();
+</script>
+<style is:inline>
+#near-study{display:block;width:100%;margin:2.5rem 0 1.5rem;padding-top:1.1rem;scroll-margin-top:5rem;text-align:left;color:var(--ink);border-top:2px solid var(--ink);overflow-wrap:anywhere}
+#near-study .hqmeta,#near-study .hqorder,#near-study .hqlinks{font:500 12px/1.65 var(--mono);color:var(--gray)}
+#near-study h3{margin:.65rem 0 1rem;font-size:clamp(21px,2.2vw,30px);line-height:1.24;letter-spacing:-.025em;text-wrap:balance}
+#near-study p{font-size:15px;line-height:1.7;margin:1rem 0;max-width:none}
+#near-study .hqcount{display:grid;grid-template-columns:auto 1fr auto 1fr;align-items:center;gap:4px 12px;padding:16px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+#near-study .hqcount strong{font:600 clamp(18px,2vw,25px)/1.3 var(--mono);letter-spacing:-.04em}
+#near-study .hqcount span{font-size:13px;color:var(--gray)}
+#near-study table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:14px;line-height:1.35}
+#near-study caption{font-size:14px;font-weight:600;text-align:left;padding:1rem 0 .55rem}
+#near-study th,#near-study td{padding:9px 6px;text-align:center;border-bottom:1px solid #15181942;white-space:normal}
+#near-study thead th{font-weight:500;color:var(--gray);font-size:12px;border-top:1px solid #15181942}
+#near-study th:first-child{text-align:left;width:12%;padding-left:0}
+#near-study td span,#near-study tbody th span{display:block;margin:2px 0;font:500 12px/1.4 var(--mono);color:var(--gray)}
+#near-study td.hqbad{background:#ff521510}
+#near-study .hqbad strong{color:#a42a00}
+#near-study .hqorder{margin-top:9px;font-size:11px}
+#near-study p.hqfine{color:var(--gray);font-size:13px}
+#near-study .hqlinks{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;color:var(--ink)}
+#near-study .hqlinks a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:620px){#near-study .hqcount{grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:auto auto;align-items:start}#near-study .hqcount span,#near-study table{font-size:12px}#near-study th,#near-study td{padding:8px 3px}#near-study td span{font-size:10px}#near-study thead th{font-size:11px}}
+
+
+#near-study table th:first-child{width:32%}
+#near-study table td strong{font-family:var(--mono)}
+#near-study h4{font-size:17px;line-height:1.45;margin:1.25rem 0 .5rem}
+
+#near-study table th:first-child{width:24%}
+#near-study td strong{font-size:clamp(10px,2.45vw,14px);letter-spacing:-.035em}
+#near-study .cvpick{display:flex;align-items:center;gap:12px;font-size:14px}
+#near-study select{font:inherit;border:1px solid currentColor;background:transparent;color:inherit;padding:6px 15px;border-radius:4px}
+#near-study .cvview[hidden]{display:none}
+
+#near-study .cvview th:first-child{width:38%;white-space:normal;text-align:left}
+#near-study .scores th{white-space:normal}
+#near-study .scores th:first-child{width:18%}
+#near-study .scores td strong{font-size:clamp(12px,3.5vw,15px)}
+#near-study .hqcount strong{font-size:clamp(14px,1.75vw,21px)}
+@media(max-width:780px){#near-study .hqcount{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;grid-auto-flow:column;align-items:start}}
+
+
+#near-study .rk-chart{display:grid;gap:6px}
+#near-study .rk-label{font-size:13px;margin:.8rem 0}
+#near-study .rk-line{display:grid;grid-template-columns:4em 1fr 9.6em;align-items:center;gap:8px;font:500 12px/1.4 var(--mono)}
+#near-study .rk-line>div{position:relative;height:18px;background:#23604d0d}
+#near-study .rk-line i{position:absolute;top:4px;height:10px}
+#near-study .rk-line strong{text-align:right}
+#near-study .scores th:first-child{width:16%}
+#near-study .scores th:nth-child(2){width:17%}
+#near-study .scores th:nth-child(3){width:28%}
+#near-study .scores th:nth-child(4){width:39%}
+@media(max-width:400px){#near-study .scores td,#near-study .scores td strong{font-size:11px}}
+</style>

@@ -6,6 +6,7 @@ import H2Detail from './H2Detail.astro';
 import H2Entry from './H2Entry.astro';
 import LayoutPairs from './LayoutPairs.astro';
 import WorkspacePairs from './WorkspacePairs.astro';
+import NearStudy from './NearStudy.astro';
 import RankStudy from './RankStudy.astro';
 import SlotStudy from './SlotStudy.astro';
 import SwitchStudy from './SwitchStudy.astro';
@@ -106,3 +107,4 @@ const grid=pairs.filter(r=>r.round==='1').sort((a,b)=>+a.new- +b.new).map(r=>{
 <SwitchStudy {en} {solo} />
 <SlotStudy {en} {solo} />
 <RankStudy {en} {solo} />
+<NearStudy {en} {solo} />
