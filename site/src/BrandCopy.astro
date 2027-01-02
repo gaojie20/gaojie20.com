@@ -1,0 +1,64 @@
+---
+import {identity,brand,mail,site} from './identity.mjs';
+import I from './Icon.astro';
+const {en,url}=Astro.props;
+const t=(a,b)=>en?b:a;
+const languages=[['zh-CN','简体中文',identity(false)],['en','English',identity(true)]];
+---
+<section id="brand" class="kitBio">
+ <div class="bioBar">
+  <h2>{t('品牌简介','Lab profile')}</h2>
+  <div class="choices" role="group" aria-label={t('简介语言','Profile language')}>
+   {languages.map(([lang,name],i)=><button type="button" lang={lang} data-bio={lang} aria-controls={'profile-'+lang} aria-pressed={i===Number(en)?'true':'false'}>{name}</button>)}
+  </div>
+ </div>
+ {languages.map(([lang,,copy],i)=>{
+ const text=[copy.short,copy.body].join('\n\n');
+ const file=[brand,copy.position,'',text,'',site,mail].join('\n');
+ return <div class="pressText" id={'profile-'+lang} hidden={i!==Number(en)}>
+  <div lang={lang}><p>{copy.short}</p><p>{copy.body}</p></div>
+  <div class="pressTools">
+   <button class="btn hot" type="button" data-press-copy={text}>{t('复制简介','Copy profile')} <I name="copy" size={16}/></button>
+   <a class="jump" href={'data:text/plain;charset=utf-8,'+encodeURIComponent(file)} download={'gaojie20-Lab-'+lang+'.txt'}>{t('下载','Download')} TXT <I name="download" size={16}/></a>
+   <a class="jump" href={url('about')}>{t('关于实验室','About the lab')} <I name="arrow" size={16}/></a>
+  </div>
+ </div>
+ })}
+</section>
+<script is:inline>
+(()=>{
+ const buttons=document.querySelectorAll('[data-bio]');
+ for(const button of buttons)button.addEventListener('click',()=>{
+  for(const item of buttons){
+   item.setAttribute('aria-pressed',String(item===button));
+   document.getElementById(item.getAttribute('aria-controls')).hidden=item!==button;
+  }
+ });
+})();
+</script>
+<style is:inline>
+.kitBio{padding:32px 0 36px;border-bottom:1px solid var(--ink)}
+.kitBio .bioBar,.kitBio .pressText{display:grid;grid-template-columns:minmax(0,1fr) minmax(185px,24%);align-items:start;gap:6%}
+.kitBio .bioBar{align-items:center;margin-bottom:18px}
+.kitBio .bioBar h2{font-size:clamp(24px,2vw,32px)}
+.kitBio .choices{display:flex;gap:8px}
+.kitBio .choices button{min-height:44px;font-size:14px}
+.kitBio p{font-size:16px;line-height:1.82;max-width:51em;color:#444b49;text-wrap:pretty}
+.kitBio p:lang(en){line-height:1.62}
+.kitBio p:first-child{font-size:clamp(18px,1.4vw,22px);font-weight:550;color:var(--ink);line-height:1.62;margin-bottom:12px}
+.pressTools{display:grid;justify-items:start;gap:4px}
+.pressTools .btn{margin-bottom:6px;min-height:44px}
+.pressTools .jump{min-height:44px}
+@media(max-width:760px){
+ .kitBio{padding:22px 0}
+ .kitBio .bioBar{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between}
+ .kitBio .bioBar h2{font-size:21px}
+ .kitBio .choices button{padding:6px 10px;font-size:13px}
+ .kitBio .pressText{display:block}
+ .kitBio p{font-size:15px}
+ .kitBio p:first-child{font-size:17px}
+ .pressTools{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 15px}
+ .pressTools .btn{margin:0;font-size:13px;gap:6px;padding:0 12px}
+ .pressTools .jump{font-size:13px;gap:4px}
+}
+</style>

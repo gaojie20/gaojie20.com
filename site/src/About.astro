@@ -1,0 +1,116 @@
+---
+import {readdirSync} from 'node:fs';
+import I from './Icon.astro';
+import ScaleMark from './ScaleMark.astro';
+import {brand,mail} from './identity.mjs';
+import {studies} from './studies.mjs';
+import {timeline} from './mobileNotes.mjs';
+const {en,url,old,art,git}=Astro.props;
+const t=(a,b)=>en?b:a;
+const index=[
+ ['areas','研究方向','Research areas'],['platforms','测试平台','Platforms'],['method','研究方法','Methods'],
+ ['output','研究成果','Publications'],['founder','研究者','Researcher'],['contact','联系','Contact']
+];
+const areas=[
+ [t('AI 基础设施','AI infrastructure'),t('模型权重超过显存容量时，研究权重分层、卡间互联与主机内存传输对推理时间的影响。','When model weights exceed GPU memory, we measure the cost of moving data across GPUs and between memory tiers.'),'index','#plan'],
+ [t('大模型推理优化','LLM inference'),t('把预填充和解码分开计时，检验前缀缓存复用和 MoE 专家调度能否缩短整段回答的用时。','We time prefill and decoding separately to test whether prefix caching and MoE expert scheduling shorten the full response.'),'study-direct',''],
+ [t('异构计算','Heterogeneous computing'),t('比较 CPU 绑核和 GPU 卸载策略，结合驱动计数与调用栈，核对 NPU 在生成阶段执行的算子。','We compare CPU affinity and GPU offload, then use driver counters and call stacks to trace NPU operations during generation.'),'hw05-m02e',''],
+ [t('端侧人工智能','On-device AI'),t('在手机上部署模型，用回归题和独立盲题，分别检验应用能否理解指令并执行预期动作。','We deploy models on a phone and test whether the app carries out the intended action on regression cases and unseen prompts.'),'hw05-m03a-v03',''],
+ [t('硬件与系统工程','Hardware and systems'),t('从处理器、显卡与存储的选型，到供电、散热和持续负载，记录整机的性能与稳定性。','We document how processors, graphics cards, storage, power delivery and cooling affect performance and stability under load.'),'hw03','']
+];
+const platforms=[
+ ['HW-03','4 × RTX 2080 Ti','4 × 22 GB · Turing',art,'index',t('四卡推理研究','Multi-GPU inference')],
+ ['HW-04','2 × RTX 4090 FE','2 × 24 GB · Ada Lovelace','./assets/dual-4090-fe.svg','hw04',t('双卡工作站档案','Dual-GPU workstation')],
+ ['HW-05','MAGNE.AI MAG1','UNISOC T9100 · AX3596','./assets/mag1-white.png','hw05',t('移动端异构推理','Mobile inference')]
+];
+const principles=[
+ [t('固定条件，做成对比较','Match the conditions'),t('记录机器配置、软件版本和缓存状态。比较两种策略时，使用相同输入和输出限制，轮换运行顺序。','We record the hardware, software and cache state. Paired tests share the same inputs and output limits, with the run order rotated.')],
+ [t('同时检查用时和答案','Measure time and check answers'),t('首段等待、解码速度和任务总耗时分别报告。遇到错答、重试或中断，保留触发条件和原始记录。','We report first response, decode rate and total time separately. We retain the conditions and records for errors, retries and interrupted runs.')],
+ [t('给出证据，说明局限','Document the limits'),t('报告区分实测结果、推算与待验证的解释。可公开的数据附在相应实验中，便于读者重算和复核。','Reports distinguish measurements from estimates and hypotheses. We link the underlying data where available so readers can check the calculations.')]
+];
+const timelines=[
+ ['DeepSeek',studies.filter(s=>s.topic==='ds').length,'index'],
+ ['Qwen',studies.filter(s=>s.topic==='q').length,'qwen'],
+ [t('移动端','Mobile'),timeline(en,url,t).length,'hw05']
+];
+const csv=readdirSync('public/assets/files').filter(f=>f.endsWith('.csv')).sort();
+const groups=[['HW-03',csv.filter(f=>f.startsWith('hw03-'))],['HW-05',csv.filter(f=>f.startsWith('hw05-'))],[t('其他实验记录','Other experiment files'),csv.filter(f=>!/^hw0[35]-/.test(f))]];
+const contact=[[url('media'),'Media Kit'],[git,'GitHub'],[git+'/issues',t('反馈与勘误','Report an issue')]];
+---
+<div class="wrap profile">
+ <section class="profileIntro">
+  <div>
+   <div class="eyebrow"><i class="stripe"></i> {brand} <span></span> LAB PROFILE</div>
+   <h1>{t('独立 AI 系统与','Independent AI Systems')}{en?' ':''}<br/>{t('硬件研究实验室','& Hardware Research Lab')}<em>.</em></h1>
+   <p>{t('gaojie20 Lab 由 gaojie20 创立，研究计算机体系结构如何影响大模型推理。我们在多卡工作站和移动设备上追踪数据流动，测量每项优化对响应时间和答案质量的影响。','Founded by gaojie20, the lab studies how computer architecture shapes language model inference. We trace data movement on multi-GPU workstations and mobile devices to measure how each change affects response time and output quality.')}</p>
+   <div class="actions">
+    <a href="#areas" class="btn hot">{t('研究方向','Research areas')}<I name="down" size={16}/></a>
+    <a href={url('media')} class="btn line">Media Kit<I name="arrow" size={17}/></a>
+   </div>
+  </div>
+  <ScaleMark {en}/>
+ </section>
+ <div class="rule"></div>
+ <div class="profileIndex" role="navigation" aria-label={t('页内导航','On this page')}>
+ {index.map(([id,cn,eng],i)=><a href={'#'+id}><b>0{i+1}</b>{t(cn,eng)}</a>)}
+ </div>
+ <section class="profileSection" id="areas">
+  <div class="profileHead"><h2><i>01</i>{t('研究方向','Research areas')}</h2><small>R01 — R05</small></div>
+  <div class="areas">{areas.map(([label,desc,slug,hash],i)=><a href={url(slug)+hash}>
+   <b>R0{i+1}</b><h3>{label}</h3><p>{desc}</p><I name="arrow" size={22}/>
+  </a>)}</div>
+ </section>
+ <section class="profileSection" id="platforms">
+  <div class="profileHead"><h2><i>02</i>{t('测试平台','Test platforms')}</h2><a class="jump" href={url('rigs')}>{t('全部配置','Specifications')} <I name="arrow"/></a></div>
+  <div class="rigLineup">{platforms.map(([id,label,spec,pic,slug,link])=><a href={url(slug)}>
+   <div><b>{id}</b><I name="arrow"/></div><img width="410" height="245" src={pic} loading="lazy" alt=""/>
+   <h3>{label}</h3><small>{spec}</small><span>{link}</span>
+  </a>)}</div>
+ </section>
+ <section class="profileSection" id="method">
+  <div class="profileHead"><h2><i>03</i>{t('研究方法','Methods')}</h2><a class="jump" href={url('methods')}>{t('测试方法详解','Full methodology')} <I name="arrow"/></a></div>
+  <div class="principles">{principles.map(([title,desc])=><div><h3>{title}</h3><p>{desc}</p></div>)}</div>
+ </section>
+ <section class="profileSection" id="output">
+  <div class="profileHead"><h2><i>04</i>{t('研究成果','Research output')}</h2><a class="jump" href={url('lab')}>{t('实测数据库','Benchmarks')} <I name="arrow"/></a></div>
+  <div class="counts">
+   <div><strong>{timelines.reduce((sum,[,n])=>sum+n,0)}</strong><h3>{t('阶段报告与研究笔记','Reports and research notes')}</h3>
+    <div class="timelineLinks">{timelines.map(([name,n,slug])=><a href={url(slug)+'#reports'}>{name} ({n}) ↗</a>)}</div>
+   </div>
+   <div><strong>{csv.length}</strong><h3>{t('公开 CSV 文件','Public CSV files')}</h3><a class="jump" href="#datasets">{t('查看文件目录','Browse data files')} ↓</a></div>
+   <div><strong>{old.length}</strong><h3>{t('历史文章','Archived articles')}</h3><a class="jump" href={url('archive')}>{t('浏览文章档案','Explore the archive')} <I name="arrow" size={16}/></a></div>
+  </div>
+  <details id="datasets">
+   <summary>{t('原始数据与汇总表','Raw data and summary tables')} <span>CSV</span></summary>
+   {groups.map(([id,files])=><div class="csvGroup"><h3>{id} · {files.length}</h3><div>{files.map(f=><a download href={'./assets/files/'+f}>{f} ↓</a>)}</div></div>)}
+  </details>
+ </section>
+ <section class="profileSection" id="founder">
+  <div class="profileHead"><h2><i>05</i>{t('研究者','Researcher')}</h2></div>
+  <div class="authorSpread">
+   <figure><img src="./assets/open.jpg" loading="lazy" alt={t('装机过程中的 X299 四卡工作站','The X299 workstation during assembly')}/><figcaption>HW-03 &nbsp; / &nbsp; X299 &nbsp; · &nbsp; 4 × RTX 2080 Ti</figcaption></figure>
+   <div><h3>gaojie20</h3><small>{t('创立者、独立研究者','Founder and independent researcher')}</small>
+    <p>{t('我最早写的是电源，后来测过处理器、主板、SSD，也攒过不少工作站。','My first article was about a power supply. I went on to test processors, motherboards and SSDs, and built quite a few workstations along the way.')}</p>
+    <p>{t('以前测 SSD，换一块 M.2，拧一颗螺丝就行。等我给 X299 塞进四张水冷显卡，才发现螺丝还是那一颗，螺丝刀却下不去了。','When I reviewed SSDs, swapping an M.2 drive meant undoing one screw. Then I put four water-cooled GPUs in my X299 workstation. Same screw. Now there was no room for the screwdriver.')}</p>
+    <p>{t('现在跑大模型，我还是想弄明白这些配置单上看不到的事。按完回车，等了十秒才出第一个字，这十秒里，机器到底在忙什么？','I still look for the details missing from the spec sheet. When I press Enter and wait ten seconds for the first word, what exactly is the machine doing for those ten seconds?')}</p>
+    <a class="jump" href={url('hw03')}>{t('从这台工作站说起','Read the build log')} <I name="arrow"/></a>
+   </div>
+  </div>
+ </section>
+ <section class="profileSection" id="contact">
+  <div class="profileHead"><h2><i>06</i>{t('联系实验室','Contact')}</h2></div>
+  <div class="contactStrip">
+   <div><p>{t('技术交流、实验复核与研究合作','Technical questions, replication and research collaboration')}</p><a href={'mailto:'+mail}>{mail} <I name="diag" size={26}/></a></div>
+   <div>{contact.map(([href,label])=><a href={href}>{label} <I name={href.startsWith('http')?'diag':'arrow'}/></a>)}</div>
+  </div>
+ </section>
+</div>
+<script is:inline>
+(()=>{
+ const files=document.getElementById('datasets');
+ const show=()=>{if(location.hash==='#datasets')files.open=true};
+ document.querySelector('a[href="#datasets"]').addEventListener('click',()=>{files.open=true});
+ window.addEventListener('hashchange',show);
+ show();
+})();
+</script>

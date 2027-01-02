@@ -1,4 +1,7 @@
 ---
+import {identity} from './identity.mjs';
+import BrandMeta from './BrandMeta.astro';
+import profileCss from './profile.css?raw';
 import Research from './Research.astro';
 import platformCss from './platform.css?raw';
 import overviewCss from './mobileOverview.css?raw';
@@ -60,13 +63,17 @@ const items=[{title:pages['hw05-m03a-v03'],date:'2027-01-02',type:t('研究笔�
 const search=t('搜索','Search'), close=t('关闭','Close'), str=slug==='hw05-m03a-v03'?t('MAG1 自研引擎 v0.3 的动作与语义测试。复核 18 道盲题、26 道回归题、132 份答卷和 133 张原图。','MAG1 v0.3 action checks. Explore 18 blind prompts, 26 regression tasks, 132 recorded results and 133 device screenshots.'):slug==='hw05-m03a-v021'?t('MAG1 自研引擎 v0.2.1 实测。核对 22 道题的原版 CPU、增强 CPU 与 FIH 输出，查看架构图、79 张实机原图和原始记录。','MAG1 v0.2.1 on 22 prompts. Compare baseline CPU, guarded CPU and FIH answers, inspect the architecture and 79 screenshots, and download raw data.'):slug==='hw05-m03a'?t('在 MAG1 实测独立 Qwen 与 FIH，核对 12 个题目、48 次交叉复测及手机截图。对比 CPU 与 Vulkan，并检查美格展锐 SDK 和固件接口。','Compare Qwen and FIH across 12 prompts and 48 MAG1 crossover trials, time CPU and Vulkan in one app, and trace the MeiG UniAI and UniLLM toolchain.'):slug==='hw05-npu-app'?t('MAG1 实测两条推理路径，核对 372 次 NNAPI 计算与 VHA 中断，并公开 GitHub 调查、固件分析、截图和测量数据。','Two inference paths on MAG1, with firmware findings, GitHub sources, device screenshots and counter data for 372 NNAPI calls.'):slug==='hw05-m02e'?t('从 FIH 调用栈核对注意力、矩阵乘法和前馈网络的执行顺序。','Matching attention, matrix multiplication and feed-forward jobs to FIH stack samples.'):slug==='hw05-m02d'?t('45 次请求检验 64 token 分块与 84 次任务的关系。','45 requests reveal the link between 64-token blocks and 84 NPU jobs.'):slug==='hw05-m02c'?t('内置 Qwen2.5 1.5B A16W8 的十次实测。对照文字回调和 AX3596 驱动计数。','Ten on-device requests with Qwen2.5 1.5B A16W8. Compare text callbacks with AX3596 driver activity.'):slug==='hw05-uniai'?t('核对 14 个仓库，用六项本地检查评估 MAG1 的文档问答、页码引用和离线翻译方案。','A review of 14 repositories, six local checks and a MAG1 proposal for document questions, page citations and offline translation.'):slug==='hw05-npu-ops'?t('从 T760 项目追到 MAG1 固件，核对三个 NNA 算子名和 95 个 IMG 接口。','From a T760 report to the MAG1 firmware. Checking three NNA operator names and 95 IMG interfaces.'):slug==='hw05-npu-freq'?t('936 次计算，六档频率。对照 MAG1 的内核驻留计数与定时采样，核实 1 GHz 档的工作记录。','Six operating points and 936 calls. Compare MAG1 kernel residency counters with sampled NPU frequencies.'):slug==='hw05-npu'?t('对照展锐、MAGNE.AI 和 Imagination 的规格，复算 AX3596 的理论峰值，追查 GitHub 上的 UniAI 线索。','Compare three published specifications, calculate the theoretical peak of the AX3596 and follow the UniAI trail on GitHub.'):slug==='hw05-m02b'?t('三核预填充后切到高频单核，对照 Mali-G57 分层卸载。另测 IMG AX3596 的 INT8 查询投影，核对 UniAI 1.0.48。','A three-core prefill and single-core decode vs Mali-G57 layer offload. Separate tests cover the IMG AX3596 INT8 projection and UniAI 1.0.48.'):study?.topic==='mobile'?study.review[en?'en':'zh'][4]:slug==='hw05-m02'?t('比较五组 CPU 绑核与 Mali-G57 Vulkan 的首字等待、生成速度和完整用时。','Compare first-token latency, decode speed and full response times for five CPU configurations and Mali-G57 Vulkan.'):slug==='hw05'?t('MAG1 实机的 CPU、GPU 与 NPU 推理研究，含阶段报告、交互图表和原始数据。','CPU, GPU and NPU inference on MAG1 with study reports, interactive charts and raw data.'):t('HW-03 四卡本地推理研究、研究方案、阶段报告与原始数据。','HW-03 local inference research, protocols, reports and data.');
 const articleTag='';
 const git="https://github.com/gaojie20/gaojie20.com";
+const profile=identity(en);
+const pageTitle=profile.titles[slug]??(pages[slug]+' · gaojie20 Lab');
+const description=profile.descriptions[slug]??(pages[slug]+' · '+str);
 ---
 <!doctype html>
 <html lang={t('zh-CN','en')}>
 <head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>{!isHome?pages[slug]+' · gaojie20 Lab':t('gaojie20 Lab · 硬件与本地 AI 实测','gaojie20 Lab · Hardware & local AI benchmarks')}</title>
-<meta name="description" content={isHome?str:pages[slug]+' · '+str}/>
+<title>{pageTitle}</title>
+<meta name="description" content={description}/>
+{['about','media','index'].includes(slug)&&<BrandMeta {...{slug,en,canonical,title:pageTitle,description,profile}}/>}
 <link rel="canonical" href={canonical(en)}/>
 <link rel="alternate" hreflang="zh-CN" href={canonical(false)}/>
 <link rel="alternate" hreflang="en" href={canonical(true)}/>
@@ -88,6 +95,7 @@ const git="https://github.com/gaojie20/gaojie20.com";
 <link rel="stylesheet" href="./pages.css" is:inline/>
 <link rel="stylesheet" href="./library.css" is:inline/>
 <link rel="stylesheet" href="./research.css" is:inline/>
+{slug==='about'&&<style is:inline set:html={profileCss}/>}
 {['index','qwen','hw05','hw05-m02','hw05-m02b','hw05-npu','hw05-npu-freq','hw05-npu-ops','hw05-uniai','hw05-m02c','hw05-m02d','hw05-m02e','hw05-npu-app','hw05-m03a','hw05-m03a-v021','hw05-m03a-v03'].includes(slug)&&<style is:inline set:html={platformCss}/>}
 {['hw05-npu','hw05-npu-freq','hw05-npu-ops','hw05-uniai','hw05-m02c','hw05-m02d','hw05-m02e'].includes(slug)&&<style is:inline set:html={npuCss}/>}
 {slug==='hw05-uniai'&&<style is:inline set:html={uniCss}/>}
@@ -144,7 +152,7 @@ const git="https://github.com/gaojie20/gaojie20.com";
 </>}
 </main>
 <footer id="about"><div class="wrap">
-<div class="footmain"><div><img alt="gaojie20 LAB" width="210" height="41" src="./assets/horizontal-reverse.svg"/><p>{t('独立硬件评测与本地推理研究','Independent hardware and local inference research')}</p><a class="mail" href="mailto:gaojie20@gmail.com">gaojie20@gmail.com ↗</a></div>
+<div class="footmain"><div><img alt="gaojie20 LAB" width="210" height="41" src="./assets/horizontal-reverse.svg"/><p>{profile.position}</p><a class="mail" href="mailto:gaojie20@gmail.com">gaojie20@gmail.com ↗</a></div>
 <div><b>{t('实验室','Lab')}</b><a href={route('notes')}>{lab}</a><a href={route('rigs')}>{platform}</a><a href={route('archive')}>{t('文章档案','Archive')}</a></div>
 <div><b>{t('数据','Data')}</b><a href={url('index')+'#data'}>{t('实测精选','Highlights')}</a><a href={url('lab')}>{t('实测数据库','Test database')} ↗</a><a href={url('lab')+'#files'}>{t('数据下载','Downloads')} ↗</a></div>
 <div><b>{t('关于','About')}</b><a href={url('about')}>{pages.about}</a><a href={url('methods')}>{pages.methods}</a><a href={url('media')}>Media Kit</a><a href={git}>GitHub ↗</a><a href={git+'/issues'}>{t('问题反馈','Feedback')} ↗</a></div></div>
