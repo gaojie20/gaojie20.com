@@ -24,7 +24,7 @@ export const phases=topics.filter(([,group,phase])=>phase.startsWith('M'));
 
 export function datasets(t){
  return [
- ['m03a',t('独立引擎与 FIH 逐题对照','Local Qwen versus FIH'),t('12 道同题 · 同包 CPU 与 Vulkan · 49 张原图','12 prompts · CPU and Vulkan · 49 screenshots'),[['m03a',t('记录','Log')],['m03a-fixed',t('同题','Pairs')],['m03a-vulkan','Vulkan']]],
+ ['m03a',t('独立引擎与 FIH 逐题对照','Local Qwen versus FIH'),t('12 道同题 · 48 次交叉复测 · 同包 CPU 与 Vulkan','12 prompts · 48 crossover trials · CPU and Vulkan'),[['m03a',t('记录','Log')],['m03a-fixed',t('同题','Pairs')],['m03a-vulkan','Vulkan'],['m03a-cross',t('复测','Repeat')]]],
  ['m01',t('CPU 绑核与 INT8 点积','CPU affinity and INT8 dot products'),'GMAC/s · 8 KiB / 64 MiB',[['m01',t('逐轮','Trials')]]],
  ['m02',t('Qwen2.5 1.5B 推理基线','Qwen2.5 1.5B baseline'),t('首字延迟 · 解码速率 · 总耗时','TTFT · Decode rate · Total time'),[['m02',t('请求','Requests')]]],
  ['m02b',t('换核与 GPU 分层卸载','Core switching and GPU offload'),t('分段耗时 · Vulkan · NPU 投影','Stage times · Vulkan · NPU projection'),[['m02b','CPU / GPU'],['m02b-npu','NPU']]],

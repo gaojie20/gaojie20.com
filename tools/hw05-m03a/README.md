@@ -25,3 +25,7 @@ python tools/hw05-m03a/check.py ../m03a-review
 - 更新材料后重新构建、运行检查，并将源文件与 `site/dist` 一起提交。
 
 A 为 FIH EDGE_ONLY，B 为自研应用的 CPU 路径。两者的 12 题配对与 Vulkan 实验版的 6 次同包测量分开分析。首字和完成分别使用 `ui_first_set_ms` 和 `ui_final_set_ms`。释放模型时界面保留旧答案，该行不计为新生成。
+
+## 下午交叉复测
+
+交叉对照与首轮分开。新增的原图位于 `site/public/assets/hw05-m03a-cross/`，答卷及摘要位于 `site/public/assets/files/hw05-m03a-cross.*`。使用已提交的快照运行构建与检查即可。需要从已审核的研究档案重新生成时，使用 `python tools/hw05-m03a/cross.py <m03-a研究目录>`。脚本读取两场 48 次、12 次首次与预热、4 次损坏导入与恢复。原始记录及打分依据在研究仓库中单独存档。

@@ -39,6 +39,14 @@ for backend,ms in [('CPU',2849.5),('Vulkan0',12205)]:
     times=[int(r['ui_final_set_ms']) for r in gpu if r['load']=='resident' and r['backend']==backend]
     assert len(times)==2 and mean(times)==ms
 print('49 images, 40 records, 12 pairs and 6 backend runs verified.',flush=True)
+cross=json.loads((p/'assets/files/hw05-m03a-cross.json').read_text('utf8'))
+assert len(cross['rows'])==48 and len(cross['other'])==16
+assert {f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in (p/'assets/hw05-m03a-cross').glob('*.png')}==cross['png_sha256']
+assert len(read_csv('-cross'))==48
+assert all(all(str(r[k])==v for k,v in c.items()) for r,c in zip(cross['rows'],read_csv('-cross')))
+expected={(r['case_id'],r['session'],r['engine']):r['output'] for r in cross['rows']}
+assert len(expected)==48
+print('Repeat data verified including',len(cross['png_sha256']),'images.',flush=True)
 errors=[]
 def check_width(page,id):
  result=page.evaluate('''()=>[document.documentElement.scrollWidth-innerWidth,[...document.querySelectorAll('.m3 *')].filter(el=>el.offsetWidth && el.getBoundingClientRect().right>innerWidth+4 && !el.closest('.magApptableBox')).map(el=>el.className).slice(0,5)]''')
@@ -60,9 +68,23 @@ with sync_playwright() as pw:
         if width in (1360,390):
             page.screenshot(path=out/('hero'+ident+'.png'))
         print(ident,'loaded',flush=True)
+        panels=page.locator('.m3cross')
+        assert panels.count()==12
+        panels.evaluate_all('list=>list.forEach(el=>el.open=true)')
+        check_width(page,ident+'-cross')
+        for i,k in enumerate(sorted({r['case_id'] for r in cross['rows']})):
+            assert panels.nth(i).locator('pre').all_text_contents()==[expected[k,s,e] for s in '12' for e in 'BA']
+        panels.evaluate_all('list=>list.forEach(el=>el.open=false)')
         if width in (320,768):continue
-        links=page.locator('.m3').evaluate('el=>[...el.querySelectorAll("a[href],img[src]")].map(n=>n.getAttribute("href")||n.getAttribute("src"))')
-        assert len({link for link in links if link.endswith('.png')})==49
+        page.locator('#cross').evaluate('el=>el.scrollIntoView()')
+        page.screenshot(path=out/('cross'+ident+'.png'))
+        panels.first.locator('summary').click()
+        panels.first.locator('.m3zoom').first.click()
+        page.keyboard.press('ArrowRight')
+        assert 'S1B1' in page.locator('dialog.m3viewer img').get_attribute('src')
+        page.keyboard.press('Escape')
+        links=page.locator('.m3').evaluate('el=>[...el.querySelectorAll("section a[href],section img[src],.m3phones img[src]")].map(n=>n.getAttribute("href")||n.getAttribute("src"))')
+        assert len({link for link in links if link.endswith('.png')})==49+len(cross['png_sha256'])
         for link in links:
             if link.startswith('#'):assert page.locator(link).count(),link
             elif not link.startswith('https:'):
@@ -87,7 +109,8 @@ with sync_playwright() as pw:
                 assert not page.locator('dialog.m3viewer').is_visible()
         for i in [1,2,3]:
             page.locator('.m3gallery').nth(i).locator('..').locator('summary').click()
-        assert page.locator('.m3gallery img:visible').count()==24
+        assert page.locator('#shots .m3gallery img:visible').count()==24
+        assert page.locator('.m3damage img:visible').count()==4
         page.locator('.m3gallery a').last.click()
         page.locator('.m3viewer [data-close]').click()
         for idx,name in enumerate(['runtime','pipeline']):

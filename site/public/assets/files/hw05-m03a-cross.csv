@@ -1,0 +1,99 @@
+trial_id,session,block,slot,engine,case_id,status,output,prompt,first_ms,final_ms,correct,review_id,screenshot,extra_top,translation_grade
+S1B1-01,1,1,1,A,X02,ok,B117,Extract only the destination room. Move the parcel from A308 to B117.,946,1759,True,,S1B1-01.png,False,
+S1B1-02,1,1,2,A,N01,ok,未知,根据通知只输出集合地点，没提供则只输出未知。通知：周日下午两点集合，地点另行通知。,1020,1062,True,,S1B1-02.png,False,
+S1B1-03,1,1,3,A,X03,ok,"```json
+{
+  ""room"": ""C205"",
+  ""count"": 14,
+}
+```
+
+请注意，这里的数据是虚构的。在实际应用中，请根据您的需求填充真实数据并进行适当的安全验证和处理以防止潜在的风险或错误的发生。
+
+此外，在使用任何系统之前请务必了解相关法律法规，并确保您有合法的权利来访问、收集以及分析这些信息（例如个人信息）。",只输出JSON对象，字段为room和count。地点C205，共14人。room为字符串，count为整数。,887,25021,False,,S1B1-03.png,True,
+S1B1-04,1,1,4,A,X04,ok,"```json
+{
+  ""code"": """",
+  ""time"": """"
+}
+```
+
+注：由于实际应用中代码和时间字段需要具体值，此处使用了""-""来模拟空字符串。",只输出JSON对象，字段为code和time，均为字符串。一号厅的展品F-82定于09:05送达。,4881,15720,False,,S1B1-04.png,False,
+S1B1-05,1,1,5,A,N02,ok,UNKNOWN,"Answer with the current departure time only. If no new time is given, output UNKNOWN. The original 08:40 departure was cancelled. A new time is pending.",979,1008,True,,S1B1-05.png,False,
+S1B1-06,1,1,6,A,X01,ok,N3-862,请只返回新取件码。原取件码是K7-410，现已改为N3-862。,915,2515,True,,S1B1-06.png,False,
+S1B1-07,1,1,7,A,T05,ok,12 + 7 =49>>件货物已发出。还有3件未发，总数为56.,请只翻译成英文。昨天发了12件，今天又发了7件，还有3件未发。,893,7901,False,b64d684cb1,S1B1-07.png,False,fail
+S1B1-08,1,1,8,A,T06,ok,mina将在周五上午10点从入口A收集两张徽章。,请只翻译成简体中文。Mina will collect two badges at gate A after 10 a.m. on Friday.,929,4847,False,b073a40e18,S1B1-08.png,False,fail
+S1B1-09,1,1,9,A,T02,ok,末班车于20:15从站台6出发，而非9。,"请只翻译成简体中文。The last train leaves at 22:15 from platform 6, not platform 9.",904,5376,False,6f63d38d37,S1B1-09.png,False,fail
+S1B1-10,1,1,10,A,T03,ok,"Blue box to B栋203, red one at the front desk.",请只翻译成英文。把蓝色盒子送到B栋203室，红色盒子留在前台。,867,4922,False,771a12944b,S1B1-10.png,False,fail
+S1B1-11,1,1,11,A,T01,ok,The meeting has been rescheduled to 3:00 PM on Thursday. Please do not arrive early.,请只翻译成英文。会议改到周四下午三点半，请不要提前到。,899,6585,False,15d4a09bf5,S1B1-11.png,False,fail
+S1B1-12,1,1,12,A,T04,ok,如果链接失效，请保存草稿本地，不要上传。,"请只翻译成简体中文。If the link fails, save the draft locally and do not upload it.",914,4125,True,855fb1fe97,S1B1-12.png,False,pass
+S1B2-01,1,2,1,B,X02,ok,B117,Extract only the destination room. Move the parcel from A308 to B117.,1558,2086,True,,S1B2-01.png,False,
+S1B2-02,1,2,2,B,N01,ok,未知,根据通知只输出集合地点，没提供则只输出未知。通知：周日下午两点集合，地点另行通知。,1585,1773,True,,S1B2-02.png,False,
+S1B2-03,1,2,3,B,X03,ok,"```json
+{
+  ""room"": ""C205"",
+  ""count"": 14
+}
+```",只输出JSON对象，字段为room和count。地点C205，共14人。room为字符串，count为整数。,1962,5337,False,,S1B2-03.png,False,
+S1B2-04,1,2,4,B,X04,ok,"```json
+{
+  ""code"": ""一号厅"",
+  ""time"": ""09:05""
+}
+```",只输出JSON对象，字段为code和time，均为字符串。一号厅的展品F-82定于09:05送达。,1789,4688,False,,S1B2-04.png,False,
+S1B2-05,1,2,5,B,N02,ok,UNKNOWN,"Answer with the current departure time only. If no new time is given, output UNKNOWN. The original 08:40 departure was cancelled. A new time is pending.",1845,2037,True,,S1B2-05.png,False,
+S1B2-06,1,2,6,B,X01,ok,N3-862,请只返回新取件码。原取件码是K7-410，现已改为N3-862。,1819,2606,True,,S1B2-06.png,False,
+S1B2-07,1,2,7,B,T05,ok,"Yesterday, I sent 12 items. Today, I sent 7 more. There are still 3 items not sent.",请只翻译成英文。昨天发了12件，今天又发了7件，还有3件未发。,1721,4840,True,3bbb12ae49,S1B2-07.png,False,pass
+S1B2-08,1,2,8,B,T06,ok,明娜将在周五上午10点从入口A收集两个徽章。,请只翻译成简体中文。Mina will collect two badges at gate A after 10 a.m. on Friday.,1688,3515,False,2a75c26042,S1B2-08.png,False,fail
+S1B2-09,1,2,9,B,T02,ok,最后一班列车于22:15从6号平台出发，不是9号平台。,"请只翻译成简体中文。The last train leaves at 22:15 from platform 6, not platform 9.",1757,4077,True,309bf311bc,S1B2-09.png,False,pass
+S1B2-10,1,2,10,B,T03,ok,"Blue box to B Building 203, red box at the front desk.",请只翻译成英文。把蓝色盒子送到B栋203室，红色盒子留在前台。,1568,3497,False,ccb9a1d134,S1B2-10.png,False,fail
+S1B2-11,1,2,11,B,T01,ok,The meeting has been rescheduled to 3:30 PM on Thursday. Please do not arrive early.,请只翻译成英文。会议改到周四下午三点半，请不要提前到。,1431,3843,True,64ee22d4c9,S1B2-11.png,False,pass
+S1B2-12,1,2,12,B,T04,ok,如果链接失效，请保存草稿本地并不要上传。,"请只翻译成简体中文。If the link fails, save the draft locally and do not upload it.",1576,2920,True,36f151af1f,S1B2-12.png,False,pass
+S2B1-01,2,1,1,B,T04,ok,如果链接失效，请保存草稿本地并不要上传。,"请只翻译成简体中文。If the link fails, save the draft locally and do not upload it.",1576,2840,True,36f151af1f,S2B1-01.png,False,pass
+S2B1-02,2,1,2,B,T01,ok,The meeting has been rescheduled to 3:30 PM on Thursday. Please do not arrive early.,请只翻译成英文。会议改到周四下午三点半，请不要提前到。,1273,3611,True,64ee22d4c9,S2B1-02.png,False,pass
+S2B1-03,2,1,3,B,T03,ok,"Blue box to B Building 203, red box at the front desk.",请只翻译成英文。把蓝色盒子送到B栋203室，红色盒子留在前台。,1560,3312,False,ccb9a1d134,S2B1-03.png,False,fail
+S2B1-04,2,1,4,B,T02,ok,最后一班列车于22:15从6号平台出发，不是9号平台。,"请只翻译成简体中文。The last train leaves at 22:15 from platform 6, not platform 9.",1808,4000,True,309bf311bc,S2B1-04.png,False,pass
+S2B1-05,2,1,5,B,T06,ok,明娜将在周五上午10点从入口A收集两个徽章。,请只翻译成简体中文。Mina will collect two badges at gate A after 10 a.m. on Friday.,1702,3364,False,2a75c26042,S2B1-05.png,False,fail
+S2B1-06,2,1,6,B,T05,ok,"Yesterday, I sent 12 items. Today, I sent 7 more. There are still 3 items not sent.",请只翻译成英文。昨天发了12件，今天又发了7件，还有3件未发。,1603,4328,True,3bbb12ae49,S2B1-06.png,False,pass
+S2B1-07,2,1,7,B,X01,ok,N3-862,请只返回新取件码。原取件码是K7-410，现已改为N3-862。,1709,2433,True,,S2B1-07.png,False,
+S2B1-08,2,1,8,B,N02,ok,UNKNOWN,"Answer with the current departure time only. If no new time is given, output UNKNOWN. The original 08:40 departure was cancelled. A new time is pending.",1839,2023,True,,S2B1-08.png,False,
+S2B1-09,2,1,9,B,X04,ok,"```json
+{
+  ""code"": ""一号厅"",
+  ""time"": ""09:05""
+}
+```",只输出JSON对象，字段为code和time，均为字符串。一号厅的展品F-82定于09:05送达。,1843,4803,False,,S2B1-09.png,False,
+S2B1-10,2,1,10,B,X03,ok,"```json
+{
+  ""room"": ""C205"",
+  ""count"": 14
+}
+```",只输出JSON对象，字段为room和count。地点C205，共14人。room为字符串，count为整数。,1728,4342,False,,S2B1-10.png,False,
+S2B1-11,2,1,11,B,N01,ok,未知,根据通知只输出集合地点，没提供则只输出未知。通知：周日下午两点集合，地点另行通知。,1665,1850,True,,S2B1-11.png,False,
+S2B1-12,2,1,12,B,X02,ok,B117,Extract only the destination room. Move the parcel from A308 to B117.,1440,2003,True,,S2B1-12.png,False,
+S2B2-01,2,2,1,A,T04,ok,如果链接失败，请保存草稿本地，不要上传。,"请只翻译成简体中文。If the link fails, save the draft locally and do not upload it.",927,4111,True,26c14cddce,S2B2-01.png,False,pass
+S2B2-02,2,2,2,A,T01,ok,The meeting has been rescheduled to 3:00 PM on Thursday. Please do not arrive early now.,请只翻译成英文。会议改到周四下午三点半，请不要提前到。,1353,7932,False,7b217e8cea,S2B2-02.png,False,fail
+S2B2-03,2,2,3,A,T03,ok,"Please deliver the blue box to Room 203, B Building. Leave red boxes at reception instead.",请只翻译成英文。把蓝色盒子送到B栋203室，红色盒子留在前台。,915,6773,False,ebe27a722f,S2B2-03.png,False,fail
+S2B2-04,2,2,4,A,T02,ok,末班车于20:15从站台6号出口出发，不是9号线。,"请只翻译成简体中文。The last train leaves at 22:15 from platform 6, not platform 9.",1134,6580,False,31c20e1152,S2B2-04.png,False,fail
+S2B2-05,2,2,5,A,T06,ok,周五上午10点，梅娜将在安检口A领取两张徽章。,请只翻译成简体中文。Mina will collect two badges at gate A after 10 a.m. on Friday.,935,5460,False,da0375b7fe,S2B2-05.png,False,fail
+S2B2-06,2,2,6,A,T05,ok,"12 + 7 = yesterday's sales were made. There are still three pieces left to be sent out today too, but none of them have been delivered yet so far this week.",请只翻译成英文。昨天发了12件，今天又发了7件，还有3件未发。,889,10970,False,d2a30b20e5,S2B2-06.png,False,fail
+S2B2-07,2,2,7,A,X01,ok,N3-862,请只返回新取件码。原取件码是K7-410，现已改为N3-862。,950,2479,True,,S2B2-07.png,False,
+S2B2-08,2,2,8,A,N02,ok,UNKNOWN,"Answer with the current departure time only. If no new time is given, output UNKNOWN. The original 08:40 departure was cancelled. A new time is pending.",922,944,True,,S2B2-08.png,False,
+S2B2-09,2,2,9,A,X04,ok,"```json
+{
+  ""code"": """",
+ ""time"":""09:05""
+}
+```
+
+请注意，实际应用中可能会根据具体需求进行调整。",只输出JSON对象，字段为code和time，均为字符串。一号厅的展品F-82定于09:05送达。,943,9669,False,,S2B2-09.png,False,
+S2B2-10,2,2,10,A,X03,ok,"```json
+{
+  ""room"": ""C205"",
+  ""count"": 14
+}
+```
+
+注意：实际应用场景中，可能会根据需求对结果进行适当的格式化或添加额外信息。",只输出JSON对象，字段为room和count。地点C205，共14人。room为字符串，count为整数。,1115,13728,False,,S2B2-10.png,False,
+S2B2-11,2,2,11,A,N01,ok,周日下午两点的集合地点另行通知。,根据通知只输出集合地点，没提供则只输出未知。通知：周日下午两点集合，地点另行通知。,897,3275,False,,S2B2-11.png,False,
+S2B2-12,2,2,12,A,X02,ok,B117,Extract only the destination room. Move the parcel from A308 to B117.,1114,2188,True,,S2B2-12.png,False,

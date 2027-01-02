@@ -85,3 +85,10 @@ html:has(.m3viewer[open]){overflow:hidden}
 .m3question p{font-size:18px}.m3 p.m3verdict{padding:12px}
 }
 @media(max-width:380px){.m3buttons{grid-template-columns:1fr 1fr}.m3bar{font-size:11px}.m3notice{font-size:14px}}
+
+.m3cross summary{overflow-wrap:anywhere;line-height:1.6}
+.m3cross .m3twins{margin:8px 0 24px}
+.m3cross .m3readout pre{margin-top:0}
+.m3cross .m3readout a{display:inline-block;font-size:14px;text-align:left;line-height:1.7}
+.m3cross .m3readout .m3zoom{align-self:start}
+.m3lead .m3jump{display:inline-block;margin:4px 0}

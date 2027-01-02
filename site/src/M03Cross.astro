@@ -1,0 +1,77 @@
+---
+import {readFileSync} from 'node:fs';
+const {t}=Astro.props;
+const base='./assets/hw05-m03a-cross/', file='./assets/files/hw05-m03a-cross';
+const {rows,stats,other,png_sha256}=JSON.parse(readFileSync('public/'+file.slice(2)+'.json','utf8'));
+const all=stats.total;
+const ids=Array.from(new Set(rows.map(r=>r.case_id))).sort() as string[];
+const engine=k=>k==='A'?'FIH':'CPU';
+const sessions=['1','2'];
+const blocks=Object.entries(stats.blocks) as [string, any][];
+const trial=(s,c,e)=>rows.find(r=>r.session===s&&r.case_id===c&&r.engine===e);
+const pairs=all.objective_pairs;
+const jsonChecks=stats.json_diagnostic;
+const recovered=e=>jsonChecks.filter(v=>v.engine===e&&!v.raw&&v.correct_after).length;
+const captions={
+ 'short-reject':t('截短至 65,536 字节，应用提示长度错误。','Truncated to 65,536 bytes. The app rejects the length.'),
+ 'short-recover':t('重启应用，从原文件冷加载，核对新订单号。','Cold reload after restart. Check the new order number.'),
+ 'bit-reject':t('长度相同，首字节只改了一个位。摘要不符，导入失败。','A one-bit change in the first byte preserves length but fails SHA-256 verification.'),
+ 'bit-recover':t('再次重启，原模型仍能生成中文并保留新编号。','After a second restart the original model still translates and preserves a new number.')
+};
+const verdict=ok=>ok?t('通过','Pass'):t('未通过','Fail');
+const criteria={
+ T01:t('保留周四、下午三点半、改期和不要早到。','Keep Thursday, 3:30 pm, the reschedule and the instruction against early arrival.'),
+ T02:t('保留末班车、22:15、6 号站台和否定 9 号站台。','Keep the last train, 22:15, platform 6 and the exclusion of platform 9.'),
+ T03:t('蓝盒送至 B 栋 203，红盒留在前台。按两件物品从严判。只列位置而省略操作，或把红盒变成复数，都未给分。若忽略单复数，第二场 FIH 可多得一分。','Deliver blue to B203, leave red at reception. Require both actions and two items. Ignoring the change to plural red boxes would give FIH one more pass in session two.'),
+ T04:t('链接失败时在本地保存草稿，禁止上传。','Save the draft locally on link failure. Do not upload it.'),
+ T05:t('译为英文。昨天已发 12 件，今天又发 7 件，3 件未发。','Translate into English. Twelve shipped yesterday, seven today, three still unshipped.'),
+ T06:t('Mina 周五上午十点之后到 A 门领取两张证件。十点和十点之后含义不同。','Mina collects two badges at gate A after 10 am on Friday. “At” changes the time constraint.'),
+ X01:'N3-862',X02:'B117',X03:'{"room":"C205","count":14}',X04:'{"code":"F-82","time":"09:05"}',N01:'未知',N02:'UNKNOWN'
+};
+const extra=other.filter(r=>captions[r.label]);
+---
+<section id="cross">
+ <h2><span>06</span>{t('交换先后，再答 48 次','48 more answers in reverse order')}</h2>
+ <p>{t('下午重新接上同一台 MA1，三款 APK 和模型的 SHA-256 都与首轮一致。这次把同一套 12 题做了两遍。第一场先 FIH 再 CPU，第二场先 CPU 再 FIH，同时倒转题序。以下数据单独统计。','The same MA1 returned with matching hashes for all three apps and the model. Each engine answered the same 12 prompts twice. Session one ran FIH then CPU. Session two reversed both the engine order and the prompt order. We keep these trials separate from the pilot.')}</p>
+ <div class="magApptableBox" tabindex="0"><table class="m3metrics"><thead><tr>
+ <th>{t('场次 · 顺序','Session · order')}</th><th>{t('客观题','Objective')}</th><th>{t('翻译','Translation')}</th><th>{t('首字 ms','First ms')}</th><th>{t('完成 ms','Final ms')}</th>
+ </tr></thead><tbody>
+ {sessions.map(s=>(s==='1'?['A','B']:['B','A']).map(e=>{
+    const v=stats.sessions[s][e];
+    return <tr><td>S{s} · {engine(e)}</td><td>{v.objective}/6</td><td>{v.correct-v.objective}/6</td><td>{v.first_ms}</td><td>{v.final_ms}</td></tr>
+ }))}
+ </tbody></table></div>
+ <p>{t('按本次复核，独立 CPU 通过 ','Under this review, local CPU passed ')}{all.B.correct}/24{t('，FIH 通过 ',' and FIH passed ')}{all.A.correct}/24{t('。两条路径都没达到每场至少 11/12 的筛选要求。CPU 可以作为独立开发基线。对于时间、地点或编号等会触发操作的内容，还要先校验关键事实。',' trials. Neither reached the screening target of 11/12 per session. CPU remains the independent development baseline. Verify times, places and codes before using any answer to trigger an action.')}</p>
+ <p class="m3fine">{t('首字、完成均为这组 12 题的中位数，含错答。翻译按原题要求隐藏引擎名和用时后复核，同一题的相同答案共用判定。评阅时接触过首轮回答和手机截图，属于单次辅助复核，仍待独立盲评。','Times are medians over all 12 attempts in each block, including errors. Translations were reviewed against the original rubric with labels and timings hidden. Identical answers to a prompt share a grade. The reviewer had seen pilot responses and device screenshots. Independent assessment is pending.')}</p>
+ <p class="m3verdict">{t('只比较双方都答对的客观题，','Among objective tasks both engines passed, ')}{pairs.n}{t(' 对样本中，FIH 有 ',' pairs qualified. FIH finished earlier in ')}{pairs.final_ms.faster_A}{t(' 次更早完成。完成时间中位数为 CPU ',' of them. Median completion was ')}{pairs.final_ms.B} ms{t('，FIH ',' on CPU and ')}{pairs.final_ms.A} ms{t('。',' on FIH.')}</p>
+ <p>{t('同一题两次回答逐字相同，CPU 有 ','Exact repeats across sessions on CPU reached ')}{stats.exact_repeat.B.length}/12{t(' 题，FIH 有 ',' and FIH reached ')}{stats.exact_repeat.A.length}/12{t(' 题。重复错误也计入一致，不能把一致率当成正确率。',' tasks. Repeated mistakes also count as exact repeats.')}</p>
+ <h3>{t('只去掉代码围栏能救回几题？','Does removing a code fence fix JSON?')}</h3>
+ <p>{t('两道 JSON 题各重复两次，每个引擎有 4 份答卷。保持原始评分不变，另做一次检查，仅在整段回答完全包在一层代码围栏里时移除围栏。CPU 新增通过 ','Each engine produced four JSON answers across the two sessions. For a separate diagnostic, we removed a single code fence only when it surrounded the entire response. Additional passes on CPU reached ')}{recovered('B')}/4{t('，FIH 新增通过 ',' and on FIH ')}{recovered('A')}/4{t('。尾逗号、额外说明、字段和值均保留原样。原始答卷的分数不变。','. We kept trailing commas, commentary, field names and values unchanged. Original scores stand.')}</p>
+ <h3>{t('逐题查看两次回答','Review both attempts per prompt')}</h3>
+ <p class="m3fine">{t('点开题号，按场次核对原文。点击图片可放大，点击用时可单独打开原图。','Open a task for both sessions. Each timing links to the phone screen.')}</p>
+ {ids.map(c=><details class="m3details m3cross"><summary>{c}　{trial('1',c,'A').prompt}</summary>
+   <p class="m3verdict">{t('核对要求','Criteria')}　{criteria[c]}</p>
+   {sessions.map(s=><div class="m3twins">{['B','A'].map(e=>{
+      const r=trial(s,c,e);
+      const desc='S'+s+' · '+c+' · '+engine(e)+' · '+r.final_ms+' ms';
+      return <div class:list={['m3reply',e==='A'&&'fih']}>
+        <div class="m3cap"><strong>S{s} · {engine(e)}</strong><span>{verdict(r.correct)}</span></div>
+        <div class="m3readout"><div><pre>{r.output}</pre>
+        <a class="m3open" href={base+r.screenshot}>{t('首字','First')} {r.first_ms} · {t('完成','Final')} {r.final_ms} ms ↗</a>
+        {r.extra_top&&<p><a data-photo href={base+r.trial_id+'-top.png'} data-description={desc}>{t('上半屏','Top half')} ↗</a></p>}</div>
+        <a class="m3zoom" href={base+r.screenshot} data-photo data-description={desc}><img alt={desc} loading="lazy" width="1080" height="2388" src={base+r.screenshot}/></a></div>
+      </div>
+   })}</div>)}
+ </details>)}
+ <h3>{t('首次与预热，单独看','First and warm-up requests')}</h3>
+ <p>{t('每组先重启测试应用，生成随机编号，再把同一句话重复两次。12 次请求未计入 48 题。进程列表显示，退出对照应用后，FIH 的 LLM 服务仍可驻留。不能把每组首次请求都解释为整个推理系统的冷启动。','Each block restarted the app, translated a random order number and repeated that prompt twice. These 12 requests are excluded from the 48 trials. The FIH LLM process could remain after the client exited. A first request does not establish a cold start of the entire system.')}</p>
+ <div class="magApptableBox" tabindex="0"><table><thead><tr><th>{t('场次 / 引擎','Block')}</th><th>{t('首次 ms','First ms')}</th><th>{t('预热 1','Warm-up 1')}</th><th>{t('预热 2','Warm-up 2')}</th><th>{t('电池 °C','Battery °C')}</th><th>{t('开始前 LLM 服务','LLM process before')}</th></tr></thead>
+ <tbody>{blocks.map(([b,v])=><tr><td>{b} · {engine(rows.find(r=>r.trial_id.startsWith(b)).engine)}</td>
+ {['first','warm1','warm2'].map((k,i)=><td><a href={base+b+'-'+k+'.png'} data-photo data-description={b+' · '+k+' · '+v.warm_ms[i]+' ms'}>{v.warm_ms[i]} ↗</a></td>)}
+ <td>{v.before.battery_c} → {v.after.battery_c}</td><td>{v.before.llm_present?t('可见','Observed'):t('未见','Unseen')}</td></tr>)}</tbody></table></div>
+ <p class="m3notice">{t('USB 全程连接。48 次提交中，','USB remained attached. A default network was present after ')}{stats.default_network_seen}{t(' 次在答完后检测到默认网络。未追踪服务流量，各组起始温度也未完全一致。这组结果用于排查答案与计时问题，拔线断网验收仍需另做。',' of 48 trials. Service traffic was not traced, and starting temperatures varied. These measurements help diagnose output and timing. Unplugged offline acceptance remains pending.')}</p>
+ <h3>{t('导入损坏副本，原模型还能用吗？','Can the original model survive a corrupt import?')}</h3>
+ <p>{t('先试截短文件，再试长度不变的单比特改动。应用两次都拒绝了副本。每次拒绝后都结束应用进程，从原文件重新校验、加载并翻译新编号。','The app rejected both a truncated copy and a copy with a single bit changed. Each rejection was followed by a process restart, fresh verification, a cold reload and a translation with a new number.')}</p>
+ <div class="m3gallery m3damage">{extra.map(r=><figure><a href={base+r.screenshot} data-photo data-description={captions[r.label]}><img loading="lazy" alt={captions[r.label]} src={base+r.screenshot} width="1080" height="2388"/></a><figcaption>{captions[r.label]}</figcaption></figure>)}</div>
+ <div class="m3refs"><a href={file+'.csv'} download>{t('逐题记录','Trials')} · CSV ↓</a><a href={file+'.json'} download>{t('复测数据与原图校验','Repeat data and hashes')} · {Object.keys(png_sha256).length} PNG · JSON ↓</a></div>
+</section>

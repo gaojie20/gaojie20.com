@@ -1,5 +1,6 @@
 ---
 import PlatformNav from './PlatformNav.astro';
+import M03Cross from './M03Cross.astro';
 import M03Cases from './M03Cases.astro';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -9,7 +10,7 @@ const load=part=>JSON.parse(readFileSync('public/'+files.slice(2)+part+'.json','
 const data=load(''),sdk=load('-sdk'),comp=data.comparison;
 const pics=data.png_sha256;
 const svg=id=>base+id+(en?'-en':'')+'.svg';
-const nav=[['compare',t('逐题对照','Answers')],['chart',t('CPU 与 Vulkan','CPU vs Vulkan')],['paths',t('应用架构','Architecture')],['shots',t('实机过程','Device tests')],['sdk',t('美格 SDK','MeiG SDK')],['next',t('下一步','Next')],['data',t('数据','Data')]];
+const nav=[['compare',t('逐题对照','Answers')],['chart',t('CPU 与 Vulkan','CPU vs Vulkan')],['paths',t('应用架构','Architecture')],['shots',t('实机过程','Device tests')],['sdk',t('美格 SDK','MeiG SDK')],['cross',t('48 次复测','48 trials')],['next',t('下一步','Next')],['data',t('数据','Data')]];
 const six=data.rows.slice(-6);
 const avg=a=>a.reduce((s,r)=>s+Number(r.ui_final_set_ms),0)/a.length;
 const gpu=avg(six.slice(1,3)),cpu=avg(six.slice(4)),factor=(gpu/cpu).toFixed(2);
@@ -47,7 +48,7 @@ const stats=[
  <h1>{t('不调用 FIH，MAG1 能独立运行 Qwen 吗？','Can MAG1 run Qwen without FIH?')}</h1>
  <p class="magAppintro">{t('可以。我们把 Qwen2.5 1.5B 导入自己开发的 Android 应用，用手机 CPU 生成中文回答。结束应用进程、重新打开，模型仍能使用。','Yes. We imported Qwen2.5 1.5B into our Android app, generated Chinese responses on the phone’s CPU and repeated the test after restarting the app process.')}</p>
  <p>{t('但速度和答案要分开看。同一句“请不要提前到”，独立版保留了原意，FIH 却要求至少早到五分钟。','Speed tells only part of the story. Given “please do not arrive early,” local Qwen kept the instruction. FIH asked for arrival at least five minutes early.')}</p>
- <a class="m3jump" href="#compare">{t('查看 12 道题的原始回答','Compare all 12 responses')} ↓</a>
+ <a class="m3jump" href="#compare">{t('首轮 12 题','Pilot · 12 tasks')} ↓</a>　<a class="m3jump" href="#cross">{t('新增 48 次复测','New · 48 trials')} ↓</a>
  </div>
  <div class="m3phones">{[['B',t('独立 CPU','Local CPU')],['A','FIH']].map(([key,title])=><a class="m3zoom" data-photo data-description={title+' · T01 · '+comp[key].cases.T01.output} href={base+key+'-T01.png'}><b>{title} ↗</b><img fetchpriority="high" width="1080" height="2388" alt={title+t(' 的会议时间译文',' meeting translation')} src={base+key+'-T01.png'}/></a>)}</div>
 </div>
@@ -87,7 +88,7 @@ const stats=[
 </section>
 <section id="shots">
  <h2><span>04</span>{t('从导入到重启，逐步核对实机画面','From import to process restart')}</h2>
- <p>{t('49 张原始截图中，25 张对应上方 12 道题。FIH 的 X04 因回答较长分两屏记录。其余 24 张在下方按操作分组。点击图片可放大并翻看同组记录。','Of 49 screenshots, 25 accompany the 12 tasks above. FIH task X04 spans two screens. The remaining 24 show the steps below. Open an image to browse its group.')}</p>
+ <p>{t('首轮 49 张原始截图中，25 张对应上方 12 道题。FIH 的 X04 因回答较长分两屏记录。其余 24 张在下方按操作分组。点击图片可放大并翻看同组记录。','Of the 49 pilot screenshots, 25 accompany the 12 tasks above. FIH task X04 spans two screens. The remaining 24 show the steps below. Open an image to browse its group.')}</p>
  {panels.map(([a,b,title],i)=><details class="m3details" open={i===0}><summary>{title}　/　{Number(b)-Number(a)}</summary><div class="m3gallery">{samples.slice(Number(a),Number(b)).map((file,j)=><figure><a href={base+file} data-photo data-description={captions[Number(a)+j]}><img src={base+file} alt={captions[Number(a)+j]} width="1080" height="2388" loading="lazy"/></a><figcaption>{captions[Number(a)+j]}</figcaption></figure>)}</div></details>)}
  <p>{t('桌面回归还发现，编号作为句外附注时容易被遗漏。18 条合成输入中有 13 条完整保留数字，5 次漏号都来自天气句首尾的独立编号。应用在编号翻译样例中提示差异，保留原文，不自动补号。','Desktop regression revealed a different failure. Only 13 of 18 synthetic translations retained every digit group. All five omissions involved standalone codes before or after a weather sentence. The app flags a mismatch on the order preset and leaves the response unchanged.')}</p>
 </section>
@@ -115,20 +116,22 @@ const stats=[
  <p>{t('UniQuant 3.0.0 文档列出 model_f16.gguf 和 model_quant_params.json。3.1.0 把前者改成 model_f16.unillm，仍要求把这一对文件提供给 LLMSDK。两套 3.1.0 归档中，.unillm 只在中英文说明和量化扩展里命中。未找到可确认的完整部署转换器，无法据后缀认定它能替代固件中的 Qwen2.5-1.5B-a16w8-feo.unillm。','UniQuant 3.0.0 documents model_f16.gguf and model_quant_params.json. Version 3.1.0 switches to model_f16.unillm but still sends the pair to LLMSDK. The extension appeared in readmes and quantization modules. We could not identify the final deployment converter or establish compatibility with the firmware’s Qwen2.5-1.5B-a16w8-feo.unillm.')}</p>
  <p>{t('量化示例用的是 Qwen2.5 0.5B，激活 s16、权重 s8。我们用 1.5B 官方分词器准备了 8 类、256 条合成输入，逐条检查 1024 长度的 input_ids 与 attention_mask，共 512 个 NPY，256 条均可还原。有效 token 只占 6.03%，还需要长文本。这里验证了输入格式，未生成量化权重。','The example uses Qwen2.5 0.5B with s16 activations and s8 weights. Using the 1.5B tokenizer, all 256 synthetic prompts across eight categories round-tripped through 512 input_ids and attention_mask arrays of length 1,024. Only 6.03% of positions were active. Longer samples are needed. We checked input formatting without generating quantized weights.')}</p>
 </section>
+<M03Cross {t}/>
 <section id="next">
- <h2><span>06</span>{t('下一轮，怎样才算通过？','What would count as a pass?')}</h2>
+ <h2><span>07</span>{t('下一轮，怎样才算通过？','What would count as a pass?')}</h2>
  <ol class="m3steps">
  {[
  [t('断网、拔线后重启','Restart unplugged and offline'),t('固定 APK 和模型摘要，记录网络状态。重启后再生成新编号，检查中文、原号、取消重试及损坏模型拒绝。FIH 单独核查服务联网和取消行为。','Pin the app and model digests. Record network state, restart and generate a fresh code. Check the Chinese output, digits, cancellation, retry and rejection of corrupt files. Test FIH service connectivity separately.')],
- [t('先约束答案，再比较速度','Constrain outputs before benchmarking'),t('验证 JSON 语法、字段来源、数字、否定和时间关系。正式实验分两次会话，每次两条路径各答 12 题，交换先后并反转题序，共 48 次。翻译盲评，只比较双方都正确的配对。','Validate JSON, field provenance, numbers, negation and timing. Run two sessions of 12 tasks per engine, reversing engine and question order for 48 trials. Blind-review translations and compare jointly correct pairs.')],
+ [t('先约束答案，再比较速度','Constrain outputs before benchmarking'),t('验证 JSON 语法、字段来源、数字、否定和时间关系。在断网和可比温度下重做两场交叉试验。新增未见题，翻译交由独立评阅者盲评，只比较双方都正确的配对。','Validate JSON, field provenance, numbers, negation and timing. Repeat both sessions offline with comparable starting temperatures. Add unseen prompts and independent blind reviews. Compare jointly correct pairs.')],
  [t('调整 GPU 分层与持续负载','Vary GPU layers and sustained load'),t('先以 CPU 为基线，再改变下放层数和输入长度，取得实际分层记录。交换顺序做持续测试，报告峰值内存、温度、每次正确任务的能耗和失败数。','Use CPU as the baseline, vary layer count and input length, and capture actual placement. Reverse order during sustained tests. Report peak memory, temperature, energy per correct task and failures.')],
  [t('补齐展锐部署链','Obtain the matching UNISOC tools'),t('向美格或展锐确认 WW60-1 对应的头文件、运行库、普通 APK 授权及 LLMSDK。先用小图做 NPU 单选与 CPU 对照，再用不同于预置模型的权重验证导出、指定路径加载、生成和硬件活动。','Request matched WW60-1 headers, runtime, app licensing and LLMSDK from MeiG or UNISOC. Compare an NPU-only small graph with CPU, then verify export, custom-path loading, generation and hardware activity with distinct weights.')]
  ].map(([title,body],i)=><li><b>0{i+1}</b><div><strong>{title}</strong><p>{body}</p></div></li>)}
  </ol>
 </section>
 <section id="data">
- <h2><span>07</span>{t('数据下载与复核','Data and reproducibility')}</h2>
- <p>{t('40 条界面观察记录包括 37 次生成完成、2 次取消、1 次释放。释放界面残留的旧结果已从数据表排除。截图按文件名与 JSON 中的 SHA-256 对应。所有时延以毫秒记录。未公开厂商二进制、固件、模型权重、私有源码和设备序列号。','The 40 observations include 37 completed responses, two cancellations and one release. Stale text shown after release is excluded from the data. Match image names to the SHA-256 list. Times are in ms. Vendor binaries, firmware, weights, private code and serial numbers are excluded.')}</p>
+ <h2><span>08</span>{t('数据下载与复核','Data and reproducibility')}</h2>
+ <div class="m3refs"><a download href={files+'-cross.csv'}>{t('48 次交叉复测','48 trials')} · CSV ↓</a><a download href={files+'-cross.json'}>{t('复测、预热与损坏文件测试','Trials, warm-ups and import checks')} · JSON ↓</a></div>
+ <p>{t('首轮的 40 条界面观察记录包括 37 次生成完成、2 次取消、1 次释放。释放界面残留的旧结果已从数据表排除。截图按文件名与 JSON 中的 SHA-256 对应。所有时延以毫秒记录。未公开厂商二进制、固件、模型权重、私有源码和设备序列号。','The 40 pilot observations include 37 completed responses, two cancellations and one release. Stale text shown after release is excluded from the data. Match image names to the SHA-256 list. Times are in ms. Vendor binaries, firmware, weights, private code and serial numbers are excluded.')}</p>
  <div class="appFiles">{download.map(([suffix,name])=><a href={files+suffix} download><span>{name}</span><b>{suffix.endsWith('csv')?'CSV':'JSON'} ↓</b></a>)}</div>
  <h3>{t('材料与版本','Sources and versions')}</h3>
  <div class="m3refs">{[
@@ -162,7 +165,7 @@ const stats=[
  document.querySelectorAll('[data-photo]').forEach(link=>link.addEventListener('click',e=>{
    if(!dlg.showModal||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
    e.preventDefault();
-   group=[...link.closest('.m3answer,.m3phones,.m3gallery,.magApptableBox,.magAppschematic').querySelectorAll('[data-photo]')];
+   group=[...link.closest('.m3cross,.m3answer,.m3phones,.m3gallery,.magApptableBox,.magAppschematic').querySelectorAll('[data-photo]')];
    at=group.indexOf(link);render(0);dlg.showModal();
  }));
  dlg.querySelectorAll('[data-move]').forEach(btn=>btn.addEventListener('click',()=>render(Number(btn.dataset.move))));

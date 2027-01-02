@@ -32,8 +32,8 @@ const notes=[
  ['MAG1 能脱离 FIH 服务运行自训模型吗？','对比普通应用调用内置语音与翻译服务和独立应用经 NNAPI 提交两层量化分类网络的过程。','独立应用向 unisoc-npu 提交 372 次计算，VHA 中断增加 372 次，三个仅枚举设备的对照窗口均为零。另一应用通过 FIH 完成了语音识别和翻译。','在同一 APK 中切换两套自有权重，比较 CPU 与 NPU 的延迟及能耗。'],
  ['Can MAG1 run a custom model without FIH services?','Compare a client of the built-in speech and text services with a standalone two-layer NNAPI classifier.','372 calls to unisoc-npu matched 372 VHA interrupts. Three enumeration controls recorded zero. A separate app used FIH to transcribe and translate speech.','Switch between two weight files in one APK and benchmark latency and energy against CPU.']],
  ['m03a','M03-A','2027-01-02',
- ['MAG1 不调用 FIH，能独立运行 Qwen 吗？','用普通应用加载 Qwen2.5 1.5B，与 FIH 逐题比较，再在同一应用切换 CPU 与 Vulkan。','独立应用完成本机生成和进程重启。两边各答对 4 道客观题，均未通过两道严格 JSON 题。同一短句常驻推理，CPU 平均 2.85 秒，Vulkan 平均 12.21 秒。','拔线断网后复测，约束 JSON 输出，并索取匹配的展锐模型部署工具。'],
- ['Running Qwen on MAG1 without FIH','Compare a local Qwen2.5 1.5B app with FIH on 12 tasks, then switch between CPU and Vulkan in one app.','Local generation survived an app restart. Both engines passed four objective tasks and failed two strict JSON tasks. The same warm prompt averaged 2.85 s on CPU and 12.21 s on Vulkan.','Retest offline without USB, constrain JSON and obtain matching UNISOC deployment tools.']]
+ ['MAG1 不调用 FIH，能独立运行 Qwen 吗？','用普通应用加载 Qwen2.5 1.5B，与 FIH 逐题比较，再在同一应用切换 CPU 与 Vulkan。','独立应用完成本机生成和进程重启。首轮两边各答对 4 道客观题，均未通过两道严格 JSON 题。同一短句常驻推理，CPU 平均 2.85 秒，Vulkan 平均 12.21 秒。','拔线断网后复测，约束 JSON 输出，并索取匹配的展锐模型部署工具。'],
+ ['Running Qwen on MAG1 without FIH','Compare a local Qwen2.5 1.5B app with FIH on 12 tasks, then switch between CPU and Vulkan in one app.','Local generation survived an app restart. In the pilot both engines passed four objective tasks and failed two strict JSON tasks. The same warm prompt averaged 2.85 s on CPU and 12.21 s on Vulkan.','Retest offline without USB, constrain JSON and obtain matching UNISOC deployment tools.']]
 ];
 
 export function timeline(en,url,t){
