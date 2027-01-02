@@ -1,0 +1,69 @@
+---
+import {readFileSync} from 'node:fs';
+const {en,solo}=Astro.props;
+const t=(cn,eng)=>en?eng:cn;
+const file='assets/files/hw03-attention.csv';
+const [heading,...lines]=readFileSync('public/'+file,'utf8').trim().split(/\r?\n/);
+const headers=heading.split(',');
+const runs=lines.map(line=>Object.fromEntries(line.split(',').map((value,i)=>[headers[i],value])));
+const row=(id)=>runs.find(r=>r.condition==='C'+id);
+const sets=['00','10','01','11'].map((id,i)=>({
+ id, name:[t('原数字','Original'),t('只换题号','New label'),t('只换答案','New answer'),t('两者都换','Both new')][i], a:row(id+'0'),b:row(id+'1')
+}));
+const correct=runs.reduce((s,x)=>s+Number(x.correct),0);
+if(new Set(runs.map(x=>x.condition)).size!==8 || runs.length!==8 || runs.some(x=>Math.abs(+x.gold_logit-x.label_logit-x.margin)>2e-7 || (+x.correct===1)!==(+x.margin>0) || +x.min_free_mib<600))throw Error('Invalid attention data');
+const fmt=(v)=>(Number(v)>0?'+':'')+Number(v).toFixed(4);
+const pct=(v)=>(Number(v)*100).toFixed(2)+'%';
+const floor=Math.min(...runs.map(r=>+r.min_free_mib));
+const baseline=row('000');
+---
+<div id="attention" role="region" aria-labelledby="attention-title">
+ <div class="hqmeta">H2 · {t('题号、答案与位置','Label, answer and position')} · 2027.01.02</div>
+ <h3 id="attention-title">{t('只换一个数字，末题就能由错转对','Changing one number flipped the final answer')}</h3>
+ <div class="hqcount"><strong>384 / 384</strong><span>{t('前序答对','Earlier answers correct')}</span><strong>{correct} / 8</strong><span>{t('末题答对','Final answers correct')}</span></div>
+ <p>{t('八个新进程各回答同一组前 48 题。末题固定新增 112 个 token。先看原位置一列，单独换掉题号或正确答案，都能使模型答对。再横向比较同一行，看移动题号的影响。','Eight fresh processes answered the same first 48 requests. The last request added 112 tokens. At the original position, changing either number alone corrected the error. Read across each row to see what moving the label changed.')}</p>
+ <table>
+ <caption>{t('生成首个 token 前，正确答案得分减题号得分','Correct answer minus label score before the first token')}</caption>
+ <thead><tr><th>{t('数字组合','Numbers')}</th><th>{t('原位置','Original position')}</th><th>{t('题号后移','Label moved')}</th></tr></thead>
+ <tbody>{sets.map(s=><tr class="atrow"><th scope="row">{s.name}</th>{[s.a,s.b].map(r=><td class:list={{hqbad:r.correct==='0'}}><strong>{fmt(r.margin)}</strong><span>{r.correct==='1'?t('答对','Correct'):t('误答题号','Label won')}</span></td>)}</tr>)}</tbody>
+ </table>
+ <p class="hqfine">{t('正值表示答案领先。后移时，将完整题号行移到六条记录之后。题号数字从索引 2 移至 92，答案数字固定在 102，从 0 起算。','Positive values favor the answer. The entire label line moved past six records, shifting its number from index 2 to 92. The answer stayed at index 102. Indices start at zero.')}</p>
+ <p>{t('只移动题号时，原题从误答题号变成答对，分差提高 4.8990。四种数字组合中，移动后答案分差都提高了，题号得到的局部注意力份额也都上升了。','Moving the label alone corrected the original error and raised the margin by 4.8990. Across all four number combinations, the answer margin rose even as the label received a larger share of local attention.')}</p>
+ <h4>{t('原条件下，哪个数字得到更多局部注意力？','Which number drew more local attention in the original run?')}</h4>
+ <div class="att-share">{[['answer_local',t('正确答案','Answer')],['label_local',t('题号','Label')]].map(([k,name])=><div><span>{name}</span><i aria-hidden="true" style={'width:'+(+baseline[k]*2500)+'%'}></i><strong>{pct(baseline[k])}</strong></div>)}</div>
+ <p>{t('在末题最后一个输入位置，40 层共 2,560 个注意力头中，有 '+baseline.answer_heads+' 个给正确答案数字的分数更高。但最终输出仍是题号。单看数字位置的平均注意力，无法预测这次选择。','At the last input position, '+baseline.answer_heads+' of 2,560 heads across 40 layers scored the answer number higher. Yet the model returned the label. Average local attention to the numbers did not predict this choice.')}</p>
+ <p class="hqfine">{t('图中是 128 个局部位置内重算的平均份额，满格为 4%，未计压缩记忆和注意力汇点。每种条件仅一次，不能据此确定哪个头导致错答。固定 9,226 布局与 32 MiB 工作区，最低空闲显存 '+floor+' MiB。','Bars span 0–4%. Shares were recomputed over 128 local positions, excluding compressed memory and attention sinks. One run per condition cannot identify a causal head. All runs used 9,226 resident experts and 32 MiB scratch space. Minimum free memory was '+floor+' MiB.')}</p>
+ <div class="hqlinks"><a href={'./'+file} download>{t('下载八组数据','Download all eight runs')} ↓ CSV</a>{!solo&&<a href={'./study-direct'+(en?'-en':'')+'.html#attention'}>{t('本节固定链接','Link to this section')} ↗</a>}</div>
+</div>
+<style is:inline>
+#attention{display:block;width:100%;margin:2.5rem 0 1.5rem;padding-top:1.1rem;scroll-margin-top:5rem;text-align:left;color:var(--ink);border-top:2px solid var(--ink);overflow-wrap:anywhere}
+#attention .hqmeta,#attention .hqorder,#attention .hqlinks{font:500 12px/1.65 var(--mono);color:var(--gray)}
+#attention h3{margin:.65rem 0 1rem;font-size:clamp(21px,2.2vw,30px);line-height:1.24;letter-spacing:-.025em;text-wrap:balance}
+#attention p{font-size:15px;line-height:1.7;margin:1rem 0;max-width:none}
+#attention .hqcount{display:grid;grid-template-columns:auto 1fr auto 1fr;align-items:center;gap:4px 12px;padding:16px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+#attention .hqcount strong{font:600 clamp(18px,2vw,25px)/1.3 var(--mono);letter-spacing:-.04em}
+#attention .hqcount span{font-size:13px;color:var(--gray)}
+#attention table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:14px;line-height:1.35}
+#attention caption{font-size:14px;font-weight:600;text-align:left;padding:1rem 0 .55rem}
+#attention th,#attention td{padding:9px 6px;text-align:center;border-bottom:1px solid #15181942;white-space:normal}
+#attention thead th{font-weight:500;color:var(--gray);font-size:12px;border-top:1px solid #15181942}
+#attention th:first-child{text-align:left;width:12%;padding-left:0}
+#attention td span,#attention tbody th span{display:block;margin:2px 0;font:500 12px/1.4 var(--mono);color:var(--gray)}
+#attention td.hqbad{background:#ff521510}
+#attention .hqbad strong{color:#a42a00}
+#attention .hqorder{margin-top:9px;font-size:11px}
+#attention p.hqfine{color:var(--gray);font-size:13px}
+#attention .hqlinks{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;color:var(--ink)}
+#attention .hqlinks a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:620px){#attention .hqcount{grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:auto auto;align-items:start}#attention .hqcount span,#attention table{font-size:12px}#attention th,#attention td{padding:8px 3px}#attention td span{font-size:10px}#attention thead th{font-size:11px}}
+
+
+#attention table th:first-child{width:32%}
+#attention table td strong{font-family:var(--mono)}
+#attention h4{font-size:17px;line-height:1.45;margin:1.25rem 0 .5rem}
+#attention .att-share{padding:.45rem .85rem;background:#314e4610}
+#attention .att-share div{display:grid;grid-template-columns:5em 1fr 4em;align-items:center;gap:7px;font-size:13px;min-height:32px}
+#attention .att-share i{display:block;height:9px;background:#336655}
+#attention .att-share div+div i{background:#b2552d}
+#attention .att-share strong{text-align:right;font:600 13px var(--mono)}
+</style>
