@@ -1,0 +1,111 @@
+---
+import {readFileSync} from 'node:fs';
+const {en,solo}=Astro.props;
+const t=(cn,eng)=>en?eng:cn;
+const file='assets/files/hw03-switch-study.csv';
+const layerfile='assets/files/hw03-experts.csv';
+function read(path){
+ const [head,...data]=readFileSync('public/'+path,'utf8').trim().split(/\r?\n/);
+ return data.map(row=>{const vals=row.split(',');return Object.fromEntries(head.split(',').map((k,i)=>[k,vals[i]]))});
+}
+const runs=read(file), layers=read(layerfile);
+
+const modes=['GC','CC','GG','CG'];
+const floor=Math.min(...runs.map(r=>+r.min_free_mib));
+const vals=modes.map(m=>{
+ const [a,b]=runs.filter(d=>d.mode===m);
+ if(!a||!b)throw Error(m);
+ return [m,a,b];
+});
+const score=(a,b,k)=>a['group'+k]===b['group'+k];
+const same=vals.filter(([m,a,b])=>[14,15,49].every(k=>score(a,b,k))).length;
+const sf=(x)=>Number(x).toFixed(4);
+const ms=(x)=>(Number(x)>0?'+':'')+Number(x).toFixed(2);
+const range=(l)=>{
+ const a=layers.filter(x=>x.layer===l).map(x=>+x.relative*1e7);
+ return [...new Set(a.map(x=>x.toFixed(2)))].sort().join('–');
+}
+if(floor<600||layers.length!==8||runs.length!==8||layers.some(x=>+x.other_changed!==0))throw Error('Pair check');
+const stages=[['queue',t('入队','Queued')],['take',t('取出','Taken')],['copied',t('复制同步','Copy synced')],['ready',t('就绪','Ready')],['apply_check',t('采用时检查','Apply check')]];
+---
+<div id="switch-study" role="region" aria-labelledby="switch-title">
+ <div class="hqmeta">H2 · {t('缓存迁移','Expert migration')} · 2027.01.02</div>
+ <h3 id="switch-title">{t('同一专家换到 GPU，结果会变吗？','Does moving an expert to the GPU change its output?')}</h3>
+ <p>{t('会。固定条件 100，在第 14 次请求的第三个窗口，比较输入、模型权重和路由系数相同的专家。第 31 层两行、第 33 层三行出现细小差异。前馈结果合并后，只有选中该专家的行发生变化。','Yes. Under condition 100, we compared identical expert inputs, model weights and routing coefficients in the third window of request 14. We found small differences in two rows at layer 31 and three at layer 33. After the feed-forward merge, only the rows using that expert changed.')}</p>
+ <div class="hqcount">
+ {['31','33'].map(l=><><strong>{range(l)} × 10⁻⁷</strong><span>{t('第 '+l+' 层相对差','Layer '+l+' relative difference')}</span></>)}
+ </div>
+ <p class="hqfine">{t('每层四次配对。相对差为该专家各行未加权输出之差的二范数除以 CPU 输出的二范数。合并时还有求和舍入，不能将全部差异归于单个算子。','Four pairs per layer. The relative difference is the L2 norm of the difference between unweighted outputs divided by the CPU output norm across the selected rows. Rounding during summation also affects the merged result.')}</p>
+ <h4>{t('复制完成后，还要等什么？','What happens after the copy completes?')}</h4>
+ <p>{t('入显存复制同步后，后台仍要完成必要的回存并把任务放进就绪队列。窗口切换时只取已就绪的任务。以第二个窗口末首次检查队列为零点，负数表示提前。八次运行中，第 33 层在检查时都已完成复制，但在检查后 2.24–2.33 ms 才就绪。','After the device copy synchronizes, the worker finishes any required write-back and adds the task to the ready queue. Only ready tasks can switch at a window boundary. In all eight runs the copy at layer 33 had finished, yet the task became ready 2.24–2.33 ms after the check. Times are relative to the first check at the end of window two. Negative values mean earlier.')}</p>
+ <label class="cvpick">{t('选择进程','Select run')}<select>{runs.map((r,i)=><option value={i}>{r.run} · {r.mode}</option>)}</select></label>
+ <div aria-live="polite">
+ {runs.map((r,i)=><div class="cvview" hidden={i!==0}>
+ <table>
+ <caption>{r.run} · {r.mode} · {t('相对时间','Relative time')} (ms)</caption>
+ <thead><tr><th scope="col">{t('事件','Event')}</th>{['31','33'].map(l=><th scope="col">{t('第 '+l+' 层','Layer '+l)}</th>)}</tr></thead>
+ <tbody>{stages.map(([k,title])=><tr><th scope="row">{title}</th>{['31','33'].map(l=><td><strong>{ms(r[k+l+'_ms'])}</strong></td>)}</tr>)}</tbody>
+ </table>
+ </div>)}
+ </div>
+ <p class="hqfine">{t('左右两位分别表示第 31、33 层。G 在第二窗口末应用迁移，第三窗口由 GPU 执行。C 延后一窗，由 CPU 执行。为隔离时点，诊断进程最多等候 2 秒，实测等待不是生产延迟。','Letters refer to layers 31 and 33 in order. G applies the move after window two for GPU execution in window three. C defers it one window for CPU execution. The diagnostic process waits up to two seconds to isolate timing. These waits do not measure production latency.')}</p>
+ <h4>{t('差异能传到末题吗？','Do the differences reach the last question?')}</h4>
+ <p>{t('四种路径对应四组不同的第 14 次分数，专家选择到第三窗口第 38 或 39 层才开始不同。到末题，GC 和 CG 的全词表分数相同。GC 两轮第 15 次分数不同，最早观察到的 Flow 槽位差异在第 31 层。后续还有其他层的缓存变化，不能把全部波动归于这两个专家。','The four paths produced four distinct score vectors on request 14. Expert selections first diverged at layer 38 or 39 of window three. GC and CG converged to identical final scores. The two GC runs differed on request 15, where the first observed Flow slot difference was at layer 31. Other layers also changed cache state, so these two experts alone cannot account for all variation.')}</p>
+ <table class="scores">
+ <caption>{t('末题正确答案相对题号的分差','Final score margin of the answer over the question number')}</caption>
+ <thead><tr><th scope="col">{t('路径','Path')}</th><th scope="col">{t('首轮','First')}</th><th scope="col">{t('逆序','Reverse')}</th><th scope="col">{t('三处一致','All match')}</th></tr></thead>
+ <tbody>{vals.map(([m,a,b])=><tr class="irpair"><th scope="row">{m}</th><td><strong>{sf(a.margin)}</strong></td><td><strong>{sf(b.margin)}</strong></td><td>{[14,15,49].every(k=>score(a,b,k))?t('是','Yes'):t('否','No')}</td></tr>)}</tbody>
+ </table>
+ <p class="hqfine">{t('三处一致指同路径两次运行在第 14、15、49 次请求生成首个词元前，全词表分数逐项相同。','All match means that every pre-generation vocabulary score matched across the two runs of a path for requests 14, 15 and 49.')}</p>
+ <p>{t('392 题全部正确。临时区 32 MiB，预留 600 MiB，采样最低空闲 693 MiB。推理期间 Replay 增加 1 次，恢复期间增加 3 次。Qwen 已恢复并通过复验，生产选路保持不变。','All 392 answers were correct. We kept the 32 MiB workspace and a 600 MiB reserve. The lowest sampled free memory was 693 MiB. Replay increased by one during inference and three during recovery. Qwen passed the post-recovery checks. Production routing is unchanged.')}</p>
+ <div class="hqlinks"><a href={'./'+file} download>{t('八次运行与队列时点','Runs and queue timing')} ↓ CSV</a><a href={'./'+layerfile} download>{t('同专家配对','Expert pairs')} ↓ CSV</a>{!solo&&<a href={'./study-direct'+(en?'-en':'')+'.html#switch-study'}>{t('本节固定链接','Link to this section')} ↗</a>}</div>
+</div>
+<script is:inline>
+(()=>{
+ const el=document.getElementById('switch-study');
+ const sel=el.querySelector('select');
+ function draw(){el.querySelectorAll('.cvview').forEach((view,i)=>view.hidden=i!==sel.selectedIndex)}
+ sel.addEventListener('change',draw);
+ draw();
+})();
+</script>
+<style is:inline>
+#switch-study{display:block;width:100%;margin:2.5rem 0 1.5rem;padding-top:1.1rem;scroll-margin-top:5rem;text-align:left;color:var(--ink);border-top:2px solid var(--ink);overflow-wrap:anywhere}
+#switch-study .hqmeta,#switch-study .hqorder,#switch-study .hqlinks{font:500 12px/1.65 var(--mono);color:var(--gray)}
+#switch-study h3{margin:.65rem 0 1rem;font-size:clamp(21px,2.2vw,30px);line-height:1.24;letter-spacing:-.025em;text-wrap:balance}
+#switch-study p{font-size:15px;line-height:1.7;margin:1rem 0;max-width:none}
+#switch-study .hqcount{display:grid;grid-template-columns:auto 1fr auto 1fr;align-items:center;gap:4px 12px;padding:16px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+#switch-study .hqcount strong{font:600 clamp(18px,2vw,25px)/1.3 var(--mono);letter-spacing:-.04em}
+#switch-study .hqcount span{font-size:13px;color:var(--gray)}
+#switch-study table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:14px;line-height:1.35}
+#switch-study caption{font-size:14px;font-weight:600;text-align:left;padding:1rem 0 .55rem}
+#switch-study th,#switch-study td{padding:9px 6px;text-align:center;border-bottom:1px solid #15181942;white-space:normal}
+#switch-study thead th{font-weight:500;color:var(--gray);font-size:12px;border-top:1px solid #15181942}
+#switch-study th:first-child{text-align:left;width:12%;padding-left:0}
+#switch-study td span,#switch-study tbody th span{display:block;margin:2px 0;font:500 12px/1.4 var(--mono);color:var(--gray)}
+#switch-study td.hqbad{background:#ff521510}
+#switch-study .hqbad strong{color:#a42a00}
+#switch-study .hqorder{margin-top:9px;font-size:11px}
+#switch-study p.hqfine{color:var(--gray);font-size:13px}
+#switch-study .hqlinks{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;color:var(--ink)}
+#switch-study .hqlinks a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:620px){#switch-study .hqcount{grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:auto auto;align-items:start}#switch-study .hqcount span,#switch-study table{font-size:12px}#switch-study th,#switch-study td{padding:8px 3px}#switch-study td span{font-size:10px}#switch-study thead th{font-size:11px}}
+
+
+#switch-study table th:first-child{width:32%}
+#switch-study table td strong{font-family:var(--mono)}
+#switch-study h4{font-size:17px;line-height:1.45;margin:1.25rem 0 .5rem}
+
+#switch-study table th:first-child{width:24%}
+#switch-study td strong{font-size:clamp(10px,2.45vw,14px);letter-spacing:-.035em}
+#switch-study .cvpick{display:flex;align-items:center;gap:12px;font-size:14px}
+#switch-study select{font:inherit;border:1px solid currentColor;background:transparent;color:inherit;padding:6px 15px;border-radius:4px}
+#switch-study .cvview[hidden]{display:none}
+
+#switch-study .cvview th:first-child{width:38%;white-space:normal;text-align:left}
+#switch-study .scores th{white-space:normal}
+#switch-study .scores th:first-child{width:18%}
+#switch-study .scores td strong{font-size:clamp(12px,3.5vw,15px)}
+#switch-study .hqcount strong{font-size:clamp(14px,1.75vw,21px)}
+@media(max-width:780px){#switch-study .hqcount{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;grid-auto-flow:column;align-items:start}}
+</style>
